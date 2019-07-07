@@ -1,0 +1,56 @@
+// Font Face
+@mixin font-face( $font-name ) {
+  $font-path: "assets/fonts/" + $font-name + ".woff";
+  font-family: $font-name;
+  src: url($font-path) format("woff");
+}
+
+
+// Button
+@mixin button( $btn-size, $btn-radius, $btn-shadow ) {
+  appearance: none;
+  padding: $font-size-base * 0.7 $font-size-base * 1.2;
+  margin-bottom: $font-size-base * 0.5;
+  font-size: $btn-size;
+  white-space: nowrap;
+  vertical-align: middle;
+  line-height: 1;
+  border: 1px solid $color-transparent;
+  border-radius: $btn-radius;
+  box-shadow: $btn-shadow;
+  transition: all 0.15s ease-in-out;
+
+  &:hover {
+    box-shadow: none;
+  }
+  @include media-breakpoint-up(sm) {
+    margin-bottom: $font-size-base * 0.3;
+  }
+  //@media (min-width: $breakpoint-sm) {
+  // margin-bottom: $font-size-base * 0.3;
+  //}
+}
+
+
+// Button coloring
+@mixin button-coloring( $color, $bg-color, $border-color, $hover-color, $hover-bg-color, $hover-border-color ) {
+  color: $color;
+  background-color: $bg-color;
+  border-color: $bg-color;
+  border-color: $border-color;
+
+  &:hover {
+    color: $hover-color;
+    background-color: $hover-bg-color;
+    border-color: $hover-border-color;
+  }
+}
+
+// Clearfix
+@mixin clearfix() {
+  &::after {
+    display: block;
+    clear: both;
+    content: "";
+  }
+}

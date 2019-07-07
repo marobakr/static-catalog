@@ -1,0 +1,44 @@
+// Primary colours
+$color-primary-red:                 #E60000;
+$color-primary-grey:                #4A4D4E;
+$color-primary-white:               #FFFFFF;
+$color-primary-light-red:           #FF0000;
+
+
+// Secondary colours
+$color-secondary-turquoise:         #007C92;
+$color-secondary-aqua-blue:         #00B0CA;
+$color-secondary-aubergine:         #5E2750;
+$color-secondary-red-violet:        #9C2AA0;
+$color-secondary-spring-green:      #A8B400;
+$color-secondary-fresh-orange:      #EB9700;
+$color-secondary-lemon-yellow:      #FECB00;
+
+
+// Digital colours
+$color-digital-green:               #428600;
+$color-digital-maroon:              #990000;
+$color-digital-dark-red:            #BD0000;
+
+
+// Monochrome colours
+$color-monochrome-black:            #000000;
+$color-monochrome-dark-grey:        #333333;
+$color-monochrome-anthracite:       #666666;
+$color-monochrome-mid-grey:         #999999;
+$color-monochrome-platinum:         #AFAFAF;
+$color-monochrome-silver:           #CCCCCC;
+$color-monochrome-aluminium:        #EBEBEB;
+$color-monochrome-light-grey:       #F4F4F4;
+$color-monochrome-transparent:      transparent;
+
+
+// Shortcut colours
+$color-white:                       $color-primary-white;
+$color-black:                       $color-monochrome-black;
+$color-transparent:                 $color-monochrome-transparent;
+
+
+// Dynamic vars for colors
+$main-color:                        $color-primary-red;
+$secondary-color:                   $color-monochrome-anthracite;
