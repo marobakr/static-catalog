@@ -37,7 +37,7 @@ footer {
                 font-size: $h4-size;
                 font-weight: normal;
                 margin-bottom: 20px;
-                padding-left: 0;
+                padding: 10px 0;
             }
         }
         .card-body {
@@ -71,7 +71,7 @@ footer {
     }
     .icon-customClass {
         top: 8px;
-        right: 15px;
+        right: 25px;
         &.icon-down-arrow {
             transform: rotateZ(90deg);
         }
@@ -82,6 +82,33 @@ footer {
     @include media-breakpoint-up(lg) {
         .panel-collapse.collapse {
             display: block !important;
+        }
+    }
+    &.rtl {
+        direction: rtl;
+        text-align: right;
+        .icon-customClass {
+            right: auto;
+            left: 25px;
+        }
+        .footer-copyright {
+            text-align: right;
+            @include media-breakpoint-up(md) {
+                text-align: left;
+            }
+        }
+        .social-footer {
+            @include media-breakpoint-up(md) {
+                text-align: right;
+            }
+        }
+        .ask-community {
+            @include media-breakpoint-up(md) {
+                text-align: left;
+            }
+        }
+        .icon-next-arrow svg {
+            transform: rotatez(-180deg);
         }
     }
 }
