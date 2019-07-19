@@ -1,6 +1,17 @@
 :focus{
     outline: 2px solid #00b0ca !important;
 }
+
+ul, ol, li{
+  margin: 0;
+  padding: 0;
+}
 a, span, small, strong, img {
     display: inline-block;
+}
+a{
+  color: inherit;
+  &:hover {
+    text-decoration: none;
+  }
 }

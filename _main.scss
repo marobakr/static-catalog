@@ -22,10 +22,9 @@
 // Retouch
 @import "retouch/_retouch";
 
-
-
-
- 
+body{
+  background-color: #ccc;
+}
 
 
 
@@ -50,4 +49,18 @@
 
 // body{
 //     font-family: "vf";
+// }
+
+
+// @media not all and (min-resolution:.001dpcm){
+//   %font-regular{ font-family: $font-family-regular-en, $font-family-regular-ar; }
+//   %font-bold{ font-family: $font-family-bold-en, $font-family-bold-ar; }
+//   %font-light{ font-family: $font-family-light-en, $font-family-light-ar; }
+
+// 	@supports (-webkit-appearance:none) {
+// 		body {
+//       background-color:green;
+//       @extend %font-regular;
+// 		}
+// 	}
 // }
