@@ -106,3 +106,12 @@
     .clearfix {
         @include clearfix();
     }
+
+//[7] Icon
+    .icon {
+      display: inline-block;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: .4em;
+      vertical-align: middle;
+    }
