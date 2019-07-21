@@ -44,44 +44,14 @@
   }
 }
 
-// .popover.customClass,
-// .popover.customClass .popover-content {
-//   border-color: #e5e5e5;
-//   background: #f4f4f4;
-//   color: #000;
-//   font-size: 13px;
-//   border-radius: 8px;
-//   .popover-body {
-//     &:before {
-//       content: "!";
-//       width: 24px;
-//       height: 24px;
-//       background: orange;
-//       border-radius: 50px;
-//       display: inline-block;
-//       margin-right: 10px;
-//       color: $white;
-//       text-align: center;
-//       line-height: 24px;
-//     }
-//   }
-//   .bs-popover-auto[x-placement^="bottom"] > .arrow:before,
-//   .bs-popover-bottom > .arrow:before {
-//     border-bottom-color: #e5e5e5;
-//   }
-//   .bs-popover-auto[x-placement^="bottom"] > .arrow:after,
-//   .bs-popover-bottom > .arrow:after {
-//     border-bottom-color: #f4f4f4;
-//   }
-// }
 .popover {
-  background-color: #f4f4f4;
+  background-color: $color-monochrome-light-grey;
   color: $black;
   border-color: #e5e5e5;
   font-size: 13px;
   border-radius: 8px;
   & > .arrow:after {
-    border-bottom-color: #f4f4f4;
+    border-bottom-color: $color-monochrome-light-grey;
   }
   &.popover-icon {
     .popover-body {
