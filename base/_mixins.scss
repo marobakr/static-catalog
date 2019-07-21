@@ -5,6 +5,21 @@
   src: url($font-path) format("woff");
 }
 
+@mixin font-face-en( $font-name ) {
+  $font-path-eot: "assets/fonts/splitted-fonts/en/" + $font-name + ".eot";
+  $font-path-woff: "assets/fonts/splitted-fonts/en/" + $font-name + ".woff";
+  font-family: $font-name;
+  src: url($font-path-eot); /* IE9 Compat Modes */
+  src: url($font-path-eot + "?#iefix") format("embedded-opentype"), /* IE6-IE8 */
+       url($font-path-woff) format("woff"); /* Pretty Modern Browsers */
+}
+
+@mixin font-face-ar( $font-name ) {
+  $font-path: "assets/fonts/splitted-fonts/ar/" + $font-name + ".otf";
+  font-family: $font-name;
+  src: url($font-path);
+}
+
 
 // Button
 @mixin button( $btn-size, $btn-radius, $btn-shadow ) {
@@ -52,5 +67,18 @@
     display: block;
     clear: both;
     content: "";
+  }
+}
+
+// Box Shadow
+@mixin box-shadow($top, $left, $blur, $color, $inset: false) {
+  @if $inset {
+    -webkit-box-shadow:inset $top $left $blur $color;
+    -moz-box-shadow:inset $top $left $blur $color;
+    box-shadow:inset $top $left $blur $color;
+  } @else {
+    -webkit-box-shadow: $top $left $blur $color;
+    -moz-box-shadow: $top $left $blur $color;
+    box-shadow: $top $left $blur $color;
   }
 }

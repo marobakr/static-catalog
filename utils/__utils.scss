@@ -1,23 +1,47 @@
 //[1] Font family
 .font{
     // .font-regular
-    &-regular { font-family: $font-family-regular;}
+    &-regular {
+      font-family: $font-family-regular;
+
+      @media not all and (min-resolution:.001dpcm){ // For Safari 10+ Support
+        @supports (-webkit-appearance:none) {
+          font-family: $font-regular;
+        }
+      }
+    }
 
     // .font-bold
-    &-bold { font-family: $font-family-bold;}
-    
+    &-bold {
+      font-family: $font-family-bold;
+
+      @media not all and (min-resolution:.001dpcm){ // For Safari 10+ Support
+        @supports (-webkit-appearance:none) {
+          font-family: $font-bold;
+        }
+      }
+    }
+
     // .font-light
-    &-light { font-family: $font-family-light;}
+    &-light {
+      font-family: $font-family-light;
+
+      @media not all and (min-resolution:.001dpcm){ // For Safari 10+ Support
+        @supports (-webkit-appearance:none) {
+          font-family: $font-light;
+        }
+      }
+    }
 }
 
 //[2] Colors
 .color{
     // .color-red
     &-red{ color: $color-primary-red; }
-    
+
     // .color-grey
     &-grey{ color: $color-monochrome-dark-grey; }
-    
+
     // .color-grey-light
     &-grey-light{ color: $color-monochrome-light-grey; }
 }
@@ -26,10 +50,10 @@
 .bg{
     // .bg-red
     &-red{ background-color: $color-primary-red; }
-    
+
     // .bg-grey
     &-grey{ background-color: $color-monochrome-dark-grey; }
-    
+
     // .bg-grey-light
     &-grey-light{ background-color: $color-monochrome-light-grey; }
 }
@@ -39,7 +63,7 @@
             &-#{$dir}{
                 @if $dir == start {
                     text-align: left;
-                  } 
+                  }
                   @else if $dir == end {
                     text-align: right;
                   }
@@ -55,7 +79,7 @@
                         @include media-breakpoint-up (#{$item}){
                             @if $dir == start {
                                 text-align: left;
-                              } 
+                              }
                               @else if $dir == end {
                                 text-align: right;
                               }
@@ -65,7 +89,7 @@
                         }
                     }
                 }
-            } 
+            }
         }
     }
 
@@ -82,4 +106,12 @@
     .clearfix {
         @include clearfix();
     }
-      
+
+//[7] Icon
+    .icon {
+      display: inline-block;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: .4em;
+      vertical-align: middle;
+    }

@@ -1,7 +1,21 @@
 //[1] Font name
+    // Merged Fonts
     $font-family-regular:       'vf-regular';
     $font-family-bold:          'vf-bold';
     $font-family-light:         'vf-light';
+
+    // Splitted Fonts [Ar & En]
+    $font-family-regular-en:    'vodafone-regular-en';
+    $font-family-bold-en:       'vodafone-bold-en';
+    $font-family-light-en:      'vodafone-light-en';
+
+    $font-family-regular-ar:    'vodafone-regular-ar';
+    $font-family-bold-ar:       'vodafone-bold-ar';
+    $font-family-light-ar:      'vodafone-light-ar';
+
+    $font-regular:              $font-family-regular-en, $font-family-regular-ar;
+    $font-bold:                 $font-family-bold-en, $font-family-bold-ar;
+    $font-light:                $font-family-light-en, $font-family-light-ar;
 
 
 //[2] Font size
