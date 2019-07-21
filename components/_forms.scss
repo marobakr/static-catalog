@@ -1,0 +1,118 @@
+.forms {
+  label {
+    color: $black;
+  }
+  ::placeholder {
+    color: #b3b3b3;
+  }
+  .form-control {
+    border: 1px solid #d1d1d1;
+    border-radius: 8px;
+    outline: 0 !important;
+    box-shadow: none !important;
+    &:disabled {
+      background: $white;
+      cursor: not-allowed;
+    }
+    &:valid {
+      background: none;
+      border: 1px solid #d1d1d1;
+    }
+    &:invalid,
+    &:invalid:focus {
+      border-color: $color-primary-red;
+      background: none;
+    }
+    &:hover:not([disabled]):not(:invalid) {
+      border-color: $color-secondary-aqua-blue;
+    }
+    &:focus,
+    &:valid:focus {
+      border-color: $black;
+    }
+  }
+  &-dark {
+    label {
+      color: $white;
+    }
+    .form-control {
+      &:disabled {
+        background: rgba(255, 255, 255, 0.25);
+        border-color: rgba(255, 255, 255, 0.25);
+      }
+    }
+  }
+}
+
+// .popover.customClass,
+// .popover.customClass .popover-content {
+//   border-color: #e5e5e5;
+//   background: #f4f4f4;
+//   color: #000;
+//   font-size: 13px;
+//   border-radius: 8px;
+//   .popover-body {
+//     &:before {
+//       content: "!";
+//       width: 24px;
+//       height: 24px;
+//       background: orange;
+//       border-radius: 50px;
+//       display: inline-block;
+//       margin-right: 10px;
+//       color: $white;
+//       text-align: center;
+//       line-height: 24px;
+//     }
+//   }
+//   .bs-popover-auto[x-placement^="bottom"] > .arrow:before,
+//   .bs-popover-bottom > .arrow:before {
+//     border-bottom-color: #e5e5e5;
+//   }
+//   .bs-popover-auto[x-placement^="bottom"] > .arrow:after,
+//   .bs-popover-bottom > .arrow:after {
+//     border-bottom-color: #f4f4f4;
+//   }
+// }
+.popover {
+  background-color: #f4f4f4;
+  color: $black;
+  border-color: #e5e5e5;
+  font-size: 13px;
+  border-radius: 8px;
+  & > .arrow:after {
+    border-bottom-color: #f4f4f4;
+  }
+  &.popover-icon {
+    .popover-body {
+      &:before {
+        content: "!";
+        width: 24px;
+        height: 24px;
+        background: orange;
+        border-radius: 50px;
+        display: inline-block;
+        margin-right: 10px;
+        color: $white;
+        text-align: center;
+        line-height: 24px;
+      }
+    }
+  }
+  &.dark {
+    background: $white;
+    & > .arrow:after {
+      border-bottom-color: $white;
+    }
+  }
+  &.bg-dark {
+    background: $color-monochrome-dark-grey;
+    border-color: $color-monochrome-dark-grey;
+    .popover-body {
+      color: $white;
+    }
+    & > .arrow:after {
+      border-bottom-color: $color-monochrome-dark-grey;
+    }
+  }
+}
