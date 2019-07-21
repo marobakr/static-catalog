@@ -1,114 +1,112 @@
 footer {
-    .customClass {
-        background: $color-monochrome-transparent;
-        box-shadow: 0 0 0;
-        border: 0;
-        .card-header {
-            border: 0;
-            background: $color-monochrome-transparent;
-            padding: 0;
-            @include media-breakpoint-up(lg) {
-                cursor: default !important;
-                pointer-events: none;
-            }
-        }
-        .btn {
-            background: $color-monochrome-transparent;
-            width: 100%;
-            text-align: left;
-            color: $white;
-            box-shadow: 0 0 0;
-            font-size: 20px;
-            font-size: $body-size-3x;
-            padding: 10px;
-            border-top: 1px solid $white;
-            border-radius: 0;
-            text-decoration: none;
-            margin-bottom: 0;
-            display: flex;
-            justify-content: space-between;
-            font-family: $font-family-light;
-            // &:after {
-            //     content: 'svg><use xlink:href="#icon-next" xmlns:xlink="http://www.w3.org/1999/xlink"></use></svg>';
-            // }
-            @include media-breakpoint-up(lg) {
-                border-top: 0;
-                font-size: 28px;
-                font-size: $h4-size;
-                font-weight: normal;
-                margin-bottom: 20px;
-                padding: 10px 0;
-            }
-        }
-        .card-body {
-            padding-top: 10px;
-            padding-bottom: 30px;
-            @include media-breakpoint-up(lg) {
-                padding: 0;
-            }
-        }
+  :focus {
+    outline: none !important;
+  }
+  .footerList {
+    background: $color-monochrome-transparent;
+    box-shadow: 0 0 0;
+    border: 0;
+    .card-header {
+      border: 0;
+      background: $color-monochrome-transparent;
+      padding: 0;
+      @include media-breakpoint-up(lg) {
+        cursor: default !important;
+        pointer-events: none;
+      }
     }
-    accordion {
-        width: 100%;
+    .btn {
+      background: $color-monochrome-transparent;
+      width: 100%;
+      text-align: left;
+      color: $white;
+      box-shadow: 0 0 0;
+      font-size: 20px;
+      font-size: $body-size-3x;
+      padding: 10px;
+      border-top: 1px solid $white;
+      border-radius: 0;
+      text-decoration: none;
+      margin-bottom: 0;
+      display: flex;
+      justify-content: space-between;
+      font-family: $font-family-light;
+      @include media-breakpoint-up(lg) {
+        border-top: 0;
+        font-size: 28px;
+        font-size: $h4-size;
+        font-weight: normal;
+        margin-bottom: 20px;
+        padding: 10px 0;
+      }
     }
-    a:hover {
-        color: $color-monochrome-light-grey;
+    .card-body {
+      padding-top: 10px;
+      padding-bottom: 30px;
+      @include media-breakpoint-up(lg) {
+        padding: 0;
+      }
     }
-    .icon-next-arrow svg {
-        width: 1.5rem;
-        height: 1.5rem;
-        color: $color-monochrome-light-grey;
+  }
+  accordion {
+    width: 100%;
+  }
+  a:hover {
+    color: $color-monochrome-light-grey;
+  }
+  .icon-next-arrow svg {
+    width: 1.5rem;
+    height: 1.5rem;
+    color: $color-monochrome-light-grey;
+    fill: $color-monochrome-light-grey;
+  }
+  .social-footer {
+    svg {
+      path {
         fill: $color-monochrome-light-grey;
+      }
+    }
+  }
+  .icon-arrow-footerList {
+    top: 8px;
+    right: 25px;
+    &.icon-down-arrow {
+      transform: rotateZ(90deg);
+    }
+  }
+  .panel.panel-open + .icon-down-arrow {
+    transform: rotateZ(-90deg);
+  }
+  @include media-breakpoint-up(lg) {
+    .panel-collapse.collapse {
+      display: block !important;
+    }
+  }
+  &.rtl {
+    direction: rtl;
+    text-align: right;
+    .icon-arrow-footerList {
+      right: auto;
+      left: 25px;
+    }
+    .footer-copyright {
+      text-align: right;
+      @include media-breakpoint-up(md) {
+        text-align: left;
+      }
     }
     .social-footer {
-        svg {
-            // width: 30px;
-            // height: 30px;
-            path {
-                fill: $color-monochrome-light-grey;
-            }
-        }
-    }
-    .icon-customClass {
-        top: 8px;
-        right: 25px;
-        &.icon-down-arrow {
-            transform: rotateZ(90deg);
-        }
-    }
-    .panel.panel-open+.icon-down-arrow {
-        transform: rotateZ(-90deg);
-    }
-    @include media-breakpoint-up(lg) {
-        .panel-collapse.collapse {
-            display: block !important;
-        }
-    }
-    &.rtl {
-        direction: rtl;
+      @include media-breakpoint-up(md) {
         text-align: right;
-        .icon-customClass {
-            right: auto;
-            left: 25px;
-        }
-        .footer-copyright {
-            text-align: right;
-            @include media-breakpoint-up(md) {
-                text-align: left;
-            }
-        }
-        .social-footer {
-            @include media-breakpoint-up(md) {
-                text-align: right;
-            }
-        }
-        .ask-community {
-            @include media-breakpoint-up(md) {
-                text-align: left;
-            }
-        }
-        .icon-next-arrow svg {
-            transform: rotatez(-180deg);
-        }
+      }
     }
+    .ask-community {
+      @include media-breakpoint-up(md) {
+        text-align: left;
+      }
+    }
+    .icon-next-arrow svg {
+      transform: rotatez(-180deg);
+    }
+  }
 }
