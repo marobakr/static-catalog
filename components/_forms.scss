@@ -15,7 +15,7 @@
       cursor: not-allowed;
     }
     &:valid {
-      background: none;
+      background: $white;
       border: 1px solid #d1d1d1;
     }
     &:invalid,
@@ -36,6 +36,11 @@
       color: $white;
     }
     .form-control {
+      background: $white;
+      &:invalid,
+    &:invalid:focus{
+      background:#fff;
+    }
       &:disabled {
         background: rgba(255, 255, 255, 0.25);
         border-color: rgba(255, 255, 255, 0.25);
