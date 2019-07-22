@@ -111,15 +111,22 @@ h2,
   @include media-breakpoint-up(sm) {
     font-family: $font-family-light;
   }
-  @include media-breakpoint-up(sm) {
-    @media not all and (min-resolution: 0.001dpcm),screen and (min-color-index:0) and(-webkit-min-device-pixel-ratio:0) {
-      // For Safari 10+ Support
-      @supports (-webkit-appearance: none) {
-        &{
-          font-family: $font-light;
-          color: red;
-        }
-      }
+  //   @include media-breakpoint-up(sm) {
+  //     @media not all and (min-resolution: 0.001dpcm), (orientation: portrait) {
+  //       // For Safari 10+ Support
+  //       @supports (-webkit-appearance: none) {
+  //         &{
+  //           font-family: $font-light;
+  //           color: red;
+  //         }
+  //       }
+  //     }
+  //   }
+
+  @supports (-webkit-marquee-repetition: infinite) and (object-fit: fill) {
+    @include media-breakpoint-up(sm) {
+      font-family: $font-light;
+      color: red;
     }
   }
 }
