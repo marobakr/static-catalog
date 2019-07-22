@@ -12,6 +12,7 @@ a, span, small, strong, img {
 a{
   color: inherit;
   &:hover {
+    color: inherit;
     text-decoration: none;
   }
 }
