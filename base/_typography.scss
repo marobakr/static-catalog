@@ -71,17 +71,19 @@
             //     color: red;
             //   }
             // }
-            @include media-breakpoint-up(sm){
-              font-family: $font-family-light;
+            // @include media-breakpoint-up(sm){
+            //   font-family: $font-family-light;
 
+            // }
+            @include media-breakpoint-up(sm){
 
               @media not all and (min-resolution:.001dpcm), (orientation: portrait){ // For Safari 10+ Support
                 @supports (-webkit-appearance:none) {
                   font-family: $font-light;
-                  color: orange;
+                  color: red;
                 }
-              }
 
+              }
             }
         }
         h3, .h3 {
