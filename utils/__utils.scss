@@ -4,10 +4,9 @@
     &-regular {
       font-family: $font-family-regular;
 
-      @media not all and (min-resolution:.001dpcm){ // For Safari 10+ Support
-        @supports (-webkit-appearance:none) {
-          font-family: $font-regular;
-        }
+      // For Safari Support
+      @supports (-webkit-marquee-repetition: infinite) and (object-fit: fill) {
+        font-family: $font-regular;
       }
     }
 
@@ -15,10 +14,9 @@
     &-bold {
       font-family: $font-family-bold;
 
-      @media not all and (min-resolution:.001dpcm){ // For Safari 10+ Support
-        @supports (-webkit-appearance:none) {
-          font-family: $font-bold;
-        }
+      // For Safari Support
+      @supports (-webkit-marquee-repetition: infinite) and (object-fit: fill) {
+        font-family: $font-bold;
       }
     }
 
@@ -26,10 +24,9 @@
     &-light {
       font-family: $font-family-light;
 
-      @media not all and (min-resolution:.001dpcm){ // For Safari 10+ Support
-        @supports (-webkit-appearance:none) {
-          font-family: $font-light;
-        }
+      // For Safari Support
+      @supports (-webkit-marquee-repetition: infinite) and (object-fit: fill) {
+        font-family: $font-light;
       }
     }
 }
