@@ -8,19 +8,71 @@
 
 
 header {
+  top: 0;
+  position: fixed;
+  z-index: 2;
+  width: 100%;
+
   * {
     outline: none !important;
+
+    &:focus{
+      outline: none !important;
+    }
   }
   ul {
     list-style: none;
   }
+  @include media-breakpoint-up(lg) {  // START: Desktop size
+    position: static;
+  }  // END: Desktop size
 }
 
 /******** START: Switcher Header ********/
 // .nav-switcher
 .nav {
-  &-switcher{}
+  &-switcher {
+    font-size: .8rem;
+    color: darken($color-white, 10%);
+    background-color: $color-monochrome-dark-grey;
+  }
 }
+
+.switcher {
+  &-list {
+    li {
+      display: inline-block;
+    }
+  }
+
+  &-link { // Switcher button
+    color: $color-monochrome-silver;
+    padding: 4px 20px;
+    transition: all 0.15s ease;
+
+    &:hover {
+      color: $color-monochrome-dark-grey;
+      background-color: $color-primary-white;
+    }
+
+    &.switcher-lang { // Switcher Language button
+      min-width: 200px;
+
+      &:hover {
+        color: $color-monochrome-silver;
+        background-color: darken( $color-monochrome-dark-grey, 4% );
+      }
+    }
+  }
+
+  &-active {
+    .switcher-link {
+      color: $color-monochrome-dark-grey;
+      background-color: $color-primary-white;
+    }
+  }
+}
+
 /******** END: Switcher Header ********/
 
 
@@ -33,10 +85,19 @@ header {
     background-color: $color-white;
     font-size: 1.25rem;
     line-height: 1;
+    position: relative;
+    // overflow-x: hidden;
 
+    &.nav-opened{
+      overflow-x: visible;
+      .nav-list-items{
+        transform: translateX(0);
+      }
+    }
     @include media-breakpoint-up(lg) {  // START: Desktop size
-      font-size: 24px;
+      font-size: 1.34rem;
       font-family: $font-family-light;
+      overflow: visible;
     }  // END: Desktop size
   }
 
@@ -123,8 +184,8 @@ header {
       top: 50px;
       z-index: 2;
       overflow-y: auto;
-      // transform: translateX(100%);
-
+      transform: translateX(100%);
+      transition: all 0.2s ease-in-out;
     }
 
     @include media-breakpoint-up(md) {  // START: Tablet size
@@ -141,6 +202,7 @@ header {
         @include box-shadow( 0, 0, 0, 0 );
         width: auto;
         overflow: visible !important;
+        transform: none;
 
         li{
           display: inline-block;

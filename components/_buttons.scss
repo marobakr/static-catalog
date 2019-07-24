@@ -1,6 +1,6 @@
 // Button style
 .btn {
-    @include button( $font-size-base, 5px, $button-shadow)
+    @include button( $font-size-base, 6px, $button-shadow);
 }
 
 
@@ -59,12 +59,12 @@
         &:focus{
             background-color: $color-transparent;
         }
-        
+
         &-dark{
             @extend .btn-outline;
             color: $color-white;
             border-color: $color-white;
-    
+
             &:hover{
                 background-color: $color-monochrome-dark-grey;
                 border-color: lighten( $color-monochrome-dark-grey, 24% );
@@ -74,12 +74,12 @@
             }
         }
     }
-    
+
     // .btn-link
     &-link{
         color: $color-monochrome-dark-grey;
         position: relative;
-        
+
         &--arrow{
             padding-right: 0.9rem;
 
@@ -121,14 +121,14 @@
 
             &.btn-disabled{
                 color: $color-monochrome-anthracite;
-    
+
                 &:after{
                     border-color: $color-monochrome-anthracite;
                 }
             }
         }
 
-        
+
     }
 
     // .btn-icon
@@ -137,14 +137,14 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            
+
             & > :last-child { margin-left: $font-size-base; }
         }
         svg {
             width: $font-size-base * .8;
             height: $font-size-base * .8;
             position: relative;
-            top: -1px; 
+            top: -1px;
         }
     }
 

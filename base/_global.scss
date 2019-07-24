@@ -1,3 +1,19 @@
+html, body{
+  overflow-x: hidden;
+}
+
+body{
+  padding-top: 50px;
+
+  @include media-breakpoint-up(md) {  // START: Tablet size
+    padding-top: 58px;
+  }  // END: Tablet size
+
+  @include media-breakpoint-up(lg) {  // START: Desktop size
+    padding-top: 0;
+  }  // END: Desktop size
+}
+
 :focus{
     outline: 2px solid #00b0ca !important;
 }
@@ -12,6 +28,7 @@ a, span, small, strong, img {
 a{
   color: inherit;
   &:hover {
+    color: inherit;
     text-decoration: none;
   }
 }
