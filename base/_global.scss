@@ -6,7 +6,7 @@ body{
   padding-top: 50px;
 
   @include media-breakpoint-up(md) {  // START: Tablet size
-    padding-top: 58px;
+    padding-top: 56px;
   }  // END: Tablet size
 
   @include media-breakpoint-up(lg) {  // START: Desktop size
@@ -15,16 +15,18 @@ body{
 }
 
 :focus{
-    outline: 2px solid #00b0ca !important;
+  outline: 2px solid #00b0ca !important;
 }
 
 ul, ol, li{
   margin: 0;
   padding: 0;
 }
+
 a, span, small, strong, img {
     display: inline-block;
 }
+
 a{
   color: inherit;
   &:hover {

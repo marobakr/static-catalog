@@ -123,8 +123,8 @@ header {
 
 
     @include media-breakpoint-up(md) {  // START: Tablet size
-      height: 58px;
-      padding: 14px 12px;
+      height: 56px;
+      padding: 13px 12px;
 
       & > * {
         width: 30px;
@@ -134,26 +134,26 @@ header {
       &.nav-logo {
         padding: 10px 12px 10px 0;
         & > * {
-          width: 38px;
-          height: 38px;
+          width: 36px;
+          height: 36px;
         }
       }
     }  // END: Tablet size
 
     @include media-breakpoint-up(lg) {  // START: Desktop size
       height: auto;
-      padding: 16px 20px;
+      padding: 17px 16px;
       & > * {
-        width: 40px;
-        height: 40px;
+        width: 34px;
+        height: 34px;
       }
 
       &.nav-logo {
         float: left;
-        padding: 12px 10px 12px 0;
+        padding: 13px 10px 13px 0;
         & > * {
-          width: 48px;
-          height: 48px;
+          width: 42px;
+          height: 42px;
         }
       }
 
@@ -190,7 +190,7 @@ header {
 
     @include media-breakpoint-up(md) {  // START: Tablet size
       &-items{
-        top: 58px;
+        top: 56px;
         width: 75%;
       }
     }  // END: Tablet size
@@ -227,11 +227,8 @@ header {
               }
 
               & .nav-step-two{
-                height: 72px;
-              }
-              .nav-step-two{
+                height: 68px;
                 ul{
-
                   display: block;
                 }
               }
@@ -250,7 +247,7 @@ header {
 
     @include media-breakpoint-up(lg) {  // START: Desktop size
       cursor: pointer;
-      padding: 24px 20px !important;
+      padding: 24px 20px 23px 20px !important;
       transition: all 0.25s linear;
 
       .nav-step-one > li > &:after{
@@ -299,7 +296,7 @@ header {
       opacity: 0;
 
       .nav-step-one &{
-        padding: 0 0 0 0.5rem;
+        padding: 0 0 0 0.3rem;
       }
       .nav-step-two &{
         padding: 0 0 0 0.8rem;
@@ -367,7 +364,7 @@ header {
       position: absolute;
       left: 0;
       right: 0;
-      top: 72px;
+      top: 68px;
       transition: all 0.2s ease-out;
 
       & > ul {
@@ -405,7 +402,7 @@ header {
       min-width: 180%;
 
       // transform: translateY(-100%);
-      top: 72px;
+      top: 68px;
       z-index: -6;
       display: none;
       opacity: 0;
