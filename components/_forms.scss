@@ -1,3 +1,10 @@
+@import "../bootstrap/functions";
+@import "../bootstrap/variables";
+@import "../bootstrap/mixins";
+@import "../bootstrap/dropdown";
+@import "../variables/_variables";
+@import "../base/mixins";
+
 /*Start Input Form*/
 form {
   label {
@@ -6,7 +13,7 @@ form {
   ::placeholder {
     color: #b3b3b3;
   }
-  .form-control{
+  .form-control {
     font-size: 1rem;
     outline: 0 !important;
     box-shadow: none !important;
@@ -18,53 +25,53 @@ form {
     &:focus,
     &:active,
     &:focus:hover,
-    &:active:hover{
+    &:active:hover {
       border-color: $black;
     }
     &:disabled {
-          background: #F4F4F4;
-          cursor: not-allowed;
-          border-color: #D1D1D1;
-          opacity: .5;
-        }
+      background: #f4f4f4;
+      cursor: not-allowed;
+      border-color: #d1d1d1;
+      opacity: 0.5;
+    }
   }
-  &.was-validated{
-    .form-control{
+  &.was-validated {
+    .form-control {
       &:valid,
       &:valid:hover,
       &:valid:focus,
-      &:valid:active{
+      &:valid:active {
         border-color: #428600;
       }
       &:invalid,
       &:invalid:hover,
       &:invalid:focus,
-      &:invalid:active{
-        border-color: #E60000;
+      &:invalid:active {
+        border-color: #e60000;
       }
     }
-    .valid-feedback{
+    .valid-feedback {
       color: #428600;
     }
-    .invalid-feedback{
-      color: #E60000;
+    .invalid-feedback {
+      color: #e60000;
     }
   }
 }
 
- .form-dark {
-    label {
-      color: $white;
-    }
-    .form-control {
+.form-dark {
+  label {
+    color: $white;
+  }
+  .form-control {
+    background: $white;
+    &:disabled {
       background: $white;
-      &:disabled {
-        background: $white;
-        border-color: #D1D1D1;
-        opacity: .25;
-      }
+      border-color: #d1d1d1;
+      opacity: 0.25;
     }
   }
+}
 
 /*Start POPOVER*/
 .popover {
@@ -113,8 +120,8 @@ form {
 .custom-control {
   padding-left: 2.2rem;
   min-height: 1.87rem;
-  .custom-control-input{
-    &:focus ~ .custom-control-label::before{
+  .custom-control-input {
+    &:focus ~ .custom-control-label::before {
       box-shadow: none !important;
     }
     &:disabled ~ .custom-control-label::before {
@@ -129,8 +136,8 @@ form {
       border-color: #9d9d9d;
     }
   }
-  .custom-control-label{
-    &:before{
+  .custom-control-label {
+    &:before {
       left: -2.2rem;
       height: 1.87rem;
       width: 1.87rem;
@@ -143,15 +150,15 @@ form {
       background: no-repeat 70%/70% 70%;
       top: 5px;
       @include media-breakpoint-up(md) {
-        top: .5rem;
+        top: 0.5rem;
       }
     }
   }
 }
 /*Start Radio Button*/
 .custom-radio {
-  .custom-control-label{
-    &:before{
+  .custom-control-label {
+    &:before {
       height: 1.87rem;
       width: 1.87rem;
     }
@@ -159,13 +166,13 @@ form {
       left: -2rem;
       top: 0.3rem;
       width: 1.3rem;
-    height: 1.3rem;
+      height: 1.3rem;
     }
   }
 }
 /*Start Toggle Button*/
 .custom-switch {
-  .custom-control-label{
+  .custom-control-label {
     &:before {
       width: 3.3rem;
       border-radius: 50px;
@@ -181,7 +188,7 @@ form {
       border: 1px solid #ededed;
     }
   }
-  .custom-control-input{
+  .custom-control-input {
     &:checked {
       ~ .custom-control-label::after {
         transform: translateX(1.4rem);
@@ -248,7 +255,8 @@ form {
     border-radius: 0;
     border-top: 0;
     min-width: 200px;
-    .dropdown-item:hover, .dropdown-item:focus {
+    .dropdown-item:hover,
+    .dropdown-item:focus {
       color: $black;
       background-color: transparent;
     }
