@@ -34,10 +34,10 @@
 
 
 html {
-  font-size: 16px;
+  font-size: 14px;
 
   @include media-breakpoint-up(md) {  // START: Tablet size
-    font-size: 18px;
+    font-size: 16px;
   }  // END: Tablet size
 }
 

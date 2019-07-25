@@ -1,263 +1,214 @@
-footer {
-  padding: 30px 0;
+@import "../bootstrap/functions";
+@import "../bootstrap/variables";
+@import "../bootstrap/mixins";
+@import "../bootstrap/dropdown";
+@import "../bootstrap/utilities";
+@import "../bootstrap/root";
+@import "../variables/_variables";
+@import "../base/mixins";
+
+/*Start Footer*/
+footer{
+  background: $color-monochrome-dark-grey;
+  color: $white;
+  padding: 2rem 0;
   :focus {
     outline: none !important;
   }
-  /*Row*/
-  .social-footer {
-    text-align: center;
-    margin-bottom: 0.9rem;
-    .list-inline-item {
-      padding: 0 0.9rem;
-      margin: 0;
-      &:last-child {
-        padding-right: 0;
-      }
-      &:first-child {
-        padding-left: 0;
-      }
-      a {
-        svg {
-          width: 28px;
-          height: 28px;
-          @include media-breakpoint-up(lg) {
-            width: 38px;
-            height: 38px;
-          }
-        }
-      }
-    }
-    @include media-breakpoint-up(md) {
-      text-align: left;
-      margin-bottom: 0;
+  @include media-breakpoint-up(lg) {
+    padding: 3.4rem 0;
+    .panel-collapse.collapse {
+      display: block !important;
     }
   }
-  .ask-community {
-    font-size: 1.3rem;
-    text-align: center;
-    margin-bottom: 1.4rem;
-    @include media-breakpoint-up(md) {
-      text-align: right;
-      margin-bottom: 0;
+}
+
+/*Start Footer Social*/
+.footer-social {
+  margin-bottom: 1rem;
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  .footer-social-item {
+    padding: 0 .7rem;
+    margin: 0;
+    &:last-child {
+      padding-right: 0;
+    }
+    &:first-child {
+      padding-left: 0;
     }
   }
-  /*Row*/
-  accordion {
+  @include media-breakpoint-up(md) {
+    justify-content: start;
+    margin-bottom: 1rem;
+  }
+  @include media-breakpoint-up(lg){
+    margin-bottom: 0;
+  }
+}
+
+.icon-social-footer {
+  width: 2.14rem;
+  height: 2.14rem;
+  @include media-breakpoint-up(md) {
+    width: 2.6rem;
+    height: 2.6rem;
+  }
+}
+
+/*Start Footer Ask Community*/
+.footer-ask-community {
+  font-size: 1.3rem;
+  text-align: center;
+  margin-bottom: 1.6rem;
+  display: block;
+  .icon-social-footer{
+    margin-left: .3rem;
+  }
+  @include media-breakpoint-up(md) {
+    text-align: right;
+    margin-bottom: 0;
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+  }
+  @include media-breakpoint-up(lg){
+    margin-bottom: 0;
+  }
+}
+
+/*Start Footer Accordion*/
+.footer-accordion {
+  width: 100%;
+  margin-bottom: 0;
+  .card-header {
+    border: 0;
+    background: $color-monochrome-transparent;
+    padding: 0;
+    @include media-breakpoint-up(lg) {
+      cursor: default !important;
+      pointer-events: none;
+    }
+  }
+  .btn {
+    background: $color-monochrome-transparent;
     width: 100%;
+    text-align: left;
+    color: $white;
+    box-shadow: none;
+    font-size: 1.3rem;
+    padding: .6rem 0 1rem .6rem;
+    border: 0;
+    border-top: 1px solid rgba($color: #fff, $alpha: 0.5);
+    border-radius: 0;
+    margin-bottom: 0;
+    display: flex;
+    justify-content: space-between;
+    white-space: normal;
+    @include media-breakpoint-up(lg) {
+      border-top: 0;
+      font-weight: normal;
+      margin-bottom: 1.7rem;
+      padding: 0;
+      font-size: 1.5rem;
+      font-family: $font-family-light;
+    }
+  }
+  .card-body {
+    padding: .8rem 1.4rem;
+    @include media-breakpoint-up(lg) {
+      padding: 0;
+    }
   }
   .footerList {
     background: $color-monochrome-transparent;
     box-shadow: none;
     border: 0;
-    .card-header {
-      border: 0;
-      background: $color-monochrome-transparent;
-      padding: 0;
+  }
+  .footer-list{
+    list-style: none;
+    .footer-list-item{
+      margin-bottom: 1rem;
       @include media-breakpoint-up(lg) {
-        cursor: default !important;
-        pointer-events: none;
+        margin-bottom: .9rem;
       }
     }
-    .btn {
-      background: $color-monochrome-transparent;
-      width: 100%;
-      text-align: left;
-      color: $white;
-      box-shadow: none;
+    .footer-list-link{
       font-size: 1rem;
-      padding: 10px 0 14px 10px;
-      border: 0;
-      border-top: 1px solid rgba($color: #fff, $alpha: 0.5);
-      border-radius: 0;
-      margin-bottom: 0;
-      display: flex;
-      justify-content: space-between;
-      white-space: normal;
-      @include media-breakpoint-up(lg) {
-        border-top: 0;
-        font-weight: normal;
-        margin-bottom: 20px;
-        padding: 10px 0;
-      }
-    }
-    .card-body {
-      padding: 10px 20px;
-      @include media-breakpoint-up(lg) {
-        padding: 0;
-      }
     }
   }
-  .icon-next-arrow svg {
+  @include media-breakpoint-up(lg){
+    margin-top: 4.3rem;
+    margin-bottom: 3.75rem;
+  }
+}
+
+/*Start Footer Accordion Arrow*/
+.accordion-arrow {
+  top: 8px;
+  right: 15px;
+  position: absolute;
+  svg{
     width: 1.5rem;
     height: 1.5rem;
     color: $color-monochrome-light-grey;
     fill: $color-monochrome-light-grey;
   }
-  .icon-arrow-footerList {
-    top: 8px;
-    right: 25px;
-    &.icon-down-arrow {
-      transform: rotateZ(90deg);
-    }
+  &.accordion-arrow-down {
+    transform: rotateZ(90deg);
+    transition: all 0.25s linear;
   }
-  .panel.panel-open + .icon-down-arrow {
-    transform: rotateZ(-90deg);
+  @include media-breakpoint-up(lg){
+    display: none;
   }
+}
+.panel.panel-open + .accordion-arrow-down {
+  transform: rotateZ(-90deg);
+}
 
-  @include media-breakpoint-up(lg) {
-    .panel-collapse.collapse {
-      display: block !important;
-    }
+/*Start Footer Contact Find Switch*/
+.footer-contact-find-switch {
+  margin-bottom: 1.5rem;
+  .footer-list-link {
+    font-size: 1.5rem;
+    font-family: $font-family-light;
   }
-  /*Row*/
-  .footer-contact-find-switch {
-    .footer-list-link {
-      font-size: 1.3rem;
-      font-family: $font-family-light;
-    }
-  }
-  /*Row*/
-  .footer-contracts {
-    .footer-list-item {
-      padding-right: 0.8rem;
-      margin-right: 0.8rem;
-      border-right: 1px solid $color-monochrome-light-grey;
-      &:last-child {
-        padding-right: 0;
-        margin-right: 0;
-        border: none;
-      }
-      .footer-list-link {
-        font-size: 0.9rem;
-      }
-    }
-  }
-  .footer-copyright {
-    font-size: 0.9rem;
-    text-align: left;
-    margin-top: 15px;
-    @include media-breakpoint-up(md) {
-      margin-top: 0;
-      text-align: right;
-    }
-  }
-  @include media-breakpoint-up(lg) {
-    padding: 55px 0 60px 0;
+  @include media-breakpoint-up(lg){
+    margin-bottom: 3.75rem;
+    margin-top: 0;
   }
 }
 
-// footer {
-//   padding: 55px 0 60px 0;
-//   :focus {
-//     outline: none !important;
-//   }
-//   .footerList {
-//     background: $color-monochrome-transparent;
-//     box-shadow: 0 0 0;
-//     border: 0;
-//     .card-header {
-//       border: 0;
-//       background: $color-monochrome-transparent;
-//       padding: 0;
-//       @include media-breakpoint-up(lg) {
-//         cursor: default !important;
-//         pointer-events: none;
-//       }
-//     }
-//     .btn {
-//       background: $color-monochrome-transparent;
-//       width: 100%;
-//       text-align: left;
-//       color: $white;
-//       box-shadow: 0 0 0;
-//       font-size: 20px;
-//       font-size: $body-size-3x;
-//       padding: 10px;
-//       border-top: 1px solid $white;
-//       border-radius: 0;
-//       text-decoration: none;
-//       margin-bottom: 0;
-//       display: flex;
-//       justify-content: space-between;
-//       font-family: $font-family-light;
-//       white-space: normal;
-//       @include media-breakpoint-up(lg) {
-//         border-top: 0;
-//         font-size: 28px;
-//         font-size: $h4-size;
-//         font-weight: normal;
-//         margin-bottom: 20px;
-//         padding: 10px 0;
-//       }
-//     }
-//     .card-body {
-//       padding-top: 10px;
-//       padding-bottom: 30px;
-//       @include media-breakpoint-up(lg) {
-//         padding: 0;
-//       }
-//     }
-//   }
-//   accordion {
-//     width: 100%;
-//   }
-//   a:hover {
-//     color: $color-monochrome-light-grey;
-//   }
-//   .icon-next-arrow svg {
-//     width: 1.5rem;
-//     height: 1.5rem;
-//     color: $color-monochrome-light-grey;
-//     fill: $color-monochrome-light-grey;
-//   }
-//   .social-footer {
-//     svg {
-//       path {
-//         fill: $color-monochrome-light-grey;
-//       }
-//     }
-//   }
-//   .icon-arrow-footerList {
-//     top: 8px;
-//     right: 25px;
-//     &.icon-down-arrow {
-//       transform: rotateZ(90deg);
-//     }
-//   }
-//   .panel.panel-open + .icon-down-arrow {
-//     transform: rotateZ(-90deg);
-//   }
+/*Start Footer contracts*/
+.footer-contracts {
+  display: flex;
+  list-style: none;
+  .footer-list-item {
+    padding-right: 0.3rem;
+    margin-right: 0.5rem;
+    border-right: 1px solid $color-monochrome-light-grey;
+    &:last-child {
+      padding-right: 0;
+      margin-right: 0;
+      border: none;
+    }
+    .footer-list-link {
+      font-size: 1rem;
+    }
+    @include media-breakpoint-up(md) {
+      padding-right: 0.9rem;
+      margin-right: 0.9rem;
+    }
+  }
+}
 
-//   @include media-breakpoint-up(lg) {
-//     .panel-collapse.collapse {
-//       display: block !important;
-//     }
-//   }
-//   &.rtl {
-//     direction: rtl;
-//     text-align: right;
-//     .icon-arrow-footerList {
-//       right: auto;
-//       left: 25px;
-//     }
-//     .footer-copyright {
-//       text-align: right;
-//       @include media-breakpoint-up(md) {
-//         text-align: left;
-//       }
-//     }
-//     .social-footer {
-//       @include media-breakpoint-up(md) {
-//         text-align: right;
-//       }
-//     }
-//     .ask-community {
-//       @include media-breakpoint-up(md) {
-//         text-align: left;
-//       }
-//     }
-//     .icon-next-arrow svg {
-//       transform: rotatez(-180deg);
-//     }
-//   }
-// }
+/*Start Footer Copyright*/
+.footer-copyright {
+  font-size: 1rem;
+  text-align: left;
+  margin-top: 1rem;
+  @include media-breakpoint-up(md) {
+    margin-top: 0;
+    text-align: right;
+  }
+}
