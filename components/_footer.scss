@@ -1,13 +1,11 @@
-@import "../bootstrap/functions";
-@import "../bootstrap/variables";
-@import "../bootstrap/mixins";
-@import "../bootstrap/dropdown";
-@import "../bootstrap/utilities";
-@import "../bootstrap/root";
-@import "../variables/_variables";
-@import "../base/mixins";
+// Imports
+@import '../bootstrap/functions';
+@import '../bootstrap/variables';
+@import '../bootstrap/mixins';
+@import '../variables/_variables';
+@import '../base/_mixins';
 
-/*Start Footer*/
+/******** START: Main Footer ********/
 footer{
   background: $color-monochrome-dark-grey;
   color: $white;
@@ -22,6 +20,7 @@ footer{
     }
   }
 }
+/******** END: Main Footer ********/
 
 /*Start Footer Social*/
 .footer-social {
@@ -99,7 +98,7 @@ footer{
     font-size: 1.3rem;
     padding: .6rem 0 1rem .6rem;
     border: 0;
-    border-top: 1px solid rgba($color: #fff, $alpha: 0.5);
+    border-top: 1px solid rgba( $color: $color-white, $alpha: 0.5) ;
     border-radius: 0;
     margin-bottom: 0;
     display: flex;

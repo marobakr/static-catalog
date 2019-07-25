@@ -1,7 +1,7 @@
 // Imports
-@import "../bootstrap/functions";
-@import "../bootstrap/variables";
-@import "../bootstrap/mixins";
+@import '../bootstrap/functions';
+@import '../bootstrap/variables';
+@import '../bootstrap/mixins';
 @import '../variables/_variables';
 @import '../base/_mixins';
 
@@ -86,7 +86,6 @@ header {
     font-size: 1.25rem;
     line-height: 1;
     position: relative;
-    // overflow-x: hidden;
 
 
     &.nav-opened{
@@ -110,8 +109,10 @@ header {
       width: 24px;
       height: 24px;
     }
+
     &.nav-logo {
-      padding: 11px 7px 11px 0;
+      #{$ltr} & { padding: 11px 7px 11px 0; }
+      #{$rtl} & { padding: 11px 0 11px 7px; }
 
       & > * {
         width: 28px;
@@ -119,9 +120,23 @@ header {
       }
     }
 
-    li:first-child & {padding-left: 0;}
-    li:last-child & {padding-right: 0;}
+    li:first-child & {
+      #{$ltr} &{
+        padding-left: 0;
+      }
+      #{$rtl} &{
+        padding-right: 0;
+      }
+    }
 
+    li:last-child & {
+      #{$ltr} &{
+        padding-right: 0;
+      }
+      #{$rtl} &{
+        padding-left: 0;
+      }
+    }
 
     @include media-breakpoint-up(md) {  // START: Tablet size
       height: 56px;
@@ -133,7 +148,9 @@ header {
       }
 
       &.nav-logo {
-        padding: 10px 12px 10px 0;
+        #{$ltr} & { padding: 10px 12px 10px 0; }
+        #{$rtl} & { padding: 10px 0 10px 12px; }
+
         & > * {
           width: 36px;
           height: 36px;
@@ -151,7 +168,10 @@ header {
 
       &.nav-logo {
         float: left;
-        padding: 13px 10px 13px 0;
+
+        #{$ltr} & { padding: 13px 10px 13px 0; }
+        #{$rtl} & { padding: 13px 0 13px 10px; }
+
         & > * {
           width: 42px;
           height: 42px;
@@ -159,7 +179,13 @@ header {
       }
 
       li:nth-last-child(2) & {
-        padding-right: 0;
+        #{$ltr} &{
+          padding-right: 0;
+        }
+
+        #{$rtl} &{
+          padding-left: 0;
+        }
       }
     }  // END: Desktop size
   }
@@ -179,14 +205,22 @@ header {
       background-color:  rgba( 255, 255, 255, 0.96 );
       // background-color: pink;
       @include box-shadow( -3px, 5px, 10px, rgba(0, 0, 0, 0.1) );
-      padding: 1rem 1rem 1rem 0.5rem;
       position: absolute;
-      right: 0;
       top: 50px;
       z-index: 2;
       overflow-y: auto;
-      transform: translateX(100%);
       transition: all 0.2s ease-in-out;
+
+      #{$ltr} &{
+        padding: 1rem 1rem 1rem 0.5rem;
+        right: 0;
+        transform: translateX(100%);
+      }
+      #{$rtl} &{
+        padding: 1rem 0.5rem 1rem 1rem;
+        left: 0;
+        transform: translateX(-100%);
+      }
     }
 
     @include media-breakpoint-up(md) {  // START: Tablet size
@@ -203,7 +237,9 @@ header {
         @include box-shadow( 0, 0, 0, 0 );
         width: auto;
         overflow: visible !important;
-        transform: none;
+
+        #{$ltr} &{transform: none;}
+        #{$rtl} &{transform: none;}
 
         li{
           display: inline-block;
@@ -258,11 +294,17 @@ header {
         background-color: $color-primary-red;
         position: absolute;
         bottom: 0;
-        left: 50%;
-        // left: 0;
         opacity: 0;
-        transform: translateX(-50%);
         transition: all 0.3s ease;
+
+        #{$ltr} &{
+          left: 50%;
+          transform: translateX(-50%);
+        }
+        #{$rtl} &{
+          right: 50%;
+          transform: translateX(50%);
+        }
       }
     }  // END: Desktop size
   }
@@ -271,17 +313,27 @@ header {
     width: 20px;
     height: 20px;
     position: absolute;
-    right: 0;
     top: 50%;
     transform: translateY(-50%);
     pointer-events: none;
     transition: all 0.25s linear;
+    #{$ltr} &{
+      right: 0;
+    }
+    #{$rtl} &{
+      left: 0;
+    }
 
     @include media-breakpoint-up(lg) {  // START: Desktop size
       width: 10px;
       height: 10px;
-      right: 1px;
       top: 52%;
+      #{$ltr} &{
+        right: 1;
+      }
+      #{$rtl} &{
+        left: 1;
+      }
     }  // END: Desktop size
   }
 
@@ -430,7 +482,8 @@ header {
 
 
   .nav-item-link{
-    padding: 1rem 0 1rem 0.5rem;
+    #{$ltr} & { padding: 1rem 0 1rem 0.5rem; }
+    #{$rtl} & { padding: 1rem 0.5rem 1rem 0; }
   }
 
   li{

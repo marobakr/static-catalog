@@ -34,3 +34,21 @@ a{
     text-decoration: none;
   }
 }
+
+
+
+[class*="link"] {
+  &:hover {
+    cursor: pointer;
+  }
+}
+
+
+.rtl-flip{
+  &-v{  /// .rtl-flip-v
+    #{$rtl-global} & {
+      transform: scaleX(-1);
+      filter: flipv;
+    }
+  }
+}
