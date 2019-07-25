@@ -1,0 +1,51 @@
+// Imports
+@import '../bootstrap/functions';
+@import '../bootstrap/variables';
+@import '../bootstrap/mixins';
+@import '../variables/_variables';
+@import '../base/_mixins';
+
+
+/*Start POPOVER*/
+.popover {
+  background-color: $color-monochrome-light-grey;
+  color: $color-black;
+  border-color: #e5e5e5;
+  font-size: 0.8rem;
+  border-radius: 6px;
+  & > .arrow:after {
+    border-bottom-color: $color-monochrome-light-grey;
+  }
+  &.popover-icon {
+    .popover-body {
+      &:before {
+        content: "!";
+        width: 24px;
+        height: 24px;
+        background: $color-secondary-fresh-orange;
+        border-radius: 50px;
+        display: inline-block;
+        margin-right: 10px;
+        color: $white;
+        text-align: center;
+        line-height: 24px;
+      }
+    }
+  }
+  &.dark {
+    background: $white;
+    & > .arrow:after {
+      border-bottom-color: $white;
+    }
+  }
+  &.bg-dark {
+    background: $color-monochrome-dark-grey;
+    border-color: $color-monochrome-dark-grey;
+    .popover-body {
+      color: $white;
+    }
+    & > .arrow:after {
+      border-bottom-color: $color-monochrome-dark-grey;
+    }
+  }
+}

@@ -324,6 +324,13 @@ header {
       left: 0;
     }
 
+    &.nav-chevron-direction{
+      #{$rtl} &{
+        transform: translateY(-50%) scaleX(-1);
+        filter: flipv;
+      }
+    }
+
     @include media-breakpoint-up(lg) {  // START: Desktop size
       width: 10px;
       height: 10px;
@@ -349,10 +356,20 @@ header {
       opacity: 0;
 
       .nav-step-one &{
-        padding: 0 0 0 0.3rem;
+        #{$ltr} &{
+          padding: 0 0 0 0.5rem;
+        }
+        #{$rtl} &{
+          padding: 0 0.5rem 0 0;
+        }
       }
       .nav-step-two &{
-        padding: 0 0 0 0.8rem;
+        #{$ltr} &{
+          padding: 0 0 0 0.8rem;
+        }
+        #{$rtl} &{
+          padding: 0 0.8rem 0 0;
+        }
       }
     }
 
@@ -360,12 +377,22 @@ header {
     &:checked{
       .nav-step-one &{
         & ~ [class*="nav-step"] > ul{
-          padding: 0.8rem 0 0 0.5rem;
+          #{$ltr} &{
+            padding: 0.8rem 0 0 0.5rem;
+          }
+          #{$rtl} &{
+            padding: 0.8rem 0.5rem 0 0;
+          }
         }
       }
       .nav-step-two &{
         & ~ [class*="nav-step"] > ul{
-          padding: 0.8rem 0 0 0.8rem;
+          #{$ltr} &{
+            padding: 0.8rem 0 0 0.8rem;
+          }
+          #{$rtl} &{
+            padding: 0.8rem 0.8rem 0 0;
+          }
         }
       }
 

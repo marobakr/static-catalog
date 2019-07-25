@@ -1,0 +1,96 @@
+// Imports
+@import '../bootstrap/functions';
+@import '../bootstrap/variables';
+@import '../bootstrap/mixins';
+@import '../variables/_variables';
+@import '../base/_mixins';
+
+/*Start Custom Controls*/
+.custom-control {
+  padding-left: 2.2rem;
+  min-height: 1.87rem;
+  .custom-control-input{
+    &:focus ~ .custom-control-label::before{
+      box-shadow: none !important;
+    }
+    &:disabled ~ .custom-control-label::before {
+      background-color: #f5f5f5;
+      border-color: #ededed;
+    }
+    &:checked ~ .custom-control-label::before {
+      border-color: #1cb0c8;
+      background-color: #1cb0c8;
+    }
+    &:focus:not(:checked) ~ .custom-control-label::before {
+      border-color: #9d9d9d;
+    }
+  }
+  .custom-control-label{
+    &:before{
+      left: -2.2rem;
+      height: 1.87rem;
+      width: 1.87rem;
+      left: -2.2rem;
+      top: 0;
+      border: 1px solid #9d9d9d;
+    }
+    &:after {
+      left: -1.8rem;
+      background: no-repeat 70%/70% 70%;
+      top: 5px;
+      @include media-breakpoint-up(md) {
+        top: .5rem;
+      }
+    }
+  }
+}
+/*Start Radio Button*/
+.custom-radio {
+  .custom-control-label{
+    &:before{
+      height: 1.87rem;
+      width: 1.87rem;
+    }
+    &:after {
+      left: -2rem;
+      top: 0.3rem;
+      width: 1.3rem;
+    height: 1.3rem;
+    }
+  }
+}
+
+
+/*Start Toggle Button*/
+.custom-switch {
+  .custom-control-label{
+    &:before {
+      width: 3.3rem;
+      border-radius: 50px;
+      height: 1.87rem;
+    }
+    &:after {
+      top: 0;
+      width: 1.87rem;
+      height: 1.87rem;
+      border-radius: 50px;
+      background: #fff;
+      left: calc(-2.25rem + 1px);
+      border: 1px solid #ededed;
+    }
+  }
+  .custom-control-input{
+    &:checked {
+      ~ .custom-control-label::after {
+        transform: translateX(1.4rem);
+      }
+      ~ .custom-control-label::before {
+        background: #1cb0c8;
+      }
+    }
+    ~ .custom-control-label::before {
+      border-color: #ededed;
+      background: #f5f5f5;
+    }
+  }
+}
