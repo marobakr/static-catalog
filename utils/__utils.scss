@@ -54,66 +54,67 @@
   // .bg-grey-light
   &-grey-light { background-color: $color-monochrome-light-grey; }
 }
+
 //[4] Text alignment
-  .text {
-    @each $dir in $alignment-direction {
-      &-#{$dir}{
-        @if $dir == start { // .text-start
-          #{$ltr-global} & { text-align: left; }
-          #{$rtl-global} & { text-align: right; }
-        }
-        @else if $dir == end { // .text-end
-          #{$ltr-global} & { text-align: right; }
-          #{$rtl-global} & { text-align: left; }
-        }
-        @else if $dir == center { // .text-center
-          text-align: center;
-        }
+.text {
+  @each $dir in $alignment-direction {
+    &-#{$dir}{
+      @if $dir == start { // .text-start
+        #{$ltr-global} & { text-align: left; }
+        #{$rtl-global} & { text-align: right; }
+      }
+      @else if $dir == end { // .text-end
+        #{$ltr-global} & { text-align: right; }
+        #{$rtl-global} & { text-align: left; }
+      }
+      @else if $dir == center { // .text-center
+        text-align: center;
       }
     }
+  }
 
-    @each $item in map-keys($grid-breakpoints){
-      &-#{$item}{
-        @each $dir in $alignment-direction {
-          &-#{$dir}{
-            @include media-breakpoint-up (#{$item}){
-              @if $dir == start {
-                #{$ltr-global} & { text-align: left; }
-                #{$rtl-global} & { text-align: right; }
-              }
-              @else if $dir == end {
-                #{$ltr-global} & { text-align: right; }
-                #{$rtl-global} & { text-align: left; }
-              }
-              @else if $dir == center {
-                text-align: center;
-              }
+  @each $item in map-keys($grid-breakpoints){
+    &-#{$item}{
+      @each $dir in $alignment-direction {
+        &-#{$dir}{
+          @include media-breakpoint-up (#{$item}){
+            @if $dir == start {
+              #{$ltr-global} & { text-align: left; }
+              #{$rtl-global} & { text-align: right; }
+            }
+            @else if $dir == end {
+              #{$ltr-global} & { text-align: right; }
+              #{$rtl-global} & { text-align: left; }
+            }
+            @else if $dir == center {
+              text-align: center;
             }
           }
         }
       }
     }
   }
+}
 
 //[5] Radius
-  .radius {
-    border-radius: $font-size-base * .5;
+.radius {
+  border-radius: $font-size-base * .5;
 
-    &-2x { border-radius:  $font-size-base * 1 }
-    &-3x { border-radius:  $font-size-base * 1.4 }
-    &-circle { border-radius:  $font-size-base * 99 }
-  }
+  &-2x { border-radius:  $font-size-base * 1 }
+  &-3x { border-radius:  $font-size-base * 1.4 }
+  &-circle { border-radius:  $font-size-base * 99 }
+}
 
 //[6] Clearfix
-  .clearfix {
-    @include clearfix();
-  }
+.clearfix {
+  @include clearfix();
+}
 
 //[7] Icon
-  .icon {
-    display: inline-block;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: .4em;
-    vertical-align: middle;
-  }
+.icon {
+  display: inline-block;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: .4em;
+  vertical-align: middle;
+}
