@@ -9,7 +9,7 @@ form {
   ::placeholder {
     color: #b3b3b3;
   }
-  .form-control{
+  .form-control {
     font-size: 1rem;
     outline: 0 !important;
     box-shadow: none !important;
@@ -21,50 +21,50 @@ form {
     &:focus,
     &:active,
     &:focus:hover,
-    &:active:hover{
+    &:active:hover {
       border-color: $black;
     }
     &:disabled {
-          background: #F4F4F4;
-          cursor: not-allowed;
-          border-color: #D1D1D1;
-          opacity: .5;
-        }
+      background: #f4f4f4;
+      cursor: not-allowed;
+      border-color: #d1d1d1;
+      opacity: 0.5;
+    }
   }
-  &.was-validated{
-    .form-control{
+  &.was-validated {
+    .form-control {
       &:valid,
       &:valid:hover,
       &:valid:focus,
-      &:valid:active{
+      &:valid:active {
         border-color: #428600;
       }
       &:invalid,
       &:invalid:hover,
       &:invalid:focus,
-      &:invalid:active{
-        border-color: #E60000;
+      &:invalid:active {
+        border-color: #e60000;
       }
     }
-    .valid-feedback{
+    .valid-feedback {
       color: #428600;
     }
-    .invalid-feedback{
-      color: #E60000;
+    .invalid-feedback {
+      color: #e60000;
     }
   }
 }
 
- .form-dark {
-    label {
-      color: $white;
-    }
-    .form-control {
+.form-dark {
+  label {
+    color: $white;
+  }
+  .form-control {
+    background: $white;
+    &:disabled {
       background: $white;
-      &:disabled {
-        background: $white;
-        border-color: #D1D1D1;
-        opacity: .25;
-      }
+      border-color: #d1d1d1;
+      opacity: 0.25;
     }
   }
+}
