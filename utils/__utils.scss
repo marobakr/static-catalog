@@ -32,28 +32,25 @@
 }
 
 //[2] Colors
-.color {
-  // .color-red
-  &-red { color: $color-primary-red; }
-
-  // .color-grey
-  &-grey { color: $color-monochrome-dark-grey; }
-
-  // .color-grey-light
-  &-grey-light { color: $color-monochrome-light-grey; }
+.color{
+  @each $color in $vodafone-colors{
+    &-#{ nth($color, 1) } {
+      color: nth($color, 2);
+    }
+  }
 }
 
 //[3] Background colors
-.bg {
-  // .bg-red
-  &-red { background-color: $color-primary-red; }
-
-  // .bg-grey
-  &-grey { background-color: $color-monochrome-dark-grey; }
-
-  // .bg-grey-light
-  &-grey-light { background-color: $color-monochrome-light-grey; }
+.bg{
+  @each $color in $vodafone-colors{
+    &-#{ nth($color, 1) } {
+      background: nth($color, 2);
+    }
+  }
 }
+
+
+
 
 //[4] Text alignment
 .text {
