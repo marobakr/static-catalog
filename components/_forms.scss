@@ -1,70 +1,78 @@
 // Imports
 @import '../imports/functions';
 
-/*Start Input Form*/
-form {
-  label {
-    color: $black;
-  }
-  ::placeholder {
-    color: #b3b3b3;
-  }
-  .form-control {
-    font-size: 1rem;
-    outline: 0 !important;
+/******** START: Forms ********/
+.form {
+  &-control {
+    outline: none !important;
     box-shadow: none !important;
-    border: 1px solid #d1d1d1;
+    border: 1px solid $color-monochrome-silver;
     border-radius: 6px;
-    &:hover:not([disabled]) {
+
+    &:hover {
       border-color: $color-secondary-aqua-blue;
     }
+
     &:focus,
     &:active,
     &:focus:hover,
     &:active:hover {
-      border-color: $black;
+      border-color: $color-black;
     }
+
     &:disabled {
-      background: #f4f4f4;
+      background: $color-monochrome-light-grey;
       cursor: not-allowed;
-      border-color: #d1d1d1;
+      border-color: $color-monochrome-silver;
       opacity: 0.5;
     }
-  }
-  &.was-validated {
-    .form-control {
+
+    .was-validated & {
       &:valid,
       &:valid:hover,
       &:valid:focus,
       &:valid:active {
-        border-color: #428600;
+        border-color: $color-digital-green;
       }
+
       &:invalid,
       &:invalid:hover,
       &:invalid:focus,
       &:invalid:active {
-        border-color: #e60000;
+        border-color: $color-primary-red;
       }
     }
-    .valid-feedback {
-      color: #428600;
-    }
-    .invalid-feedback {
-      color: #e60000;
+
+    .form-dark & {
+      background: $color-white;
+
+      &:disabled {
+        background: $color-white;
+        border-color: $color-monochrome-silver;
+        opacity: 0.25;
+      }
     }
   }
 }
 
-.form-dark {
-  label {
-    color: $white;
+.was-validated {
+  .valid-feedback {
+    color: $color-digital-green;
   }
-  .form-control {
-    background: $white;
-    &:disabled {
-      background: $white;
-      border-color: #d1d1d1;
-      opacity: 0.25;
-    }
+  .invalid-feedback {
+    color: $color-primary-red;
   }
 }
+
+label {
+  color: $black;
+
+  .form-dark &{
+    color: $white;
+  }
+}
+
+::placeholder {
+  color: $color-monochrome-platinum;
+}
+/******** END: Forms ********/

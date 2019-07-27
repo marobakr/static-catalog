@@ -14,8 +14,8 @@
       border-color: #ededed;
     }
     &:checked ~ .custom-control-label::before {
-      border-color: #1cb0c8;
-      background-color: #1cb0c8;
+      border-color: $color-secondary-aqua-blue;
+      background-color: $color-secondary-aqua-blue;
     }
     &:focus:not(:checked) ~ .custom-control-label::before {
       border-color: #9d9d9d;
@@ -40,6 +40,7 @@
     }
   }
 }
+
 /*Start Radio Button*/
 .custom-radio {
   .custom-control-label{
@@ -81,7 +82,7 @@
         transform: translateX(1.4rem);
       }
       ~ .custom-control-label::before {
-        background: #1cb0c8;
+        background: $color-secondary-aqua-blue;
       }
     }
     ~ .custom-control-label::before {
