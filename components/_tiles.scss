@@ -1,6 +1,5 @@
 // Imports
 @import '../imports/functions';
-@import '../utils/utils_font';
 
 
 /******** START: Tiles ********/
@@ -9,7 +8,11 @@
   height: 100%;
   overflow: hidden;
 
-  &-content{
+  // Fixing Safari hover
+  backface-visibility: hidden;
+  transform: translate3d(0, 0, 0);
+
+  &-content {
     padding: 1.33rem;
     overflow: hidden;
 
@@ -22,19 +25,12 @@
     }  // END: Desktop size
   }
 
-  &-img{
+  &-img {
     transition: all 0.3s ease-in-out;
   }
 
-  &-title{
+  &-title {
     line-height: 1;
-    // color: $color-black;
-
-    @extend .font-regular;
-
-    @include media-breakpoint-up(lg) {  // START: Desktop size
-      @include font-light;
-    }  // END: Desktop size
 
     & > * {
       display: inline;
@@ -42,18 +38,22 @@
     }
   }
 
-  &-chevron{
+  &-chevron {
     color: $color-primary-red;
-    margin-left: 0.5rem;
-    position: relative;
-    bottom: -1px;
+
+    #{$ltr} & {
+      margin-left: 0.5rem;
+    }
+    #{$rtl} & {
+      margin-right: 0.5rem;
+    }
   }
 
-  &-text{
+  &-text {
     line-height: 1.4rem;;
   }
 
-  &-link{
+  &-link {
     display: block;
 
     &:hover {

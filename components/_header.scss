@@ -89,6 +89,11 @@ header {
         transform: translateX(0);
       }
     }
+    @include media-breakpoint-up(lg) {  // START: Desktop size
+      @include font-light;
+      font-size: 1.34rem;
+      overflow: visible;
+    }  // END: Desktop size
   }
 
   &-link {
