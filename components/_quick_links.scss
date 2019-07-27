@@ -1,5 +1,6 @@
 // Imports
 @import '../imports/functions';
+@import '../utils/utils_font';
 
 
 /******** START: Quick Links ********/
@@ -45,19 +46,10 @@
     font-size: 1.25rem;
     margin-top: 0.75rem;
     line-height: 1.25;
-    font-family: $font-family-light;
-
-    // For Safari Support
-    @supports (-webkit-marquee-repetition: infinite) and (object-fit: fill) {
-      font-family: $font-light;
-    }
+    @extend .font-light;
 
     @include media-breakpoint-up(lg) {  // START: Desktop size
-      font-family: $font-family-regular;
-
-      @supports (-webkit-marquee-repetition: infinite) and (object-fit: fill) {
-        font-family: $font-regular;
-      }
+      @include font-regular;
     }  // END: Desktop size
   }
 }
