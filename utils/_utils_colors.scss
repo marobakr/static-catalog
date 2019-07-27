@@ -1,0 +1,8 @@
+// Colors
+.color {
+  @each $color in $vodafone-colors {
+    &-#{ nth($color, 1) } {
+      color: nth($color, 2);
+    }
+  }
+}

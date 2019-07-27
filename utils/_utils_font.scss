@@ -1,0 +1,32 @@
+// Font family
+.font {
+  // .font-regular
+  &-regular {
+    font-family: $font-family-regular;
+
+    // For Safari Support
+    @supports (-webkit-marquee-repetition: infinite) and (object-fit: fill) {
+      font-family: $font-regular;
+    }
+  }
+
+  // .font-bold
+  &-bold {
+    font-family: $font-family-bold;
+
+    // For Safari Support
+    @supports (-webkit-marquee-repetition: infinite) and (object-fit: fill) {
+      font-family: $font-bold;
+    }
+  }
+
+  // .font-light
+  &-light {
+    font-family: $font-family-light;
+
+    // For Safari Support
+    @supports (-webkit-marquee-repetition: infinite) and (object-fit: fill) {
+      font-family: $font-light;
+    }
+  }
+}
