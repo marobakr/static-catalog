@@ -1,4 +1,5 @@
 // Background colors
+
 .bg {
   @each $color in $vodafone-colors {
     &-#{ nth($color, 1) } {

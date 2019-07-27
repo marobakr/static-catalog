@@ -1,0 +1,29 @@
+// Horizontal Scroll
+
+.horizontal-scroll {
+  -webkit-overflow-scrolling: touch;
+
+  @include media-breakpoint-down(md) {  // START: To Tablet size
+    overflow-x: auto;
+    overflow-y: hidden;
+  }  // END: To Tablet size
+}
+
+
+.table{
+  &-md {
+
+    @include media-breakpoint-down(md) {  // START: To Tablet size
+      display: table;
+      margin: 0 -10px;
+    }  // END: To Tablet size
+  }
+
+  &-cell-md {
+
+    @include media-breakpoint-down(md) {  // START: To Tablet size
+      display: table-cell;
+      width: auto;
+    }  // END: To Tablet size
+  }
+}
