@@ -1,0 +1,103 @@
+// Imports
+@import '../imports/functions';
+
+
+/******** START: Quick Links ********/
+.quick-link {
+  width: 98px;
+
+  @include media-breakpoint-up(md) {  // START: Tablet size
+    width: 200px;
+  }  // END: Tablet size
+
+  @include media-breakpoint-up(lg) {  // START: Desktop size
+    width: auto;
+  }  // END: Desktop size
+
+  &s {
+    color: $color-white;
+    background-color: $color-primary-grey;
+  }
+
+  text-align: center;
+
+  &-item {
+    display: block;
+    padding: 1.25rem 0;
+
+    &:hover {
+      .quick-link-icon {
+        transform: scale(1.2);
+      }
+    }
+
+    @include media-breakpoint-up(lg) {  // START: Desktop size
+      padding: 2.25rem 0;
+    }  // END: Desktop size
+  }
+
+  &-icon {
+    transform: scale(1);
+    transition: all 0.4s ease;
+  }
+
+  &-title {
+    display: block;
+    font-size: 1.25rem;
+    margin-top: 0.75rem;
+    line-height: 1.25;
+
+    font-family: $font-family-light;
+
+    // For Safari Support
+    @supports (-webkit-marquee-repetition: infinite) and (object-fit: fill) {
+      font-family: $font-light;
+    }
+
+    @include media-breakpoint-up(lg) {  // START: Desktop size
+      font-family: $font-family-regular;
+
+      @supports (-webkit-marquee-repetition: infinite) and (object-fit: fill) {
+        font-family: $font-regular;
+      }
+    }  // END: Desktop size
+  }
+}
+/******** END: Quick Links ********/
+
+
+
+
+
+
+
+
+.horizontal-scroll--wrapper {
+  -webkit-overflow-scrolling: touch;
+
+  @include media-breakpoint-down(md) {  // START: Desktop size
+    overflow-x: auto;
+    overflow-y: hidden;
+  }  // END: Desktop size
+}
+
+
+.table{
+  &-md {
+
+    @include media-breakpoint-down(md) {  // START: Desktop size
+      display: table;
+      margin: 0 -10px;
+    }  // END: Desktop size
+  }
+
+  &-cell-md {
+    display: table-cell;
+    width: auto;
+    padding: 0 10px;
+
+    @include media-breakpoint-up(lg) {  // START: Desktop size
+      width: 100%;
+    }  // END: Desktop size
+  }
+}
