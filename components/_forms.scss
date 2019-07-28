@@ -1,5 +1,5 @@
 // Imports
-@import '../imports/functions';
+@import "../imports/functions";
 
 /******** START: Forms ********/
 .form {
@@ -8,6 +8,7 @@
     box-shadow: none !important;
     border: 1px solid $color-monochrome-silver;
     border-radius: 6px;
+    font-size: 1rem;
 
     &:hover {
       border-color: $color-secondary-aqua-blue;
@@ -42,14 +43,34 @@
         border-color: $color-primary-red;
       }
     }
-
     .form-dark & {
-      background: $color-white;
-
       &:disabled {
-        background: $color-white;
-        border-color: $color-monochrome-silver;
-        opacity: 0.25;
+        background: rgba(255, 255, 255, 0.25);
+        border-color: rgba(204, 204, 204, 0.25);
+        &::placeholder {
+          color: $color-monochrome-platinum;
+          opacity: 0.5;
+        }
+      }
+    }
+    #{$ltr} & {
+      padding-right: calc(1.5em + 0.75rem);
+      padding-left: 1rem;
+      &:valid,
+      &.is-valid,
+      &:invalid,
+      &.is-invalid {
+        background-position: center right calc(0.375em + 0.1875rem);
+      }
+    }
+    #{$rtl} & {
+      padding-left: calc(1.5em + 0.75rem);
+      padding-right: 1rem;
+      &:valid,
+      &.is-valid,
+      &:invalid,
+      &.is-invalid {
+        background-position: center left calc(0.375em + 0.1875rem);
       }
     }
   }
@@ -67,7 +88,7 @@
 label {
   color: $black;
 
-  .form-dark &{
+  .form-dark & {
     color: $white;
   }
 }

@@ -1,9 +1,9 @@
 // Imports
-@import '../imports/functions';
-@import '../utils/utils_font';
+@import "../imports/functions";
+@import "../utils/utils_font";
 
 /******** START: Main Footer ********/
-footer{
+footer {
   background: $color-monochrome-dark-grey;
   color: $white;
   padding: 2rem 0;
@@ -12,22 +12,12 @@ footer{
   }
   @include media-breakpoint-up(lg) {
     padding: 3.4rem 0;
-    .panel-collapse.collapse {
+    ::ng-deep .panel-collapse.collapse {
       display: block !important;
     }
   }
 }
 /******** END: Main Footer ********/
-
-$ltr: '[dir ="ltr"] :host-context';
-$rtl: '[dir ="rtl"] :host-context';
-
-[dir="ltr"] :host-context footer {
-  background-color: green !important;
-}
-[dir="rtl"] :host-context footer {
-  background-color: blue !important;
-}
 
 /*Start Footer Social*/
 .footer-social {
@@ -39,10 +29,20 @@ $rtl: '[dir ="rtl"] :host-context';
     padding: 0 0.7rem;
     margin: 0;
     &:last-child {
-      padding-right: 0;
+      #{$ltr} & {
+        padding-right: 0;
+      }
+      #{$rtl} & {
+        padding-left: 0;
+      }
     }
     &:first-child {
-      padding-left: 0;
+      #{$ltr} & {
+        padding-left: 0;
+      }
+      #{$rtl} & {
+        padding-right: 0;
+      }
     }
   }
   @include media-breakpoint-up(md) {
@@ -70,10 +70,14 @@ $rtl: '[dir ="rtl"] :host-context';
   margin-bottom: 1.6rem;
   display: block;
   .icon-social-footer {
-    margin-left: 0.3rem;
+    #{$ltr} & {
+      margin-left: 0.3rem;
+    }
+    #{$rtl} & {
+      margin-right: 0.3rem;
+    }
   }
   @include media-breakpoint-up(md) {
-    text-align: right;
     margin-bottom: 0;
     font-size: 1.5rem;
     margin-bottom: 1rem;
@@ -81,10 +85,20 @@ $rtl: '[dir ="rtl"] :host-context';
   @include media-breakpoint-up(lg) {
     margin-bottom: 0;
   }
+  #{$ltr} & {
+    @include media-breakpoint-up(md) {
+      text-align: right;
+    }
+  }
+  #{$rtl} & {
+    @include media-breakpoint-up(md) {
+      text-align: left;
+    }
+  }
 }
 
 /*Start Footer Accordion*/
-.footer-accordion {
+::ng-deep .footer-accordion {
   width: 100%;
   margin-bottom: 0;
   .card-header {
@@ -99,25 +113,26 @@ $rtl: '[dir ="rtl"] :host-context';
   .btn {
     background: $color-monochrome-transparent;
     width: 100%;
-    text-align: left;
     color: $white;
     box-shadow: none;
     font-size: 1.3rem;
     padding: 0.6rem 0 1rem 0.6rem;
     border: 0;
-    border-top: 1px solid rgba( $color: $color-white, $alpha: 0.5) ;
+    border-top: 1px solid rgba($color: $color-white, $alpha: 0.5);
     border-radius: 0;
     margin-bottom: 0;
     display: flex;
     justify-content: space-between;
     white-space: normal;
+    @include media-breakpoint-up(md) {
+      font-weight: normal;
+      @include font-light;
+    }
     @include media-breakpoint-up(lg) {
       border-top: 0;
-      font-weight: normal;
       margin-bottom: 1.7rem;
       padding: 0;
       font-size: 1.5rem;
-      @include font-light;
     }
   }
   .card-body {
@@ -150,26 +165,47 @@ $rtl: '[dir ="rtl"] :host-context';
 }
 
 /*Start Footer Accordion Arrow*/
-.accordion-arrow {
+::ng-deep .accordion-arrow {
   top: 8px;
-  right: 15px;
   position: absolute;
   svg {
     width: 1.5rem;
     height: 1.5rem;
     color: $color-monochrome-light-grey;
     fill: $color-monochrome-light-grey;
+    #{$ltr} & {
+      transform: rotateZ(0deg);
+    }
+    #{$rtl} & {
+      transform: rotateZ(180deg);
+    }
   }
   &.accordion-arrow-down {
-    transform: rotateZ(90deg);
     transition: all 0.25s linear;
+    #{$ltr} & {
+      transform: rotateZ(90deg);
+    }
+    #{$rtl} & {
+      transform: rotateZ(-90deg);
+    }
+  }
+  #{$ltr} & {
+    right: 15px;
+  }
+  #{$rtl} & {
+    left: 15px;
   }
   @include media-breakpoint-up(lg) {
     display: none;
   }
 }
-.panel.panel-open + .accordion-arrow-down {
-  transform: rotateZ(-90deg);
+::ng-deep .panel.panel-open + .accordion-arrow-down {
+  #{$ltr} & {
+    transform: rotateZ(-90deg);
+  }
+  #{$rtl} & {
+    transform: rotateZ(90deg);
+  }
 }
 
 /*Start Footer Contact Find Switch*/
@@ -190,20 +226,39 @@ $rtl: '[dir ="rtl"] :host-context';
   display: flex;
   list-style: none;
   .footer-list-item {
-    padding-right: 0.3rem;
-    margin-right: 0.5rem;
-    border-right: 1px solid $color-monochrome-light-grey;
     &:last-child {
-      padding-right: 0;
-      margin-right: 0;
       border: none;
+      #{$ltr} & {
+        padding-right: 0;
+        margin-right: 0;
+        border-right: 0;
+      }
+      #{$rtl} & {
+        padding-left: 0;
+        margin-left: 0;
+        border-left: 0;
+      }
     }
     .footer-list-link {
       font-size: 1rem;
     }
-    @include media-breakpoint-up(md) {
-      padding-right: 0.9rem;
-      margin-right: 0.9rem;
+    #{$ltr} & {
+      padding-right: 0.3rem;
+      margin-right: 0.5rem;
+      border-right: 1px solid $color-monochrome-light-grey;
+      @include media-breakpoint-up(md) {
+        padding-right: 0.9rem;
+        margin-right: 0.9rem;
+      }
+    }
+    #{$rtl} & {
+      padding-left: 0.3rem;
+      margin-left: 0.5rem;
+      border-left: 1px solid $color-monochrome-light-grey;
+      @include media-breakpoint-up(md) {
+        padding-left: 0.9rem;
+        margin-left: 0.9rem;
+      }
     }
   }
 }
@@ -211,10 +266,41 @@ $rtl: '[dir ="rtl"] :host-context';
 /*Start Footer Copyright*/
 .footer-copyright {
   font-size: 1rem;
-  text-align: left;
   margin-top: 1rem;
   @include media-breakpoint-up(md) {
     margin-top: 0;
+  }
+  #{$ltr} & {
+    text-align: left;
+    @include media-breakpoint-up(md) {
+      text-align: right;
+    }
+  }
+  #{$rtl} & {
     text-align: right;
+    @include media-breakpoint-up(md) {
+      text-align: left;
+    }
   }
 }
+
+// .footerList {
+//   background: orange;
+// }
+
+// .btn-link,
+// .btn-link-dark {
+//   background: #f0f;
+// }
+
+// ::ng-deep .card {
+//   box-shadow: none;
+// }
+
+// ::ng-deep .card.footerList {
+//   background: #f0f;
+// }
+// ::ng-deep .card.footerList .card-header {
+//   background-color: #5bc0de;
+//   color: #fff;
+// }

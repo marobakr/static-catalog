@@ -1,12 +1,11 @@
 // Imports
-@import '../imports/functions';
-
+@import "../imports/functions";
 
 /*Start POPOVER*/
-.popover {
+::ng-deep .popover {
   background-color: $color-monochrome-light-grey;
   color: $color-black;
-  border-color: #e5e5e5;
+  border-color: $color-monochrome-aluminium;
   font-size: 0.8rem;
   border-radius: 6px;
   & > .arrow:after {
@@ -14,7 +13,7 @@
   }
   &.popover-icon {
     .popover-body {
-      &:before {
+      &::before {
         content: "!";
         width: 24px;
         height: 24px;
