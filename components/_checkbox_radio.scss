@@ -1,0 +1,118 @@
+// Imports
+@import "../imports/functions";
+
+/*Start Custom Controls*/
+.custom-control {
+  min-height: 1.87rem;
+  .custom-control-input {
+    &:focus ~ .custom-control-label::before {
+      box-shadow: none !important;
+    }
+    &:disabled ~ .custom-control-label::before {
+      background-color: $color-monochrome-light-grey;
+      border-color: $color-monochrome-aluminium;
+    }
+    &:checked ~ .custom-control-label::before {
+      border-color: $color-secondary-aqua-blue;
+      background-color: $color-secondary-aqua-blue;
+    }
+    &:focus:not(:checked) ~ .custom-control-label::before {
+      border-color: $color-monochrome-mid-grey;
+    }
+  }
+  .custom-control-label {
+    padding-top: 0.1rem;
+    &:before {
+      height: 1.87rem;
+      width: 1.87rem;
+      top: 0;
+      border: 1px solid $color-monochrome-mid-grey;
+      #{$ltr} & {
+        left: -2.2rem;
+      }
+      #{$rtl} & {
+        right: -2.2rem;
+        left: auto;
+      }
+    }
+    &:after {
+      width: 1.3rem;
+      height: 1.3rem;
+      background-size: auto;
+      #{$ltr} & {
+        left: -1.9rem;
+      }
+      #{$rtl} & {
+        right: -1.9rem;
+        left: auto;
+      }
+    }
+  }
+  #{$ltr} & {
+    padding-left: 2.2rem;
+  }
+  #{$rtl} & {
+    padding-right: 2.2rem;
+  }
+}
+
+/*Start Radio Button*/
+.custom-radio {
+  .custom-control-label {
+    &:before {
+      height: 1.87rem;
+      width: 1.87rem;
+    }
+    &:after {
+      top: 0.3rem;
+      width: 1.3rem;
+      height: 1.3rem;
+    }
+  }
+}
+
+/*Start Toggle Button*/
+.custom-switch {
+  .custom-control-label {
+    &:before {
+      width: 3.3rem;
+      border-radius: 50px;
+      height: 1.87rem;
+    }
+    &:after {
+      top: 0;
+      width: 1.87rem;
+      height: 1.87rem;
+      border-radius: 50px;
+      background: $white;
+      border: 1px solid $color-monochrome-aluminium;
+      #{$ltr} & {
+        left: calc(-2.3rem + 1px);
+      }
+      #{$rtl} & {
+        right: calc(-2.3rem + 1px);
+        left: auto;
+      }
+    }
+  }
+  .custom-control-input {
+    &:checked {
+      ~ .custom-control-label::after {
+        #{$ltr} & {
+          transform: translateX(1.5rem);
+        }
+        #{$rtl} & {
+          transform: translateX(-1.5rem);
+        }
+      }
+      ~ .custom-control-label::before {
+        background: $color-secondary-aqua-blue;
+      }
+    }
+    ~ .custom-control-label::before,
+    &:focus:not(:checked) ~ .custom-control-label::before {
+      border-color: $color-monochrome-aluminium;
+      background: $color-monochrome-light-grey;
+    }
+  }
+}

@@ -1,0 +1,27 @@
+// Font style
+
+@mixin font-regular {
+  font-family: $font-family-regular, sans-serif;
+
+  // For Safari Support
+  @supports (-webkit-marquee-repetition: infinite) and (object-fit: fill) {
+    font-family: $font-regular;
+  }
+}
+@mixin font-bold {
+  font-family: $font-family-bold, sans-serif;
+
+  // For Safari Support
+  @supports (-webkit-marquee-repetition: infinite) and (object-fit: fill) {
+    font-family: $font-bold;
+  }
+}
+
+@mixin font-light {
+  font-family: $font-family-light, sans-serif;
+
+  // For Safari Support
+  @supports (-webkit-marquee-repetition: infinite) and (object-fit: fill) {
+    font-family: $font-light;
+  }
+}

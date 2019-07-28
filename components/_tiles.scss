@@ -1,0 +1,66 @@
+// Imports
+@import '../imports/functions';
+
+
+/******** START: Tiles ********/
+.tiles {
+  background-color: $color-white;
+  height: 100%;
+  overflow: hidden;
+
+  // Fixing Safari hover
+  backface-visibility: hidden;
+  transform: translate3d(0, 0, 0);
+
+  &-content {
+    padding: 1.33rem;
+    overflow: hidden;
+
+    @include media-breakpoint-up(md) {  // START: Tablet size
+      padding: 1.66rem;
+    }  // END: Tablet size
+
+    @include media-breakpoint-up(lg) {  // START: Desktop size
+      padding: 2rem;
+    }  // END: Desktop size
+  }
+
+  &-img {
+    transition: all 0.3s ease-in-out;
+  }
+
+  &-title {
+    line-height: 1;
+
+    & > * {
+      display: inline;
+      vertical-align: middle;
+    }
+  }
+
+  &-chevron {
+    color: $color-primary-red;
+
+    #{$ltr} & {
+      margin-left: 0.5rem;
+    }
+    #{$rtl} & {
+      margin-right: 0.5rem;
+    }
+  }
+
+  &-text {
+    line-height: 1.4rem;;
+  }
+
+  &-link {
+    display: block;
+
+    &:hover {
+      .tiles-img {
+        transform: scale(1.04);
+      }
+    }
+  }
+}
+/******** END: Tiles ********/

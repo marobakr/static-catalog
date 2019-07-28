@@ -1,0 +1,52 @@
+// Imports
+@import '../imports/functions';
+@import '../utils/utils_font';
+
+
+/******** START: Quick Links ********/
+.quick-link {
+  &s {
+    color: $color-white;
+    background-color: $color-primary-grey;
+  }
+
+  width: 88px;
+  text-align: center;
+
+  @include media-breakpoint-up(md) {  // START: Tablet size
+    width: 170px;
+  }  // END: Tablet size
+
+  @include media-breakpoint-up(lg) {  // START: Desktop size
+    width: auto;
+  }  // END: Desktop size
+
+  &-item {
+    display: block;
+    padding: 1.25rem 0;
+
+    &:hover {
+      .quick-link-icon {
+        transform: scale(1.2);
+      }
+    }
+
+    @include media-breakpoint-up(lg) {  // START: Desktop size
+      padding: 2.25rem 0;
+    }  // END: Desktop size
+  }
+
+  &-icon {
+    transform: scale(1);
+    transition: all 0.4s ease;
+  }
+
+  &-title {
+    display: block;
+    font-size: 1.25rem;
+    margin-top: 0.75rem;
+    line-height: 1.25;
+    @extend .font-light;
+  }
+}
+/******** END: Quick Links ********/

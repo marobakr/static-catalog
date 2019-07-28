@@ -42,13 +42,8 @@ html {
 }
 
 body {
-  font-family: $font-family-regular, sans-serif;
   color: $color-monochrome-dark-grey;
-
-  // For Safari Support
-  @supports (-webkit-marquee-repetition: infinite) and (object-fit: fill) {
-    font-family: $font-regular;
-  }
+  @extend .font-regular;
 }
 
 //[2]  Paragraphs
@@ -82,24 +77,14 @@ body {
   h1,
   .h1 {
     font-size: $h1-size;
-    font-family: $font-family-light;
-
-    // For Safari Support
-    @supports (-webkit-marquee-repetition: infinite) and (object-fit: fill) {
-      font-family: $font-light;
-    }
+    @extend .font-light;
   }
 
   h2, .h2 {
     font-size: $h2-size;
 
     @include media-breakpoint-up(sm) {  // START: Mobile (Landscape) size
-      font-family: $font-family-light;
-
-      // For Safari Support
-      @supports (-webkit-marquee-repetition: infinite) and (object-fit: fill) {
-        font-family: $font-light;
-      }
+      @include font-light;
     }  // END: Mobile (Landscape) size
   }
   h3,
@@ -107,12 +92,7 @@ body {
     font-size: $h3-size;
 
     @include media-breakpoint-up(lg) {  // START: Desktop size
-      font-family: $font-family-light;
-
-      // For Safari Support
-      @supports (-webkit-marquee-repetition: infinite) and (object-fit: fill) {
-        font-family: $font-light;
-      }
+      @include font-light;
     }  // END: Desktop size
   }
 
