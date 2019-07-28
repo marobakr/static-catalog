@@ -1,9 +1,10 @@
+// Imports
 @import "../bootstrap/functions";
 @import "../bootstrap/variables";
 @import "../bootstrap/mixins";
 @import "../bootstrap/dropdown";
 @import "../variables/_variables";
-@import "../base/mixins";
+@import "../base/_mixins";
 
 /*Start Input Form*/
 form {
@@ -64,7 +65,7 @@ form {
     color: $white;
   }
   .form-control {
-    background: $white;
+    background-color: $white;
     &:disabled {
       background: $white;
       border-color: #d1d1d1;

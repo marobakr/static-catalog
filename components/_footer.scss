@@ -18,16 +18,12 @@ footer {
       display: block !important;
     }
   }
-}
-
-$ltr: '[dir ="ltr"] :host-context';
-$rtl: '[dir ="rtl"] :host-context';
-
-[dir="ltr"] :host-context footer {
-  background-color: green !important;
-}
-[dir="rtl"] :host-context footer {
-  background-color: blue !important;
+  #{$ltr} & {
+    background-color: green !important;
+  }
+  #{$rtl} & {
+    background-color: blue !important;
+  }
 }
 
 /*Start Footer Social*/
