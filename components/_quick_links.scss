@@ -32,21 +32,37 @@
     }
 
     @include media-breakpoint-up(lg) {  // START: Desktop size
-      padding: 2.25rem 0;
+      padding: 1.75rem 0;
     }  // END: Desktop size
   }
 
   &-icon {
+    width: 36px;
+    height: 36px;
     transform: scale(1);
     transition: all 0.4s ease;
+
+    @include media-breakpoint-up(md) {  // START: Tablet size
+      width: 50px;
+      height: 50px;
+    }  // END: Tablet size
+
+    @include media-breakpoint-up(lg) {  // START: Desktop size
+      width: 44px;
+      height: 44px;
+    }  // END: Desktop size
   }
 
   &-title {
     display: block;
-    font-size: 1.25rem;
+    font-size: 1.2rem;
     margin-top: 0.75rem;
     line-height: 1.25;
     @extend .font-light;
+
+    @include media-breakpoint-up(md) {  // START: Tablet size
+      font-size: 1.25rem;
+    }  // END: Tablet size
   }
 }
 /******** END: Quick Links ********/
