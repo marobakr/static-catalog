@@ -1,6 +1,6 @@
 // Button style
 .btn {
-    @include button( $font-size-base, 6px, $button-shadow);
+    @include button( $font-size-base, $border-radius-default, $button-shadow);
 }
 
 
