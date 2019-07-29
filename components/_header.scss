@@ -442,6 +442,7 @@ header {
       left: 0;
       right: 0;
       top: 68px;
+      z-index: 2;
       transition: all 0.2s ease-out;
 
       & > ul {
@@ -477,8 +478,6 @@ header {
       position: absolute;
       background: rgba(255, 255, 255, 0.92);
       min-width: 180%;
-
-      // transform: translateY(-100%);
       top: 68px;
       z-index: -6;
       display: none;
@@ -544,5 +543,5 @@ header {
       fill: $color-primary-red;
     }
   }
-  }  // END: Desktop size
+}  // END: Desktop size
 /******** END: Main Header ********/
