@@ -2,98 +2,39 @@
 @import "../imports/functions";
 
 /******** START: Forms ********/
-.form {
-  &-control {
-    outline: none !important;
-    box-shadow: none !important;
-    border: 1px solid $color-monochrome-silver;
-    border-radius: 6px;
-    font-size: 1rem;
-
-    &:hover {
-      border-color: $color-secondary-aqua-blue;
-    }
-
-    &:focus,
-    &:active,
-    &:focus:hover,
-    &:active:hover {
-      border-color: $color-black;
-    }
-
-    &:disabled {
-      background: $color-monochrome-light-grey;
-      cursor: not-allowed;
-      border-color: $color-monochrome-silver;
-      opacity: 0.5;
-    }
-
-    .was-validated & {
-      &:valid,
-      &:valid:hover,
-      &:valid:focus,
-      &:valid:active {
-        border-color: $color-digital-green;
-      }
-
-      &:invalid,
-      &:invalid:hover,
-      &:invalid:focus,
-      &:invalid:active {
-        border-color: $color-primary-red;
-      }
-    }
-    .form-dark & {
-      &:disabled {
-        background: rgba(255, 255, 255, 0.25);
-        border-color: rgba(204, 204, 204, 0.25);
-        &::placeholder {
-          color: $color-monochrome-platinum;
-          opacity: 0.5;
-        }
-      }
-    }
-    #{$ltr} & {
-      padding-right: calc(1.5em + 0.75rem);
-      padding-left: 1rem;
-      &:valid,
-      &.is-valid,
-      &:invalid,
-      &.is-invalid {
-        background-position: center right calc(0.375em + 0.1875rem);
-      }
-    }
-    #{$rtl} & {
-      padding-left: calc(1.5em + 0.75rem);
-      padding-right: 1rem;
-      &:valid,
-      &.is-valid,
-      &:invalid,
-      &.is-invalid {
-        background-position: center left calc(0.375em + 0.1875rem);
-      }
-    }
-  }
-}
-
-.was-validated {
-  .valid-feedback {
-    color: $color-digital-green;
-  }
-  .invalid-feedback {
-    color: $color-primary-red;
-  }
-}
-
-label {
-  color: $black;
-
-  .form-dark & {
-    color: $white;
-  }
-}
-
 ::placeholder {
   color: $color-monochrome-platinum;
 }
+
+.form {
+  @include forms(
+    $black,
+    $color-monochrome-silver,
+    $color-secondary-aqua-blue,
+    $color-black,
+    $color-digital-green,
+    $color-primary-red
+  );
+}
+
+.was-validated {
+  @include was-validated($color-digital-green, $color-primary-red);
+}
+
+.form-dark {
+  label {
+    color: $white;
+  }
+  .form-control {
+    &:disabled {
+      background: rgba(255, 255, 255, 0.25);
+      border-color: rgba(204, 204, 204, 0.25);
+      &::placeholder {
+        color: $color-monochrome-platinum;
+        opacity: 0.5;
+      }
+    }
+  }
+}
+
 /******** END: Forms ********/

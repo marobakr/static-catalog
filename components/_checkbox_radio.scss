@@ -1,7 +1,7 @@
 // Imports
 @import "../imports/functions";
 
-/*Start Custom Controls*/
+/******** Start: Custom Controls ********/
 .custom-control {
   min-height: 1.87rem;
   .custom-control-input {
@@ -40,10 +40,10 @@
       height: 1.3rem;
       background-size: auto;
       #{$ltr} & {
-        left: -1.9rem;
+        left: -1.91rem;
       }
       #{$rtl} & {
-        right: -1.9rem;
+        right: -1.94rem;
         left: auto;
       }
     }
@@ -116,3 +116,4 @@
     }
   }
 }
+/******** END: Custom Controls ********/
