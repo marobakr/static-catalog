@@ -7,12 +7,22 @@
   @supports (-webkit-marquee-repetition: infinite) and (object-fit: fill) {
     font-family: $font-regular;
   }
+
+  // For IE 9+ Support
+  @media screen and (min-width:0\0) {
+    font-family: $font-regular;
+  }
 }
 @mixin font-bold {
   font-family: $font-family-bold, sans-serif;
 
   // For Safari Support
   @supports (-webkit-marquee-repetition: infinite) and (object-fit: fill) {
+    font-family: $font-bold;
+  }
+
+  // For IE 9+ Support
+  @media screen and (min-width:0\0) {
     font-family: $font-bold;
   }
 }
@@ -22,6 +32,11 @@
 
   // For Safari Support
   @supports (-webkit-marquee-repetition: infinite) and (object-fit: fill) {
+    font-family: $font-light;
+  }
+
+  // For IE 9+ Support
+  @media screen and (min-width:0\0) {
     font-family: $font-light;
   }
 }
