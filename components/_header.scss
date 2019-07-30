@@ -3,12 +3,6 @@
 
 
 header {
-  width: 100%;
-  position: fixed;
-  top: 0;
-  z-index: 2;
-
-
   * {
     outline: none !important;
 
@@ -19,9 +13,6 @@ header {
   ul {
     list-style: none;
   }
-  @include media-breakpoint-up(lg) {  // START: Desktop size
-    position: static;
-  }  // END: Desktop size
 }
 
 /******** START: Switcher Header ********/
@@ -82,12 +73,13 @@ header {
     font-size: 1.25rem;
     line-height: 1;
     position: relative;
+    top: 0;
+    z-index: 3;
 
     &.nav-fixed{
       width: 100%;
       position: fixed;
       top: 0;
-      z-index: 2;
     }
 
     &.nav-opened{
@@ -206,11 +198,10 @@ header {
       width: 88%;
       height: calc(100vh - 50px);
       background-color:  rgba( 255, 255, 255, 0.96 );
-      // background-color: pink;
       @include box-shadow( -3px, 5px, 10px, rgba(0, 0, 0, 0.1) );
       position: absolute;
       top: 50px;
-      z-index: 2;
+      z-index: 4;
       overflow-y: auto;
       transition: all 0.2s ease-in-out;
 
@@ -248,32 +239,30 @@ header {
           display: inline-block;
           vertical-align: middle;
 
-          @include media-breakpoint-up(lg) {  // START: Desktop size
-            &:hover{
-              & > .nav-item-link{
-                color: $color-primary-red;
-                background-color: rgba(255, 255, 255, 0.75);
+          &:hover{
+            & > .nav-item-link{
+              color: $color-primary-red;
+              background-color: rgba(255, 255, 255, 0.75);
 
-                &:after{
-                  opacity: 1;
-                  height: 3px;
-                  width: 100%;
-                }
-                .nav-chevron{
-                  fill: $color-primary-red;
-                  transform: translateY(-52%) scaleY(-1);
-                  filter: fliph;
-                }
+              &:after{
+                opacity: 1;
+                height: 3px;
+                width: 100%;
               }
-
-              & .nav-step-two{
-                height: 68px;
-                ul{
-                  display: block;
-                }
+              .nav-chevron{
+                fill: $color-primary-red;
+                transform: translateY(-52%) scaleY(-1);
+                filter: fliph;
               }
             }
-          }  // END: Desktop size
+
+            & .nav-step-two{
+              height: 68px;
+              ul{
+                display: block;
+              }
+            }
+          }
         }
       }
     }  // END: Desktop size
@@ -313,6 +302,7 @@ header {
   }
 
   &-chevron{
+    color: $color-primary-red;
     width: 20px;
     height: 20px;
     position: absolute;
@@ -320,9 +310,11 @@ header {
     transform: translateY(-50%);
     pointer-events: none;
     transition: all 0.25s linear;
+
     #{$ltr} &{
       right: 0;
     }
+
     #{$rtl} &{
       left: 0;
     }
@@ -450,7 +442,7 @@ header {
       left: 0;
       right: 0;
       top: 68px;
-      z-index: 2;
+      z-index: 3;
       transition: all 0.2s ease-out;
 
       & > ul {

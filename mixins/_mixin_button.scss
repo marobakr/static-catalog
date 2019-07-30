@@ -3,7 +3,7 @@
 // Button basics
 @mixin button( $btn-size, $btn-radius, $btn-shadow ) {
   appearance: none;
-  padding: $font-size-base * 0.75 $font-size-base * 1.25;
+  padding: $font-size-base * 0.85 $font-size-base * 1.25;
   margin-bottom: $font-size-base * 0.5;
   font-size: $btn-size;
   white-space: nowrap;
@@ -17,9 +17,14 @@
   &:hover {
     box-shadow: none;
   }
-  @include media-breakpoint-up(sm) {
+
+  @include media-breakpoint-up(sm) {  // START: Mobile (Landscape) size
     margin-bottom: $font-size-base * 0.3;
-  }
+  }  // END: Mobile (Landscape) size
+
+  @include media-breakpoint-up(md) {  // START: Tablet size
+    padding: $font-size-base * 0.75 $font-size-base * 1.25; // for large
+  }  // END: Tablet size
 }
 
 
