@@ -1,58 +1,57 @@
 // Forms basics
-@mixin forms(
-  $label-color,
+
+@mixin form-input(
   $default-border,
   $hover-border,
   $focus-border,
   $valid-border,
   $invalid-border
 ) {
-  label {
-    color: $label-color;
+  outline: none !important;
+  box-shadow: none !important;
+  border: 1px solid $default-border;
+  border-radius: 6px;
+  font-size: 1rem;
+  width: 100%;
+
+  padding: 0.5rem 1rem;
+  line-height: 1.25;
+
+  &:hover {
+    border-color: $hover-border;
   }
-  .form-control {
-    outline: none !important;
-    box-shadow: none !important;
-    border: 1px solid $default-border;
-    border-radius: 6px;
-    font-size: 1rem;
 
-    &:hover {
-      border-color: $hover-border;
-    }
+  &:focus,
+  &:active,
+  &:focus:hover,
+  &:active:hover {
+    border-color: $focus-border;
+  }
 
-    &:focus,
-    &:active,
-    &:focus:hover,
-    &:active:hover {
-      border-color: $focus-border;
+  &:disabled {
+    background: $color-monochrome-light-grey;
+    cursor: not-allowed;
+    border-color: $default-border;
+    opacity: 0.5;
+  }
+  #{$ltr} & {
+    padding-right: calc(1.5em + 0.75rem);
+    padding-left: 1rem;
+    &:valid,
+    &.is-valid,
+    &:invalid,
+    &.is-invalid {
+      background-position: center right calc(0.375em + 0.1875rem);
     }
-
-    &:disabled {
-      background: $color-monochrome-light-grey;
-      cursor: not-allowed;
-      border-color: $default-border;
-      opacity: 0.5;
-    }
-    #{$ltr} & {
-      padding-right: calc(1.5em + 0.75rem);
-      padding-left: 1rem;
-      &:valid,
-      &.is-valid,
-      &:invalid,
-      &.is-invalid {
-        background-position: center right calc(0.375em + 0.1875rem);
-      }
-    }
-    #{$rtl} & {
-      padding-left: calc(1.5em + 0.75rem);
-      padding-right: 1rem;
-      &:valid,
-      &.is-valid,
-      &:invalid,
-      &.is-invalid {
-        background-position: center left calc(0.375em + 0.1875rem);
-      }
+  }
+  #{$rtl} & {
+    padding-left: calc(1.5em + 0.75rem);
+    padding-right: 1rem;
+    &:valid,
+    &.is-valid,
+    &:invalid,
+    &.is-invalid {
+      background-position: center left calc(0.375em + 0.1875rem);
     }
   }
 }
