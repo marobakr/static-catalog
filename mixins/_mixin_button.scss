@@ -3,7 +3,7 @@
 // Button basics
 @mixin button( $btn-size, $btn-radius, $btn-shadow ) {
   appearance: none;
-  padding: $font-size-base * 0.7 $font-size-base * 1.2;
+  padding: $font-size-base * 0.75 $font-size-base * 1.25;
   margin-bottom: $font-size-base * 0.5;
   font-size: $btn-size;
   white-space: nowrap;
@@ -27,7 +27,6 @@
 @mixin button-coloring( $color, $bg-color, $border-color, $hover-color, $hover-bg-color, $hover-border-color ) {
   color: $color;
   background-color: $bg-color;
-  border-color: $bg-color;
   border-color: $border-color;
 
   &:hover {

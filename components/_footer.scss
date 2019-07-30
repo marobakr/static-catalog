@@ -46,7 +46,7 @@ footer {
     }
   }
   @include media-breakpoint-up(md) {
-    justify-content: start;
+    justify-content: flex-start;
     margin-bottom: 1rem;
   }
   @include media-breakpoint-up(lg) {
@@ -283,24 +283,4 @@ footer {
     }
   }
 }
-
-// .footerList {
-//   background: orange;
-// }
-
-// .btn-link,
-// .btn-link-dark {
-//   background: #f0f;
-// }
-
-// ::ng-deep .card {
-//   box-shadow: none;
-// }
-
-// ::ng-deep .card.footerList {
-//   background: #f0f;
-// }
-// ::ng-deep .card.footerList .card-header {
-//   background-color: #5bc0de;
-//   color: #fff;
-// }
+/******** END: Footer ********/
