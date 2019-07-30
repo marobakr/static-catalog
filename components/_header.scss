@@ -195,7 +195,7 @@ header {
     }
 
     &-items{
-      width: 88%;
+      width: 80%;
       height: calc(100vh - 50px);
       background-color:  rgba( 255, 255, 255, 0.96 );
       @include box-shadow( -3px, 5px, 10px, rgba(0, 0, 0, 0.1) );
@@ -219,8 +219,8 @@ header {
 
     @include media-breakpoint-up(md) {  // START: Tablet size
       &-items{
-        top: 56px;
         width: 75%;
+        top: 56px;
       }
     }  // END: Tablet size
 
