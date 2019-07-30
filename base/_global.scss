@@ -66,6 +66,9 @@ a{
 /******** START: Nav backdrop Header ********/
 .nav{
   &-backdrop{
+    *{
+      pointer-events: none;
+    }
     &:before {
       content: "";
       background-color: rgba(0, 0, 0, 0.7);
@@ -79,6 +82,7 @@ a{
       bottom: 0;
       left: 0;
       right: 0;
+      
 
       @include media-breakpoint-up(md) {  // START: Tablet size
         top: 56px;
