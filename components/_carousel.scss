@@ -1,6 +1,7 @@
 @import '../imports/functions';
 
 .carousel {
+  overflow: hidden;
   &.home-slider {
     .carousel-prev, .carousel-next {
       display: none;
