@@ -3,11 +3,6 @@
 
 
 header {
-  top: 0;
-  position: fixed;
-  z-index: 2;
-  width: 100%;
-
   * {
     outline: none !important;
 
@@ -18,9 +13,6 @@ header {
   ul {
     list-style: none;
   }
-  @include media-breakpoint-up(lg) {  // START: Desktop size
-    position: static;
-  }  // END: Desktop size
 }
 
 /******** START: Switcher Header ********/
@@ -78,10 +70,17 @@ header {
 .nav {
   &-header {
     background-color: $color-white;
-    font-size: 1.25rem;
+    font-size: 1.5rem;
     line-height: 1;
     position: relative;
+    top: 0;
+    z-index: 3;
 
+    &.nav-fixed{
+      width: 100%;
+      position: fixed;
+      top: 0;
+    }
 
     &.nav-opened{
       overflow-x: visible;
@@ -89,6 +88,11 @@ header {
         transform: translateX(0);
       }
     }
+
+    @include media-breakpoint-up(md) {  // START: Tablet size
+      font-size: 1.25rem;
+    }  // END: Tablet size
+
     @include media-breakpoint-up(lg) {  // START: Desktop size
       @include font-light;
       font-size: 1.34rem;
@@ -195,24 +199,23 @@ header {
     }
 
     &-items{
-      width: 88%;
+      width: 80%;
       height: calc(100vh - 50px);
       background-color:  rgba( 255, 255, 255, 0.96 );
-      // background-color: pink;
       @include box-shadow( -3px, 5px, 10px, rgba(0, 0, 0, 0.1) );
       position: absolute;
       top: 50px;
-      z-index: 2;
+      z-index: 4;
       overflow-y: auto;
       transition: all 0.2s ease-in-out;
 
       #{$ltr} &{
-        padding: 1rem 1rem 1rem 0.5rem;
+        padding: 1rem 1rem 1rem 0.75rem;
         right: 0;
         transform: translateX(100%);
       }
       #{$rtl} &{
-        padding: 1rem 0.5rem 1rem 1rem;
+        padding: 1rem 0.75rem 1rem 1rem;
         left: 0;
         transform: translateX(-100%);
       }
@@ -220,8 +223,8 @@ header {
 
     @include media-breakpoint-up(md) {  // START: Tablet size
       &-items{
-        top: 56px;
         width: 75%;
+        top: 56px;
       }
     }  // END: Tablet size
 
@@ -240,32 +243,30 @@ header {
           display: inline-block;
           vertical-align: middle;
 
-          @include media-breakpoint-up(lg) {  // START: Desktop size
-            &:hover{
-              & > .nav-item-link{
-                color: $color-primary-red;
-                background-color: rgba(255, 255, 255, 0.75);
+          &:hover{
+            & > .nav-item-link{
+              color: $color-primary-red;
+              background-color: rgba(255, 255, 255, 0.75);
 
-                &:after{
-                  opacity: 1;
-                  height: 3px;
-                  width: 100%;
-                }
-                .nav-chevron{
-                  fill: $color-primary-red;
-                  transform: translateY(-52%) scaleY(-1);
-                  filter: fliph;
-                }
+              &:after{
+                opacity: 1;
+                height: 3px;
+                width: 100%;
               }
-
-              & .nav-step-two{
-                height: 68px;
-                ul{
-                  display: block;
-                }
+              .nav-chevron{
+                fill: $color-primary-red;
+                transform: translateY(-52%) scaleY(-1);
+                filter: fliph;
               }
             }
-          }  // END: Desktop size
+
+            & .nav-step-two{
+              height: 68px;
+              ul{
+                display: block;
+              }
+            }
+          }
         }
       }
     }  // END: Desktop size
@@ -305,6 +306,7 @@ header {
   }
 
   &-chevron{
+    color: $color-primary-red;
     width: 20px;
     height: 20px;
     position: absolute;
@@ -312,9 +314,11 @@ header {
     transform: translateY(-50%);
     pointer-events: none;
     transition: all 0.25s linear;
+
     #{$ltr} &{
       right: 0;
     }
+
     #{$rtl} &{
       left: 0;
     }
@@ -442,7 +446,7 @@ header {
       left: 0;
       right: 0;
       top: 68px;
-      z-index: 2;
+      z-index: 3;
       transition: all 0.2s ease-out;
 
       & > ul {
@@ -505,8 +509,8 @@ header {
 
 
   .nav-item-link{
-    #{$ltr} & { padding: 1rem 0 1rem 0.5rem; }
-    #{$rtl} & { padding: 1rem 0.5rem 1rem 0; }
+    #{$ltr} & { padding: 1.25rem 0 1.25rem 0.5rem; }
+    #{$rtl} & { padding: 1.25rem 0.5rem 1.25rem 0; }
   }
 
   li{
