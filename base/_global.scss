@@ -31,7 +31,8 @@ ul, ol, li{
 }
 
 a, span, small, strong, img {
-    display: inline-block;
+  display: inline-block;
+  vertical-align: middle;
 }
 
 a{

@@ -1,6 +1,7 @@
 // Imports
 @import '../imports/functions';
 
+
 /******** START: Breadcrumb ********/
 @mixin breadcrumb-chevron {
   display: inline-block;
@@ -70,7 +71,7 @@
       }
 
       &:last-child {
-        color: lighten( $color-monochrome-dark-grey, 20% );
+        // color: lighten( $color-monochrome-dark-grey, 20% );
         #{$ltr} & {
           padding-right: 0;
         }
@@ -91,12 +92,12 @@
 
   &-link {
     vertical-align: middle;
+    text-decoration: underline;
     #{$ltr} & { margin-left: 0.35rem; }
     #{$rtl} & { margin-right: 0.35rem; }
 
     &:hover {
       color: $color-primary-red;
-      text-decoration: underline;
     }
 
     @include media-breakpoint-up(md) {  // START: Tablet size
