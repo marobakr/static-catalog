@@ -9,12 +9,6 @@ accordion{
     margin-bottom: 0.75rem;
     overflow: hidden;
 
-    &.panel-open{
-      .accordion-chevron{
-        transform: scaleY(-1);
-        filter: fliph;
-      }
-    }
 
   }
 }
@@ -35,7 +29,16 @@ accordion{
 
       @include media-breakpoint-up(lg) {  // START: Desktop size
         padding: 0.75rem 1rem;
-      }  // END: Tablet size
+      }  // END: Desktop size
+
+      &-sub{
+        display: none;
+      }
+
+      &-chevron{
+        color: $color-primary-red;
+        transition: all 0.25s linear;
+      }
 
       sub{
         top: 0px;
@@ -49,9 +52,51 @@ accordion{
       }
     }
 
-    &-chevron{
-      color: $color-primary-red;
-      transition: all 0.25s linear;
+
+
+    // Class options for accordion-group
+
+    &-multiple-title{  // .accordion-multiple-title
+      .accordion-title{
+        text-align: center;
+        flex-direction: column;
+
+        @include media-breakpoint-up(md) {  // START: Tablet size
+          text-align: left;
+          flex-direction: unset;
+        }  // END: Tablet size
+
+        &-heading{
+          margin-right: 2rem;
+        }
+
+        &-sub{
+          margin-top: 0.25rem;
+
+          @include media-breakpoint-up(md) {  // START: Tablet size
+            margin-top: 0;
+            margin-right: 2rem;
+          }  // END: Tablet size
+        }
+
+        &-chevron{
+          position: absolute;
+          right: 0.5rem;
+          top: 50%;
+          transform: translateY(-50%);
+        }
+      }
+      .accordion-title-sub{
+        display: inline-block;
+      }
+    }
+
+    &-border{  // .accordion-border
+      .accordion-title{
+        border-left: 2px solid $color-primary-red;
+        border-top-left-radius: 2px;
+        border-bottom-left-radius: 2px;
+      }
     }
   }
 
@@ -87,6 +132,24 @@ accordion{
 
 
   }
+
+
+  .panel-open{
+    .accordion-title-chevron{
+      transform: scaleY(-1);
+      filter: fliph;
+    }
+  }
+  .accordion-multiple-title{
+    &.panel-open{
+      .accordion-title-chevron{
+        transform: translateY(-50%) scaleY(-1);
+      }
+    }
+  }
+
+
+
 } /* /::ng-deep */
 /******** END: Accordion ********/
 
