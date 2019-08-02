@@ -45,6 +45,28 @@
     }
   }
 
+  // .btn-green
+  &-green{
+    color: $color-white;
+    background-color: $color-digital-green;
+    border-color: $color-digital-green;
+
+    &:hover{
+      background-color: darken( $color-digital-green, 7% );
+      border-color: darken( $color-digital-green, 7% );
+    }
+    &:focus{
+      background-color: darken( $color-digital-green, 13% );
+      border-color: darken( $color-digital-green, 13% );
+    }
+    &-dark{
+      @extend .btn-secondary;
+      &:hover{
+        border-color: $color-monochrome-mid-grey;
+      }
+    }
+  }
+
   // .btn-outline
   &-outline{
       color: $color-monochrome-dark-grey;
