@@ -20,7 +20,22 @@
   // Bundle Title
   &-title {
     display: flex;
+    align-items: center;
     justify-content: space-between;
+
+    &-icon {
+      margin-right: 0.75rem;
+
+      & > svg {
+        width: 26px;
+        height: 26px;
+      }
+    }
+
+    .bundle-master & {
+      justify-content: flex-start;
+      flex-direction: unset;
+    }
 
     @include media-breakpoint-up(lg) {  // START: Desktop size
       height: 100%;
@@ -36,8 +51,7 @@
     text-transform: capitalize;
 
     .bundle-master & {
-      // font-size: 1.25rem;
-      @include font-bold( $important: true );
+      @include font-bold;
       color: $color-monochrome-dark-grey;
     }
 

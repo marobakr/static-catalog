@@ -6,10 +6,8 @@
 accordion{
   &-group{
     background-color: $color-white;
-    margin-bottom: 0.75rem;
+    margin-bottom: 1rem;
     overflow: hidden;
-
-
   }
 }
 /deep/ { // Deep selector for angular access
@@ -93,7 +91,7 @@ accordion{
 
     &-border{  // .accordion-border
       .accordion-title{
-        border-left: 2px solid $color-primary-red;
+        border-left: 3px solid $color-primary-red;
         border-top-left-radius: 2px;
         border-bottom-left-radius: 2px;
       }
@@ -152,10 +150,3 @@ accordion{
 
 } /* /::ng-deep */
 /******** END: Accordion ********/
-
-// &.accordion-border{
-//   padding-left: 0.75rem;
-//   border-left: 2px solid $color-primary-red;
-//   border-top-left-radius: 2px;
-//   border-bottom-left-radius: 2px;
-// }
