@@ -38,7 +38,7 @@
     .bundle-master & {
       justify-content: flex-start;
       align-items: center;
-      flex-direction: unset;
+      flex-direction: row;
     }
 
     @include media-breakpoint-up(lg) {  // START: Desktop size
