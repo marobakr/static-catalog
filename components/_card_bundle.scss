@@ -8,8 +8,6 @@
   &-bundle {
     padding: 1.5rem 1.25rem;
     margin-bottom: 1rem;
-    // display: flex;
-    // flex-direction: column;
     background-color: $color-white;
 
     p, span, small, strong {
@@ -20,11 +18,16 @@
   // Bundle Title
   &-title {
     display: flex;
-    align-items: center;
     justify-content: space-between;
 
     &-icon {
-      margin-right: 0.75rem;
+      #{$ltr} & {
+        margin-right: 0.75rem;
+      }
+
+      #{$rtl} & {
+        margin-left: 0.75rem;
+      }
 
       & > svg {
         width: 26px;
@@ -34,6 +37,7 @@
 
     .bundle-master & {
       justify-content: flex-start;
+      align-items: center;
       flex-direction: unset;
     }
 
@@ -85,7 +89,13 @@
     }  // END: Desktop size
 
     &-icon {
-      margin-right: 1rem;
+      #{$ltr} & {
+        margin-right: 1rem;
+      }
+
+      #{$rtl} & {
+        margin-left: 1rem;
+      }
 
       & > svg {
         width: 32px;
@@ -133,10 +143,3 @@
   }
 }
 /******** END: Card Bundle ********/
-
-
-@include media-breakpoint-up(md) {  // START: Tablet size
-}  // END: Tablet size
-
-@include media-breakpoint-up(lg) {  // START: Desktop size
-}  // END: Desktop size
