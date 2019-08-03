@@ -3,7 +3,7 @@
 
 
 /******** START: Accordion ********/
-accordion{
+accordion {
   &-group{
     background-color: $color-white;
     margin-bottom: 1rem;
@@ -11,8 +11,8 @@ accordion{
   }
 }
 /deep/ { // Deep selector for angular access
-  .accordion{
-    &-title{
+  .accordion {
+    &-title {
       padding: 0.5rem 0.5rem;
       margin-bottom: 0;
       text-transform: capitalize;
@@ -29,16 +29,16 @@ accordion{
         padding: 0.75rem 1rem;
       }  // END: Desktop size
 
-      &-sub{
+      &-sub {
         display: none;
       }
 
-      &-chevron{
+      &-chevron {
         color: $color-primary-red;
         transition: all 0.25s linear;
       }
 
-      sub{
+      sub {
         top: 0px;
         bottom: auto;
         font-size: 1rem;
@@ -54,8 +54,8 @@ accordion{
 
     // Class options for accordion-group
 
-    &-multiple-title{  // .accordion-multiple-title
-      .accordion-title{
+    &-multiple-title {  // .accordion-multiple-title
+      .accordion-title {
         text-align: center;
         flex-direction: column;
 
@@ -64,11 +64,11 @@ accordion{
           flex-direction: unset;
         }  // END: Tablet size
 
-        &-heading{
+        &-heading {
           margin-right: 2rem;
         }
 
-        &-sub{
+        &-sub {
           margin-top: 0.25rem;
 
           @include media-breakpoint-up(md) {  // START: Tablet size
@@ -77,20 +77,20 @@ accordion{
           }  // END: Tablet size
         }
 
-        &-chevron{
+        &-chevron {
           position: absolute;
           right: 0.5rem;
           top: 50%;
           transform: translateY(-50%);
         }
       }
-      .accordion-title-sub{
+      .accordion-title-sub {
         display: inline-block;
       }
     }
 
-    &-border{  // .accordion-border
-      .accordion-title{
+    &-border {  // .accordion-border
+      .accordion-title {
         border-left: 3px solid $color-primary-red;
         border-top-left-radius: 2px;
         border-bottom-left-radius: 2px;
@@ -98,9 +98,8 @@ accordion{
     }
   }
 
-
-  .panel{
-    &-heading{
+  .panel {
+    &-heading {
       padding: 0.75rem 0.75rem;
 
       @include media-breakpoint-up(md) {  // START: Tablet size
@@ -112,7 +111,7 @@ accordion{
       }  // END: Desktop size
     }
 
-    &-body{
+    &-body {
       padding: 1.25rem 0.5rem;
       margin: 0 0.75rem;
       border-top: 1px solid $color-monochrome-silver;
@@ -131,22 +130,19 @@ accordion{
 
   }
 
-
-  .panel-open{
-    .accordion-title-chevron{
+  .panel-open {
+    .accordion-title-chevron {
       transform: scaleY(-1);
       filter: fliph;
     }
   }
-  .accordion-multiple-title{
-    &.panel-open{
-      .accordion-title-chevron{
+
+  .accordion-multiple-title {
+    &.panel-open {
+      .accordion-title-chevron {
         transform: translateY(-50%) scaleY(-1);
       }
     }
   }
-
-
-
 } /* /::ng-deep */
 /******** END: Accordion ********/

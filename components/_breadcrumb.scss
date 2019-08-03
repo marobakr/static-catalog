@@ -21,10 +21,10 @@
     display: flex;
   }
 
-  &-item{
+  &-item {
 
     &:nth-last-child(2) {
-      &:before{
+      &:before {
         content: "";
         @include breadcrumb-chevron;
 
@@ -58,6 +58,7 @@
       &:after {
         content: "";
         @include breadcrumb-chevron;
+
         #{$ltr} & {
           border-right: 1px solid;
           border-top-right-radius: 2px;
@@ -109,7 +110,6 @@
         margin-right: 0;
         margin-left: 0.35rem;
       }
-
     }  // END: Tablet size
   }
 }
