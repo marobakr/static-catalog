@@ -1,51 +1,17 @@
 @import '../imports/functions';
 
-.wrapper{
-    position: absolute;
-    top: 0;
-    right: 0;
-    left: 0;  
-    top: 50%;
-  -ms-transform: translateY(-50%);
-  transform: translateY(-50%);
- 
-  
-  
-#pointer{
-border: solid 10px $color-monochrome-transparent;
-border-bottom-color: $white;
-position: absolute;
-margin: -34px 0 0 -24px;
-transform: rotate(45deg);
--webkit-transform: rotate(45deg);
-padding-right: -1rem !important;
-padding-top: 1rem;
--ms-transform: skewY(20deg);
--ms-transform: skewY(-23deg);
--webkit-transform: skewY(-23deg);
 
-}
-}
-.cust{
-    background-color: $white;
-    border-radius: 10px;
-    button{
-        #{$ltr} &{
-            margin-left: 1rem;
-          }
-          #{$rtl} &{
-            margin-right: 1rem;
-          }
+
+
+.banner-card{
+  background-image: linear-gradient(to left, red , #9e0101);
+
+    // background-color: $white;
+    border-radius: 1rem;
+    .banner-card-btn{
+      display: flex;
+      justify-content: space-between;
+  }
     }
-    .text-container{
-        #{$ltr} &{
-            border-left: 2px solid $red;
-        padding-left: 1rem;
-          }
-          #{$rtl} &{
-            border-right: 2px solid $red;
-        padding-right: 1rem;
-          }
-       
-    }
-}
+    
+
