@@ -2,11 +2,12 @@
 @import '../imports/functions';
 
 
+/******** START: Header ********/
 header {
   * {
     outline: none !important;
 
-    &:focus{
+    &:focus {
       outline: none !important;
     }
   }
@@ -15,7 +16,7 @@ header {
   }
 }
 
-/******** START: Switcher Header ********/
+/***** START: Switcher Header *****/
 // .nav-switcher
 .nav {
   &-switcher {
@@ -60,11 +61,11 @@ header {
   }
 }
 
-/******** END: Switcher Header ********/
+/***** END: Switcher Header *****/
 
 
 
-/******** START: Main Header ********/
+/***** START: Main Header *****/
 
 // .nav-header
 .nav {
@@ -76,16 +77,17 @@ header {
     top: 0;
     z-index: 3;
 
-    &.nav-fixed{
+    &.nav-fixed {
       width: 100%;
       position: fixed;
       top: 0;
     }
 
-    &.nav-opened{
+    &.nav-opened {
       overflow-x: visible;
-      .nav-list-items{
+      .nav-list-items {
         transform: translateX(0);
+        opacity: 1;
       }
     }
 
@@ -120,19 +122,19 @@ header {
     }
 
     li:first-child & {
-      #{$ltr} &{
+      #{$ltr} & {
         padding-left: 0;
       }
-      #{$rtl} &{
+      #{$rtl} & {
         padding-right: 0;
       }
     }
 
     li:last-child & {
-      #{$ltr} &{
+      #{$ltr} & {
         padding-right: 0;
       }
-      #{$rtl} &{
+      #{$rtl} & {
         padding-left: 0;
       }
     }
@@ -178,18 +180,18 @@ header {
       }
 
       li:nth-last-child(2) & {
-        #{$ltr} &{
+        #{$ltr} & {
           padding-right: 0;
         }
 
-        #{$rtl} &{
+        #{$rtl} & {
           padding-left: 0;
         }
       }
     }  // END: Desktop size
   }
 
-  &-lang{
+  &-lang {
     font-size: 0.96rem;
   }
 
@@ -198,7 +200,7 @@ header {
       display: inline-block;
     }
 
-    &-items{
+    &-items {
       width: 80%;
       height: calc(100vh - 50px);
       background-color:  rgba( 255, 255, 255, 0.96 );
@@ -207,14 +209,15 @@ header {
       top: 50px;
       z-index: 4;
       overflow-y: auto;
+      // opacity: 0;
       transition: all 0.2s ease-in-out;
 
-      #{$ltr} &{
+      #{$ltr} & {
         padding: 1rem 1rem 1rem 0.75rem;
         right: 0;
         transform: translateX(100%);
       }
-      #{$rtl} &{
+      #{$rtl} & {
         padding: 1rem 0.75rem 1rem 1rem;
         left: 0;
         transform: translateX(-100%);
@@ -222,47 +225,47 @@ header {
     }
 
     @include media-breakpoint-up(md) {  // START: Tablet size
-      &-items{
+      &-items {
         width: 75%;
         top: 56px;
       }
     }  // END: Tablet size
 
     @include media-breakpoint-up(lg) {  // START: Desktop size
-      &-items{
+      &-items {
         height: auto;
         position: static;
         @include box-shadow( 0, 0, 0, 0 );
         width: auto;
         overflow: visible !important;
 
-        #{$ltr} &{transform: none;}
-        #{$rtl} &{transform: none;}
+        #{$ltr} & {transform: none;}
+        #{$rtl} & {transform: none;}
 
-        li{
+        li {
           display: inline-block;
           vertical-align: middle;
 
-          &:hover{
-            & > .nav-item-link{
+          &:hover {
+            & > .nav-item-link {
               color: $color-primary-red;
               background-color: rgba(255, 255, 255, 0.75);
 
-              &:after{
+              &:after {
                 opacity: 1;
                 height: 3px;
                 width: 100%;
               }
-              .nav-chevron{
+              .nav-chevron {
                 fill: $color-primary-red;
                 transform: translateY(-52%) scaleY(-1);
                 filter: fliph;
               }
             }
 
-            & .nav-step-two{
+            & .nav-step-two {
               height: 68px;
-              ul{
+              ul {
                 display: block;
               }
             }
@@ -272,7 +275,7 @@ header {
     }  // END: Desktop size
   }
 
-  &-item-link{
+  &-item-link {
     display: block;
     position: relative;
     padding: 0 0.5rem;
@@ -283,7 +286,7 @@ header {
       padding: 24px 20px 23px 20px !important;
       transition: all 0.25s linear;
 
-      .nav-step-one > li > &:after{
+      .nav-step-one > li > &:after {
         content: "";
         width: 0;
         height: 0;
@@ -293,11 +296,11 @@ header {
         opacity: 0;
         transition: all 0.3s ease;
 
-        #{$ltr} &{
+        #{$ltr} & {
           left: 50%;
           transform: translateX(-50%);
         }
-        #{$rtl} &{
+        #{$rtl} & {
           right: 50%;
           transform: translateX(50%);
         }
@@ -305,7 +308,7 @@ header {
     }  // END: Desktop size
   }
 
-  &-chevron{
+  &-chevron {
     color: $color-primary-red;
     width: 20px;
     height: 20px;
@@ -315,16 +318,16 @@ header {
     pointer-events: none;
     transition: all 0.25s linear;
 
-    #{$ltr} &{
+    #{$ltr} & {
       right: 0;
     }
 
-    #{$rtl} &{
+    #{$rtl} & {
       left: 0;
     }
 
-    &.nav-chevron-direction{
-      #{$rtl} &{
+    &.nav-chevron-direction {
+      #{$rtl} & {
         transform: translateY(-50%) scaleX(-1);
         filter: flipv;
       }
@@ -336,16 +339,16 @@ header {
       top: 52%;
       display: none;
 
-      #{$ltr} &{
+      #{$ltr} & {
         right: 1;
       }
-      #{$rtl} &{
+      #{$rtl} & {
         left: 1;
       }
     }  // END: Desktop size
   }
 
-  &-flag{ // Checkbox
+  &-flag { // Checkbox
     position: absolute;
     right: 0;
     top: 0;
@@ -356,54 +359,54 @@ header {
       max-height: 0;
       opacity: 0;
 
-      .nav-step-one &{
-        #{$ltr} &{
+      .nav-step-one & {
+        #{$ltr} & {
           padding: 0 0 0 0.5rem;
         }
-        #{$rtl} &{
+        #{$rtl} & {
           padding: 0 0.5rem 0 0;
         }
       }
-      .nav-step-two &{
-        #{$ltr} &{
+      .nav-step-two & {
+        #{$ltr} & {
           padding: 0 0 0 0.8rem;
         }
-        #{$rtl} &{
+        #{$rtl} & {
           padding: 0 0.8rem 0 0;
         }
       }
     }
 
 
-    &:checked{
-      .nav-step-one &{
-        & ~ [class*="nav-step"] > ul{
-          #{$ltr} &{
+    &:checked {
+      .nav-step-one & {
+        & ~ [class*="nav-step"] > ul {
+          #{$ltr} & {
             padding: 0.8rem 0 0 0.5rem;
           }
-          #{$rtl} &{
+          #{$rtl} & {
             padding: 0.8rem 0.5rem 0 0;
           }
         }
       }
-      .nav-step-two &{
-        & ~ [class*="nav-step"] > ul{
-          #{$ltr} &{
+      .nav-step-two & {
+        & ~ [class*="nav-step"] > ul {
+          #{$ltr} & {
             padding: 0.8rem 0 0 0.8rem;
           }
-          #{$rtl} &{
+          #{$rtl} & {
             padding: 0.8rem 0.8rem 0 0;
           }
         }
       }
 
-      & ~ [class*="nav-step"] > ul{
+      & ~ [class*="nav-step"] > ul {
         max-height: 100vh;
         opacity: 1;
       }
 
-      & ~ .nav-item-link{
-        .nav-chevron{
+      & ~ .nav-item-link {
+        .nav-chevron {
           transform: translateY(-50%) scaleY(-1);
           filter: fliph;
         }
@@ -411,18 +414,18 @@ header {
     }
 
     @include media-breakpoint-up(lg) {  // START: Desktop size
-      & ~ [class*="nav-step"] ul{
+      & ~ [class*="nav-step"] ul {
         max-height: none;
         opacity: 1;
       }
 
-      &:checked{
-        & ~ [class*="nav-step"] ul{
+      &:checked {
+        & ~ [class*="nav-step"] ul {
           max-height: none;
         }
 
-        & ~ .nav-item-link{
-          .nav-chevron{
+        & ~ .nav-item-link {
+          .nav-chevron {
             transform: translateY(-50%);
           }
         }
@@ -431,12 +434,12 @@ header {
 
   }
 
-  &-step-one{
+  &-step-one {
     @include media-breakpoint-up(lg) {  // START: Desktop size
       overflow: hidden !important;
     }  // END: Desktop size
   }
-  &-step-two{
+  &-step-two {
     @include media-breakpoint-up(lg) {  // START: Desktop size
       height: 0;
       margin: 0 auto;
@@ -455,11 +458,11 @@ header {
         margin: auto;
         display: none;
 
-        & > li{
+        & > li {
           position: relative;
 
-          &:hover{
-            .nav-step-three{
+          &:hover {
+            .nav-step-three {
               max-height: 100vh;
               display: block;
               opacity: 1;
@@ -476,7 +479,7 @@ header {
     }  // END: Large Desktop size
   }
 
-  &-step-three{
+  &-step-three {
     @include media-breakpoint-up(lg) {  // START: Desktop size
       overflow: hidden !important;
       position: absolute;
@@ -490,32 +493,32 @@ header {
 
       & > ul {
         padding: 0 !important;
-        li{
+        li {
           display: block;
         }
       }
-      .nav-item-link{
+      .nav-item-link {
         padding: 1rem !important;
       }
-      .nav-chevron{
+      .nav-chevron {
         display: none;
       }
     }  // END: Desktop size
   }
 }
 
-[class*="nav-step"]{
+[class*="nav-step"] {
   overflow: hidden;
 
 
-  .nav-item-link{
+  .nav-item-link {
     #{$ltr} & { padding: 1.25rem 0 1.25rem 0.5rem; }
     #{$rtl} & { padding: 1.25rem 0.5rem 1.25rem 0; }
   }
 
-  li{
-    &:first-child{
-      & > .nav-item-link{
+  li {
+    &:first-child {
+      & > .nav-item-link {
         padding-top: 0;
       }
     }
@@ -527,11 +530,11 @@ header {
 
 }
 
-.header-wrapper{
+.header-wrapper {
   @include media-breakpoint-up(lg) {  // START: Desktop size
     display: flex;
 
-    .nav-list-items{
+    .nav-list-items {
       flex: 1 1 auto !important;
       padding: 0;
     }
@@ -541,11 +544,13 @@ header {
 
 @include media-breakpoint-up(lg) {  // START: Desktop size
   .nav-item-link,
-  .nav-link{
-    &:hover{
+  .nav-link {
+    &:hover {
       color: $color-primary-red;
       fill: $color-primary-red;
     }
   }
 }  // END: Desktop size
-/******** END: Main Header ********/
+/***** END: Main Header *****/
+
+/******** END: Header ********/

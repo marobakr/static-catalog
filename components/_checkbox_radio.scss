@@ -5,10 +5,13 @@
 .custom-control {
   position: relative;
   display: block;
-  min-height: $font-size-base * $line-height-base;
-  padding-left: $custom-control-gutter + $custom-control-indicator-size;
-  padding-left: 2.2rem;
   min-height: 1.87rem;
+  #{$ltr} & {
+    padding-left: 1.87rem;
+  }
+  #{$rtl} & {
+    padding-right: 1.87rem;
+  }
 }
 
 .custom-control-input {
@@ -99,10 +102,10 @@
     top: 0;
     border: 1px solid $color-monochrome-mid-grey;
     #{$ltr} & {
-      left: -2.2rem;
+      left: -1.87rem;
     }
     #{$rtl} & {
-      right: -2.2rem;
+      right: -1.87rem;
       left: auto;
     }
   }
@@ -110,12 +113,15 @@
     width: 1.3rem;
     height: 1.3rem;
     background-size: auto;
+    top: 0.29rem;
     #{$ltr} & {
-      left: -1.91rem;
+      left: -1.58rem;
     }
     #{$rtl} & {
-      right: -1.94rem;
-      left: auto;
+      right: -1.62rem;
+    }
+    @include media-breakpoint-up(md) {
+      top: 0.3rem;
     }
   }
 }
@@ -140,8 +146,15 @@
   }
 
   .custom-control-input:checked ~ .custom-control-label {
+    &::before {
+      border-color: $color-monochrome-mid-grey;
+      background: $white;
+    }
     &::after {
       background-image: $custom-radio-indicator-icon-checked;
+      background-image: none;
+      background: $color-secondary-aqua-blue;
+      border-radius: 50px;
     }
   }
 }
@@ -224,7 +237,7 @@
         transform: translateX(1.5rem);
       }
       #{$rtl} & {
-        transform: translateX(-1.5rem);
+        transform: translateX(-1.8rem);
       }
     }
     ~ .custom-control-label::before {

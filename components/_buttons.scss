@@ -5,196 +5,217 @@
 
 
 // Button options
-.btn{
+.btn {
 
   // .btn-primary
-  &-primary{
+  &-primary {
     color: $color-white;
     fill: $color-white;
     background-color: $main-color;
     border-color: $main-color;
 
-    &:hover{
+    &:hover {
       background-color: $color-digital-maroon;
       border-color: $color-digital-maroon;
     }
-    &-dark{
+    &-dark {
       @extend .btn-primary;
     }
   }
 
   // .btn-secondary
-  &-secondary{
+  &-secondary {
     color: $color-white;
     background-color: $color-monochrome-anthracite;
     border-color: $color-monochrome-anthracite;
 
-    &:hover{
+    &:hover {
       background-color: $color-monochrome-dark-grey;
       border-color: $color-monochrome-dark-grey;
     }
-    &:focus{
+    &:focus {
       background-color: $color-black;
       border-color: $color-black;
     }
-    &-dark{
+    &-dark {
       @extend .btn-secondary;
-      &:hover{
+      &:hover {
+        border-color: $color-monochrome-mid-grey;
+      }
+    }
+  }
+
+  // .btn-green
+  &-green {
+    color: $color-white;
+    background-color: $color-digital-green;
+    border-color: $color-digital-green;
+
+    &:hover {
+      background-color: darken( $color-digital-green, 7% );
+      border-color: darken( $color-digital-green, 7% );
+    }
+    &:focus {
+      background-color: darken( $color-digital-green, 13% );
+      border-color: darken( $color-digital-green, 13% );
+    }
+    &-dark {
+      @extend .btn-secondary;
+      &:hover {
         border-color: $color-monochrome-mid-grey;
       }
     }
   }
 
   // .btn-outline
-  &-outline{
-      color: $color-monochrome-dark-grey;
+  &-outline {
+    color: $color-monochrome-dark-grey;
+    background-color: $color-transparent;
+    border-color: $color-monochrome-dark-grey;
+    box-shadow: none;
+
+    &:hover {
+      background-color: $color-monochrome-aluminium;
+      border-color: lighten( $color-monochrome-dark-grey, 24% );
+    }
+    &:focus {
       background-color: $color-transparent;
-      border-color: $color-monochrome-dark-grey;
-      box-shadow: none;
+    }
 
-      &:hover{
-          background-color: $color-monochrome-aluminium;
-          border-color: lighten( $color-monochrome-dark-grey, 24% );
-      }
-      &:focus{
-          background-color: $color-transparent;
-      }
+    &-dark {
+      @extend .btn-outline;
+      color: $color-white;
+      border-color: $color-white;
 
-      &-dark{
-          @extend .btn-outline;
-          color: $color-white;
-          border-color: $color-white;
-
-          &:hover{
-              background-color: $color-monochrome-dark-grey;
-              border-color: lighten( $color-monochrome-dark-grey, 24% );
-          }
-          &:focus{
-              background-color: $color-transparent;
-          }
+      &:hover {
+        background-color: $color-monochrome-dark-grey;
+        border-color: lighten( $color-monochrome-dark-grey, 24% );
       }
+      &:focus {
+        background-color: $color-transparent;
+      }
+    }
   }
 
   // .btn-link
   &-link{
-      color: $color-monochrome-dark-grey;
-      position: relative;
+    color: $color-monochrome-dark-grey;
+    position: relative;
 
-      &--arrow{
-        #{$ltr-global} & { padding-right: 0.9rem; }
-        #{$rtl-global} & { padding-left: 0.9rem; }
+    &--arrow{
+      #{$ltr-global} & { padding-right: 0.9rem; }
+      #{$rtl-global} & { padding-left: 0.9rem; }
 
 
-        &:after{
-          content: '';
-          width: 12px;
-          height: 12px;
-          border-top: 1px solid $main-color;
-          display: inline-block;
-          position: absolute;
-          top: 50%;
+      &:after {
+        content: '';
+        width: 12px;
+        height: 12px;
+        border-top: 1px solid $main-color;
+        display: inline-block;
+        position: absolute;
+        top: 50%;
 
-          #{$ltr-global} & {
-            border-right: 1px solid $main-color;
-            transform: translateY(-50%) rotate(45deg);
-          }
-          #{$rtl-global} & {
-            border-left: 1px solid $main-color;
-            transform: translateY(-50%) rotate(-45deg);
-          }
+        #{$ltr-global} & {
+          border-right: 1px solid $main-color;
+          transform: translateY(-50%) rotate(45deg);
+        }
+        #{$rtl-global} & {
+          border-left: 1px solid $main-color;
+          transform: translateY(-50%) rotate(-45deg);
         }
       }
+    }
 
 
-      &:hover{
-          color: $main-color;
+    &:hover {
+      color: $main-color;
+    }
+    &:focus {
+      color: $color-secondary-aqua-blue;
+      outline: none !important;
+    }
+    &.btn-disabled {
+      color: $color-monochrome-silver;
+
+      &:after {
+        border-color: $color-monochrome-silver;
       }
-      &:focus{
-          color: $color-secondary-aqua-blue;
-          outline: none !important;
+      &:hover {
+        cursor: not-allowed;
       }
-      &.btn-disabled{
-          color: $color-monochrome-silver;
+    }
 
-          &:after{
-              border-color: $color-monochrome-silver;
-          }
-          &:hover{
-              cursor: not-allowed;
-          }
+    &-dark {
+      @extend .btn-link;
+      color: $color-white;
+
+      &.btn-disabled {
+        color: $color-monochrome-anthracite;
+
+        &:after {
+          border-color: $color-monochrome-anthracite;
+        }
       }
-
-      &-dark{
-          @extend .btn-link;
-          color: $color-white;
-
-          &.btn-disabled{
-              color: $color-monochrome-anthracite;
-
-              &:after{
-                  border-color: $color-monochrome-anthracite;
-              }
-          }
-      }
-
+    }
 
   }
 
   // .btn-icon
-  &-icon{
-      & > span {
-          display: flex;
-          justify-content: space-between;
-          align-items: center;
+  &-icon {
+    & > span {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
 
-          & > :last-child {
-            #{$ltr-global} & { margin-left: $font-size-base; }
-            #{$rtl-global} & { margin-right: $font-size-base; }
-          }
+      & > :last-child {
+        #{$ltr-global} & { margin-left: $font-size-base; }
+        #{$rtl-global} & { margin-right: $font-size-base; }
       }
-      svg {
-          width: $font-size-base * .8;
-          height: $font-size-base * .8;
-          position: relative;
-          top: -1px;
+    }
+    svg {
+      width: $font-size-base * .8;
+      height: $font-size-base * .8;
+      position: relative;
+      top: -1px;
 
-          #{$rtl-global} & { transform: scaleX(-1) }
-      }
+      #{$rtl-global} & { transform: scaleX(-1) }
+    }
   }
 
   // .btn-disabled
-  &.btn-disabled{
-      color: $color-monochrome-silver;
-      background-color: $color-monochrome-mid-grey;
-      border-color: $color-monochrome-mid-grey;
-      box-shadow: none;
+  &.btn-disabled {
+    color: $color-monochrome-silver;
+    background-color: $color-monochrome-mid-grey;
+    border-color: $color-monochrome-mid-grey;
+    box-shadow: none;
 
-      &:hover{
-          cursor: not-allowed;
-      }
-      &:focus{
-          outline: none !important;
-      }
+    &:hover {
+      cursor: not-allowed;
+    }
+    &:focus {
+      outline: none !important;
+    }
   }
 
 
   &-sm{
-      font-size: $font-size-base * 0.8;
-      padding: $font-size-base * 0.5 $font-size-base ;
+    font-size: $font-size-base * 0.8;
+    padding: $font-size-base * 0.5 $font-size-base ;
 
-      svg {
-          width: $font-size-base * 0.6;
-          height: $font-size-base * 0.6;
-      }
+    svg {
+      width: $font-size-base * 0.6;
+      height: $font-size-base * 0.6;
+    }
   }
 
   &-lg{
-      font-size: $font-size-base * 1.2 ;
-      padding: $font-size-base $font-size-base * 1.6 ;
+    font-size: $font-size-base * 1.2 ;
+    padding: $font-size-base $font-size-base * 1.6 ;
 
-      svg {
-          width: $font-size-base;
-          height: $font-size-base;
-      }
+    svg {
+      width: $font-size-base;
+      height: $font-size-base;
+    }
   }
 }

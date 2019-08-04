@@ -39,7 +39,7 @@
     }
 
    // tiles images height
-    &-sm{
+    &-sm {
       @include media-breakpoint-up(md) {  // START: Tablet size
         height: 100px;
       }  // END: Tablet size
@@ -49,7 +49,7 @@
       }  // END: Desktop size
     }
 
-    &-md{
+    &-md {
       @include media-breakpoint-up(md) {  // START: Tablet size
         height: 200px;
       }  // END: Tablet size
@@ -59,7 +59,7 @@
       }  // END: Desktop size
     }
 
-    &-lg{
+    &-lg {
       @include media-breakpoint-up(md) {  // START: Tablet size
         height: 250px;
       }  // END: Tablet size

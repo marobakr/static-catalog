@@ -1,42 +1,64 @@
 // Font style
 
-@mixin font-regular {
-  font-family: $font-family-regular, sans-serif;
+@mixin font-regular( $important:"" ) {
+
+  @if $important == true {
+    $important: !important;
+  }
+  @else {
+    $important: '';
+  }
+
+  font-family: $font-family-regular, sans-serif unquote($important);
 
   // For Safari Support
   @supports (-webkit-marquee-repetition: infinite) and (object-fit: fill) {
-    font-family: $font-regular;
+    font-family: $font-regular unquote($important);
   }
 
   // For IE 9+ Support
   @media screen and (min-width:0\0) {
-    font-family: $font-regular;
+    font-family: $font-regular unquote($important);
   }
 }
-@mixin font-bold {
-  font-family: $font-family-bold, sans-serif;
+@mixin font-bold( $important:"" ) {
+  @if $important == true {
+    $important: !important;
+  }
+  @else {
+    $important: '';
+  }
+
+  font-family: $font-family-bold, sans-serif unquote($important);
 
   // For Safari Support
   @supports (-webkit-marquee-repetition: infinite) and (object-fit: fill) {
-    font-family: $font-bold;
+    font-family: $font-bold unquote($important);
   }
 
   // For IE 9+ Support
   @media screen and (min-width:0\0) {
-    font-family: $font-bold;
+    font-family: $font-bold unquote($important);
   }
 }
 
-@mixin font-light {
-  font-family: $font-family-light, sans-serif;
+@mixin font-light( $important:"" ) {
+  @if $important == true {
+    $important: !important;
+  }
+  @else {
+    $important: '';
+  }
+
+  font-family: $font-family-light, sans-serif unquote($important);
 
   // For Safari Support
   @supports (-webkit-marquee-repetition: infinite) and (object-fit: fill) {
-    font-family: $font-light;
+    font-family: $font-light unquote($important);
   }
 
   // For IE 9+ Support
   @media screen and (min-width:0\0) {
-    font-family: $font-light;
+    font-family: $font-light unquote($important);
   }
 }
