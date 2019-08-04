@@ -113,11 +113,12 @@
     width: 1.3rem;
     height: 1.3rem;
     background-size: auto;
+    top: 0.26rem;
     #{$ltr} & {
-      left: -1.56rem;
+      left: -1.58rem;
     }
     #{$rtl} & {
-      right: -1.58rem;
+      right: -1.62rem;
     }
   }
 }
@@ -142,8 +143,15 @@
   }
 
   .custom-control-input:checked ~ .custom-control-label {
+    &::before {
+      border-color: $color-monochrome-mid-grey;
+      background: $white;
+    }
     &::after {
       background-image: $custom-radio-indicator-icon-checked;
+      background-image: none;
+      background: $color-secondary-aqua-blue;
+      border-radius: 50px;
     }
   }
 }
