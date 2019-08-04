@@ -18,6 +18,10 @@
     box-shadow: none;
   }
 
+  &:focus {
+    border-color: $color-secondary-aqua-blue;
+  }
+
   @include media-breakpoint-up(sm) {  // START: Mobile (Landscape) size
     margin-bottom: $font-size-base * 0.3;
   }  // END: Mobile (Landscape) size
