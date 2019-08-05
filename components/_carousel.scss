@@ -1,7 +1,7 @@
 @import '../imports/functions';
+@import "./slick/slick";
 
-.carousel {
-  overflow: hidden;
+.carousel-container {
   &.home-slider {
     .carousel-prev, .carousel-next {
       display: none;
@@ -14,125 +14,76 @@
         cursor: pointer;
       }
     }
-
-    .slide-container {
-      height: 240px;
-      overflow: hidden;
-      position: relative;
-      @include media-breakpoint-up(md){
-        height: 440px;
-      }
-      .slide-bg-image {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-      }
-
-      .slide-content {
+    .slick-dots{
+      position: absolute;
+      bottom: 0;
+    }
+  }
+  &.card-slider{
+    .carousel-prev, .carousel-next {
+      @include media-breakpoint-up(lg){
         position: absolute;
-        width: 100%;
-        height: 100%;
-        z-index: 1;
         top: 0;
         bottom: 0;
-        right: 0;
-        left: 0;
         margin: auto;
-        @include media-breakpoint-up(md){
-          width: 80%;
-        }
-        .speech{
-          @include media-breakpoint-up(md){
-            width: 33.3%;
-            display: flex;
-            justify-content: center;
-          }
-          div{
-            @include media-breakpoint-up(md){
-              width: 300px;
-            }
-            .speech-mark{
-              height: 190px;
-              width: 100%;
-              @include media-breakpoint-up(md){
-                height: 300px;
-              }
-            }
-            .speech-text{
-              height: 67px;
-              position: absolute;
-              top: 0;
-              padding-top: 16px;
-              width: 114px;
-              bottom: 0;
-              margin: auto;
-              @include media-breakpoint-up(md){
-                width: 233px;
-                height: 120px;
-                font-size: $h3-size-2x;
-                #{$ltr} &{
-                  margin-left: -90px;
-                }
-                #{$rtl} &{
-                  margin-right: -90px;
-                }
-              }
-            }
-          }
-        }
-        .text{
-          position: absolute;
-          top: 0;
-          right: 15px;
-          padding: 11px;
-          width: 120px;
-          @include media-breakpoint-up(md){
-            position: relative;
-            width: 33.3%;
-            font-size: $h3-size-2x;
-            padding: 0;
-            right: 0px;
-          }
-        }
+        z-index: 1;
+        cursor: pointer;
+        width: 50px;
+        height: 50px;
+        padding: 10px;
+        background: $color-white;
+        border-radius: 50%;
+        box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
       }
-      .slogan{
-        position: absolute;
-        bottom: 0;
-        padding: 11px;
-        #{$ltr} &{
-          right: 15px;
-        }
-        #{$rtl} &{
-          left: 15px;
-        }
-        @include media-breakpoint-up(md){
-          width: 80%;
-          margin: auto;
-          #{$ltr} &{
-            right: 0px;
-          }
-          #{$rtl} &{
-            left: 0px;
-          }
-          left: 0;
-          padding: 0 0 50px 0;
+    }
+  }
+
+  .slick-dots{
+    width: 100%;
+    padding-bottom: 10px;
+    display: flex;
+    justify-content: center;
+    list-style: none;
+    li{
+      button{
+        background: $color-white;
+        width: 10px;
+        height: 10px;
+        overflow: hidden;
+        padding: 0;
+        border-radius: 50%;
+        margin: 5px;
+        text-indent: -9999px;
+        outline: none;
+      }
+      &.slick-active{
+        button{
+          border: 2px solid $color-white;
+          background: $color-primary-red;
         }
       }
     }
   }
 }
 
-
 // Handle Language
-
-#{$ltr} {
-  .carousel {
-    .carousel-prev {
-      left: 77px;
+#{$ltr-global} {
+  .carousel-container {
+    &.home-slider{
+      .carousel-prev {
+        left: 77px;
+      }
+      .carousel-next {
+        right: 77px;
+      }
     }
-
-    .carousel-next {
-      right: 77px;
+    &.card-slider{
+      .carousel-prev {
+        left: -40px;
+      }
+      .carousel-next {
+        right: -40px;
+      }
     }
   }
 }
