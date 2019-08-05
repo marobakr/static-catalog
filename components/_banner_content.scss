@@ -4,9 +4,8 @@
 
 
 .banner-card{
-  background-image: linear-gradient(to left, $red , $color-digital-dark-red);
+  background-image: linear-gradient(to left, $color-digital-dark-red , $color-digital-maroon);
 
-    // background-color: $white;
     border-radius: 1rem;
     .banner-card-btn{
       display: flex;
