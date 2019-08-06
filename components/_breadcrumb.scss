@@ -13,7 +13,6 @@
 
 .breadcrumb {
   position: relative;
-  background-color: $color-white;
   padding: 1rem 0;
 
   &-list {
@@ -111,6 +110,25 @@
         margin-left: 0.35rem;
       }
     }  // END: Tablet size
+  }
+
+
+  // .breadcrumb-light
+  &-light {
+    color: $color-monochrome-dark-grey;
+    background-color: $color-white;
+  }
+
+  // .breadcrumb-dark
+  &-dark {
+    color: $color-white;
+    background-color: $color-monochrome-dark-grey;
+  }
+
+  // .breadcrumb-transparent
+  &-transparent {
+    color: $color-white;
+    background-color: $color-transparent;
   }
 }
 /******** END: Breadcrumb ********/
