@@ -101,19 +101,6 @@
       border-top: 0;
     }
 
-    // .custom-control-label {
-    //   &:after {
-    //     // top: 0.3rem;
-    //     #{$ltr} & {
-    //       left: -1.56rem;
-    //     }
-    //     #{$rtl} & {
-    //       right: -1.56rem;
-    //     }
-    //   }
-    // }
-
-
     .custom-control {
       position: initial;
       #{$ltr} & {
@@ -144,10 +131,6 @@
       z-index: 1;
       cursor: pointer;
     }
-  
-
-
-
   }
 
   &-icon{

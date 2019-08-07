@@ -5,7 +5,7 @@
 /******** START: Tabs ********/
 
 
-/deep/ { // Deep selector for angular access
+// /deep/ { // Deep selector for angular access
   // Base class
   //
   // Kickstart any navigation component with a set of style resets. Works with
@@ -45,7 +45,16 @@
       padding: 10px;
       border-radius: 50%;
       position: relative;
+    }
 
+    &-txt {
+      // display: inline-block;
+    }
+
+    .circle & {
+      [ng-reflect-ng-transclude] {
+        display: inline;
+      }
     }
   }
 
@@ -187,5 +196,7 @@
       display: block;
     }
   }
-} /* /::ng-deep */
+
+
+// } /* /::ng-deep */
 /******** END: Tabs ********/
