@@ -15,11 +15,17 @@
     display: flex;
     justify-content: center;
     flex-wrap: wrap;
-    padding-left: 0;
     margin-bottom: 0;
     list-style: none;
     font-size: 1.25rem;
     text-transform: capitalize;
+
+    #{$ltr-global} & {
+      padding-left: 0;
+    }
+    #{$rtl-global} & {
+      padding-right: 0;
+    }
   }
 
   .nav-link {
@@ -45,6 +51,7 @@
       padding: 10px;
       border-radius: 50%;
       position: relative;
+      transition: all 0.2s;
     }
 
     &-txt {
@@ -143,21 +150,38 @@
     .nav-item{
       &:first-child {
         .nav-link {
-          border-top-left-radius: $nav-pills-border-radius;
-          border-bottom-left-radius: $nav-pills-border-radius;
+          #{$ltr-global} & {
+            border-top-left-radius: $nav-pills-border-radius;
+            border-bottom-left-radius: $nav-pills-border-radius;
+          }
+          #{$rtl-global} & {
+            border-top-right-radius: $nav-pills-border-radius;
+            border-bottom-right-radius: $nav-pills-border-radius;
+          }
         }
       }
 
       &:last-child {
         .nav-link {
-          border-top-right-radius: $nav-pills-border-radius;
-          border-bottom-right-radius: $nav-pills-border-radius;
+          #{$ltr-global} & {
+            border-top-right-radius: $nav-pills-border-radius;
+            border-bottom-right-radius: $nav-pills-border-radius;
+          }
+          #{$rtl-global} & {
+            border-top-left-radius: $nav-pills-border-radius;
+            border-bottom-left-radius: $nav-pills-border-radius;
+          }
         }
       }
 
       &:not(:last-child) {
         .nav-link {
-          border-right: none;
+          #{$ltr-global} & {
+            border-right: none;
+          }
+          #{$rtl-global} & {
+            border-left: none;
+          }
         }
       }
     }
@@ -200,3 +224,9 @@
 
 // } /* /::ng-deep */
 /******** END: Tabs ********/
+
+
+#{$ltr-global} & {
+}
+#{$rtl-global} & {
+}

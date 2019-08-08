@@ -15,8 +15,14 @@
   box-shadow: none;
   border: 0;
   border-top: 1px solid $color-monochrome-silver;
-  text-align: left;
   margin-bottom: 0;
+
+  #{$ltr} & {
+    text-align: left;
+  }
+  #{$rtl} & {
+    text-align: right;
+  }
 }
 
 
