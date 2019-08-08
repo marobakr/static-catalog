@@ -19,7 +19,7 @@
     overflow: hidden; // force rounded corners by cropping it
     @include font-size($progress-font-size);
     background-color: $progress-bg;
-    border-radius: 2rem
+    border-radius: $progressbar-radius;
     // @include border-radius($progress-border-radius);
     // @include box-shadow($progress-box-shadow);
   }
@@ -31,6 +31,7 @@
     color: $progress-bar-color;
     text-align: center;
     white-space: nowrap;
+    border-radius: $progressbar-radius;
     background-color: $color-primary-red;
     @include transition($progress-bar-transition);
   }
