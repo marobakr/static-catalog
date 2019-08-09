@@ -27,7 +27,7 @@
       padding-right: 0;
     }
 
-    .test > & {
+    .nav-horizontal > & {
       @include media-breakpoint-down(md) {  // START: To Tablet size
         display: table;
         margin: 0 10px;
@@ -40,13 +40,13 @@
   }
 
   .nav-item {
-    .test > .nav > & {
+    .nav-horizontal > .nav > & {
       @include media-breakpoint-down(md) {  // START: To Tablet size
         display: table-cell;
         width: auto;
 
         .nav-link{
-          min-width: 150px;
+          min-width: 130px;
         }
       }  // END: To Tablet size
     }
@@ -249,7 +249,7 @@
 // } /* /::ng-deep */
 /******** END: Tabs ********/
 
-.test {
+.nav-horizontal {
   @include media-breakpoint-down(md) {  // START: To Tablet size
     overflow-x: auto;
     overflow-y: hidden;
