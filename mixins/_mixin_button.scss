@@ -3,6 +3,7 @@
 // Button basics
 @mixin button( $btn-size, $btn-radius, $btn-shadow ) {
   appearance: none;
+  background-color: $color-transparent;
   padding: $font-size-base * 0.85 $font-size-base * 1.25;
   margin-bottom: $font-size-base * 0.5;
   font-size: $btn-size;

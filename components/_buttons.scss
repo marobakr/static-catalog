@@ -35,7 +35,6 @@
     }
     &:focus {
       background-color: $color-black;
-      border-color: $color-black;
     }
     &-dark {
       @extend .btn-secondary;
@@ -57,7 +56,28 @@
     }
     &:focus {
       background-color: darken( $color-digital-green, 13% );
-      border-color: darken( $color-digital-green, 13% );
+      // border-color: darken( $color-digital-green, 13% );
+    }
+    &-dark {
+      @extend .btn-secondary;
+      &:hover {
+        border-color: $color-monochrome-mid-grey;
+      }
+    }
+  }
+
+  // .btn-aluminium
+  &-aluminium {
+    color: lighten( $color-monochrome-dark-grey, 2% );
+    background-color: darken( $color-monochrome-aluminium, 1% );
+    border-color: darken( $color-monochrome-aluminium, 1% );
+
+    &:hover {
+      background-color: darken( $color-monochrome-aluminium, 9% );
+      border-color: darken( $color-monochrome-aluminium, 9% );
+    }
+    &:focus {
+      background-color: darken( $color-monochrome-aluminium, 14% );
     }
     &-dark {
       @extend .btn-secondary;
@@ -88,18 +108,55 @@
       border-color: $color-white;
 
       &:hover {
-        background-color: $color-monochrome-dark-grey;
-        border-color: lighten( $color-monochrome-dark-grey, 24% );
+        background-color: $color-transparent;
+        text-decoration: underline;
+        border-color: $color-white;
       }
       &:focus {
-        background-color: $color-transparent;
+        color: $color-secondary-aqua-blue;
+        border-color: $color-secondary-aqua-blue;
       }
     }
+
+    // .btn-outline-red
+    &-red {
+      color: $color-primary-red;
+      background-color: $color-transparent;
+      border-color: $color-primary-red;
+      box-shadow: none;
+
+      &:hover {
+        color: $color-white;
+        background-color: $color-primary-red;
+      }
+
+      &:focus {
+        color: $color-white;
+        background-color: $color-primary-red;
+      }
+
+      &-dark {
+        @extend .btn-outline;
+        color: $color-white;
+        border-color: $color-white;
+
+        &:hover {
+          background-color: $color-monochrome-dark-grey;
+          border-color: lighten( $color-monochrome-dark-grey, 24% );
+        }
+        &:focus {
+          background-color: $color-transparent;
+        }
+      }
+    }
+
   }
 
   // .btn-link
   &-link{
     color: $color-monochrome-dark-grey;
+    background-color: $color-transparent;
+    box-shadow: none;
     position: relative;
 
     &--arrow{
@@ -130,9 +187,11 @@
 
     &:hover {
       color: $main-color;
+      text-decoration: underline;
     }
     &:focus {
       color: $color-secondary-aqua-blue;
+      border-color: $color-transparent !important;
       outline: none !important;
     }
     &.btn-disabled {
@@ -192,6 +251,7 @@
 
     &:hover {
       cursor: not-allowed;
+      text-decoration: none;
     }
     &:focus {
       outline: none !important;
