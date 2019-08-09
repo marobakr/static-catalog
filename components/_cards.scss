@@ -4,8 +4,10 @@
 
 /******** START: Card ********/
 .card {
-  padding: $card-padding-y $card-padding-x;
-  margin-bottom: 1rem;
-  background-color: $color-white;
+  &:not(.panel){
+    padding: $card-padding-y $card-padding-x;
+    margin-bottom: 1rem;
+    background-color: $color-white;
+  }
 }
 /******** START: Card ********/
