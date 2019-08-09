@@ -7,13 +7,14 @@
 .accordion-card {
   background: $white;
   color: $color-monochrome-dark-grey;
+  padding: 1.25rem 1.5rem;
 
   // .accordion-card-head
   &-head {
-    padding: 1.25rem 1.5rem;
+    margin-bottom: 1.5rem;
 
     @include media-breakpoint-up(lg) {  // START: Desktop size
-      padding-bottom: 2.9rem;
+      margin-bottom: 2rem;
     }  // END: Desktop size
 
     &-title {
@@ -102,12 +103,10 @@
       display: flex;
       justify-content: flex-start;
       align-items: center;
-      align-items: center;
-      padding: 0 1.37rem;
-      margin-bottom: 2rem;
+      margin-bottom: 1.5rem;
 
       @include media-breakpoint-up(lg) {  // START: Desktop size
-        margin-bottom: 2.8rem;
+        margin-bottom: 0;
       }  // END: Desktop size
     }
     .accordion-card-inside-title,

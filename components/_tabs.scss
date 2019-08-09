@@ -26,6 +26,30 @@
     #{$rtl-global} & {
       padding-right: 0;
     }
+
+    .test > & {
+      @include media-breakpoint-down(md) {  // START: To Tablet size
+        display: table;
+        margin: 0 10px;
+        width: 100%;
+        text-align: center;
+      }  // END: To Tablet size
+
+    }
+
+  }
+
+  .nav-item {
+    .test > .nav > & {
+      @include media-breakpoint-down(md) {  // START: To Tablet size
+        display: table-cell;
+        width: auto;
+
+        .nav-link{
+          min-width: 150px;
+        }
+      }  // END: To Tablet size
+    }
   }
 
   .nav-link {
@@ -225,8 +249,10 @@
 // } /* /::ng-deep */
 /******** END: Tabs ********/
 
-
-#{$ltr-global} & {
-}
-#{$rtl-global} & {
+.test {
+  @include media-breakpoint-down(md) {  // START: To Tablet size
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+  }  // END: To Tablet size
 }

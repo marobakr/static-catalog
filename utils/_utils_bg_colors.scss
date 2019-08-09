@@ -7,3 +7,17 @@
     }
   }
 }
+
+
+.bg{
+  // Gradient direction Down to Top
+  &-down{
+    &-silver-white{
+      background: linear-gradient(180deg, rgba(2,0,36,1) 0%, rgba(204,204,204,0.2) 0%, rgba(255,255,255,1) 70%);
+    }
+  }
+
+  // Gradient direction Left to Right
+  &-left{}
+
+}
