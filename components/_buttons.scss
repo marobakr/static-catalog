@@ -209,6 +209,14 @@
       @extend .btn-link;
       color: $color-white;
 
+      &:hover{
+        color: $color-white;
+      }
+
+      &:focus{
+        color: $color-secondary-aqua-blue;
+      }
+
       &.btn-disabled {
         color: $color-monochrome-anthracite;
 
