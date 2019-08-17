@@ -1,17 +1,15 @@
+//Imports
 @import '../imports/functions';
 
 
-
-
-.banner-card{
-  background-image: linear-gradient(to left, red , #9e0101);
-
-    // background-color: $white;
-    border-radius: 1rem;
-    .banner-card-btn{
-      display: flex;
-      justify-content: space-between;
+.card-promo{
+  background-image: linear-gradient(to left, $color-digital-dark-red , $color-digital-maroon);
+ 
+  &-btn{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
   }
-    }
+}
     
 

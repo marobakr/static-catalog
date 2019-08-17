@@ -168,3 +168,9 @@ body {
   .small-3x {
     font-size: $small-size-3x;
   }
+
+//[5]  Strong & Bold
+  strong,
+  .bold {
+    @extend .font-bold;
+  }
