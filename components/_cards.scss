@@ -1,5 +1,13 @@
+// Imports
+@import '../imports/functions';
+
+
+/******** START: Card ********/
 .card {
-  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
-  border-radius: 12px;
-  height: 100%;
+  &:not(.panel){
+    padding: $card-padding-y $card-padding-x;
+    margin-bottom: 1rem;
+    background-color: $color-white;
+  }
 }
+/******** START: Card ********/

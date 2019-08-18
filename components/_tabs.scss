@@ -5,7 +5,7 @@
 /******** START: Tabs ********/
 
 
-/deep/ { // Deep selector for angular access
+// /deep/ { // Deep selector for angular access
   // Base class
   //
   // Kickstart any navigation component with a set of style resets. Works with
@@ -15,11 +15,41 @@
     display: flex;
     justify-content: center;
     flex-wrap: wrap;
-    padding-left: 0;
     margin-bottom: 0;
     list-style: none;
     font-size: 1.25rem;
     text-transform: capitalize;
+
+    #{$ltr-global} & {
+      padding-left: 0;
+    }
+    #{$rtl-global} & {
+      padding-right: 0;
+    }
+
+    .nav-horizontal > & {
+      @include media-breakpoint-down(md) {  // START: To Tablet size
+        display: table;
+        margin: 0 10px;
+        width: 100%;
+        text-align: center;
+      }  // END: To Tablet size
+
+    }
+
+  }
+
+  .nav-item {
+    .nav-horizontal > .nav > & {
+      @include media-breakpoint-down(md) {  // START: To Tablet size
+        display: table-cell;
+        width: auto;
+
+        .nav-link{
+          min-width: 130px;
+        }
+      }  // END: To Tablet size
+    }
   }
 
   .nav-link {
@@ -45,7 +75,17 @@
       padding: 10px;
       border-radius: 50%;
       position: relative;
+      transition: all 0.2s;
+    }
 
+    &-txt {
+      // display: inline-block;
+    }
+
+    .nav-circle & {
+      [ng-reflect-ng-transclude] {
+        display: inline;
+      }
     }
   }
 
@@ -134,21 +174,38 @@
     .nav-item{
       &:first-child {
         .nav-link {
-          border-top-left-radius: $nav-pills-border-radius;
-          border-bottom-left-radius: $nav-pills-border-radius;
+          #{$ltr-global} & {
+            border-top-left-radius: $nav-pills-border-radius;
+            border-bottom-left-radius: $nav-pills-border-radius;
+          }
+          #{$rtl-global} & {
+            border-top-right-radius: $nav-pills-border-radius;
+            border-bottom-right-radius: $nav-pills-border-radius;
+          }
         }
       }
 
       &:last-child {
         .nav-link {
-          border-top-right-radius: $nav-pills-border-radius;
-          border-bottom-right-radius: $nav-pills-border-radius;
+          #{$ltr-global} & {
+            border-top-right-radius: $nav-pills-border-radius;
+            border-bottom-right-radius: $nav-pills-border-radius;
+          }
+          #{$rtl-global} & {
+            border-top-left-radius: $nav-pills-border-radius;
+            border-bottom-left-radius: $nav-pills-border-radius;
+          }
         }
       }
 
       &:not(:last-child) {
         .nav-link {
-          border-right: none;
+          #{$ltr-global} & {
+            border-right: none;
+          }
+          #{$rtl-global} & {
+            border-left: none;
+          }
         }
       }
     }
@@ -187,5 +244,15 @@
       display: block;
     }
   }
-} /* /::ng-deep */
+
+
+// } /* /::ng-deep */
 /******** END: Tabs ********/
+
+.nav-horizontal {
+  @include media-breakpoint-down(md) {  // START: To Tablet size
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+  }  // END: To Tablet size
+}

@@ -1,129 +1,22 @@
 @import "../imports/functions";
 
-.banner {
-  width: 100%;
-  position: relative;
-  height: 338px;
 
-  img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
+.banner{
+	position: relative;
+	padding: 20px 0;
 
-  .caption {
-    position: absolute;
-    top: 0;
-    right: 0;
-    left: 0;
-    bottom: 0;
-    width: 100%;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    color: $color-white;
-  }
+	&-img {
+		object-fit: cover;
+		width: 100%;
+		height: 100%;
 
-  &-icon {
-    .caption {
-      background: rgba(0, 0, 0, 0.5);
-      h1{
-        text-align: center;
-        @include media-breakpoint-up(sm) {
-          font-size: $h1-size-3x;
-        }
-        @include media-breakpoint-down(sm){
-          font-size: $h2-size-3x;
-        }
-      }
-      .icon-container {
-        padding: 2rem;
-        display: flex;
-        justify-content: space-between;
-
-        .icon-and-text {
-          display: flex;
-          flex-direction: column;
-          align-items: center;
-          justify-content: center;
-          padding: 0 2rem;
-
-          .icon {
-            stroke: none;
-            width: 44px;
-            height: 44px;
-          }
-
-          p {
-            @include media-breakpoint-down(sm) {
-              display: none;
-            }
-          }
-        }
-      }
-    }
-  }
-
-  &-business{
-    @include media-breakpoint-up(md){
-      height: 408px;
-    }
-    @include media-breakpoint-down(md){
-      height: auto;
-    }
-    img{
-      @include media-breakpoint-down(md){
-        height: 330px;
-      }
-    }
-    .caption{
-      @include media-breakpoint-down(sm){
-        position: relative;
-        background: #800101;
-        padding: 15px;
-        align-items: flex-start;
-      }
-      @include media-breakpoint-up(md){
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        flex-direction: row;
-        padding: 3rem;
-      }
-      #{$ltr} & {
-        text-align: left;
-      }
-      #{$rtl} & {
-        text-align: right;
-      }
-      .caption-content{
-        @include media-breakpoint-down(md){
-          width: 100%;
-        }
-        @include media-breakpoint-up(md){
-          width: 33.33%;
-        }
-
-        h1{
-          @include media-breakpoint-down(md){
-            font-size: $h3-font-size;
-          }
-        }
-        .btn{
-          color: $color-primary-red;
-          font-weight: $font-weight-bold;
-          background: $color-white;
-          padding-left: 3rem;
-          padding-right: 3rem;
-          @include media-breakpoint-down(sm){
-            display: block;
-            margin-left: auto;
-            margin-right: auto;
-          }
-        }
-      }
-    }
-  }
+		&-wrapper{
+			position: absolute;
+			top: 0;
+			bottom: 0;
+			left: 0;
+			right: 0;
+			height: 100%;
+		}
+	}
 }
