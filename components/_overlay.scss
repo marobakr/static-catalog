@@ -1,0 +1,85 @@
+@import "../variables/colors";
+@import "../variables/lang_dir";
+
+.modal-open {
+  // Kill the scroll on the body
+  overflow: hidden;
+
+  .modal {
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+}
+
+
+.modal {
+  position: fixed;
+  right: 0;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 99;
+  transition: all .5s ease-in-out;
+  background: rgba(0,0,0,0.7);
+
+  .modal-open & {
+    transition: all .5s ease-in-out;
+    .modal-body {
+      .overlay-header {
+        margin-top: 0px;
+        transition: all .5s ease-in-out ;
+        transition-delay: .7s;
+      }
+      .overlay-body{
+        margin-top: 0px;
+        transition: all .3s ease-in-out ;
+        transition-delay: .7s;
+      }
+    }
+  }
+
+  .modal-body{
+    height: 100%;
+    position: absolute;
+    width: 100%;
+    overflow: hidden;
+    .overlay-header{
+      display: flex;
+      justify-content: center;
+      padding-top: 2rem;
+      width: 100%;
+      display: inline-block;
+      text-align: center;
+      .icon-close {
+        cursor: pointer;
+        fill: $color-black;
+        background: $color-white;
+        width: 55px;
+        height: 55px;
+        padding: 10px;
+        margin-bottom: 2rem;
+
+        border-radius: 50%;
+        #{$ltr-global} & {
+          right: 0;
+        }
+
+        #{$rtl-global} & {
+          left: 0;
+        }
+      }
+    }
+    .overlay-body{
+      background: $color-white;
+      width: 100%;
+      height: 100%;
+      margin-top: 1000px;
+      padding: 2rem;
+      border-radius: 10px 10px 0 0;
+      transition: all .5s ease-in-out;
+      display: inline-block;
+    }
+  }
+
+}

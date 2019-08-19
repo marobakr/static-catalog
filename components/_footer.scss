@@ -81,9 +81,11 @@ footer {
     margin-bottom: 0;
     font-size: 1.5rem;
     margin-bottom: 1rem;
+    @include font-light;
   }
   @include media-breakpoint-up(lg) {
     margin-bottom: 0;
+    @include font-regular;
   }
   #{$ltr} & {
     @include media-breakpoint-up(md) {
@@ -110,7 +112,7 @@ footer {
       pointer-events: none;
     }
   }
-  .btn {
+  .btn-accordion {
     background: $color-monochrome-transparent;
     width: 100%;
     color: $white;
@@ -168,26 +170,15 @@ footer {
 ::ng-deep .accordion-arrow {
   top: 8px;
   position: absolute;
+  fill: $color-monochrome-light-grey;
   svg {
     width: 1.5rem;
     height: 1.5rem;
     color: $color-monochrome-light-grey;
-    fill: $color-monochrome-light-grey;
-    #{$ltr} & {
-      transform: rotateZ(0deg);
-    }
-    #{$rtl} & {
-      transform: rotateZ(180deg);
-    }
   }
   &.accordion-arrow-down {
     transition: all 0.25s linear;
-    #{$ltr} & {
-      transform: rotateZ(90deg);
-    }
-    #{$rtl} & {
-      transform: rotateZ(-90deg);
-    }
+    fill: transparent;
   }
   #{$ltr} & {
     right: 15px;
@@ -199,21 +190,23 @@ footer {
     display: none;
   }
 }
-::ng-deep .panel.panel-open + .accordion-arrow-down {
-  #{$ltr} & {
-    transform: rotateZ(-90deg);
-  }
-  #{$rtl} & {
-    transform: rotateZ(90deg);
-  }
+::ng-deep .panel.panel-open .btn-accordion .accordion-arrow-down {
+  transform: scaleY(-1);
+  filter: fliph;
 }
 
 /*Start Footer Contact Find Switch*/
 .footer-contact-find-switch {
   margin-bottom: 1.5rem;
   .footer-list-link {
-    font-size: 1.5rem;
-    @extend .font-light;
+    font-size: 1.3rem;
+    @extend .font-regular;
+    @include media-breakpoint-up(md) {
+      @include font-light;
+    }
+    @include media-breakpoint-up(lg) {
+      font-size: 1.5rem;
+    }
   }
   @include media-breakpoint-up(lg) {
     margin-bottom: 3.75rem;
