@@ -2,6 +2,18 @@
 @import '../imports/functions';
 $nav-nested-color: rgba(255, 255, 255, 0.92);
 
+@mixin mohabzz {
+  content: "";
+  width: 0;
+  height: 0;
+  background-color: $color-primary-red;
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  opacity: 0;
+  transition: all 0.3s ease;
+}
 /******** START: Header ********/
 header {
   * {
@@ -269,6 +281,22 @@ header {
     & > li {
       display: inline-block;
 
+      .nav-link {
+        &:after {
+          @include mohabzz;
+
+        }
+      }
+      &.active {
+        .nav-link {
+          &:after {
+            width: 100%;
+            height: 3px;
+            opacity: 1;
+          }
+        }
+      }
+
       @include media-breakpoint-up(sm) {  // START: Mobile (Landscape) size
         position: relative;
       }  // END: Mobile (Landscape) size
@@ -417,23 +445,7 @@ header {
       transition: all 0.25s linear;
 
       .nav-step-one > li > &:after {
-        content: "";
-        width: 0;
-        height: 0;
-        background-color: $color-primary-red;
-        position: absolute;
-        bottom: 0;
-        opacity: 0;
-        transition: all 0.3s ease;
-
-        #{$ltr} & {
-          left: 50%;
-          transform: translateX(-50%);
-        }
-        #{$rtl} & {
-          right: 50%;
-          transform: translateX(50%);
-        }
+        @include mohabzz;
       }
     }  // END: Desktop size
   }
@@ -678,7 +690,7 @@ header {
       margin: 0;
     }
 
-    &.opened {
+    .active & {
       opacity: 1;
       display: block;
     }
