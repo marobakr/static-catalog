@@ -578,7 +578,7 @@ header {
 
   &-step-one {
     @include media-breakpoint-up(lg) {  // START: Desktop size
-      overflow: hidden !important;
+      // overflow: hidden !important;
     }  // END: Desktop size
   }
   &-step-two {
