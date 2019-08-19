@@ -2,7 +2,7 @@
 @import '../imports/functions';
 $nav-nested-color: rgba(255, 255, 255, 0.92);
 
-@mixin mohabzz {
+@mixin nav--active-border {
   content: "";
   width: 0;
   height: 0;
@@ -283,7 +283,7 @@ header {
 
       .nav-link {
         &:after {
-          @include mohabzz;
+          @include nav--active-border;
 
         }
       }
@@ -445,7 +445,7 @@ header {
       transition: all 0.25s linear;
 
       .nav-step-one > li > &:after {
-        @include mohabzz;
+        @include nav--active-border;
       }
     }  // END: Desktop size
   }
