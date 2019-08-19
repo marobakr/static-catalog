@@ -733,11 +733,15 @@ header {
 
 /******** END: Header ********/
 .nav-radius-down {
-  #{$ltr} & { border-bottom-left-radius: $card-border-radius * 2; }
-  #{$rtl} & { border-bottom-right-radius: $card-border-radius * 2; }
 
   @include media-breakpoint-up(sm) {  // START: Mobile (Landscape) size
-    #{$ltr} & { border-bottom-right-radius: $card-border-radius * 2; }
-    #{$rtl} & { border-bottom-left-radius: $card-border-radius * 2; }
+    #{$ltr} & {
+      border-bottom-left-radius: $card-border-radius * 2;
+      border-bottom-right-radius: $card-border-radius * 2;
+    }
+    #{$rtl} & {
+      border-bottom-right-radius: $card-border-radius * 2;
+      border-bottom-left-radius: $card-border-radius * 2;
+    }
   }  // END: Mobile (Landscape) size
 }
