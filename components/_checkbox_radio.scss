@@ -7,10 +7,10 @@
   display: block;
   min-height: 1.87rem;
   #{$ltr} & {
-    padding-left: 1.87rem;
+    padding-left: 2.4rem;
   }
   #{$rtl} & {
-    padding-right: 1.87rem;
+    padding-right: 2.4rem;
   }
 }
 
@@ -96,17 +96,18 @@
     background: no-repeat 50% / #{$custom-control-indicator-bg-size};
   }
   /********/
-  padding-top: 0.1rem;
+  padding-top: 0;
+  // padding-top: 0.1rem;
   &:before {
     height: 1.87rem;
     width: 1.87rem;
     top: 0;
     border: 1px solid $color-monochrome-mid-grey;
     #{$ltr} & {
-      left: -1.87rem;
+      left: -2.4rem;
     }
     #{$rtl} & {
-      right: -1.87rem;
+      right: -2.4rem;
       left: auto;
     }
   }
@@ -116,10 +117,10 @@
     background-size: auto;
     top: 0.29rem;
     #{$ltr} & {
-      left: -1.58rem;
+      left: -2.1rem;
     }
     #{$rtl} & {
-      right: -1.62rem;
+      right: -2.14rem;
     }
     @include media-breakpoint-up(md) {
       top: 0.3rem;
