@@ -29,10 +29,15 @@
 
     .nav-horizontal > & {
       @include media-breakpoint-down(md) {  // START: To Tablet size
-        display: table;
+        // display: table;
         margin: 0 10px;
-        width: 100%;
+        // width: 100%;
         text-align: center;
+
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        justify-content: flex-start;
+
       }  // END: To Tablet size
 
     }
@@ -42,11 +47,12 @@
   .nav-item {
     .nav-horizontal > .nav > & {
       @include media-breakpoint-down(md) {  // START: To Tablet size
-        display: table-cell;
+        // display: table-cell;
         width: auto;
 
         .nav-link{
-          min-width: 130px;
+          // min-width: 130px;
+          white-space: nowrap;
         }
       }  // END: To Tablet size
     }
