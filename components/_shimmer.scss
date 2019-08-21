@@ -1,0 +1,51 @@
+$shimmer-radius: 6px;
+.shimmer {
+  &-bg {
+    animation-duration: 2s;
+    animation-fill-mode: forwards;
+    animation-iteration-count: infinite;
+    animation-name: shimmer;
+    animation-timing-function: linear;
+    // background: #F0F0F5;
+    background: linear-gradient(125deg, #F0F0F5 4%, #E9E9ED 25%, #F0F0F5 36%);
+    background-size: 1200px 100%;
+  }
+
+  &-title {
+    height: 24px;
+    width: 100%;
+    margin-bottom: 12px;
+    border-radius: $shimmer-radius;
+  }
+
+  &-content {
+    height: 8px;
+    width: 100%;
+    margin-bottom: 16px;
+    border-radius: $shimmer-radius;
+  }
+
+  &-end {
+    width: 40%;
+  }
+}
+
+
+
+@-webkit-keyframes shimmer {
+  0% {
+    background-position: -100% 0;
+  }
+  100% {
+    background-position: 100% 0;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -1200px 0;
+  }
+  100% {
+    background-position: 1200px 0;
+  }
+}
