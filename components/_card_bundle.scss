@@ -13,6 +13,14 @@
     p, span, small, strong {
       line-height: 1;
     }
+
+    &.card-warning {
+      border: 1px solid $color-secondary-fresh-orange;
+
+      .card-used-data {
+        color: $color-secondary-fresh-orange;
+      }
+    }
   }
 
   // Bundle Title
