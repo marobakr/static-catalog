@@ -104,5 +104,26 @@
       }
     }
   }
+
+  // Shimmer loader
+  .shimmer {
+    &-img {
+      height: 140px;
+
+      @include media-breakpoint-up(lg) {  // START: Desktop size
+        height: 240px;
+      }  // END: Desktop size
+    }
+
+    &-title {
+      width: 50%;
+    }
+
+    &-content {
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+  }
 }
 /******** END: Tiles ********/
