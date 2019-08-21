@@ -160,6 +160,14 @@
     @include media-breakpoint-up(md) {  // START: Tablet size
       width: 60%;
     }  // END: Tablet size
+
+    .bundle-master & {
+      width: 50%;
+
+      @include media-breakpoint-up(md) {  // START: Tablet size
+        width: 40%;
+      }  // END: Tablet size
+    }
   }
 
   &-sub-title {
@@ -168,6 +176,25 @@
     @include media-breakpoint-up(md) {  // START: Tablet size
       width: 40%;
     }  // END: Tablet size
+  }
+
+  &-content {
+    .card-footer & {
+      &:first-child {
+        width: 55%;
+
+        @include media-breakpoint-up(md) {  // START: Tablet size
+          width: 30%;
+        }  // END: Tablet size
+      }
+      &:last-child {
+        width: 30%;
+
+        @include media-breakpoint-up(md) {  // START: Tablet size
+          width: 15%;
+        }  // END: Tablet size
+      }
+    }
   }
 
   &-btn {
