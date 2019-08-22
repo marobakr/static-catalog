@@ -1,8 +1,7 @@
 // Imports
-@import '../imports/functions';
+@import "../imports/functions";
 @import "../components/dropdown";
 @import "../components/checkbox_radio";
-
 
 /******** START: Account Switch ********/
 %account-switch-btn {
@@ -25,7 +24,6 @@
   }
 }
 
-
 /******** START: Service Selector ********/
 .account-switch {
   &-btn {
@@ -46,7 +44,6 @@
         border-bottom-left-radius: 0;
         border-bottom-right-radius: 0;
       }
-
     }
   }
 
@@ -112,7 +109,7 @@
       #{$ltr} & {
         .custom-control-label {
           &:after {
-            left: -1.56rem;
+            left: -2.12rem;
           }
         }
       }
@@ -122,7 +119,7 @@
             right: -1.87rem;
           }
           &:after {
-            right: -1.56rem;
+            right: -1.6rem;
           }
         }
       }
@@ -139,7 +136,7 @@
     }
   }
 
-  &-icon{
+  &-icon {
     color: $color-primary-red;
     transition: all 0.3s ease;
 
