@@ -1,15 +1,16 @@
 // Imports
-@import '../imports/functions';
-
+@import "../imports/functions";
 
 /******** START: Card Subscription ********/
 .card-subscription {
   background: $color-white;
-  height: 100%;
+  // height: 100%;
+  margin-bottom: 1rem;
 
-  @include media-breakpoint-up(lg) {  // START: Desktop size
-    margin-bottom: 0;
-  }  // END: Desktop size
+  @include media-breakpoint-up(lg) {
+    // START: Desktop size
+    margin-bottom: 1rem;
+  } // END: Desktop size
 
   &-content {
     display: flex;
@@ -45,3 +46,12 @@
   }
 }
 /******** END: Card Subscription ********/
+
+/******** START: Card Subscription Shimmer ********/
+.shimmer {
+  &-icon {
+    width: 1.87rem;
+    height: 1.87rem;
+  }
+}
+/******** END: Card Subscription Shimmer ********/

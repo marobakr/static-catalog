@@ -1,21 +1,22 @@
 // Imports
-@import '../imports/functions';
+@import "../imports/functions";
 @import "../components/checkbox_radio";
-
 
 /******** START: Accordion Card ********/
 .accordion-card {
   background: $white;
   color: $color-monochrome-dark-grey;
   padding: 1.25rem 1.5rem;
+  margin-bottom: 1rem;
 
   // .accordion-card-head
   &-head {
     margin-bottom: 1.5rem;
 
-    @include media-breakpoint-up(lg) {  // START: Desktop size
+    @include media-breakpoint-up(lg) {
+      // START: Desktop size
       margin-bottom: 2rem;
-    }  // END: Desktop size
+    } // END: Desktop size
 
     &-title {
       font-size: 1.75rem;
@@ -27,12 +28,9 @@
       opacity: 0.8;
     }
   }
-
-
-
-
 }
-/deep/ { // Deep selector for angular access
+/deep/ {
+  // Deep selector for angular access
 
   .accordion-card-body {
     /*Start Card Btn*/
@@ -69,9 +67,10 @@
           right: 40%;
         }
 
-        @include media-breakpoint-up(lg) {  // START: Desktop size
+        @include media-breakpoint-up(lg) {
+          // START: Desktop size
           right: 42%;
-        }  // END: Desktop size
+        } // END: Desktop size
       }
     }
     .panel.panel-open .btn-link::after {
@@ -105,9 +104,10 @@
       align-items: center;
       margin-bottom: 1.5rem;
 
-      @include media-breakpoint-up(lg) {  // START: Desktop size
+      @include media-breakpoint-up(lg) {
+        // START: Desktop size
         margin-bottom: 0;
-      }  // END: Desktop size
+      } // END: Desktop size
     }
     .accordion-card-inside-title,
     .accordion-card-inside-subtitle {
@@ -151,6 +151,20 @@
       padding-bottom: 1rem;
     }
   }
-
 } /* /::ng-deep */
 /******** END: Accordion Card ********/
+
+/******** START: Accordion Card Shimmer ********/
+.shimmer {
+  &-icon {
+    width: 1.87rem;
+    height: 1.87rem;
+    #{$ltr} & {
+      margin-right: 0.6rem;
+    }
+    #{$rtl} & {
+      margin-left: 0.6rem;
+    }
+  }
+}
+/******** END: Accordion Card Shimmer ********/
