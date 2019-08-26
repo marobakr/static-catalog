@@ -10,7 +10,7 @@ accordion {
     overflow: hidden;
   }
 }
-/deep/ { // Deep selector for angular access
+::ng-deep { // Deep selector for angular access
   .accordion {
     &-title {
       padding: 0.5rem 0.5rem;

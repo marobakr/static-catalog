@@ -29,7 +29,7 @@
     }
   }
 }
-/deep/ {
+::ng-deep {
   // Deep selector for angular access
 
   .accordion-card-body {

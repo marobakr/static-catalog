@@ -3,7 +3,7 @@
 
 
 /******** START: Progressbar ********/
-/deep/ { // Deep selector for angular access
+::ng-deep { // Deep selector for angular access
 
   // Disable animation if transitions are disabled
   @if $enable-transitions {
