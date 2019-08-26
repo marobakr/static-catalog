@@ -20,6 +20,12 @@
       .card-used-data {
         color: $color-secondary-fresh-orange;
       }
+
+      ::ng-deep {
+        .progress-bar {
+          background-color: $color-secondary-fresh-orange;
+        }
+      }
     }
   }
 
