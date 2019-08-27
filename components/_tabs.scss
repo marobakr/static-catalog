@@ -33,7 +33,6 @@
         margin: 0 10px;
         // width: 100%;
         text-align: center;
-
         flex-wrap: nowrap;
         overflow-x: auto;
         justify-content: flex-start;
@@ -114,7 +113,7 @@
 
   .nav-tabs {
     align-items: flex-end;
-
+    border-bottom:$toast-border-width solid $gray-300;
     .nav-item {
       &:not(:first-child):not(:last-child) {
         padding: 0 $nav-link-padding-x;
@@ -160,7 +159,9 @@
     --color: red;
   }
   .nav-pills {
-
+    #{$ltr-global} &{
+      padding:  0 0 1.5rem 0 !important;
+    }
     .nav-item {
     }
 
