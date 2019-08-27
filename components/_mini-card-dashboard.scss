@@ -1,0 +1,46 @@
+// Imports
+@import "../imports/functions";
+
+/******** START: Mini card dashboard ********/
+.mini-card-dash{
+  background: $color-white;
+  //Card Head
+  &-head{
+    display: flex;
+    align-items: center;
+    border-bottom: 1px dashed $color-monochrome-silver;
+    padding: 1rem;
+  }
+  &-icon{
+    margin-top: -3px;
+    svg{
+      width: 1.25rem;
+      height: 1.25rem;
+    }
+    #{$rtl} & {
+      margin-left: 5px;
+    }
+    #{$ltr} & {
+      margin-right: 5px;
+    }
+  }
+  &-title{
+    font-size: 1.125rem;
+    font-family: $font-bold;
+    margin: 0;
+  }
+  //Card Body
+  &-body,
+  &-action{
+    padding: 1rem;
+  }
+  &-disc{
+    margin-bottom: .5rem;
+  }
+  &-amount{
+    font-size: 1.75rem;
+    font-family: $font-bold;
+    margin: 0;
+  }
+}
+/******** END: Mini card dashboard ********/
