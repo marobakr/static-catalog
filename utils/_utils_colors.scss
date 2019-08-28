@@ -7,11 +7,3 @@
     }
   }
 }
-
-// .color {
-//   @each $color in map_keys( $vodafone-colors ) {
-//     &-#{$color} {
-//       color: map_get( $vodafone-colors, #{$color} );
-//     }
-//   }
-// }
