@@ -12,9 +12,9 @@ footer {
   }
   @include media-breakpoint-up(lg) {
     padding: 3.4rem 0;
-    ::ng-deep .panel-collapse.collapse {
-      display: block !important;
-    }
+    // ::ng-deep .panel-collapse.collapse {
+    //   display: block !important;
+    // }
   }
 }
 /******** END: Main Footer ********/
@@ -112,6 +112,12 @@ footer {
       pointer-events: none;
     }
   }
+  .accordion-heading-toggle{
+    @include media-breakpoint-up(lg) {
+      cursor: default !important;
+      pointer-events: none;
+    }
+  }
   .btn-accordion {
     background: $color-monochrome-transparent;
     width: 100%;
@@ -126,6 +132,8 @@ footer {
     display: flex;
     justify-content: space-between;
     white-space: normal;
+    cursor: default !important;
+    pointer-events: none;
     @include media-breakpoint-up(md) {
       font-weight: normal;
       @include font-light;
@@ -135,6 +143,8 @@ footer {
       margin-bottom: 1.7rem;
       padding: 0;
       font-size: 1.5rem;
+      cursor: pointer !important;
+      pointer-events: auto;
     }
   }
   .card-body {
@@ -200,6 +210,8 @@ footer {
   margin-bottom: 1.5rem;
   .footer-list-link {
     font-size: 1.3rem;
+    cursor: pointer !important;
+      pointer-events: auto;
     @extend .font-regular;
     @include media-breakpoint-up(md) {
       @include font-light;
