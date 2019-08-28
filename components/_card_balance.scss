@@ -3,59 +3,55 @@
 @import "../../../scss/utils/utils_font";
 
 /******** START: Card Balance ********/
-.card-balance {
-  background: $color-white;
-  color: $color-monochrome-dark-grey;
-  padding: $card-padding-y $card-padding-x;
-  margin-bottom: 1rem;
-
-  @include media-breakpoint-up(md) {
-    // START: Tablet size
-    padding: 1.75rem;
-  } // END: Tablet size
-
-  // .card-balance-content
-  &-content {
-    display: flex;
-    align-items: center;
-    margin-bottom: 1.5rem;
+.card{
+  &-balance {
+    background: $color-white;
+    color: $color-monochrome-dark-grey;
+    padding: $card-padding-y $card-padding-x;
+    margin-bottom: 1rem;
 
     @include media-breakpoint-up(md) {
       // START: Tablet size
-      margin-bottom: 0;
+      padding: 1.75rem;
     } // END: Tablet size
-  }
 
-  // .card-balance-icon
-  &-icon {
-    > svg {
-      width: 3.5rem;
-      height: 3.5rem;
+    // .card-balance-body
+    &-body {
+      display: flex;
+      align-items: center;
+      margin-bottom: 1.5rem;
+
+      @include media-breakpoint-up(md) {
+        // START: Tablet size
+        margin-bottom: 0;
+      } // END: Tablet size
     }
-    #{$ltr} & {
-      margin-right: 1rem;
+
+    // .card-balance-icon
+    &-icon {
+      > svg {
+        width: 3.5rem;
+        height: 3.5rem;
+      }
+      #{$ltr} & {
+        margin-right: 1rem;
+      }
+      #{$rtl} & {
+        margin-left: 1rem;
+      }
     }
-    #{$rtl} & {
-      margin-left: 1rem;
+
+    // .card-balance-title
+    &-title {
+      margin-bottom: 0.25rem;
+      @extend .font-regular;
     }
-  }
 
-  // .card-balance-title
-  &-title {
-    margin-bottom: 0.25rem;
-    @extend .font-regular;
-  }
-
-  // .card-balance-text
-  &-text {
-    // font-size: 1.25rem;
-    // margin-bottom: 0;
-  }
-
-  // .card-balance-btn
-  &-btn {
-    width: 100%;
-    margin: 0;
+    // .card-balance-btn
+    &-btn {
+      width: 100%;
+      margin: 0;
+    }
   }
 }
 /******** END: Card Balance ********/
@@ -72,7 +68,7 @@
       margin-left: 1rem;
     }
   }
-  &-content {
+  &-body {
     width: 70%;
   }
 }
