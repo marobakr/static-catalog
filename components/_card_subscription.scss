@@ -1,42 +1,48 @@
 // Imports
-@import '../imports/functions';
-
+@import "../imports/functions";
 
 /******** START: Card Subscription ********/
 .card-subscription {
   background: $color-white;
-  height: 100%;
+  // height: 100%;
+  margin-bottom: 1rem;
+  border: 1px solid $color-monochrome-light-grey;
 
-  @include media-breakpoint-up(lg) {  // START: Desktop size
-    margin-bottom: 0;
-  }  // END: Desktop size
+  @include media-breakpoint-up(lg) {
+    // START: Desktop size
+    margin-bottom: 1rem;
+  } // END: Desktop size
 
   &-content {
-    display: flex;
-    padding: 1.5rem;
+    // display: flex;
+    padding: 1rem;
   }
 
   &-icon {
+    margin-bottom: .62rem;
     > svg {
       width: 1.87rem;
       height: 1.87rem;
     }
 
-    #{$ltr} & {
-      margin-right: 1rem;
-    }
-    #{$rtl} & {
-      margin-left: 1rem;
-    }
+    // #{$ltr} & {
+    //   margin-right: 1rem;
+    // }
+    // #{$rtl} & {
+    //   margin-left: 1rem;
+    // }
   }
 
   &-title {
-    margin-bottom: 1.25rem;
+    margin-bottom: .62rem;
+  }
+
+  &-amount{
+    margin-bottom: .2rem;
   }
 
   &-footer {
-    border-top: 1px solid $color-monochrome-silver;
-    padding: 1.5rem;
+    padding: 0 1rem 1rem 1rem;
     text-align: center;
 
     .btn {
@@ -45,3 +51,12 @@
   }
 }
 /******** END: Card Subscription ********/
+
+/******** START: Card Subscription Shimmer ********/
+.shimmer {
+  &-icon {
+    width: 1.87rem;
+    height: 1.87rem;
+  }
+}
+/******** END: Card Subscription Shimmer ********/

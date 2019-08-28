@@ -3,7 +3,7 @@
 
 
 /******** START: Progressbar ********/
-/deep/ { // Deep selector for angular access
+::ng-deep { // Deep selector for angular access
 
   // Disable animation if transitions are disabled
   @if $enable-transitions {
@@ -15,13 +15,17 @@
 
   .progress {
     display: flex;
-    height: $progress-height / 2;
+    height: $progress-height / 2.4;
     overflow: hidden; // force rounded corners by cropping it
     @include font-size($progress-font-size);
     background-color: $progress-bg;
     border-radius: $progressbar-radius;
     // @include border-radius($progress-border-radius);
     // @include box-shadow($progress-box-shadow);
+
+    @include media-breakpoint-up(md) {  // START: Tablet size
+      height: $progress-height / 2;
+    }  // END: Tablet size
   }
 
   .progress-bar {
