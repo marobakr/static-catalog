@@ -51,6 +51,7 @@
     &-title {
       margin: 0;
     }
+
     &-subtitle {
       margin-top: 0.5rem;
       color: $color-monochrome-mid-grey;
@@ -96,11 +97,12 @@
 
     &-btn {
       margin: 0.25rem 0 0;
-      padding: 0;
-      text-decoration: underline;
+      padding: 0.5rem 0 0;
+      color: $color-primary-red;
 
       @include media-breakpoint-up(md) {  // START: Tablet size
         margin: 0;
+        padding: 0;
       }  // END: Tablet size
     }
   }
@@ -116,12 +118,7 @@
 /******** END: Card Bundle ********/
 
 
-
-
-
-
-
-
+/******** START: Card Bundle shimer ********/
 .shimmer {
   &-title {
     width: 75%;
@@ -181,3 +178,4 @@
     height: 32px;
   }
 }
+/******** END: Card Bundle shimer ********/
