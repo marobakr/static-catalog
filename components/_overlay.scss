@@ -27,7 +27,7 @@
       height: 100%;
 
       @include media-breakpoint-up(md){
-        width: auto
+        width: auto;
       }
       .modal-content{
         height: 100%;
