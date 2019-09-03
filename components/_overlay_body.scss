@@ -1,0 +1,31 @@
+// Imports
+@import "../imports/functions";
+
+/******** START: Overlay Body ********/
+.overlay-body{
+  text-align: center;
+  &-type{
+    font-size: 1.87rem;
+    font-family: $font-bold;
+    margin-bottom: 1rem;
+  }
+  &-title{
+    font-family: $font-bold;
+    font-size: 1.12rem;
+    margin-bottom: 0;
+  }
+  &-text{
+    font-family: $font-regular;
+    font-size: 1.12rem;
+    margin-bottom: 2rem;
+    color: $color-monochrome-anthracite;
+  }
+}
+.icon-overlay-body{
+  margin-bottom: 1rem;
+  svg{
+    width: 75px;
+    height: 75px;
+  }
+}
+/******** END: Overlay Body ********/
