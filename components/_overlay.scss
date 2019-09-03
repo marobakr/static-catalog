@@ -25,6 +25,10 @@
     .modal-dialog{
       width: 100%;
       height: 100%;
+
+      @include media-breakpoint-up(md){
+        width: auto
+      }
       .modal-content{
         height: 100%;
         @include media-breakpoint-up(md){
