@@ -1,0 +1,46 @@
+/******** START: Slides UL container  ********/
+ul{
+  width: 500%;
+  display: flex;
+  margin:0px;
+  align-items: flex-start;
+  -webkit-transition: all 0.5s;
+  -moz-transition: all 0.5s;
+  -o-transition: all 0.5s;
+  -ms-transition: all 0.5s;
+  transition: all 0.5s;
+  margin: 0;
+
+  //Use this class to show the second slide
+  &.slide-2{
+    margin-left:-100%;
+  }
+
+  //Show slide 3
+  &.slide-3{
+    margin-left:-200%;
+  }
+
+  //Show slide 4
+  &.slide-4{
+    margin-left:-300%;
+  }
+
+  //Show slide 5
+  &.slide-5{
+    margin-left:-400%;
+  }
+
+
+  //Style li which will contain a single slide
+  &>li{
+    width:20%;
+    position: relative;
+    overflow-y: auto;
+    max-height: 100%;
+    -webkit-overflow-scrolling: touch;
+    &>div{
+      padding:0 15px 15px 15px;
+    }
+  }
+}
