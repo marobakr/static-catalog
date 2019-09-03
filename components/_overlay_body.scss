@@ -3,7 +3,9 @@
 
 /******** START: Overlay Body ********/
 .overlay-body{
-  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   &-type{
     font-size: 1.87rem;
     font-family: $font-bold;
@@ -23,9 +25,21 @@
 }
 .icon-overlay-body{
   margin-bottom: 1rem;
+  width: 75px;
+  height: 75px;
+  border-radius: 50px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
   svg{
-    width: 75px;
-    height: 75px;
+    width: 50px;
+    height: 50px;
+  }
+  .overlay-body-complete & {
+    background: $color-digital-green;
+  }
+  .overlay-body-out & {
+    background: $color-monochrome-light-grey;
   }
 }
 /******** END: Overlay Body ********/
