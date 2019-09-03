@@ -1,5 +1,8 @@
+// Imports
 @import '../imports/functions';
 
+
+/******** START: Slide Container ********/
 .slide-container {
   height: 240px;
   overflow: hidden;
@@ -7,12 +10,16 @@
   @include media-breakpoint-up(md){
     height: 440px;
   }
+
+  //Background Image
   .slide-bg-image {
     width: 100%;
     height: 100%;
     object-fit: cover;
   }
 
+
+  //Content
   .slide-content {
     position: absolute;
     width: 100%;
@@ -26,16 +33,22 @@
     @include media-breakpoint-up(md){
       width: 80%;
     }
+
+    //Speech Space
     .speech{
       @include media-breakpoint-up(md){
         width: 33.3%;
         display: flex;
         justify-content: center;
       }
+
+
       div{
         @include media-breakpoint-up(md){
           width: 300px;
         }
+
+        //Speech mark
         .speech-mark{
           height: 190px;
           width: 100%;
@@ -43,6 +56,8 @@
             height: 300px;
           }
         }
+
+        //Speech Text
         .speech-text{
           height: 67px;
           position: absolute;
@@ -65,6 +80,8 @@
         }
       }
     }
+
+    //Right Text
     .text{
       position: absolute;
       top: 0;
@@ -80,6 +97,8 @@
       }
     }
   }
+
+  //Slogan
   .slogan{
     position: absolute;
     bottom: 0;

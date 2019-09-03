@@ -5,7 +5,7 @@
 .mini-card-dash{
   background: $color-white;
   padding: 1rem;
-  height: 100%;
+  margin-bottom: 1rem;
   //Card Head
   &-head{
     display: flex;
@@ -13,7 +13,6 @@
     border-bottom: 1px dashed $color-monochrome-silver;
     padding-bottom: 1rem;
     margin-bottom: 1rem;
-    width: 100%;
   }
   &-icon{
     margin-top: -3px;
@@ -21,21 +20,6 @@
       width: 20px;
       height: 20px;
     }
-    #{$rtl} & {
-      margin-left: 5px;
-    }
-    #{$ltr} & {
-      margin-right: 5px;
-    }
-  }
-  &-requests{
-    height: 20px;
-    width: 20px;
-    background: $color-primary-red;
-    text-align: center;
-    color: $color-white;
-    border-radius: 50px;
-    font-size: .75rem;
     #{$rtl} & {
       margin-left: 5px;
     }
@@ -51,13 +35,12 @@
   //Card Body
   &-disc{
     margin: 0;
-    font-size: .9rem;
     &:last-of-type{
       margin-bottom: .55rem;
     }
   }
   &-amount{
-    font-size: 1.8rem;
+    font-size: 2rem;
     font-family: $font-bold;
     margin: 0;
   }
