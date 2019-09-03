@@ -13,6 +13,12 @@
     margin-bottom: 1rem;
   } // END: Desktop size
 
+  .table-cell-md :host-context & {
+    @include media-breakpoint-down(md) {  // START: To Tablet size
+      width: 200px;
+    }  // END: To Tablet size
+  }
+
   &-content {
     // display: flex;
     padding: 1rem;

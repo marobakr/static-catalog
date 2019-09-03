@@ -47,7 +47,7 @@
   }
 
   // Card Content
-  &-content {
+  &-body {
     &-title {
       margin: 0;
     }
@@ -87,10 +87,10 @@
 
     & > .row {
       &:not(:last-child) {
-        margin-bottom: 1.5rem;
+        margin-bottom: 1rem;
 
         @include media-breakpoint-up(md) {  // START: Tablet size
-          margin-bottom: 2rem;
+          margin-bottom: 1.25rem;
         }  // END: Tablet size
       }
     }
@@ -144,7 +144,7 @@
     }  // END: Tablet size
   }
 
-  &-content {
+  &-body {
     .card-footer & {
       &:first-child {
         width: 55%;
@@ -164,7 +164,7 @@
   }
 
   &-btn {
-    .card-content & {
+    .card-body & {
       margin-top: 1rem;
 
       @include media-breakpoint-up(lg) {  // START: Desktop size
