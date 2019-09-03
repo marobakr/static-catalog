@@ -163,11 +163,11 @@
 
 // switches
 .custom-switch {
-  padding-left: 3.3rem;
+  padding-left: $custom-switch-width + $custom-control-gutter;
 
   .custom-control-label {
     &::before {
-      left: -3.3rem;
+      left: -($custom-switch-width + $custom-control-gutter);
       width: $custom-switch-width;
       pointer-events: all;
       // stylelint-disable-next-line property-blacklist
@@ -208,10 +208,10 @@
       background: $white;
       border: 1px solid $color-monochrome-aluminium;
       #{$ltr} & {
-        left: calc(-3.3rem + 1px);
+        left: calc(-2.3rem + 1px);
       }
       #{$rtl} & {
-        right: calc(-3.3rem + 1px);
+        right: calc(-2.3rem + 1px);
         left: auto;
       }
     }

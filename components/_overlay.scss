@@ -21,7 +21,7 @@
   height: 100%;
   z-index: 99;
   transition: all .5s ease-in-out;
-  background: rgba(0,0,0,0.7);
+  background: rgba(0,0,0,0.5);
 
   .modal-open & {
     transition: all .5s ease-in-out;
@@ -44,6 +44,13 @@
     position: absolute;
     width: 100%;
     overflow: hidden;
+
+    @include media-breakpoint-up(md){
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
     .overlay-header{
       display: flex;
       justify-content: center;
@@ -53,7 +60,8 @@
       text-align: center;
       .icon-close {
         cursor: pointer;
-        fill: $color-black;
+        stroke: $color-black;
+        stroke-width: 5px;
         background: $color-white;
         width: 55px;
         height: 55px;
@@ -79,6 +87,11 @@
       border-radius: 10px 10px 0 0;
       transition: all .5s ease-in-out;
       display: inline-block;
+      @include media-breakpoint-up(md){
+        max-width: 465px;
+        height: auto;
+        border-radius: 10px;
+      }
     }
   }
 
