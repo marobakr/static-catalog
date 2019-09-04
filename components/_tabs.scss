@@ -47,7 +47,7 @@
     .nav-horizontal > .nav > & {
       @include media-breakpoint-down(md) {  // START: To Tablet size
         display: table-cell;
-        width: auto;
+        // width: auto;
 
         .nav-link{
           // min-width: 130px;
@@ -112,8 +112,7 @@
   //
 
   .nav-tabs {
-    // align-items: flex-end;
-    width: 100%;
+    align-items: flex-end;
     border-bottom:$toast-border-width solid $gray-300;
     .nav-item {
       &:not(:first-child):not(:last-child) {
@@ -249,7 +248,7 @@
   // Hide tabbable panes to start, show them when `.active`
 
   .tab-content {
-   .nav-horizontal > & > .tab-pane {
+    > .tab-pane {
       display: none;
     }
     > .active {

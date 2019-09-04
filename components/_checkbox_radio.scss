@@ -368,10 +368,10 @@
   .custom-control-input:checked {
     ~ .custom-control-label::after {
       #{$ltr} & {
-        transform: translateX(19px);
+        transform: translateX(20px);
       }
       #{$rtl} & {
-        transform: translateX(19px);
+        transform: translateX(20px);
       }
     }
     ~ .custom-control-label::before {
