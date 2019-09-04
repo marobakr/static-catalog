@@ -86,6 +86,7 @@
       border-radius: 0.25rem;
       text-transform: uppercase;
       letter-spacing: 0.13rem;
+      vertical-align: bottom;
       #{$ltr} & {
         margin-left: 5px;
       }
