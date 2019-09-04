@@ -125,27 +125,27 @@
         }
       }
 
-      .custom-control {
-        position: initial;
-      }
+      // .custom-control {
+      //   position: initial;
+      // }
 
-      .custom-control-input {
-        top: 0;
-        right: 0;
-        bottom: 0;
-        left: 0;
-        width: 55%;
-        height: 100%;
-        z-index: 1;
-        cursor: pointer;
-        @include media-breakpoint-up(md) {
-          width: 50%;
-        }
+      // .custom-control-input {
+      //   top: 0;
+      //   right: 0;
+      //   bottom: 0;
+      //   left: 0;
+      //   width: 55%;
+      //   height: 100%;
+      //   z-index: 1;
+      //   cursor: pointer;
+      //   @include media-breakpoint-up(md) {
+      //     width: 50%;
+      //   }
 
-        @include media-breakpoint-up(lg) {
-          width: 30%;
-        }
-      }
+      //   @include media-breakpoint-up(lg) {
+      //     width: 30%;
+      //   }
+      // }
 
       @include media-breakpoint-up(lg) {
         // START: Desktop size
