@@ -3,7 +3,7 @@
 @import "../components/checkbox_radio";
 
 /******** START: Bundle Option ********/
-.bundle-option{
+.bundle-option {
   background: $color-white;
   padding: 1.5rem;
   font-family: $font-light;
@@ -11,9 +11,12 @@
   justify-content: space-between;
   align-items: center;
   margin-bottom: 1rem;
-  .custom-control-label::before{
+  .custom-control-label::before {
     background: $color-monochrome-mid-grey;
-    border-color: $color-monochrome-mid-grey
+    border-color: $color-monochrome-mid-grey;
+  }
+  .bundle-option-toggle &:last-of-type {
+    margin-bottom: 0;
   }
 }
 /******** END: Bundle Option ********/
