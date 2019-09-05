@@ -159,11 +159,13 @@
     --color: red;
   }
   .nav-pills {
-    display: none;
+
     #{$ltr-global} &{
       padding:  0 0 1.5rem 0 !important;
     }
-    .nav-item {
+
+    @include media-breakpoint-down(md) {
+      display: none !important;
     }
 
     .nav-link {
