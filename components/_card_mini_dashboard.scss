@@ -2,24 +2,30 @@
 @import "../imports/functions";
 
 /******** START: Mini card dashboard ********/
-.card{
-  &-mini-dash{
+.card {
+  &-mini-dash {
     background: $color-white;
     padding: 1rem;
-    // margin-bottom: 1rem;
+    display: flex;
+    align-items: flex-start;
+    flex-direction: column;
     height: 100%;
-    //Card Head
-    &-head{
+    &-header,
+    &-body,
+    &-footer {
+      width: 100%;
+    }
+    //Card Header
+    &-header {
       display: flex;
       align-items: center;
       border-bottom: 1px dashed $color-monochrome-silver;
       padding-bottom: 1rem;
       margin-bottom: 1rem;
-      width: 100%;
     }
-    &-icon{
+    &-icon {
       margin-top: -3px;
-      svg{
+      svg {
         width: 20px;
         height: 20px;
       }
@@ -30,38 +36,12 @@
         margin-right: 5px;
       }
     }
-    &-title{
+    &-title {
       font-size: 1.2rem;
       font-family: $font-bold;
       margin: 0;
     }
-    //Card Body
-    &-disc{
-      margin: 0;
-      &:last-of-type{
-        margin-bottom: .55rem;
-      }
-    }
-    &-amount{
-      font-size: 2rem;
-      font-family: $font-bold;
-      margin: 0;
-    }
-    &-action{
-      color: $color-primary-red;
-      padding: 0;
-      margin: 0;
-      margin-top: 1.8rem;
-      font-family: $font-bold;
-      font-size: 1rem;
-      #{$rtl} & {
-        padding-left: .9rem;
-      }
-      #{$ltr} & {
-        padding-right: .9rem
-      }
-    }
-    &-requests{
+    &-requests {
       background: $color-primary-red;
       border-radius: 50px;
       color: $color-white;
@@ -76,6 +56,33 @@
       }
       #{$ltr} & {
         margin-right: 5px;
+      }
+    }
+    //Card Body
+    &-disc {
+      margin: 0;
+      &:last-of-type {
+        margin-bottom: 0.55rem;
+      }
+    }
+    &-amount {
+      font-size: 2rem;
+      font-family: $font-bold;
+      margin: 0;
+    }
+    //Card Footer
+    &-action {
+      color: $color-primary-red;
+      padding: 0;
+      margin: 0;
+      margin-top: 1.8rem;
+      font-family: $font-bold;
+      font-size: 1rem;
+      #{$rtl} & {
+        padding-left: 0.9rem;
+      }
+      #{$ltr} & {
+        padding-right: 0.9rem;
       }
     }
   }
