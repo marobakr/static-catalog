@@ -1,0 +1,22 @@
+// Imports
+@import "../imports/functions";
+
+/******** START: Banner Upgrade Spoc ********/
+.banner-upgrade-spoc {
+  margin-top: 30px;
+  width: 100%;
+  height: 100%;
+  height: 240px;
+  border-radius: 6px;
+  background-color: $color-monochrome-dark-grey;
+  background-image: url("../../../assets/images/banner-upgrade-spoc.png");
+  background-size: cover;
+  background-repeat: no-repeat;
+  padding: 1rem;
+}
+.banner-upgrade-spoc-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/******** END: Banner Upgrade Spoc ********/
