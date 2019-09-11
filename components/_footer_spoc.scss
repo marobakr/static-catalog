@@ -1,0 +1,73 @@
+// Imports
+@import "../imports/functions";
+
+/******** START: Footer Spoc ********/
+.footer-spoc {
+  background: $color-monochrome-dark-grey;
+  padding: 1rem;
+  margin-top: 1rem;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  @include media-breakpoint-up(md) {
+    padding: 2rem 1rem;
+    margin-top: 50px;
+    flex-direction: row;
+    justify-content: space-between;
+  }
+}
+/*Footer contracts*/
+.footer-contracts {
+  display: flex;
+  list-style: none;
+}
+/*Footer List Item*/
+.footer-list-item {
+  line-height: 1;
+  &:last-child {
+    border: none;
+    #{$ltr} & {
+      padding-right: 0;
+      margin-right: 0;
+      border-right: 0;
+    }
+    #{$rtl} & {
+      padding-left: 0;
+      margin-left: 0;
+      border-left: 0;
+    }
+  }
+  #{$ltr} & {
+    padding-right: 0.3rem;
+    margin-right: 0.5rem;
+    border-right: 1px solid $color-monochrome-light-grey;
+    @include media-breakpoint-up(md) {
+      padding-right: 0.9rem;
+      margin-right: 0.9rem;
+    }
+  }
+  #{$rtl} & {
+    padding-left: 0.3rem;
+    margin-left: 0.5rem;
+    border-left: 1px solid $color-monochrome-light-grey;
+    @include media-breakpoint-up(md) {
+      padding-left: 0.9rem;
+      margin-left: 0.9rem;
+    }
+  }
+}
+/*Footer List Link*/
+.footer-list-link {
+  font-size: 1rem;
+  color: $color-white;
+}
+/*Start Footer Copyright*/
+.footer-copyright {
+  font-size: 1rem;
+  margin-top: 5px;
+  color: $color-white;
+  @include media-breakpoint-up(md) {
+    margin-top: 0;
+  }
+}
+/******** END: Footer Spoc ********/

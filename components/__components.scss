@@ -7,8 +7,8 @@
 @import "shimmer";
 
 /*******
-  To Add a spesific component to Shared section [UP],
-  please move the below @import UP to Shared components
+To Add a spesific component to Shared section [UP],
+please move the below @import UP to Shared components
 
 @import "accordion";
 @import "account_switch";
@@ -22,15 +22,18 @@
 @import "card_mini";
 @import "card_promo";
 @import "card_balance";
-@import "card_operation";
 @import "checkbox_radio";
+@import "card_product";
 
+@import "disclaimer";
 @import "dropdown";
 
 @import "footer";
 @import "forms";
 
 @import "header";
+
+@import "list_link";
 
 @import "popovers";
 @import "progressbar";

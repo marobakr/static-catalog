@@ -31,13 +31,12 @@
 
     .nav-horizontal > & {
       @include media-breakpoint-down(md) {  // START: To Tablet size
-        // display: table;
+        display: table;
         margin: 0 10px;
-        // width: 100%;
+        width: 100%;
         text-align: center;
-        flex-wrap: nowrap;
         overflow-x: auto;
-        justify-content: flex-start;
+        // justify-content: flex-start;
 
       }  // END: To Tablet size
     }
@@ -47,8 +46,8 @@
   .nav-item {
     .nav-horizontal > .nav > & {
       @include media-breakpoint-down(md) {  // START: To Tablet size
-        // display: table-cell;
-        width: auto;
+        display: table-cell;
+        // width: auto;
 
         .nav-link{
           // min-width: 130px;
@@ -160,11 +159,13 @@
     --color: red;
   }
   .nav-pills {
-    display: none;
+
     #{$ltr-global} &{
       padding:  0 0 1.5rem 0 !important;
     }
-    .nav-item {
+
+    @include media-breakpoint-down(md) {
+      display: none !important;
     }
 
     .nav-link {
