@@ -125,5 +125,20 @@
       }
     }
   }
+
+  // .tile-md
+  &.tiles-md {
+    .tiles-content {
+      padding: 0.5rem;
+
+      @include media-breakpoint-up(md) {  // START: Tablet size
+        padding: 0.75rem;
+      }  // END: Tablet size
+
+      @include media-breakpoint-up(lg) {  // START: Desktop size
+        padding: 1rem;
+      }  // END: Desktop size
+    }
+  }
 }
 /******** END: Tiles ********/

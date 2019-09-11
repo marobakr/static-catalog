@@ -1,0 +1,27 @@
+// Imports
+@import '../imports/functions';
+
+
+/******** START: List Links ********/
+.list {
+  &-links {
+  }
+
+  &-item {
+    border-bottom: 1px solid $color-monochrome-silver;
+
+    &:first-child {
+      border-top: 1px solid $color-monochrome-silver;
+    }
+  }
+}
+
+.link {
+  &-item {
+    cursor: pointer;
+  }
+  &-icon {}
+  &-text {}
+  &-chevron {}
+}
+/******** START: List Links ********/
