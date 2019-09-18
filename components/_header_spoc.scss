@@ -1,7 +1,7 @@
 // Imports
 @import "../imports/functions";
 
-//Nav
+//Header -----------------------------------
 .header-spoc {
   background-color: $color-primary-white;
   font-size: 1.5rem;
@@ -33,7 +33,7 @@
     }
   }
 }
-//List - item
+//Nav - item
 .nav-list > .nav-item {
   display: inline-block;
   &:first-child {
@@ -55,14 +55,14 @@
     }
   }
 }
-// List - link
+// Nav - link
 .nav-link {
   padding: 0 7px;
   & > * {
     width: 24px;
     height: 24px;
   }
-  &.nav-big .avatar-item {
+  & > .nav-avatar {
     width: 34px;
     height: 34px;
   }
@@ -79,7 +79,7 @@
     content: "";
     position: absolute;
     right: 92px;
-    top: -15px;
+    top: -10px;
     width: 0;
     height: 0;
     border-style: solid;
@@ -89,8 +89,9 @@
     z-index: 9999;
   }
 }
+
 //Accordion Btn
-.account-header {
+.accordion-btn {
   padding: 1rem;
   display: flex;
   align-items: center;
@@ -115,15 +116,7 @@
   }
 }
 
-// ::ng-deep .header-spoc-account {
-//   .headerSpocPanel:last-child {
-//     .account-header {
-//       border: 0;
-//     }
-//   }
-// }
-
-.account-img {
+.accordion-btn-img {
   height: 50px;
   width: 50px;
   background: #fff;
@@ -132,7 +125,7 @@
   justify-content: center;
   align-items: center;
   border: 1px solid $color-monochrome-silver;
-  > .account-avatar {
+  > .accordion-btn-avatar {
     height: 50px;
     width: 50px;
     border-radius: 50px;
@@ -145,18 +138,22 @@
   }
 }
 
-.account-name {
+.accordion-btn-name {
   font-size: 16px;
   font-family: $font-bold;
 }
 
-.account-num {
+.accordion-btn-num {
   font-size: 1rem;
   margin: 0;
 }
 
-.account-icon {
+.accordion-btn-icon {
   transition: all 0.25s linear;
+  .panel.panel-open .accordion-btn & {
+    transform: scaleY(-1);
+    filter: fliph;
+  }
   #{$ltr} & {
     margin-left: auto;
   }
@@ -164,14 +161,17 @@
     margin-right: auto;
   }
 }
-
-.panel.panel-open .account-header .account-icon {
-  transform: scaleY(-1);
-  filter: fliph;
-}
-
-.account-list {
+//Accordion Body
+.accordion-body {
   background: $color-primary-white;
+  .accordion-body-title {
+    padding: 1rem;
+    font-size: 14px;
+    margin: 0;
+  }
+}
+//Account List////////////////////////////
+.account-list {
   .account-list-item {
     padding: 0 20px;
     &:last-of-type {
@@ -199,11 +199,60 @@
         margin-left: 1rem;
       }
     }
-    &.account-icon {
+    &.account-list-arrow {
       width: 20px;
       height: 20px;
       color: $color-primary-red;
       fill: $color-primary-red;
+      #{$ltr} & {
+        margin-left: auto;
+      }
+      #{$rtl} & {
+        margin-right: auto;
+      }
     }
+  }
+}
+//Bank List////////////////////////////
+.bank-list {
+  display: flex;
+  overflow: scroll;
+  #{$ltr} & {
+    padding-left: 1rem;
+  }
+  #{$rtl} & {
+    padding-right: 1rem;
+  }
+}
+.back-list-item {
+  display: inline-block;
+  .btn-link {
+    background: $color-monochrome-light-grey;
+    border: 1px solid $color-monochrome-light-grey;
+    border-radius: $border-radius-default;
+    color: $color-monochrome-dark-grey;
+    margin-bottom: 1rem;
+    text-decoration: none;
+    svg {
+      width: 16px;
+      height: 16px;
+      margin-top: -3px;
+    }
+    p {
+      font-size: 12px;
+      margin: 0;
+    }
+  }
+  &.active {
+    .btn-link {
+      background: $color-primary-white;
+      border-color: $color-secondary-aqua-blue;
+    }
+  }
+  #{$ltr} & {
+    margin-right: 1rem;
+  }
+  #{$rtl} & {
+    margin-left: 1rem;
   }
 }
