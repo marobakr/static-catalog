@@ -33,27 +33,37 @@
     }
   }
 }
+//Nav List
+.nav-list {
+  position: initial;
+  @include media-breakpoint-up(lg) {
+    position: relative;
+  }
+}
 //Nav - item
 .nav-list > .nav-item {
   display: inline-block;
-  &:first-child {
-    .nav-link {
-      padding-left: 0;
-    }
+  .nav-link {
+    padding: 0;
   }
-  &:last-child {
-    .nav-link {
-      padding-right: 0;
-    }
+  #{$ltr} & {
+    margin-right: 16px;
   }
-  .nav-link-notification {
-    #{$ltr} & {
-      padding-right: 0;
-    }
-    #{$rtl} & {
-      padding-left: 0;
-    }
+  #{$rtl} & {
+    margin-left: 16px;
   }
+  &:last-of-type,
+  &-notification {
+    margin: 0 !important;
+  }
+  // .nav-link-notification {
+  //   #{$ltr} & {
+  //     padding-right: 0;
+  //   }
+  //   #{$rtl} & {
+  //     padding-left: 0;
+  //   }
+  // }
 }
 // Nav - link
 .nav-link {
@@ -75,10 +85,10 @@
   left: 0;
   right: 0;
   top: 100%;
+  display: none !important;
   &:after {
     content: "";
     position: absolute;
-    right: 92px;
     top: -10px;
     width: 0;
     height: 0;
@@ -87,7 +97,44 @@
     border-color: transparent transparent $color-monochrome-light-grey
       transparent;
     z-index: 9999;
+    #{$ltr} & {
+      right: 97px;
+    }
+    #{$rtl} & {
+      left: 82px;
+    }
+    @include media-breakpoint-up(md) {
+      #{$ltr} & {
+        right: 120px;
+      }
+      #{$rtl} & {
+        left: 120px;
+      }
+    }
+    @include media-breakpoint-up(lg) {
+      #{$ltr} & {
+        right: 82px;
+      }
+      #{$rtl} & {
+        left: 82px;
+      }
+    }
   }
+  @include media-breakpoint-up(lg) {
+    width: 300px;
+    left: auto;
+    top: 45px;
+  }
+  // .panel {
+  //   border-bottom: 1px dashed $color-monochrome-silver;
+  //   &:last-child {
+  //     border-bottom: 0;
+  //   }
+  // }
+}
+
+.open {
+  display: block !important;
 }
 
 //Accordion Btn
@@ -112,6 +159,7 @@
     text-align: right;
   }
   .panel.panel-open & {
+    border: 0;
     border-bottom: 1px solid $color-monochrome-light-grey;
   }
 }
@@ -150,6 +198,8 @@
 
 .accordion-btn-icon {
   transition: all 0.25s linear;
+  width: 20px;
+  height: 20px;
   .panel.panel-open .accordion-btn & {
     transform: scaleY(-1);
     filter: fliph;
