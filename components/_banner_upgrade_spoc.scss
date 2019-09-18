@@ -5,18 +5,45 @@
 .banner-upgrade-spoc {
   margin-top: 30px;
   width: 100%;
-  height: 100%;
-  height: 240px;
   border-radius: 6px;
   background-color: $color-monochrome-dark-grey;
   background-image: url("../../../assets/images/banner-upgrade-spoc.png");
   background-size: cover;
   background-repeat: no-repeat;
   padding: 1rem;
+  background-position: -40px -40px;
+  color: $color-primary-white;
+  margin-bottom: 2rem;
+  @include media-breakpoint-up(md) {
+    display: flex;
+    justify-content: space-between;
+    padding: 2rem;
+  }
 }
 .banner-upgrade-spoc-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  svg {
+    width: 100px;
+    height: 100px;
+  }
+}
+.btn-link {
+  color: $color-primary-white;
+  font-size: 18px;
+  margin-bottom: 0;
+  &:after {
+    border-color: $color-primary-white;
+  }
+  #{$ltr} & {
+    padding-left: 0;
+  }
+  #{$rtl} & {
+    padding-right: 0;
+  }
+  @include media-breakpoint-up(md) {
+    margin: 30px 0 0 0;
+  }
 }
 /******** END: Banner Upgrade Spoc ********/

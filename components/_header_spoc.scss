@@ -1,0 +1,258 @@
+// Imports
+@import "../imports/functions";
+
+//Header -----------------------------------
+.header-spoc {
+  background-color: $color-primary-white;
+  font-size: 1.5rem;
+  line-height: 1;
+  position: relative;
+  top: 0;
+  z-index: 3;
+  padding: 15px 0;
+  ul {
+    list-style: none;
+  }
+}
+//Logo
+.nav-logo {
+  svg {
+    width: 34px;
+    height: 34px;
+    #{$ltr} & {
+      margin-right: 28px;
+    }
+    #{$rtl} & {
+      margin-left: 28px;
+    }
+  }
+  .nav-logo-text {
+    display: none;
+    @include media-breakpoint-up(lg) {
+      display: inline-block;
+    }
+  }
+}
+//Nav - item
+.nav-list > .nav-item {
+  display: inline-block;
+  &:first-child {
+    .nav-link {
+      padding-left: 0;
+    }
+  }
+  &:last-child {
+    .nav-link {
+      padding-right: 0;
+    }
+  }
+  .nav-link-notification {
+    #{$ltr} & {
+      padding-right: 0;
+    }
+    #{$rtl} & {
+      padding-left: 0;
+    }
+  }
+}
+// Nav - link
+.nav-link {
+  padding: 0 7px;
+  & > * {
+    width: 24px;
+    height: 24px;
+  }
+  & > .nav-avatar {
+    width: 34px;
+    height: 34px;
+  }
+}
+//Accordion -----------------------------------
+::ng-deep .header-spoc-account {
+  display: block;
+  position: absolute;
+  width: 100%;
+  left: 0;
+  right: 0;
+  top: 100%;
+  &:after {
+    content: "";
+    position: absolute;
+    right: 92px;
+    top: -10px;
+    width: 0;
+    height: 0;
+    border-style: solid;
+    border-width: 0 15px 15px 15px;
+    border-color: transparent transparent $color-monochrome-light-grey
+      transparent;
+    z-index: 9999;
+  }
+}
+
+//Accordion Btn
+.accordion-btn {
+  padding: 1rem;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  color: $color-monochrome-dark-grey;
+  text-decoration: none;
+  border: 0;
+  border-bottom: 1px dashed $color-monochrome-silver;
+  border-radius: 0;
+  background: $color-monochrome-light-grey;
+  cursor: pointer;
+  box-shadow: 0 0 0;
+  margin: 0;
+  #{$ltr} & {
+    text-align: left;
+  }
+  #{$rtl} & {
+    text-align: right;
+  }
+  .panel.panel-open & {
+    border-bottom: 1px solid $color-monochrome-light-grey;
+  }
+}
+
+.accordion-btn-img {
+  height: 50px;
+  width: 50px;
+  background: #fff;
+  border-radius: 50px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 1px solid $color-monochrome-silver;
+  > .accordion-btn-avatar {
+    height: 50px;
+    width: 50px;
+    border-radius: 50px;
+  }
+  #{$ltr} & {
+    margin-right: 1rem;
+  }
+  #{$rtl} & {
+    margin-left: 1rem;
+  }
+}
+
+.accordion-btn-name {
+  font-size: 16px;
+  font-family: $font-bold;
+}
+
+.accordion-btn-num {
+  font-size: 1rem;
+  margin: 0;
+}
+
+.accordion-btn-icon {
+  transition: all 0.25s linear;
+  .panel.panel-open .accordion-btn & {
+    transform: scaleY(-1);
+    filter: fliph;
+  }
+  #{$ltr} & {
+    margin-left: auto;
+  }
+  #{$rtl} & {
+    margin-right: auto;
+  }
+}
+//Accordion Body
+.accordion-body {
+  background: $color-primary-white;
+  .accordion-body-title {
+    padding: 1rem;
+    font-size: 14px;
+    margin: 0;
+  }
+}
+//Account List////////////////////////////
+.account-list {
+  .account-list-item {
+    padding: 0 20px;
+    &:last-of-type {
+      .account-list-link {
+        border: 0;
+      }
+    }
+  }
+}
+
+.account-list-link {
+  display: flex;
+  align-items: center;
+  font-size: 16px;
+  border-bottom: 1px dashed $color-monochrome-silver;
+  padding: 20px 0;
+  svg {
+    width: 25px;
+    height: 25px;
+    &.account-list-icon {
+      #{$ltr} & {
+        margin-right: 1rem;
+      }
+      #{$rtl} & {
+        margin-left: 1rem;
+      }
+    }
+    &.account-list-arrow {
+      width: 20px;
+      height: 20px;
+      color: $color-primary-red;
+      fill: $color-primary-red;
+      #{$ltr} & {
+        margin-left: auto;
+      }
+      #{$rtl} & {
+        margin-right: auto;
+      }
+    }
+  }
+}
+//Bank List////////////////////////////
+.bank-list {
+  display: flex;
+  overflow: scroll;
+  #{$ltr} & {
+    padding-left: 1rem;
+  }
+  #{$rtl} & {
+    padding-right: 1rem;
+  }
+}
+.back-list-item {
+  display: inline-block;
+  .btn-link {
+    background: $color-monochrome-light-grey;
+    border: 1px solid $color-monochrome-light-grey;
+    border-radius: $border-radius-default;
+    color: $color-monochrome-dark-grey;
+    margin-bottom: 1rem;
+    text-decoration: none;
+    svg {
+      width: 16px;
+      height: 16px;
+      margin-top: -3px;
+    }
+    p {
+      font-size: 12px;
+      margin: 0;
+    }
+  }
+  &.active {
+    .btn-link {
+      background: $color-primary-white;
+      border-color: $color-secondary-aqua-blue;
+    }
+  }
+  #{$ltr} & {
+    margin-right: 1rem;
+  }
+  #{$rtl} & {
+    margin-left: 1rem;
+  }
+}
