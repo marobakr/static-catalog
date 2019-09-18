@@ -266,7 +266,10 @@
 //Bank List////////////////////////////
 .bank-list {
   display: flex;
-  overflow: scroll;
+  overflow-x: scroll;
+  // &::-webkit-scrollbar {
+  //   width: 0 !important;
+  // }
   #{$ltr} & {
     padding-left: 1rem;
   }
