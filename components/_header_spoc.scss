@@ -1,7 +1,68 @@
 // Imports
 @import "../imports/functions";
+/******** START: Header ********/
+/***** START: Switcher Header *****/
+// .nav-switcher
+.nav {
+  &-switcher {
+    font-size: .8rem;
+    color: darken($color-white, 10%);
+    background-color: $color-monochrome-dark-grey;
+  }
+
+}
+
+.switcher {
+  &-list {
+    li {
+      display: inline-block;
+    }
+  }
+
+  &-link { // Switcher button
+    color: $color-monochrome-silver;
+    padding: 4px 20px;
+    transition: all 0.15s ease;
+
+    &:hover {
+      color: $color-monochrome-dark-grey;
+      background-color: $color-primary-white;
+    }
+
+    &.switcher-lang { // Switcher Language button
+      // min-width: 200px;
+
+      &:hover {
+        color: $color-monochrome-silver;
+        background-color: darken( $color-monochrome-dark-grey, 4% );
+      }
+    }
+  }
+
+  &-active {
+    .switcher-link {
+      color: $color-monochrome-dark-grey;
+      background-color: $color-primary-white;
+    }
+  }
+}
+
+/***** END: Switcher Header *****/
 
 //Header -----------------------------------
+header {
+  * {
+    outline: none !important;
+
+    &:focus {
+      outline: none !important;
+    }
+  }
+  ul {
+    list-style: none;
+  }
+}
+
 .header-spoc {
   background-color: $color-primary-white;
   font-size: 1.5rem;
@@ -12,6 +73,11 @@
   padding: 15px 0;
   ul {
     list-style: none;
+  }
+  &.nav-fixed {
+    width: 100%;
+    position: fixed;
+    top: 0;
   }
 }
 //Logo
@@ -122,8 +188,13 @@
   }
   @include media-breakpoint-up(lg) {
     width: 300px;
-    left: auto;
     top: 45px;
+    #{$ltr} & {
+      left: auto;
+    }
+    #{$rtl} & {
+      right: auto;
+    }
   }
   // .panel {
   //   border-bottom: 1px dashed $color-monochrome-silver;
@@ -259,6 +330,7 @@
       }
       #{$rtl} & {
         margin-right: auto;
+        transform: rotateZ(-180deg);
       }
     }
   }
