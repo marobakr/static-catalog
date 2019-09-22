@@ -1,0 +1,175 @@
+@import "../imports/functions";
+
+//Start with page container
+.page-container {
+  width: 100%;
+  height: calc(100% - 64px);
+  display: flex;
+  position: absolute;
+  bottom: 0;
+  background: $color-monochrome-light-grey;
+
+
+  //Side menu styles which all menu items will be contained
+  .side-menu {
+    background: $color-white;
+    width: 100%;
+    position: fixed;
+    top: 0;
+    height: 100%;
+    z-index: 9;
+    transition: all 0.5s ease-out;
+
+    #{$ltr} & {
+      right: -100%;
+    }
+
+    #{$rtl} & {
+      left: -100%;
+    }
+
+
+    // Handel large views
+    @include media-breakpoint-up(md) {
+      position: absolute;
+      width: 59px;
+      overflow: hidden;
+      #{$ltr} & {
+        right: auto;
+      }
+
+      #{$rtl} & {
+        left: auto;
+      }
+      span{
+        width: 0px;
+        overflow: hidden;
+        white-space: nowrap;
+      }
+    }
+
+    ul {
+      display: flex;
+      flex-direction: column;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+
+      li {
+        a {
+          display: flex;
+          align-items: center;
+
+          svg {
+            width: 25px;
+            height: 25px;
+            margin: 17px;
+          }
+
+          &.active {
+            position: relative;
+            background: #eee;
+            font-family: $font-bold;
+
+            &:after {
+              content: '';
+              width: 5px;
+              height: 100%;
+              position: absolute;
+              background: $color-primary-red;
+            }
+          }
+        }
+      }
+    }
+
+    .menu-icon{
+      display: none;
+    }
+
+    &.open {
+      transition: all 0.5s ease-out;
+
+      #{$ltr} & {
+        right: 0;
+      }
+
+      #{$rtl} & {
+        left: 0;
+      }
+
+      // Handel large views
+      @include media-breakpoint-up(md){
+        position: relative;
+        width: 260px;
+        span{
+          width: auto;
+        }
+
+        & + .page-content{
+          padding: 0;
+        }
+      }
+
+      .menu-icon{
+        display: block;
+        @include media-breakpoint-up(md){
+          background: $color-white;
+        }
+      }
+    }
+  }
+
+
+  //Page content container
+  .page-content {
+    width: 100%;
+    overflow-y: auto;
+
+    @media screen and (min-width:767px) and (max-width:830px){
+
+      #{$ltr} & {
+        padding-left: 59px;
+      }
+
+      #{$rtl} & {
+        padding-right: 59px;
+      }
+    }
+  }
+
+
+  .menu-icon {
+    position: fixed;
+    z-index: 9;
+    top: 0;
+    padding: 17px;
+    cursor: pointer;
+
+
+    #{$ltr} & {
+      right: 0;
+    }
+
+    #{$rtl} & {
+      left: 0;
+    }
+
+    @include media-breakpoint-up(md){
+
+      #{$ltr} & {
+        right: auto;
+      }
+
+      #{$rtl} & {
+        left: auto;
+      }
+
+    }
+
+    svg {
+      width: 30px;
+      height: 30px;
+    }
+  }
+}
