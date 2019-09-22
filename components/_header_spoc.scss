@@ -1,7 +1,68 @@
 // Imports
 @import "../imports/functions";
+/******** START: Header ********/
+/***** START: Switcher Header *****/
+// .nav-switcher
+.nav {
+  &-switcher {
+    font-size: .8rem;
+    color: darken($color-white, 10%);
+    background-color: $color-monochrome-dark-grey;
+  }
+
+}
+
+.switcher {
+  &-list {
+    li {
+      display: inline-block;
+    }
+  }
+
+  &-link { // Switcher button
+    color: $color-monochrome-silver;
+    padding: 4px 20px;
+    transition: all 0.15s ease;
+
+    &:hover {
+      color: $color-monochrome-dark-grey;
+      background-color: $color-primary-white;
+    }
+
+    &.switcher-lang { // Switcher Language button
+      // min-width: 200px;
+
+      &:hover {
+        color: $color-monochrome-silver;
+        background-color: darken( $color-monochrome-dark-grey, 4% );
+      }
+    }
+  }
+
+  &-active {
+    .switcher-link {
+      color: $color-monochrome-dark-grey;
+      background-color: $color-primary-white;
+    }
+  }
+}
+
+/***** END: Switcher Header *****/
 
 //Header -----------------------------------
+header {
+  * {
+    outline: none !important;
+
+    &:focus {
+      outline: none !important;
+    }
+  }
+  ul {
+    list-style: none;
+  }
+}
+
 .header-spoc {
   background-color: $color-primary-white;
   font-size: 1.5rem;
@@ -12,6 +73,11 @@
   padding: 15px 0;
   ul {
     list-style: none;
+  }
+  &.nav-fixed {
+    width: 100%;
+    position: fixed;
+    top: 0;
   }
 }
 //Logo
@@ -33,27 +99,37 @@
     }
   }
 }
+//Nav List
+.nav-list {
+  position: initial;
+  @include media-breakpoint-up(lg) {
+    position: relative;
+  }
+}
 //Nav - item
 .nav-list > .nav-item {
   display: inline-block;
-  &:first-child {
-    .nav-link {
-      padding-left: 0;
-    }
+  .nav-link {
+    padding: 0;
   }
-  &:last-child {
-    .nav-link {
-      padding-right: 0;
-    }
+  #{$ltr} & {
+    margin-right: 16px;
   }
-  .nav-link-notification {
-    #{$ltr} & {
-      padding-right: 0;
-    }
-    #{$rtl} & {
-      padding-left: 0;
-    }
+  #{$rtl} & {
+    margin-left: 16px;
   }
+  &:last-of-type,
+  &-notification {
+    margin: 0 !important;
+  }
+  // .nav-link-notification {
+  //   #{$ltr} & {
+  //     padding-right: 0;
+  //   }
+  //   #{$rtl} & {
+  //     padding-left: 0;
+  //   }
+  // }
 }
 // Nav - link
 .nav-link {
@@ -75,10 +151,10 @@
   left: 0;
   right: 0;
   top: 100%;
+  display: none !important;
   &:after {
     content: "";
     position: absolute;
-    right: 92px;
     top: -10px;
     width: 0;
     height: 0;
@@ -87,7 +163,49 @@
     border-color: transparent transparent $color-monochrome-light-grey
       transparent;
     z-index: 9999;
+    #{$ltr} & {
+      right: 97px;
+    }
+    #{$rtl} & {
+      left: 82px;
+    }
+    @include media-breakpoint-up(md) {
+      #{$ltr} & {
+        right: 120px;
+      }
+      #{$rtl} & {
+        left: 120px;
+      }
+    }
+    @include media-breakpoint-up(lg) {
+      #{$ltr} & {
+        right: 82px;
+      }
+      #{$rtl} & {
+        left: 82px;
+      }
+    }
   }
+  @include media-breakpoint-up(lg) {
+    width: 300px;
+    top: 45px;
+    #{$ltr} & {
+      left: auto;
+    }
+    #{$rtl} & {
+      right: auto;
+    }
+  }
+  // .panel {
+  //   border-bottom: 1px dashed $color-monochrome-silver;
+  //   &:last-child {
+  //     border-bottom: 0;
+  //   }
+  // }
+}
+
+.open {
+  display: block !important;
 }
 
 //Accordion Btn
@@ -112,6 +230,7 @@
     text-align: right;
   }
   .panel.panel-open & {
+    border: 0;
     border-bottom: 1px solid $color-monochrome-light-grey;
   }
 }
@@ -150,6 +269,8 @@
 
 .accordion-btn-icon {
   transition: all 0.25s linear;
+  width: 20px;
+  height: 20px;
   .panel.panel-open .accordion-btn & {
     transform: scaleY(-1);
     filter: fliph;
@@ -209,6 +330,7 @@
       }
       #{$rtl} & {
         margin-right: auto;
+        transform: rotateZ(-180deg);
       }
     }
   }
@@ -216,7 +338,10 @@
 //Bank List////////////////////////////
 .bank-list {
   display: flex;
-  overflow: scroll;
+  overflow-x: scroll;
+  // &::-webkit-scrollbar {
+  //   width: 0 !important;
+  // }
   #{$ltr} & {
     padding-left: 1rem;
   }
