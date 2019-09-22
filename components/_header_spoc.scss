@@ -1,15 +1,12 @@
 // Imports
 @import "../imports/functions";
-/******** START: Header ********/
 /***** START: Switcher Header *****/
-// .nav-switcher
 .nav {
   &-switcher {
     font-size: .8rem;
     color: darken($color-white, 10%);
     background-color: $color-monochrome-dark-grey;
   }
-
 }
 
 .switcher {
@@ -49,7 +46,7 @@
 
 /***** END: Switcher Header *****/
 
-//Header -----------------------------------
+/******** START: Header Spoc ********/
 header {
   * {
     outline: none !important;
@@ -62,24 +59,24 @@ header {
     list-style: none;
   }
 }
-
-.header-spoc {
-  background-color: $color-primary-white;
-  font-size: 1.5rem;
-  line-height: 1;
-  position: relative;
-  top: 0;
-  z-index: 3;
-  padding: 15px 0;
-  ul {
-    list-style: none;
-  }
-  &.nav-fixed {
-    width: 100%;
-    position: fixed;
+//Nav
+.nav{
+  &-header-spoc {
+    background-color: $color-primary-white;
+    font-size: 1.5rem;
+    line-height: 1;
+    position: relative;
     top: 0;
+    z-index: 3;
+    padding: 15px 0;
+    &.nav-fixed {
+      width: 100%;
+      position: fixed;
+      top: 0;
+    }
   }
 }
+
 //Logo
 .nav-logo {
   svg {
@@ -122,14 +119,6 @@ header {
   &-notification {
     margin: 0 !important;
   }
-  // .nav-link-notification {
-  //   #{$ltr} & {
-  //     padding-right: 0;
-  //   }
-  //   #{$rtl} & {
-  //     padding-left: 0;
-  //   }
-  // }
 }
 // Nav - link
 .nav-link {
@@ -144,7 +133,7 @@ header {
   }
 }
 //Accordion -----------------------------------
-::ng-deep .header-spoc-account {
+::ng-deep .nav-header-spoc-account {
   display: block;
   position: absolute;
   width: 100%;
@@ -196,12 +185,6 @@ header {
       right: auto;
     }
   }
-  // .panel {
-  //   border-bottom: 1px dashed $color-monochrome-silver;
-  //   &:last-child {
-  //     border-bottom: 0;
-  //   }
-  // }
 }
 
 .open {
@@ -291,7 +274,7 @@ header {
     margin: 0;
   }
 }
-//Account List////////////////////////////
+//Account List
 .account-list {
   .account-list-item {
     padding: 0 20px;
@@ -335,13 +318,10 @@ header {
     }
   }
 }
-//Bank List////////////////////////////
+//Bank List
 .bank-list {
   display: flex;
   overflow-x: scroll;
-  // &::-webkit-scrollbar {
-  //   width: 0 !important;
-  // }
   #{$ltr} & {
     padding-left: 1rem;
   }
@@ -381,3 +361,4 @@ header {
     margin-left: 1rem;
   }
 }
+/******** END: Header Spoc ********/
