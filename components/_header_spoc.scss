@@ -3,7 +3,7 @@
 /***** START: Switcher Header *****/
 .nav {
   &-switcher {
-    font-size: .8rem;
+    font-size: 0.8rem;
     color: darken($color-white, 10%);
     background-color: $color-monochrome-dark-grey;
   }
@@ -16,7 +16,8 @@
     }
   }
 
-  &-link { // Switcher button
+  &-link {
+    // Switcher button
     color: $color-monochrome-silver;
     padding: 4px 20px;
     transition: all 0.15s ease;
@@ -26,12 +27,13 @@
       background-color: $color-primary-white;
     }
 
-    &.switcher-lang { // Switcher Language button
+    &.switcher-lang {
+      // Switcher Language button
       // min-width: 200px;
 
       &:hover {
         color: $color-monochrome-silver;
-        background-color: darken( $color-monochrome-dark-grey, 4% );
+        background-color: darken($color-monochrome-dark-grey, 4%);
       }
     }
   }
@@ -60,7 +62,7 @@ header {
   }
 }
 //Nav
-.nav{
+.nav {
   &-header-spoc {
     background-color: $color-primary-white;
     font-size: 1.5rem;
@@ -101,6 +103,8 @@ header {
   position: initial;
   @include media-breakpoint-up(lg) {
     position: relative;
+    display: flex;
+    flex-direction: row-reverse;
   }
 }
 //Nav - item
@@ -118,6 +122,16 @@ header {
   &:last-of-type,
   &-notification {
     margin: 0 !important;
+  }
+  @include media-breakpoint-up(lg) {
+    #{$ltr} & {
+      margin-left: 16px;
+      margin-right: 0;
+    }
+    #{$rtl} & {
+      margin-right: 16px;
+      margin-left: 0;
+    }
   }
 }
 // Nav - link
@@ -167,17 +181,19 @@ header {
       }
     }
     @include media-breakpoint-up(lg) {
+      border-color: $color-primary-white;
       #{$ltr} & {
-        right: 82px;
+        right: 0;
       }
       #{$rtl} & {
-        left: 82px;
+        left: 0;
       }
     }
   }
   @include media-breakpoint-up(lg) {
     width: 300px;
-    top: 45px;
+    top: 49px;
+    box-shadow: 0px 0px 6px #00000029;
     #{$ltr} & {
       left: auto;
     }
@@ -215,6 +231,12 @@ header {
   .panel.panel-open & {
     border: 0;
     border-bottom: 1px solid $color-monochrome-light-grey;
+    @include media-breakpoint-up(lg) {
+      border-color: $color-primary-white;
+    }
+  }
+  @include media-breakpoint-up(lg) {
+    background: $color-primary-white;
   }
 }
 
