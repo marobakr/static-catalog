@@ -1,41 +1,50 @@
-html, body{
+html,
+body {
   overflow-x: hidden;
 }
 
-body{
+body {
   // padding-top: 50px;
   &:before {
     content: "";
     transition: all 0.35s;
   }
 
-  @include media-breakpoint-up(md) {  // START: Tablet size
+  @include media-breakpoint-up(md) {
+    // START: Tablet size
     // padding-top: 56px;
-  }  // END: Tablet size
+  } // END: Tablet size
 
-  @include media-breakpoint-up(lg) {  // START: Desktop size
+  @include media-breakpoint-up(lg) {
+    // START: Desktop size
     padding-top: 0;
-  }  // END: Desktop size
+  } // END: Desktop size
 }
 // border blue in focus on items
 // :focus{
 //   outline: 2px solid #00b0ca !important;
 // }
-:focus{
+:focus {
   outline: none !important;
 }
 
-ul, ol, li{
+ul,
+ol,
+li {
   margin: 0;
   padding: 0;
 }
 
-a, span, small, strong, img {
+a,
+span,
+small,
+strong,
+img {
   display: inline-block;
   vertical-align: middle;
 }
 
-a{
+a {
   color: inherit;
   &:hover {
     color: inherit;
@@ -43,17 +52,15 @@ a{
   }
 }
 
-
-
 [class*="link"] {
   &:hover {
     cursor: pointer;
   }
 }
 
-
-.rtl-flip{
-  &-v{  /// .rtl-flip-v
+.rtl-flip {
+  &-v {
+    /// .rtl-flip-v
     #{$rtl-global} & {
       transform: scaleX(-1);
       filter: flipv;
@@ -61,15 +68,9 @@ a{
   }
 }
 
-
-
-
-
-
-
 /******** START: Nav backdrop Header ********/
-.nav{
-  &-backdrop{
+.nav {
+  &-backdrop {
     &:before {
       content: "";
       background-color: rgba(0, 0, 0, 0.7);
@@ -83,14 +84,30 @@ a{
       left: 0;
       right: 0;
 
-      @include media-breakpoint-up(md) {  // START: Tablet size
+      @include media-breakpoint-up(md) {
+        // START: Tablet size
         top: 56px;
-      }  // END: Tablet size
+      } // END: Tablet size
 
-      @include media-breakpoint-up(lg) {  // START: Desktop size
-
-      }  // END: Desktop size
+      @include media-breakpoint-up(lg) {
+        // START: Desktop size
+      } // END: Desktop size
     }
   }
 }
 /******** END: Nav backdrop Header ********/
+
+/******** START: Routing List ********/
+.routing-list {
+  display: flex;
+  list-style: none;
+  background: #333333;
+  padding: 1rem;
+  position: fixed;
+  top: 90px;
+  right: 0;
+  z-index: 99999;
+  flex-direction: column;
+  color: #f4f4f4;
+}
+/******** END: Routing List ********/
