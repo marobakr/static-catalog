@@ -8,7 +8,7 @@
   display: flex;
   justify-content: center;
   margin-top: 50px;
-  margin-bottom: 50px;
+  margin-bottom: 25px;
   @include media-breakpoint-up(sm){
     width: 300px;
   }
@@ -155,5 +155,31 @@
         stroke-dashoffset: 100;
       }
     }
+  }
+}
+
+// Popover bottom
+.popover-bottom{
+  background: $color-monochrome-light-grey;
+  border-radius: 5px;
+  padding: 15px;
+  max-width: 300px;
+  text-align: center;
+  position: relative;
+  &:before{
+    content: '';
+    width: 15px;
+    height: 15px;
+    background: $color-monochrome-light-grey;
+    position: absolute;
+    top: -6px;
+    right: 0;
+    left: 0;
+    margin: auto;
+    transform: rotate(45deg);
+    border-radius: 5px;
+  }
+  p{
+    margin-bottom: 0;
   }
 }
