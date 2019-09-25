@@ -1,5 +1,36 @@
 // Imports
 @import "../imports/functions";
+@mixin accordion-arrow {
+  bottom: 100%;
+    border: solid transparent;
+    content: " ";
+    height: 0;
+    width: 0;
+    position: absolute;
+    pointer-events: none;
+    #{$ltr} & {
+      right: 100px;
+    }
+    #{$rtl} & {
+      left: 100px;
+    }
+    @include media-breakpoint-up(md) {
+      #{$ltr} & {
+        right: 125px;
+      }
+      #{$rtl} & {
+        left: 125px;
+      }
+    }
+    @include media-breakpoint-up(lg) {
+      #{$ltr} & {
+        right: 5px;
+      }
+      #{$rtl} & {
+        left: 5px;
+      }
+    }
+}
 /***** START: Switcher Header *****/
 .nav {
   &-switcher {
@@ -149,56 +180,73 @@ header {
 //Accordion -----------------------------------
 ::ng-deep .nav-header-spoc-account {
   display: block;
-  position: absolute;
+  position: fixed;
   width: 100%;
   left: 0;
   right: 0;
-  top: 100%;
+  top: 63px;
+  bottom: 0;
+  background: $color-primary-white;
   display: none !important;
+  //Start-Arrow
   &:after {
-    content: "";
-    position: absolute;
-    top: -10px;
-    width: 0;
-    height: 0;
-    border-style: solid;
-    border-width: 0 15px 15px 15px;
-    border-color: transparent transparent $color-monochrome-light-grey
-      transparent;
-    z-index: 9999;
+    @include accordion-arrow;
+    border-color: rgba(136, 183, 213, 0);
+    border-bottom-color: #f4f4f4;
+    border-width: 9px;
     #{$ltr} & {
-      right: 97px;
+      right: 101px;
     }
     #{$rtl} & {
-      left: 82px;
+      left: 101px;
     }
     @include media-breakpoint-up(md) {
       #{$ltr} & {
-        right: 120px;
+        right: 126px;
       }
       #{$rtl} & {
-        left: 120px;
+        left: 126px;
       }
     }
     @include media-breakpoint-up(lg) {
-      border-color: $color-primary-white;
+      border-bottom-color: #fff;
       #{$ltr} & {
-        right: 0;
+        right: 6px;
       }
       #{$rtl} & {
-        left: 0;
+        left: 6px;
       }
     }
   }
+  &:before {
+    @include accordion-arrow;
+    border-color: rgba(194, 225, 245, 0);
+    border-bottom-color: #f4f4f4;
+    border-width: 10px;
+    @include media-breakpoint-up(lg) {
+      border-bottom-color: #ccc;
+    }
+  }
+  //End-Arrow
   @include media-breakpoint-up(lg) {
-    width: 300px;
+    width: 330px;
     top: 49px;
     box-shadow: 0px 0px 6px #00000029;
+    border: 1px solid #cccccc;
+    position: absolute;
+    bottom: auto;
     #{$ltr} & {
       left: auto;
     }
     #{$rtl} & {
       right: auto;
+    }
+  }
+  .panel:last-child {
+    .headerSpocPanel {
+      .accordion-btn {
+        border: 0 !important;
+      }
     }
   }
 }
