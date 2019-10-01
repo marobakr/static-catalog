@@ -16,11 +16,13 @@
     justify-content: space-between;
   }
 }
+
 /*Footer contracts*/
 .footer-contracts {
   display: flex;
   list-style: none;
 }
+
 /*Footer List Item*/
 .footer-list-item {
   line-height: 1;
@@ -56,11 +58,13 @@
     }
   }
 }
+
 /*Footer List Link*/
 .footer-list-link {
   font-size: 1rem;
   color: $color-white;
 }
+
 /*Start Footer Copyright*/
 .footer-copyright {
   font-size: 1rem;

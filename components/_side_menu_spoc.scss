@@ -3,7 +3,7 @@
 //Start with page container
 .page-container {
   width: 100%;
-  height: calc(100% - 64px);
+  height: calc(100% - 95px);
   display: flex;
   position: absolute;
   bottom: 0;
@@ -140,6 +140,10 @@
     top: 0;
     padding: 17px;
     cursor: pointer;
+
+    @include media-breakpoint-up(md) {
+      top: 27px;
+    }
 
     #{$ltr} & {
       right: 0;

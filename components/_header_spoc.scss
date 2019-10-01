@@ -2,34 +2,34 @@
 @import "../imports/functions";
 @mixin accordion-arrow {
   bottom: 100%;
-    border: solid transparent;
-    content: " ";
-    height: 0;
-    width: 0;
-    position: absolute;
-    pointer-events: none;
+  border: solid transparent;
+  content: " ";
+  height: 0;
+  width: 0;
+  position: absolute;
+  pointer-events: none;
+  #{$ltr} & {
+    right: 100px;
+  }
+  #{$rtl} & {
+    left: 100px;
+  }
+  @include media-breakpoint-up(md) {
     #{$ltr} & {
-      right: 100px;
+      right: 125px;
     }
     #{$rtl} & {
-      left: 100px;
+      left: 125px;
     }
-    @include media-breakpoint-up(md) {
-      #{$ltr} & {
-        right: 125px;
-      }
-      #{$rtl} & {
-        left: 125px;
-      }
+  }
+  @include media-breakpoint-up(lg) {
+    #{$ltr} & {
+      right: 5px;
     }
-    @include media-breakpoint-up(lg) {
-      #{$ltr} & {
-        right: 5px;
-      }
-      #{$rtl} & {
-        left: 5px;
-      }
+    #{$rtl} & {
+      left: 5px;
     }
+  }
 }
 /***** START: Switcher Header *****/
 .nav {
@@ -129,6 +129,7 @@ header {
     }
   }
 }
+
 //Nav List
 .nav-list {
   position: initial;
@@ -138,6 +139,7 @@ header {
     flex-direction: row-reverse;
   }
 }
+
 //Nav - item
 .nav-list > .nav-item {
   display: inline-block;
@@ -165,6 +167,7 @@ header {
     }
   }
 }
+
 // Nav - link
 .nav-link {
   padding: 0 7px;
@@ -177,7 +180,8 @@ header {
     height: 34px;
   }
 }
-//Accordion -----------------------------------
+
+/******** START: Accordion ********/
 ::ng-deep .nav-header-spoc-account {
   display: block;
   position: fixed;
@@ -431,4 +435,5 @@ header {
     margin-left: 1rem;
   }
 }
+/******** End: Accordion ********/
 /******** END: Header Spoc ********/
