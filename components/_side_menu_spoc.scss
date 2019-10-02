@@ -3,12 +3,11 @@
 //Start with page container
 .page-container {
   width: 100%;
-  height: calc(100% - 64px);
+  height: calc(100% - 95px);
   display: flex;
   position: absolute;
   bottom: 0;
   background: $color-monochrome-light-grey;
-
 
   //Side menu styles which all menu items will be contained
   .side-menu {
@@ -28,7 +27,6 @@
       left: -100%;
     }
 
-
     // Handel large views
     @include media-breakpoint-up(md) {
       position: absolute;
@@ -41,7 +39,7 @@
       #{$rtl} & {
         left: auto;
       }
-      span{
+      span {
         width: 0px;
         overflow: hidden;
         white-space: nowrap;
@@ -72,7 +70,7 @@
             font-family: $font-bold;
 
             &:after {
-              content: '';
+              content: "";
               width: 5px;
               height: 100%;
               position: absolute;
@@ -83,7 +81,7 @@
       }
     }
 
-    .menu-icon{
+    .menu-icon {
       display: none;
     }
 
@@ -99,35 +97,33 @@
       }
 
       // Handel large views
-      @include media-breakpoint-up(md){
+      @include media-breakpoint-up(md) {
         position: relative;
         width: 260px;
-        span{
+        span {
           width: auto;
         }
 
-        & + .page-content{
+        & + .page-content {
           padding: 0;
         }
       }
 
-      .menu-icon{
+      .menu-icon {
         display: block;
-        @include media-breakpoint-up(md){
+        @include media-breakpoint-up(md) {
           background: $color-white;
         }
       }
     }
   }
 
-
   //Page content container
   .page-content {
     width: 100%;
     overflow-y: auto;
 
-    @media screen and (min-width:767px) and (max-width:830px){
-
+    @media screen and (min-width: 767px) and (max-width: 830px) {
       #{$ltr} & {
         padding-left: 59px;
       }
@@ -138,7 +134,6 @@
     }
   }
 
-
   .menu-icon {
     position: fixed;
     z-index: 9;
@@ -146,6 +141,9 @@
     padding: 17px;
     cursor: pointer;
 
+    @include media-breakpoint-up(md) {
+      top: 27px;
+    }
 
     #{$ltr} & {
       right: 0;
@@ -155,8 +153,7 @@
       left: 0;
     }
 
-    @include media-breakpoint-up(md){
-
+    @include media-breakpoint-up(md) {
       #{$ltr} & {
         right: auto;
       }
@@ -164,12 +161,17 @@
       #{$rtl} & {
         left: auto;
       }
-
     }
 
     svg {
       width: 30px;
       height: 30px;
     }
+    @include media-breakpoint-up(lg) {
+      top: 27px;
+    }
+  }
+  @include media-breakpoint-up(lg) {
+    height: calc(100% - 91px);
   }
 }

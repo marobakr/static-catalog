@@ -1,7 +1,7 @@
-// Required files to import 
+// Required files to import
 @import "../imports/functions";
 
-// Start red data assistant styles 
+// Start red data assistant styles
 .red-data-assistant-container {
   width: 275px;
   position: relative;
@@ -28,6 +28,17 @@
       &.active {
         color: $color-primary-red;
         font-family: $font-bold;
+        &.bitsDemo{
+          span{
+            color: $color-monochrome-dark-grey;
+          }
+        }
+        &.tariffDemo{
+          color: $color-monochrome-platinum;
+          span{
+            color: $color-black;
+          }
+        }
       }
 
       &:nth-child(1) {
