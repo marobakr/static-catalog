@@ -68,6 +68,12 @@ a {
   }
 }
 
+.not-scroll{
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+}
+
 /******** START: Nav backdrop Header ********/
 .nav {
   &-backdrop {

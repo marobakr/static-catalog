@@ -1,35 +1,15 @@
 // Imports
 @import "../imports/functions";
 @mixin accordion-arrow {
-  bottom: 100%;
+  left: 7px;
+  top: 30px;
+  display: none;
   border: solid transparent;
   content: " ";
   height: 0;
   width: 0;
   position: absolute;
   pointer-events: none;
-  #{$ltr} & {
-    right: 100px;
-  }
-  #{$rtl} & {
-    left: 100px;
-  }
-  @include media-breakpoint-up(md) {
-    #{$ltr} & {
-      right: 125px;
-    }
-    #{$rtl} & {
-      left: 125px;
-    }
-  }
-  @include media-breakpoint-up(lg) {
-    #{$ltr} & {
-      right: 5px;
-    }
-    #{$rtl} & {
-      left: 5px;
-    }
-  }
 }
 /***** START: Switcher Header *****/
 .nav {
@@ -181,6 +161,28 @@ header {
   }
 }
 
+/******** START: Custom Scroll bar ********/
+/* Height */
+::-webkit-scrollbar {
+  height: 5px;
+}
+
+/* Track */
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+/* Handle */
+::-webkit-scrollbar-thumb {
+  background: #888;
+}
+
+/* Handle on hover */
+::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+/******** END: Custom Scroll bar ********/
+
 /******** START: Accordion ********/
 ::ng-deep .nav-header-spoc-account {
   display: block;
@@ -192,46 +194,6 @@ header {
   bottom: 0;
   background: $color-primary-white;
   display: none !important;
-  //Start-Arrow
-  &:after {
-    @include accordion-arrow;
-    border-color: rgba(136, 183, 213, 0);
-    border-bottom-color: #f4f4f4;
-    border-width: 9px;
-    #{$ltr} & {
-      right: 101px;
-    }
-    #{$rtl} & {
-      left: 101px;
-    }
-    @include media-breakpoint-up(md) {
-      #{$ltr} & {
-        right: 126px;
-      }
-      #{$rtl} & {
-        left: 126px;
-      }
-    }
-    @include media-breakpoint-up(lg) {
-      border-bottom-color: #fff;
-      #{$ltr} & {
-        right: 6px;
-      }
-      #{$rtl} & {
-        left: 6px;
-      }
-    }
-  }
-  &:before {
-    @include accordion-arrow;
-    border-color: rgba(194, 225, 245, 0);
-    border-bottom-color: #f4f4f4;
-    border-width: 10px;
-    @include media-breakpoint-up(lg) {
-      border-bottom-color: #ccc;
-    }
-  }
-  //End-Arrow
   @include media-breakpoint-up(lg) {
     width: 330px;
     top: 49px;
@@ -248,7 +210,7 @@ header {
   }
   .panel:last-child {
     .headerSpocPanel {
-      .accordion-btn {
+      .accordion-btn-body {
         border: 0 !important;
       }
     }
@@ -259,36 +221,77 @@ header {
   display: block !important;
 }
 
+//Start Accordion Arrow
+.switch-account {
+  z-index: 1;
+  position: relative;
+  &:after {
+    @include accordion-arrow;
+    border-color: rgba(136, 183, 213, 0);
+    border-bottom-color: #f4f4f4;
+    border-width: 9px;
+    left: 8px;
+    top: 32px;
+    @include media-breakpoint-up(lg) {
+      border-bottom-color: #fff;
+    }
+  }
+  &:before {
+    @include accordion-arrow;
+    border-color: rgba(194, 225, 245, 0);
+    border-bottom-color: #f4f4f4;
+    border-width: 10px;
+    @include media-breakpoint-up(lg) {
+      border-bottom-color: #ccc;
+    }
+  }
+}
+
+.panel-group.open ~ .switch-account:after,
+.panel-group.open ~ .switch-account:before {
+  display: block;
+}
+//End Accordion Arrow
+
 //Accordion Btn
 .accordion-btn {
-  padding: 1rem;
-  display: flex;
-  align-items: center;
-  width: 100%;
+  padding: 1rem 1rem 0;
   color: $color-monochrome-dark-grey;
   text-decoration: none;
   border: 0;
-  border-bottom: 1px dashed $color-monochrome-silver;
   border-radius: 0;
   background: $color-monochrome-light-grey;
   cursor: pointer;
   box-shadow: 0 0 0;
   margin: 0;
+  width: 100%;
   #{$ltr} & {
     text-align: left;
   }
   #{$rtl} & {
     text-align: right;
   }
+  @include media-breakpoint-up(lg) {
+    background: $color-primary-white;
+  }
+}
+
+.accordion-btn-body {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding-bottom: 1rem;
+  border-bottom: 1px dashed $color-monochrome-silver;
   .panel.panel-open & {
     border: 0;
     border-bottom: 1px solid $color-monochrome-light-grey;
     @include media-breakpoint-up(lg) {
       border-color: $color-primary-white;
+      padding-bottom: 0;
     }
   }
   @include media-breakpoint-up(lg) {
-    background: $color-primary-white;
+    border-color: $color-monochrome-aluminium;
   }
 }
 
@@ -317,10 +320,11 @@ header {
 .accordion-btn-name {
   font-size: 16px;
   font-family: $font-bold;
+  margin-bottom: 5px;
 }
 
 .accordion-btn-num {
-  font-size: 1rem;
+  font-size: 14px;
   margin: 0;
 }
 
@@ -328,6 +332,7 @@ header {
   transition: all 0.25s linear;
   width: 20px;
   height: 20px;
+  opacity: 0.7;
   .panel.panel-open .accordion-btn & {
     transform: scaleY(-1);
     filter: fliph;
@@ -355,6 +360,9 @@ header {
     &:last-of-type {
       .account-list-link {
         border: 0;
+        @include media-breakpoint-up(lg) {
+          border-bottom: 1px dashed $color-monochrome-aluminium;
+        }
       }
     }
   }
@@ -384,12 +392,17 @@ header {
       fill: $color-primary-red;
       #{$ltr} & {
         margin-left: auto;
+        margin-right: -5px;
       }
       #{$rtl} & {
         margin-right: auto;
         transform: rotateZ(-180deg);
+        margin-left: -5px;
       }
     }
+  }
+  @include media-breakpoint-up(lg) {
+    border-color: $color-monochrome-aluminium;
   }
 }
 //Bank List
