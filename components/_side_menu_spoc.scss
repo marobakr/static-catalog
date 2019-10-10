@@ -118,32 +118,60 @@
     }
 
     &.close {
-      ul {
-        li {
-          a {
-            &:hover {
-              span {
-                position: fixed;
-                display: flex;
-                align-items: center;
-                z-index: 99;
-                margin: auto;
-                padding: 0 10px;
-                left: 53px;
-                width: auto;
-                height: 30px;
-                font: 0.88rem $font-regular;
-                background: $color-secondary-lemon-yellow;
-                border-radius: 1px 4px 4px 1px;
-                &::before {
-                  content: "";
+      @include media-breakpoint-up(md) {
+        ul {
+          li {
+            a {
+              &:hover {
+                span {
                   position: fixed;
-                  width: 0;
-                  height: 0;
-                  border-top: 15px solid transparent;
-                  border-right: 13px solid $color-secondary-lemon-yellow;
-                  border-bottom: 15px solid transparent;
-                  left: 40px;
+                  display: flex;
+                  align-items: center;
+                  z-index: 99;
+                  margin: auto;
+                  padding: 0 10px;
+                  width: auto;
+                  height: 30px;
+                  font: 0.88rem $font-regular;
+                  background: $color-secondary-lemon-yellow;
+                  #{$ltr} & {
+                    left: 53px;
+                    border-radius: 1px 4px 4px 1px;
+                  }
+                  #{$rtl} & {
+                    right: 53px;
+                    border-radius: 4px 1px 1px 4px;
+                  }
+                  @media all and (-ms-high-contrast: none) {
+                    /* IE11 */
+                    *::-ms-backdrop,
+                    & {
+                      border-radius: 4px !important;
+                    }
+                  }
+                  &::before {
+                    content: "";
+                    position: fixed;
+                    width: 0;
+                    height: 0;
+                    border-top: 15px solid transparent;
+                    border-bottom: 15px solid transparent;
+                    #{$ltr} & {
+                      left: 40px;
+                      border-right: 13px solid $color-secondary-lemon-yellow;
+                    }
+                    #{$rtl} & {
+                      right: 40px;
+                      border-left: 13px solid $color-secondary-lemon-yellow;
+                    }
+                    @media all and (-ms-high-contrast: none) {
+                      /* IE11 */
+                      *::-ms-backdrop,
+                      & {
+                        display: none;
+                      }
+                    }
+                  }
                 }
               }
             }
