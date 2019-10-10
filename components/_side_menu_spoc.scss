@@ -3,11 +3,19 @@
 //Start with page container
 .page-container {
   width: 100%;
-  height: calc(100% - 95px);
+  height: calc(100% - 64px);
   display: flex;
   position: absolute;
   bottom: 0;
   background: $color-monochrome-light-grey;
+
+  // @include media-breakpoint-up(md) {
+  //   height: calc(100% - 95px);
+  // }
+
+  @include media-breakpoint-up(lg) {
+    height: calc(100% - 91px);
+  }
 
   //Side menu styles which all menu items will be contained
   .side-menu {
@@ -16,8 +24,9 @@
     position: fixed;
     top: 0;
     height: 100%;
-    z-index: 9;
+    z-index: 999;
     transition: all 0.5s ease-out;
+    overflow-y: auto;
 
     #{$ltr} & {
       right: -100%;
@@ -40,9 +49,9 @@
         left: auto;
       }
       span {
-        width: 0px;
+        width: 0;
         overflow: hidden;
-        white-space: nowrap;
+        //white-space: nowrap;
       }
     }
 
@@ -60,13 +69,14 @@
 
           svg {
             width: 25px;
+            min-width: 25px;
             height: 25px;
             margin: 17px;
           }
 
           &.active {
             position: relative;
-            background: #eee;
+            background: $color-monochrome-light-grey;
             font-family: $font-bold;
 
             &:after {
@@ -76,6 +86,28 @@
               position: absolute;
               background: $color-primary-red;
             }
+
+            @media all and (-ms-high-contrast: none) {
+              /* IE11 */
+              *::-ms-backdrop,
+              & {
+                &::after {
+                  display: none;
+                }
+                #{$ltr} & {
+                  border-left: 5px solid $color-primary-red;
+                  svg {
+                    margin-left: 12px;
+                  }
+                }
+                #{$rtl} & {
+                  border-right: 5px solid $color-primary-red;
+                  svg {
+                    margin-right: 12px;
+                  }
+                }
+              }
+            }
           }
         }
       }
@@ -83,6 +115,41 @@
 
     .menu-icon {
       display: none;
+    }
+
+    &.close {
+      ul {
+        li {
+          a {
+            &:hover {
+              span {
+                position: fixed;
+                display: flex;
+                align-items: center;
+                z-index: 99;
+                margin: auto;
+                padding: 0 10px;
+                left: 53px;
+                width: auto;
+                height: 30px;
+                font: 0.88rem $font-regular;
+                background: $color-secondary-lemon-yellow;
+                border-radius: 1px 4px 4px 1px;
+                &::before {
+                  content: "";
+                  position: fixed;
+                  width: 0;
+                  height: 0;
+                  border-top: 15px solid transparent;
+                  border-right: 13px solid $color-secondary-lemon-yellow;
+                  border-bottom: 15px solid transparent;
+                  left: 40px;
+                }
+              }
+            }
+          }
+        }
+      }
     }
 
     &.open {
@@ -141,7 +208,7 @@
     padding: 17px;
     cursor: pointer;
 
-    @include media-breakpoint-up(md) {
+    @include media-breakpoint-up(lg) {
       top: 27px;
     }
 
@@ -170,8 +237,5 @@
     @include media-breakpoint-up(lg) {
       top: 27px;
     }
-  }
-  @include media-breakpoint-up(lg) {
-    height: calc(100% - 91px);
   }
 }
