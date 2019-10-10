@@ -11,24 +11,27 @@
     }
 
     &::-webkit-scrollbar-track {
-      -webkit-box-shadow: inset 0 0 3px rgba(0,0,0,0.3);
-	    border-radius: 99rem;
+      -webkit-box-shadow: inset 0 0 3px rgba(0, 0, 0, 0.3);
+      border-radius: 99rem;
     }
 
     &::-webkit-scrollbar-thumb {
-      background-color: darken( $color-monochrome-mid-grey, 5% );
+      background-color: darken($color-monochrome-mid-grey, 5%);
       outline: 1px solid $color-monochrome-dark-grey;
       border-radius: 99rem;
     }
   }
 
+  .d-table-cell {
+    width: auto;
+  }
 
   /* Smartphones, Touchscreens */
   @media (hover: none) and (pointer: coarse) {
   }
 
-
-  @include media-breakpoint-down(md) {  // START: To Tablet size
+  @include media-breakpoint-down(md) {
+    // START: To Tablet size
     overflow-x: auto;
     overflow-y: hidden;
 
@@ -50,25 +53,27 @@
     //     linear-gradient(to right, rgba(0,0,0,.25), rgba(255,255,255,0)),
     //     linear-gradient(to left, rgba(0,0,0,.25), rgba(255,255,255,0));
     // }
-
-  }  // END: To Tablet size
+  } // END: To Tablet size
 }
 
-
-.table{
+.table {
   &-md {
-
-    @include media-breakpoint-down(md) {  // START: To Tablet size
+    @include media-breakpoint-down(md) {
+      // START: To Tablet size
       display: table;
       margin: 0 -10px;
-    }  // END: To Tablet size
+    } // END: To Tablet size
   }
 
   &-cell-md {
-
-    @include media-breakpoint-down(md) {  // START: To Tablet size
+    @include media-breakpoint-down(md) {
+      // START: To Tablet size
       display: table-cell;
       width: auto;
-    }  // END: To Tablet size
+    } // END: To Tablet size
   }
+}
+
+.horizontal-item {
+  width: 120px;
 }
