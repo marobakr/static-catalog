@@ -44,53 +44,104 @@
 
       &:nth-child(1) {
         bottom: 20px;
-        left: 0;
+        #{$ltr} & {
+          left: 0;
+        }
+        #{$rtl} & {
+          left: -14px;
+        }
       }
 
       &:nth-child(2) {
         bottom: 80px;
-        left: -31px;
+        #{$ltr} & {
+          left: -31px;
+        }
+        #{$rtl} & {
+          left: -47px;
+        }
       }
 
       &:nth-child(3) {
         bottom: 136px;
-        left: -23px;
+        #{$ltr} & {
+          left: -23px;
+        }
+        #{$rtl} & {
+          left: -40px;
+        }
       }
 
       &:nth-child(4) {
         bottom: 170px;
-        left: 12px;
+        #{$ltr} & {
+          left: 12px;
+        }
+        #{$rtl} & {
+          left: -4px;
+        }
       }
 
       &:nth-child(5),
       &:nth-child(6) {
         bottom: 219px;
-        left: 85px;
+        #{$ltr} & {
+          left: 85px;
+        }
+        #{$rtl} & {
+          left: 70px;
+        }
         text-align: center;
       }
 
       &:nth-child(6) {
-        right: 85px;
-        left: auto;
+        #{$ltr} & {
+          right: 85px;
+          left: auto;
+        }
+        #{$rtl} & {
+          right: 70px;
+          left: auto;
+        }
       }
 
       &:nth-child(7) {
-        right: -4px;
+        #{$ltr} & {
+          right: -4px;
+        }
+        #{$rtl} & {
+          right: -18px;
+        }
         bottom: 170px;
       }
 
       &:nth-child(8) {
-        right: -37px;
+        #{$ltr} & {
+          right: -37px;
+        }
+        #{$rtl} & {
+          right: -52px;
+        }
         bottom: 120px;
       }
 
       &:nth-child(9) {
-        right: -40px;
+        #{$ltr} & {
+          right: -40px;
+        }
+        #{$rtl} & {
+          right: -53px;
+        }
         bottom: 65px;
       }
 
       &:nth-child(10) {
-        right: -16px;
+        #{$ltr} & {
+          right: -16px;
+        }
+        #{$rtl} & {
+          right: -34px;
+        }
         bottom: 10px;
       }
     }
