@@ -37,26 +37,38 @@
       justify-content: center;
       align-items: center;
       background-color: $color-white;
-      width: 104px;
-      height: 104px;
+      width: 84px;
+      height: 84px;
       border-radius: 50%;
       margin: auto;
+
+      @include media-breakpoint-up(lg) {
+        // START: Tablet size
+        width: 104px;
+        height: 104px;
+      } // END: Tablet size
 
       & > * {
         width: 60%;
         height: 60%;
       }
 
-      &.float-icon{
+      &.float-icon {
         position: absolute;
         bottom: 0;
         left: 50%;
         transform: translate(-50%, 30px);
 
         & + .card-space {
-          width: 50px;
-          height: 50px;
+          width: 25px;
+          height: 25px;
           margin: auto;
+
+          @include media-breakpoint-up(lg) {
+            // START: Tablet size
+            width: 50px;
+            height: 50px;
+          } // END: Tablet size
         }
       }
     }

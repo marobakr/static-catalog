@@ -1,7 +1,9 @@
-// Horizontal Scroll
-
-.horizontal-scroll {
+%smooth-scroll {
   -webkit-overflow-scrolling: touch;
+}
+// Horizontal Scroll
+.horizontal-scroll {
+  @extend %smooth-scroll;
 
   /* Not touchscreens */
   @media (any-hover: hover) {
@@ -76,4 +78,32 @@
 
 .horizontal-item {
   width: 120px;
+}
+
+.container-scrollable {
+  @extend %smooth-scroll;
+  overflow-x: auto;
+  overflow-y: hidden;
+
+  .d-table-cell {
+    width: auto;
+  }
+
+  .tile-width {
+    width: 250px;
+
+    @include media-breakpoint-up(lg) {
+      // START: Tablet size
+      width: 350px;
+    } // END: Tablet size
+  }
+
+  .card-product-width {
+    width: 150px;
+
+    @include media-breakpoint-up(lg) {
+      // START: Tablet size
+      width: 160px;
+    } // END: Tablet size
+  }
 }
