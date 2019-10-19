@@ -26,7 +26,7 @@
 
     &-title {
       @extend .font-bold;
-      text-transform: uppercase;
+      text-transform: capitalize;
     }
   }
 
