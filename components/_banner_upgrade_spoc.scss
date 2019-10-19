@@ -7,7 +7,7 @@
   position: relative;
   min-height: 240px;
   margin-top: 30px;
-  margin-bottom: 2rem;
+  margin-bottom: 1rem;
 }
 
 //Background
@@ -30,6 +30,7 @@
   position: relative;
   padding: 1rem;
   color: $color-primary-white;
+
   @include media-breakpoint-up(md) {
     display: flex;
     justify-content: space-between;

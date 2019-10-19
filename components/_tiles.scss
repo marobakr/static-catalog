@@ -1,6 +1,5 @@
 // Imports
-@import '../imports/functions';
-
+@import "../imports/functions";
 
 /******** START: Tiles ********/
 .tiles {
@@ -16,13 +15,15 @@
     padding: 1.33rem;
     overflow: hidden;
 
-    @include media-breakpoint-up(md) {  // START: Tablet size
+    @include media-breakpoint-up(md) {
+      // START: Tablet size
       padding: 1.66rem;
-    }  // END: Tablet size
+    } // END: Tablet size
 
-    @include media-breakpoint-up(lg) {  // START: Desktop size
+    @include media-breakpoint-up(lg) {
+      // START: Desktop size
       padding: 2rem;
-    }  // END: Desktop size
+    } // END: Desktop size
   }
 
   &-img {
@@ -31,6 +32,7 @@
     background-position: center;
     transition: all 0.3s ease-in-out;
     min-height: 200px;
+    height: 200px;
 
     img {
       object-fit: cover;
@@ -38,37 +40,43 @@
       height: 100%;
     }
 
-   // tiles images height
+    // tiles images height
     &-sm {
-      @include media-breakpoint-up(md) {  // START: Tablet size
+      @include media-breakpoint-up(md) {
+        // START: Tablet size
         height: 100px;
-      }  // END: Tablet size
+      } // END: Tablet size
 
-      @include media-breakpoint-up(lg) {  // START: Desktop size
+      @include media-breakpoint-up(lg) {
+        // START: Desktop size
         height: 150px;
-      }  // END: Desktop size
+      } // END: Desktop size
     }
 
     &-md {
-      @include media-breakpoint-up(md) {  // START: Tablet size
+      @include media-breakpoint-up(md) {
+        // START: Tablet size
         height: 200px;
-      }  // END: Tablet size
+      } // END: Tablet size
 
-      @include media-breakpoint-up(lg) {  // START: Desktop size
+      @include media-breakpoint-up(lg) {
+        // START: Desktop size
         height: 300px;
-      }  // END: Desktop size
+        height: 100%;
+      } // END: Desktop size
     }
 
     &-lg {
-      @include media-breakpoint-up(md) {  // START: Tablet size
+      @include media-breakpoint-up(md) {
+        // START: Tablet size
         height: 250px;
-      }  // END: Tablet size
+      } // END: Tablet size
 
-      @include media-breakpoint-up(lg) {  // START: Desktop size
+      @include media-breakpoint-up(lg) {
+        // START: Desktop size
         height: 400px;
-      }  // END: Desktop size
+      } // END: Desktop size
     }
-
   }
 
   &-title {
@@ -92,7 +100,7 @@
   }
 
   &-text {
-    line-height: 1.4rem;;
+    line-height: 1.4rem;
   }
 
   &-link {
@@ -110,9 +118,10 @@
     &-img {
       height: 140px;
 
-      @include media-breakpoint-up(lg) {  // START: Desktop size
+      @include media-breakpoint-up(lg) {
+        // START: Desktop size
         height: 240px;
-      }  // END: Desktop size
+      } // END: Desktop size
     }
 
     &-title {
@@ -131,14 +140,35 @@
     .tiles-content {
       padding: 0.5rem;
 
-      @include media-breakpoint-up(md) {  // START: Tablet size
+      @include media-breakpoint-up(md) {
+        // START: Tablet size
         padding: 0.75rem;
-      }  // END: Tablet size
+      } // END: Tablet size
 
-      @include media-breakpoint-up(lg) {  // START: Desktop size
+      @include media-breakpoint-up(lg) {
+        // START: Desktop size
         padding: 1rem;
-      }  // END: Desktop size
+      } // END: Desktop size
     }
   }
 }
 /******** END: Tiles ********/
+.tiles-text {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+
+  @include media-breakpoint-up(sm) {
+    // START: Mobile (Landscape) size
+  } // END: Mobile (Landscape) size
+
+  @include media-breakpoint-up(md) {
+    // START: Tablet size
+    -webkit-line-clamp: 2;
+  } // END: Tablet size
+
+  @include media-breakpoint-up(lg) {
+    // START: Desktop size
+  } // END: Desktop size
+}
