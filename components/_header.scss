@@ -1,5 +1,5 @@
 // Imports
-@import '../imports/functions';
+@import "../imports/functions";
 $nav-nested-color: rgba(255, 255, 255, 0.92);
 
 @mixin nav--active-border {
@@ -32,7 +32,7 @@ header {
 // .nav-switcher
 .nav {
   &-switcher {
-    font-size: .8rem;
+    font-size: 0.8rem;
     color: darken($color-white, 10%);
     background-color: $color-monochrome-dark-grey;
   }
@@ -45,7 +45,8 @@ header {
     }
   }
 
-  &-link { // Switcher button
+  &-link {
+    // Switcher button
     color: $color-monochrome-silver;
     padding: 4px 20px;
     transition: all 0.15s ease;
@@ -55,12 +56,13 @@ header {
       background-color: $color-primary-white;
     }
 
-    &.switcher-lang { // Switcher Language button
+    &.switcher-lang {
+      // Switcher Language button
       min-width: 200px;
 
       &:hover {
         color: $color-monochrome-silver;
-        background-color: darken( $color-monochrome-dark-grey, 4% );
+        background-color: darken($color-monochrome-dark-grey, 4%);
       }
     }
   }
@@ -74,8 +76,6 @@ header {
 }
 
 /***** END: Switcher Header *****/
-
-
 
 /***** START: Main Header *****/
 
@@ -110,31 +110,38 @@ header {
       margin: 0;
     }
 
-    @include media-breakpoint-up(md) {  // START: Tablet size
+    @include media-breakpoint-up(md) {
+      // START: Tablet size
       font-size: 1.25rem;
-    }  // END: Tablet size
+    } // END: Tablet size
 
-    @include media-breakpoint-up(lg) {  // START: Desktop size
+    @include media-breakpoint-up(lg) {
+      // START: Desktop size
       @include font-light;
       font-size: 1.34rem;
       overflow: visible;
-    }  // END: Desktop size
+    } // END: Desktop size
   }
 
   &-link {
     height: 50px;
     padding: 13px 7px;
 
-    & > * {
+    &-svg {
       width: 24px;
       height: 24px;
     }
 
     &.nav-logo {
-      #{$ltr} & { padding: 11px 7px 11px 0; }
-      #{$rtl} & { padding: 11px 0 11px 7px; }
+      #{$ltr} & {
+        padding: 11px 7px 11px 0;
+      }
+      #{$rtl} & {
+        padding: 11px 0 11px 7px;
+      }
 
-      & > * {
+      .nav-logo-item,
+      ::ng-deep .nav-logo-item {
         width: 28px;
         height: 28px;
       }
@@ -167,20 +174,26 @@ header {
       }
     }
 
-    @include media-breakpoint-up(md) {  // START: Tablet size
+    @include media-breakpoint-up(md) {
+      // START: Tablet size
       height: 56px;
       padding: 13px 12px;
 
-      & > * {
+      &-svg {
         width: 30px;
         height: 30px;
       }
 
       &.nav-logo {
-        #{$ltr} & { padding: 10px 12px 10px 0; }
-        #{$rtl} & { padding: 10px 0 10px 12px; }
+        #{$ltr} & {
+          padding: 10px 12px 10px 0;
+        }
+        #{$rtl} & {
+          padding: 10px 0 10px 12px;
+        }
 
-        & > * {
+        .nav-logo-item,
+        ::ng-deep .nav-logo-item {
           width: 36px;
           height: 36px;
         }
@@ -194,12 +207,13 @@ header {
           height: 34px;
         }
       }
-    }  // END: Tablet size
+    } // END: Tablet size
 
-    @include media-breakpoint-up(lg) {  // START: Desktop size
+    @include media-breakpoint-up(lg) {
+      // START: Desktop size
       height: auto;
       padding: 17px 16px;
-      & > * {
+      &-svg {
         width: 34px;
         height: 34px;
       }
@@ -207,10 +221,15 @@ header {
       &.nav-logo {
         float: left;
 
-        #{$ltr} & { padding: 13px 10px 13px 0; }
-        #{$rtl} & { padding: 13px 0 13px 10px; }
+        #{$ltr} & {
+          padding: 13px 10px 13px 0;
+        }
+        #{$rtl} & {
+          padding: 13px 0 13px 10px;
+        }
 
-        & > * {
+        .nav-logo-item,
+        ::ng-deep .nav-logo-item {
           width: 42px;
           height: 42px;
         }
@@ -234,7 +253,7 @@ header {
           padding-left: 0;
         }
       }
-    }  // END: Desktop size
+    } // END: Desktop size
   }
 
   &-close {
@@ -254,23 +273,25 @@ header {
       transform: translate(-50%, -50%);
     }
 
-    @include media-breakpoint-up(md) {  // START: Tablet size
+    @include media-breakpoint-up(md) {
+      // START: Tablet size
       padding: 17px;
 
       & > * {
         width: 20px;
         height: 20px;
       }
-    }  // END: Tablet size
+    } // END: Tablet size
 
-    @include media-breakpoint-up(lg) {  // START: Desktop size
+    @include media-breakpoint-up(lg) {
+      // START: Desktop size
       padding: 20px;
 
       & > * {
         width: 24px;
         height: 24px;
       }
-    }  // END: Desktop size
+    } // END: Desktop size
   }
 
   &-lang {
@@ -284,7 +305,6 @@ header {
       .nav-link {
         &:after {
           @include nav--active-border;
-
         }
       }
       &.active {
@@ -297,13 +317,13 @@ header {
         }
       }
 
-      @include media-breakpoint-up(sm) {  // START: Mobile (Landscape) size
+      @include media-breakpoint-up(sm) {
+        // START: Mobile (Landscape) size
         position: relative;
-      }  // END: Mobile (Landscape) size
-
+      } // END: Mobile (Landscape) size
     }
 
-    .nav-step-three{
+    .nav-step-three {
       width: 80%;
       padding: 1rem;
       position: fixed;
@@ -321,16 +341,20 @@ header {
       }
     }
 
-    [type="checkbox"]{
+    [type="checkbox"] {
       &:checked {
-        & ~ .nav-step-three{
+        & ~ .nav-step-three {
           display: block;
           opacity: 1;
         }
 
         & ~ label {
-          .avatar-item { display: none; }
-          .nav-close { display: inline-block; }
+          .avatar-item {
+            display: none;
+          }
+          .nav-close {
+            display: inline-block;
+          }
         }
       }
     }
@@ -338,8 +362,8 @@ header {
     &-items {
       width: 80%;
       height: calc(100vh - 50px);
-      background-color:  rgba( 255, 255, 255, 0.96 );
-      @include box-shadow( -3px, 5px, 10px, rgba(0, 0, 0, 0.1) );
+      background-color: rgba(255, 255, 255, 0.96);
+      @include box-shadow(-3px, 5px, 10px, rgba(0, 0, 0, 0.1));
       position: absolute;
       top: 50px;
       z-index: 4;
@@ -359,8 +383,9 @@ header {
       }
     }
 
-    @include media-breakpoint-up(md) {  // START: Tablet size
-      .nav-step-three{
+    @include media-breakpoint-up(md) {
+      // START: Tablet size
+      .nav-step-three {
         width: 350px;
         top: 56px;
       }
@@ -369,18 +394,18 @@ header {
         width: 350px;
         top: 56px;
       }
+    } // END: Tablet size
 
-    }  // END: Tablet size
-
-    @include media-breakpoint-up(lg) {  // START: Desktop size
-      .nav-step-three{
+    @include media-breakpoint-up(lg) {
+      // START: Desktop size
+      .nav-step-three {
         width: 260px;
         padding: 0;
         position: absolute;
         top: 68px;
         bottom: auto;
 
-        .nav-item-link{
+        .nav-item-link {
           padding: 1.25rem 1.5rem !important;
         }
       }
@@ -388,12 +413,16 @@ header {
       &-items {
         height: auto;
         position: static;
-        @include box-shadow( 0, 0, 0, 0 );
+        @include box-shadow(0, 0, 0, 0);
         width: auto;
         overflow: visible !important;
 
-        #{$ltr} & {transform: none;}
-        #{$rtl} & {transform: none;}
+        #{$ltr} & {
+          transform: none;
+        }
+        #{$rtl} & {
+          transform: none;
+        }
 
         li {
           display: inline-block;
@@ -425,12 +454,13 @@ header {
           }
         }
       }
-    }  // END: Desktop size
+    } // END: Desktop size
 
     .nav-user-list {
-      @include media-breakpoint-up(lg) {  // START: Desktop size
+      @include media-breakpoint-up(lg) {
+        // START: Desktop size
         margin-bottom: 0.25rem;
-      }  // END: Desktop size
+      } // END: Desktop size
     }
   }
 
@@ -439,7 +469,8 @@ header {
     position: relative;
     padding: 0 0.5rem;
 
-    @include media-breakpoint-up(lg) {  // START: Desktop size
+    @include media-breakpoint-up(lg) {
+      // START: Desktop size
       cursor: pointer;
       padding: 24px 20px 23px 20px !important;
       transition: all 0.25s linear;
@@ -447,7 +478,7 @@ header {
       .nav-step-one > li > &:after {
         @include nav--active-border;
       }
-    }  // END: Desktop size
+    } // END: Desktop size
   }
 
   &-chevron {
@@ -475,7 +506,8 @@ header {
       }
     }
 
-    @include media-breakpoint-up(lg) {  // START: Desktop size
+    @include media-breakpoint-up(lg) {
+      // START: Desktop size
       width: 10px;
       height: 10px;
       top: 52%;
@@ -487,10 +519,11 @@ header {
       #{$rtl} & {
         left: 1;
       }
-    }  // END: Desktop size
+    } // END: Desktop size
   }
 
-  &-flag { // Checkbox
+  &-flag {
+    // Checkbox
     position: absolute;
     right: 0;
     top: 0;
@@ -518,7 +551,6 @@ header {
         }
       }
     }
-
 
     &:checked {
       .nav-step-one & {
@@ -555,7 +587,8 @@ header {
       }
     }
 
-    @include media-breakpoint-up(lg) {  // START: Desktop size
+    @include media-breakpoint-up(lg) {
+      // START: Desktop size
       & ~ [class*="nav-step"] ul {
         max-height: none;
         opacity: 1;
@@ -572,17 +605,18 @@ header {
           }
         }
       }
-    }  // END: Desktop size
-
+    } // END: Desktop size
   }
 
   &-step-one {
-    @include media-breakpoint-up(lg) {  // START: Desktop size
+    @include media-breakpoint-up(lg) {
+      // START: Desktop size
       // overflow: hidden !important;
-    }  // END: Desktop size
+    } // END: Desktop size
   }
   &-step-two {
-    @include media-breakpoint-up(lg) {  // START: Desktop size
+    @include media-breakpoint-up(lg) {
+      // START: Desktop size
       height: 0;
       margin: 0 auto;
       padding: 0;
@@ -612,19 +646,21 @@ header {
           }
         }
       }
-    }  // END: Desktop size
+    } // END: Desktop size
 
-    @include media-breakpoint-up(xl) {  // START: Large Desktop size
+    @include media-breakpoint-up(xl) {
+      // START: Large Desktop size
       & > ul {
         max-width: calc(1140px - 130px);
       }
-    }  // END: Large Desktop size
+    } // END: Large Desktop size
   }
 
   &-step-three {
     text-transform: capitalize;
 
-    @include media-breakpoint-up(lg) {  // START: Desktop size
+    @include media-breakpoint-up(lg) {
+      // START: Desktop size
       overflow: hidden !important;
       position: absolute;
       background: $nav-nested-color;
@@ -648,7 +684,7 @@ header {
       .nav-chevron {
         display: none;
       }
-    }  // END: Desktop size
+    } // END: Desktop size
   }
 
   &-startup {
@@ -664,19 +700,26 @@ header {
     opacity: 0;
     display: none;
 
-    #{$ltr} & { right: 0; }
-    #{$rtl} & { left: 0; }
+    #{$ltr} & {
+      right: 0;
+    }
+    #{$rtl} & {
+      left: 0;
+    }
 
-    @include media-breakpoint-up(sm) {  // START: Mobile (Landscape) size
+    @include media-breakpoint-up(sm) {
+      // START: Mobile (Landscape) size
       width: 180px;
-    }  // END: Mobile (Landscape) size
+    } // END: Mobile (Landscape) size
 
-    @include media-breakpoint-up(md) {  // START: Tablet size
+    @include media-breakpoint-up(md) {
+      // START: Tablet size
       width: 210px;
-    }  // END: Tablet size
+    } // END: Tablet size
 
-    @include media-breakpoint-up(lg) {  // START: Desktop size
-    }  // END: Desktop size
+    @include media-breakpoint-up(lg) {
+      // START: Desktop size
+    } // END: Desktop size
 
     &-list {
       li {
@@ -700,10 +743,13 @@ header {
 [class*="nav-step"] {
   overflow: hidden;
 
-
   .nav-item-link {
-    #{$ltr} & { padding: 1.25rem 0 1.25rem 0.5rem; }
-    #{$rtl} & { padding: 1.25rem 0.5rem 1.25rem 0; }
+    #{$ltr} & {
+      padding: 1.25rem 0 1.25rem 0.5rem;
+    }
+    #{$rtl} & {
+      padding: 1.25rem 0.5rem 1.25rem 0;
+    }
   }
 
   li {
@@ -714,25 +760,26 @@ header {
     }
   }
 
-  @include media-breakpoint-up(lg) {  // START: Desktop size
+  @include media-breakpoint-up(lg) {
+    // START: Desktop size
     overflow: visible;
-  }  // END: Desktop size
-
+  } // END: Desktop size
 }
 
 .header-wrapper {
-  @include media-breakpoint-up(lg) {  // START: Desktop size
+  @include media-breakpoint-up(lg) {
+    // START: Desktop size
     display: flex;
 
     .nav-list-items {
       flex: 1 1 auto !important;
       padding: 0;
     }
-  }  // END: Desktop size
+  } // END: Desktop size
 }
 
-
-@include media-breakpoint-up(lg) {  // START: Desktop size
+@include media-breakpoint-up(lg) {
+  // START: Desktop size
   .nav-item-link,
   .nav-link {
     &:hover {
@@ -740,13 +787,13 @@ header {
       fill: $color-primary-red;
     }
   }
-}  // END: Desktop size
+} // END: Desktop size
 /***** END: Main Header *****/
 
 /******** END: Header ********/
 .nav-radius-down {
-
-  @include media-breakpoint-up(sm) {  // START: Mobile (Landscape) size
+  @include media-breakpoint-up(sm) {
+    // START: Mobile (Landscape) size
     #{$ltr} & {
       border-bottom-left-radius: $card-border-radius * 2;
       border-bottom-right-radius: $card-border-radius * 2;
@@ -755,5 +802,5 @@ header {
       border-bottom-right-radius: $card-border-radius * 2;
       border-bottom-left-radius: $card-border-radius * 2;
     }
-  }  // END: Mobile (Landscape) size
+  } // END: Mobile (Landscape) size
 }

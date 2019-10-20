@@ -92,7 +92,7 @@ header {
 
 //Logo
 .nav-logo {
-  svg {
+  &-item {
     width: 34px;
     height: 34px;
     #{$ltr} & {
@@ -101,11 +101,12 @@ header {
     #{$rtl} & {
       margin-left: 28px;
     }
-  }
-  .nav-logo-text {
-    display: none;
-    @include media-breakpoint-up(lg) {
-      display: inline-block;
+
+    &-text {
+      display: none;
+      @include media-breakpoint-up(lg) {
+        display: inline-block;
+      }
     }
   }
 }
