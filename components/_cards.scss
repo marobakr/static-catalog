@@ -1,13 +1,13 @@
 // Imports
-@import '../imports/functions';
-
+@import "../imports/functions";
 
 /******** START: Card ********/
 .card {
-  &:not(.panel){
+  &:not(.panel) {
     padding: $card-padding-y $card-padding-x;
     margin-bottom: 1rem;
     background-color: $color-white;
+    overflow: hidden;
   }
 }
 /******** START: Card ********/

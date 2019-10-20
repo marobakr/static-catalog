@@ -1,7 +1,6 @@
 // Imports
-@import '../imports/functions';
-@import '../utils/utils_font';
-
+@import "../imports/functions";
+@import "../utils/utils_font";
 
 /******** START: Card Bundle ********/
 .card {
@@ -9,8 +8,12 @@
     padding: $card-padding-y $card-padding-x;
     margin-bottom: 1rem;
     background-color: $color-white;
+    overflow: hidden;
 
-    p, span, small, strong {
+    p,
+    span,
+    small,
+    strong {
       line-height: 1;
       vertical-align: baseline;
     }
@@ -43,9 +46,12 @@
       width: 20px;
       height: 20px;
 
-
-      #{$ltr} & { margin-right: 8px; }
-      #{$rtl} & { margin-left: 8px; }
+      #{$ltr} & {
+        margin-right: 8px;
+      }
+      #{$rtl} & {
+        margin-left: 8px;
+      }
     }
   }
 
@@ -63,8 +69,12 @@
       width: 32px;
       height: 32px;
 
-      #{$ltr} & { margin-right: 0.75rem; }
-      #{$rtl} & { margin-left: 0.75rem; }
+      #{$ltr} & {
+        margin-right: 0.75rem;
+      }
+      #{$rtl} & {
+        margin-left: 0.75rem;
+      }
 
       & > * {
         width: 100%;
@@ -77,9 +87,10 @@
       margin-top: 0.75rem;
       margin-bottom: 0;
 
-      @include media-breakpoint-up(md) {  // START: Tablet size
+      @include media-breakpoint-up(md) {
+        // START: Tablet size
         margin-top: 0;
-      }  // END: Tablet size
+      } // END: Tablet size
     }
   }
 
@@ -93,9 +104,10 @@
       &:not(:last-child) {
         margin-bottom: 1rem;
 
-        @include media-breakpoint-up(md) {  // START: Tablet size
+        @include media-breakpoint-up(md) {
+          // START: Tablet size
           margin-bottom: 1.25rem;
-        }  // END: Tablet size
+        } // END: Tablet size
       }
     }
 
@@ -104,28 +116,20 @@
       padding: 0;
       color: $color-primary-red;
 
-      @include media-breakpoint-up(md) {  // START: Tablet size
+      @include media-breakpoint-up(md) {
+        // START: Tablet size
         margin: 0;
-      }  // END: Tablet size
+      } // END: Tablet size
     }
   }
-
 
   &-usage {
     p {
       margin-bottom: 0;
     }
   }
-
 }
 /******** END: Card Bundle ********/
-
-
-
-
-
-
-
 
 /******** START: Card Bundle - Shimmer ********/
 .shimmer {
@@ -137,34 +141,38 @@
       height: 20px;
     }
 
-    @include media-breakpoint-up(md) {  // START: Tablet size
+    @include media-breakpoint-up(md) {
+      // START: Tablet size
       width: 60%;
-    }  // END: Tablet size
+    } // END: Tablet size
 
     .bundle-master & {
       width: 50%;
 
-      @include media-breakpoint-up(md) {  // START: Tablet size
+      @include media-breakpoint-up(md) {
+        // START: Tablet size
         width: 40%;
-      }  // END: Tablet size
+      } // END: Tablet size
     }
   }
 
   &-subtitle {
     width: 50%;
 
-    @include media-breakpoint-up(md) {  // START: Tablet size
+    @include media-breakpoint-up(md) {
+      // START: Tablet size
       width: 40%;
-    }  // END: Tablet size
+    } // END: Tablet size
   }
 
   &-btn {
     .card-body & {
       margin-top: 1rem;
 
-      @include media-breakpoint-up(lg) {  // START: Desktop size
+      @include media-breakpoint-up(lg) {
+        // START: Desktop size
         margin-top: 0;
-      }  // END: Desktop size
+      } // END: Desktop size
     }
   }
 
