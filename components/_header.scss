@@ -127,7 +127,8 @@ header {
     height: 50px;
     padding: 13px 7px;
 
-    &-svg {
+    &-svg,
+    ::ng-deep &-svg {
       width: 24px;
       height: 24px;
     }
@@ -179,7 +180,8 @@ header {
       height: 56px;
       padding: 13px 12px;
 
-      &-svg {
+      &-svg,
+      ::ng-deep &-svg {
         width: 30px;
         height: 30px;
       }
@@ -213,7 +215,9 @@ header {
       // START: Desktop size
       height: auto;
       padding: 17px 16px;
-      &-svg {
+
+      &-svg,
+      ::ng-deep &-svg {
         width: 34px;
         height: 34px;
       }
@@ -481,7 +485,8 @@ header {
     } // END: Desktop size
   }
 
-  &-chevron {
+  &-chevron,
+  ::ng-deep &-chevron {
     color: $color-primary-red;
     width: 20px;
     height: 20px;
