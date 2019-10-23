@@ -26,3 +26,17 @@
     } // END: Desktop size
   }
 }
+
+// .refresh-status
+.refresh {
+  &-status {
+  }
+  &-icon {
+    #{$ltr} & {
+      margin-right: 0.25rem;
+    }
+    #{$rtl} & {
+      margin-left: 0.25rem;
+    }
+  }
+}
