@@ -31,10 +31,12 @@
 .refresh {
   &-icon {
     width: 18px;
-    #{$ltr} & {
+    height: 18px;
+
+    #{$ltr-global} & {
       margin-right: 0.25rem;
     }
-    #{$rtl} & {
+    #{$rtl-global} & {
       margin-left: 0.25rem;
     }
   }
