@@ -29,9 +29,8 @@
 
 // .refresh-status
 .refresh {
-  &-status {
-  }
   &-icon {
+    width: 18px;
     #{$ltr} & {
       margin-right: 0.25rem;
     }

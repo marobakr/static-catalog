@@ -156,9 +156,7 @@
   --color: red;
 }
 .nav-pills {
-  #{$ltr-global} & {
-    padding: 0 0 1.5rem 0 !important;
-  }
+  padding: 0 0 1.5rem 0 !important;
 
   @include media-breakpoint-down(md) {
     display: none !important;
@@ -256,8 +254,7 @@
   &-lead {
     color: rgba(0, 0, 0, 0.5) !important;
     font-size: $body-size-2x;
-    margin: 1rem 0;
-    display: none;
+    margin: 1rem 0 0;
 
     @include media-breakpoint-up(md) {
       // START: Tablet size
