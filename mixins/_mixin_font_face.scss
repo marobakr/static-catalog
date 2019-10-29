@@ -1,22 +1,22 @@
 // Font Face
 
-@mixin font-face( $font-name ) {
+@mixin font-face($font-name) {
   $font-path: "assets/fonts/" + $font-name + ".woff";
   font-family: $font-name;
   src: url($font-path) format("woff");
 }
 
-@mixin font-face-en( $font-name ) {
+@mixin font-face-en($font-name) {
   $font-path-eot: "assets/fonts/splitted-fonts/en/" + $font-name + ".eot";
   $font-path-woff: "assets/fonts/splitted-fonts/en/" + $font-name + ".woff";
   font-family: $font-name;
   src: url($font-path-eot); /* IE9 Compat Modes */
-  src: url($font-path-eot + "?#iefix") format("embedded-opentype"), /* IE6-IE8 */
-       url($font-path-woff) format("woff"); /* Pretty Modern Browsers */
+  src: url($font-path-eot+"?#iefix") format("embedded-opentype"),
+    /* IE6-IE8 */ url($font-path-woff) format("woff"); /* Pretty Modern Browsers */
 }
 
-@mixin font-face-ar( $font-name ) {
-  $font-path: "assets/fonts/splitted-fonts/ar/" + $font-name + ".otf";
+@mixin font-face-ar($font-name) {
+  $font-path: "assets/fonts/splitted-fonts/ar/" + $font-name + ".ttf";
   font-family: $font-name;
   src: url($font-path);
 }
