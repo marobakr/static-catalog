@@ -158,6 +158,13 @@
     justify-content: center;
     margin-top: 10px;
 
+    & > *{
+      max-width: 175px;
+      max-height: 100px;
+      text-align: center;
+      overflow: hidden;
+    }
+
     span {
       font-size: 1rem;
     }
