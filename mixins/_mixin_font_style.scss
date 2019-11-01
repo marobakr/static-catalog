@@ -7,7 +7,7 @@
     $important: "";
   }
 
-  font-family: $font-regular, sans-serif unquote($important);
+  font-family: $font-family-regular, sans-serif unquote($important);
 
   // For Safari Support
   @supports (-webkit-marquee-repetition: infinite) and (object-fit: fill) {
@@ -19,6 +19,7 @@
     font-family: $font-regular unquote($important);
   }
 }
+
 @mixin font-bold($important: "") {
   @if $important == true {
     $important: !important;
@@ -26,7 +27,7 @@
     $important: "";
   }
 
-  font-family: $font-bold, sans-serif unquote($important);
+  font-family: $font-family-bold, sans-serif unquote($important);
 
   // For Safari Support
   @supports (-webkit-marquee-repetition: infinite) and (object-fit: fill) {
@@ -46,7 +47,7 @@
     $important: "";
   }
 
-  font-family: $font-light, sans-serif unquote($important);
+  font-family: $font-family-light, sans-serif unquote($important);
 
   // For Safari Support
   @supports (-webkit-marquee-repetition: infinite) and (object-fit: fill) {

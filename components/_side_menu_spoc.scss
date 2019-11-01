@@ -1,4 +1,5 @@
 @import "../imports/functions";
+@import "../utils/utils_font";
 
 //Start with page container
 .page-container {
@@ -77,7 +78,7 @@
           &.active {
             position: relative;
             background: $color-monochrome-light-grey;
-            font-family: $font-bold;
+            @extend .font-bold;
 
             &:after {
               content: "";

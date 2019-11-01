@@ -1,11 +1,13 @@
 // Imports
 @import "../imports/functions";
+@import "../utils/utils_font";
+
 @mixin accordion-arrow {
+  content: "";
   left: 7px;
   top: 30px;
   display: none;
   border: solid transparent;
-  content: " ";
   height: 0;
   width: 0;
   position: absolute;
@@ -314,9 +316,11 @@ header {
     width: 50px;
     border-radius: 50px;
   }
+
   #{$ltr} & {
     margin-right: 1rem;
   }
+
   #{$rtl} & {
     margin-left: 1rem;
   }
@@ -324,7 +328,8 @@ header {
 
 .accordion-btn-name {
   font-size: 16px;
-  font-family: $font-bold;
+  @extend .font-bold;
+
   margin-bottom: 5px;
 }
 
