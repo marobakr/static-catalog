@@ -28,14 +28,16 @@
         margin-bottom: 0.5rem;
 
         .icon-subscribe {
-          width: 20px;
-          height: 20px;
+          ::ng-deep & {
+            width: 20px;
+            height: 20px;
 
-          @include media-breakpoint-up(lg) {
-            // START: Desktop size
-            width: 24px;
-            height: 24px;
-          } // END: Desktop size
+            @include media-breakpoint-up(lg) {
+              // START: Desktop size
+              width: 24px;
+              height: 24px;
+            } // END: Desktop size
+          }
         }
       }
 

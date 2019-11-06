@@ -43,15 +43,17 @@
     }
 
     &-icon {
-      width: 20px;
-      height: 20px;
+      ::ng-deep & {
+        width: 20px;
+        height: 20px;
 
-      #{$ltr} & {
-        margin-right: 8px;
-      }
+        #{$ltr} & {
+          margin-right: 8px;
+        }
 
-      #{$rtl} & {
-        margin-left: 8px;
+        #{$rtl} & {
+          margin-left: 8px;
+        }
       }
     }
   }
@@ -140,8 +142,10 @@
     width: 75%;
 
     &-icon {
-      width: 20px;
-      height: 20px;
+      ::ng-deep & {
+        width: 20px;
+        height: 20px;
+      }
     }
 
     @include media-breakpoint-up(md) {
@@ -180,8 +184,10 @@
   }
 
   &-icon {
-    width: 32px;
-    height: 32px;
+    ::ng-deep & {
+      width: 32px;
+      height: 32px;
+    }
   }
 }
 /******** END: Card Bundle - Shimmer ********/
