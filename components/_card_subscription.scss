@@ -21,48 +21,48 @@
         width: 200px;
       } // END: To Tablet size
     }
-  }
 
-  // Card Header
-  &-header {
-    &-icon {
-      margin-bottom: 0.5rem;
+    // Card Header
+    &-header {
+      &-icon {
+        margin-bottom: 0.5rem;
 
-      .icon-subscribe {
-        width: 20px;
-        height: 20px;
+        .icon-subscribe {
+          width: 20px;
+          height: 20px;
 
-        @include media-breakpoint-up(lg) {
-          // START: Desktop size
-          width: 24px;
-          height: 24px;
-        } // END: Desktop size
+          @include media-breakpoint-up(lg) {
+            // START: Desktop size
+            width: 24px;
+            height: 24px;
+          } // END: Desktop size
+        }
+      }
+
+      &-title {
+        font-size: $h5-size-2x;
+        margin-bottom: 0.5rem;
       }
     }
 
-    &-title {
-      font-size: $h5-size-2x;
-      margin-bottom: 0.5rem;
+    // Card Body
+    &-body {
+      margin-bottom: 1rem;
+
+      &-amount {
+        @extend .font-bold;
+        margin-bottom: 0.25rem;
+      }
     }
-  }
 
-  // Card Body
-  &-body {
-    margin-bottom: 1rem;
+    // Card Footer
+    &-footer {
+      text-align: center;
 
-    &-amount {
-      @extend .font-bold;
-      margin-bottom: 0.25rem;
-    }
-  }
-
-  // Card Footer
-  &-footer {
-    text-align: center;
-
-    &-btn {
-      width: 100%;
-      margin: 0;
+      &-btn {
+        width: 100%;
+        margin: 0;
+      }
     }
   }
 }
