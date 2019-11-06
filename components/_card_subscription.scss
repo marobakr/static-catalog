@@ -1,34 +1,33 @@
 // Imports
 @import "../imports/functions";
+@import "../utils/utils_font";
 
 /******** START: Card Subscription ********/
-.card-subscription {
-  background: $color-white;
-  // height: 100%;
-  margin-bottom: 1rem;
-  border: 1px solid $color-monochrome-light-grey;
-
-  @include media-breakpoint-up(lg) {
-    // START: Desktop size
-    margin-bottom: 1rem;
-  } // END: Desktop size
-
-  .table-cell-md :host-context & {
-    @include media-breakpoint-down(md) {
-      // START: To Tablet size
-      width: 200px;
-    } // END: To Tablet size
-  }
-
-  &-content {
-    // display: flex;
+.card {
+  &-subscription {
+    background: $color-white;
     padding: 1rem;
+    margin-bottom: 1rem;
+    border: 1px solid $color-monochrome-light-grey;
+
+    @include media-breakpoint-up(lg) {
+      // START: Desktop size
+      margin-bottom: 1rem;
+    } // END: Desktop size
+
+    .table-cell-md :host-context & {
+      @include media-breakpoint-down(md) {
+        // START: To Tablet size
+        width: 200px;
+      } // END: To Tablet size
+    }
   }
 
-  &-icon {
-    margin-bottom: 0.5rem;
+  // Card Header
+  &-header {
+    &-icon {
+      margin-bottom: 0.5rem;
 
-    ::ng-deep & {
       .icon-subscribe {
         width: 20px;
         height: 20px;
@@ -41,38 +40,30 @@
       }
     }
 
-    // #{$ltr} & {
-    //   margin-right: 1rem;
-    // }
-    // #{$rtl} & {
-    //   margin-left: 1rem;
-    // }
+    &-title {
+      font-size: $h5-size-2x;
+      margin-bottom: 0.5rem;
+    }
   }
 
-  &-title {
-    margin-bottom: 0.62rem;
+  // Card Body
+  &-body {
+    margin-bottom: 1rem;
+
+    &-amount {
+      @extend .font-bold;
+      margin-bottom: 0.25rem;
+    }
   }
 
-  &-amount {
-    margin-bottom: 0.2rem;
-  }
-
+  // Card Footer
   &-footer {
-    padding: 0 1rem 1rem 1rem;
     text-align: center;
 
-    .btn {
+    &-btn {
+      width: 100%;
       margin: 0;
     }
   }
 }
 /******** END: Card Subscription ********/
-
-/******** START: Card Subscription Shimmer ********/
-.shimmer {
-  &-icon {
-    width: 1.87rem;
-    height: 1.87rem;
-  }
-}
-/******** END: Card Subscription Shimmer ********/
