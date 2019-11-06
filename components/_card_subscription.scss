@@ -14,9 +14,10 @@
   } // END: Desktop size
 
   .table-cell-md :host-context & {
-    @include media-breakpoint-down(md) {  // START: To Tablet size
+    @include media-breakpoint-down(md) {
+      // START: To Tablet size
       width: 200px;
-    }  // END: To Tablet size
+    } // END: To Tablet size
   }
 
   &-content {
@@ -25,10 +26,19 @@
   }
 
   &-icon {
-    margin-bottom: .62rem;
-    > svg {
-      width: 1.87rem;
-      height: 1.87rem;
+    margin-bottom: 0.5rem;
+
+    ::ng-deep & {
+      .icon-subscribe {
+        width: 20px;
+        height: 20px;
+
+        @include media-breakpoint-up(lg) {
+          // START: Desktop size
+          width: 24px;
+          height: 24px;
+        } // END: Desktop size
+      }
     }
 
     // #{$ltr} & {
@@ -40,11 +50,11 @@
   }
 
   &-title {
-    margin-bottom: .62rem;
+    margin-bottom: 0.62rem;
   }
 
-  &-amount{
-    margin-bottom: .2rem;
+  &-amount {
+    margin-bottom: 0.2rem;
   }
 
   &-footer {

@@ -43,14 +43,20 @@
     }
 
     &-icon {
-      width: 20px;
-      height: 20px;
-
-      #{$ltr} & {
-        margin-right: 8px;
+      ::ng-deep & {
+        width: 20px;
+        height: 20px;
       }
-      #{$rtl} & {
-        margin-left: 8px;
+
+      ::ng-deep & {
+        #{$ltr} & {
+          margin-right: 8px;
+        }
+      }
+      ::ng-deep & {
+        #{$rtl} & {
+          margin-left: 8px;
+        }
       }
     }
   }
@@ -67,14 +73,21 @@
     }
 
     &-icon {
-      width: 32px;
-      height: 32px;
-
-      #{$ltr} & {
-        margin-right: 0.75rem;
+      ::ng-deep & {
+        width: 32px;
+        height: 32px;
       }
-      #{$rtl} & {
-        margin-left: 0.75rem;
+
+      ::ng-deep & {
+        #{$ltr} & {
+          margin-right: 0.75rem;
+        }
+      }
+
+      ::ng-deep & {
+        #{$rtl} & {
+          margin-left: 0.75rem;
+        }
       }
 
       & > * {
