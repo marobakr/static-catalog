@@ -176,17 +176,17 @@ header {
 
 /* Track */
 ::-webkit-scrollbar-track {
-  background: #f1f1f1;
+  background: $color-monochrome-light-grey;
 }
 
 /* Handle */
 ::-webkit-scrollbar-thumb {
-  background: #888;
+  background: $color-monochrome-mid-grey;
 }
 
 /* Handle on hover */
 ::-webkit-scrollbar-thumb:hover {
-  background: #555;
+  background: $color-monochrome-anthracite;
 }
 /******** END: Custom Scroll bar ********/
 
@@ -204,8 +204,8 @@ header {
   @include media-breakpoint-up(md) {
     width: 330px;
     top: 49px;
-    box-shadow: 0px 0px 6px #00000029;
-    border: 1px solid #cccccc;
+    box-shadow: 0px 0px 6px $color-monochrome-silver;
+    border: 1px solid $color-monochrome-silver;
     position: absolute;
     bottom: auto;
     #{$ltr} & {
@@ -235,21 +235,21 @@ header {
   &:after {
     @include accordion-arrow;
     border-color: rgba(136, 183, 213, 0);
-    border-bottom-color: #f4f4f4;
+    border-bottom-color: $color-monochrome-light-grey;
     border-width: 9px;
     left: 8px;
     top: 32px;
     @include media-breakpoint-up(md) {
-      border-bottom-color: #fff;
+      border-bottom-color: $color-white;
     }
   }
   &:before {
     @include accordion-arrow;
     border-color: rgba(194, 225, 245, 0);
-    border-bottom-color: #f4f4f4;
+    border-bottom-color: $color-monochrome-light-grey;
     border-width: 10px;
     @include media-breakpoint-up(md) {
-      border-bottom-color: #ccc;
+      border-bottom-color: $color-monochrome-silver;
     }
   }
 }
@@ -305,7 +305,7 @@ header {
 .accordion-btn-img {
   height: 50px;
   width: 50px;
-  background: #fff;
+  background: $color-white;
   border-radius: 50px;
   display: flex;
   justify-content: center;
