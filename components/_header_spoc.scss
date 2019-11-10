@@ -192,7 +192,6 @@ header {
 
 /******** START: Accordion ********/
 ::ng-deep .nav-header-spoc-account {
-  display: block;
   position: fixed;
   width: 100%;
   left: 0;
@@ -204,7 +203,7 @@ header {
   @include media-breakpoint-up(md) {
     width: 330px;
     top: 49px;
-    box-shadow: 0px 0px 6px $color-monochrome-silver;
+    box-shadow: 0 0 6px $color-monochrome-silver;
     border: 1px solid $color-monochrome-silver;
     position: absolute;
     bottom: auto;
