@@ -1,7 +1,9 @@
 @import "../imports/functions";
 @import "../utils/utils_font";
 
-//Start with page container
+/*
+ * Start with page container 
+ */
 .page-container {
   width: 100%;
   height: calc(100% - 64px);
@@ -10,15 +12,12 @@
   bottom: 0;
   background: $color-monochrome-light-grey;
 
-  // @include media-breakpoint-up(md) {
-  //   height: calc(100% - 95px);
-  // }
-
   @include media-breakpoint-up(lg) {
     height: calc(100% - 91px);
   }
-
-  //Side menu styles which all menu items will be contained
+  /*
+  * Side menu styles which all menu items will be contained
+  */
   .side-menu {
     background: $color-white;
     width: 100%;
@@ -36,8 +35,9 @@
     #{$rtl} & {
       left: -100%;
     }
-
-    // Handel large views
+    /*
+    * Handel large views
+    */
     @include media-breakpoint-up(md) {
       position: absolute;
       width: 59px;
@@ -52,10 +52,12 @@
       span {
         width: 0;
         overflow: hidden;
-        //white-space: nowrap;
       }
     }
 
+    /*
+    * Set navigation lest styles 
+    */
     ul {
       display: flex;
       flex-direction: column;
@@ -64,6 +66,9 @@
       margin: 0;
 
       li {
+        /*
+         * Set links styles
+         */
         a {
           display: flex;
           align-items: center;
@@ -74,12 +79,16 @@
             height: 25px;
             margin: 17px;
           }
-
+          /*
+           * Link active status
+           */
           &.active {
             position: relative;
             background: $color-monochrome-light-grey;
             @extend .font-bold;
-
+            /*
+             * Add red line at left 
+             */
             &:after {
               content: "";
               width: 5px;
@@ -87,11 +96,16 @@
               position: absolute;
               background: $color-primary-red;
             }
-
+            /*
+             * color SVG to be red if active  
+             */
             svg {
               fill: $color-primary-red;
             }
 
+            /*
+             * handle IE befor and after bug 
+             */
             @media all and (-ms-high-contrast: none) {
               /* IE11 */
               *::-ms-backdrop,
@@ -118,6 +132,9 @@
       }
     }
 
+    /*
+     * Add red line at left 
+     */
     .menu-icon {
       display: none;
     }
@@ -185,6 +202,9 @@
       }
     }
 
+    /*
+     * define open status styles for side menu  
+     */
     &.open {
       transition: all 0.5s ease-out;
 
@@ -196,7 +216,9 @@
         left: 0;
       }
 
-      // Handel large views
+      /*
+       *  Handel open status at large views 
+       */
       @include media-breakpoint-up(md) {
         position: relative;
         width: 260px;
@@ -217,8 +239,9 @@
       }
     }
   }
-
-  //Page content container
+  /*
+   * Page content container
+   */
   .page-content {
     width: 100%;
     overflow-y: auto;
@@ -233,7 +256,7 @@
       }
     }
     &::-webkit-scrollbar {
-      width: 5px;
+      width: 3px;
     }
 
     &::-webkit-scrollbar-track {
@@ -242,11 +265,13 @@
 
     &::-webkit-scrollbar-thumb {
       background-color: $color-monochrome-anthracite;
-      border-radius: 5px;
-      position: absolute;
+      border-radius: 3px;
     }
   }
 
+  /*
+   *  Set open menu icon styles  
+   */
   .menu-icon {
     position: fixed;
     z-index: 9;
