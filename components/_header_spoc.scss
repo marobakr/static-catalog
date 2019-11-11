@@ -88,15 +88,17 @@ header {
     font-size: 1.5rem;
     line-height: 1;
     background-color: $color-primary-white;
-    box-shadow: 0 8px 6px -6px $color-monochrome-silver;
+    // box-shadow: 0 8px 6px -6px $color-monochrome-silver;
     &.nav-fixed {
       position: fixed;
       top: 0;
       width: 100%;
     }
 
-    @media screen and (min-width: 767px) and (max-width: 1024px){
-      left: 59px;
+    &-content{
+      @media screen and (min-width: 767px) and (max-width: 1024px){
+          padding-left: 59px;
+        }
     }
 
     @include media-breakpoint-up(lg) {

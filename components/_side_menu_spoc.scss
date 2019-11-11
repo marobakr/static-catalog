@@ -324,8 +324,8 @@
     }
 
     @include media-breakpoint-up(md) {
-      box-shadow: 0 8px 6px -6px $color-monochrome-silver;
-      padding: 18px;
+      // box-shadow: 0 8px 6px -6px $color-monochrome-silver;
+      // padding: 18px;
       #{$ltr} & {
         right: auto;
       }
