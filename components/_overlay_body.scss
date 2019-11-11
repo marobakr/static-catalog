@@ -1,5 +1,6 @@
 // Imports
 @import "../imports/functions";
+@import "../utils/utils_font";
 
 /******** START: Overlay Body ********/
 .overlay-body {
@@ -8,16 +9,18 @@
   align-items: center;
   &-type {
     font-size: 1.87rem;
-    font-family: $font-bold;
+    @extend .font-bold;
     margin-bottom: 1rem;
   }
+
   &-title {
-    font-family: $font-bold;
+    @extend .font-regular;
     font-size: 1.12rem;
     margin-bottom: 0;
   }
+
   &-text {
-    font-family: $font-regular;
+    @extend .font-regular;
     font-size: 1.12rem;
     margin-bottom: 2rem;
     color: $color-monochrome-anthracite;
