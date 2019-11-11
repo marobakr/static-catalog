@@ -88,6 +88,10 @@
               background: $color-primary-red;
             }
 
+            svg {
+              fill: $color-primary-red;
+            }
+
             @media all and (-ms-high-contrast: none) {
               /* IE11 */
               *::-ms-backdrop,
@@ -227,6 +231,19 @@
       #{$rtl} & {
         padding-right: 59px;
       }
+    }
+    &::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    &::-webkit-scrollbar-track {
+      -webkit-box-shadow: inset $color-monochrome-platinum;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background-color: $color-monochrome-anthracite;
+      border-radius: 5px;
+      position: absolute;
     }
   }
 
