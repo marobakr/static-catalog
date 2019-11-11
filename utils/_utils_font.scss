@@ -3,25 +3,16 @@
 .font {
   // .font-regular
   &-regular {
-    // Media hacks for Browser Supporting
     @include font-regular;
-    // color: #333;
-    // font-family: $font-regular, sans-serif;
   }
 
   // .font-bold
   &-bold {
-    // Media hacks for Browser Supporting
     @include font-bold;
-    // color: #333;
-    // font-family: $font-bold, sans-serif;
   }
 
   // .font-light
   &-light {
-    // Media hacks for Browser Supporting
     @include font-light;
-    // color: #333;
-    // font-family: $font-light, sans-serif;
   }
 }
