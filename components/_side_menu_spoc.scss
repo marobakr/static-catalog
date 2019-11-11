@@ -260,7 +260,7 @@
     }
 
     &::-webkit-scrollbar-track {
-      -webkit-box-shadow: inset $color-monochrome-platinum;
+      box-shadow: inset 0 0  $color-monochrome-platinum;
     }
 
     &::-webkit-scrollbar-thumb {

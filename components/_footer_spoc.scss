@@ -32,14 +32,25 @@
       line-height: 1;
       position: relative;
 
-      #{$ltr} & {
-        margin-right: 20px;
-      }
-      #{$rtl} & {
-        margin-left: 20px;
-      }
-
       &:not(:last-child) {
+        #{$ltr} & {
+          margin-right: 10px;
+        }
+
+        #{$rtl} & {
+          margin-left: 10px;
+        }
+
+        @include media-breakpoint-up(md) {
+          #{$ltr} & {
+            margin-right: 20px;
+          }
+
+          #{$rtl} & {
+            margin-left: 20px;
+          }
+        }
+
         &::after {
           content: "";
           width: 1px;
@@ -49,12 +60,22 @@
           position: absolute;
           top: 50%;
           transform: translateY(-50%);
-
           #{$ltr} & {
-            right: -10px;
+            right: -5px;
           }
+
           #{$rtl} & {
-            left: -10px;
+            left: -5px;
+          }
+
+          @include media-breakpoint-up(md) {
+            #{$ltr} & {
+              right: -10px;
+            }
+
+            #{$rtl} & {
+              left: -10px;
+            }
           }
         }
       }
