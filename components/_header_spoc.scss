@@ -89,16 +89,17 @@ header {
     line-height: 1;
     background-color: $color-primary-white;
     // box-shadow: 0 8px 6px -6px $color-monochrome-silver;
+
     &.nav-fixed {
       position: fixed;
       top: 0;
       width: 100%;
     }
 
-    &-content{
-      @media screen and (min-width: 767px) and (max-width: 1024px){
-          padding-left: 59px;
-        }
+    &-content {
+      @media screen and (min-width: 767px) and (max-width: 1024px) {
+        padding-left: 59px;
+      }
     }
 
     @include media-breakpoint-up(lg) {
@@ -113,6 +114,7 @@ header {
     &-icon {
       width: 34px;
       height: 34px;
+
       #{$ltr} & {
         margin-right: 1.5rem;
       }
@@ -125,6 +127,7 @@ header {
     //Logo Text
     &-text {
       display: none;
+
       @include media-breakpoint-up(md) {
         // START: Tablet size
         display: inline-block;
@@ -135,6 +138,7 @@ header {
   //Nav List
   &-list {
     position: initial;
+
     @include media-breakpoint-up(md) {
       // START: Tablet size
       position: relative;
@@ -146,6 +150,7 @@ header {
   //Nav - item
   &-item {
     display: inline-block;
+
     #{$ltr} & {
       margin-right: 1rem;
     }
@@ -176,6 +181,7 @@ header {
   // Nav - link
   &-link {
     padding: 0;
+
     * {
       width: 24px;
       height: 24px;
@@ -199,6 +205,7 @@ header {
   width: 100%;
   display: none !important;
   background: $color-primary-white;
+
   @include media-breakpoint-up(md) {
     // START: Tablet size
     position: absolute;
@@ -235,6 +242,7 @@ header {
     cursor: pointer;
     box-shadow: 0 0 0;
     margin: 0;
+
     #{$ltr} & {
       text-align: left;
     }
@@ -254,9 +262,11 @@ header {
       width: 100%;
       padding-bottom: 1rem;
       border-bottom: 1px dashed $color-monochrome-silver;
+
       .panel-open & {
         border: 0;
         border-bottom: 1px solid $color-monochrome-light-grey;
+
         @include media-breakpoint-up(md) {
           // START: Tablet size
           border-color: $color-primary-white;
@@ -283,6 +293,7 @@ header {
       border: 1px solid $color-monochrome-silver;
       border-radius: 50px;
       background: $color-white;
+
       > .accordion-btn-avatar {
         height: 50px;
         width: 50px;
@@ -314,6 +325,7 @@ header {
       height: 20px;
       opacity: 0.7;
       transition: all 0.25s linear;
+
       .panel.panel-open .accordion-btn & {
         transform: scaleY(-1);
         filter: fliph;
@@ -332,6 +344,7 @@ header {
   //Accordion Body
   &-body {
     background: $color-primary-white;
+
     &-title {
       padding: 1rem;
       margin: 0;
@@ -344,6 +357,7 @@ header {
 .switch-account {
   position: relative;
   z-index: 1;
+
   &:after {
     @include accordion-arrow;
     top: 32px;
@@ -351,6 +365,7 @@ header {
     border-color: rgba(136, 183, 213, 0);
     border-bottom-color: $color-monochrome-light-grey;
     border-width: 9px;
+
     @include media-breakpoint-up(md) {
       // START: Tablet size
       border-bottom-color: $color-white;
@@ -380,9 +395,11 @@ header {
 .account-list {
   &-item {
     padding: 0 20px;
+
     &:last-of-type {
       .account-list-link {
         border: 0;
+
         @include media-breakpoint-up(md) {
           // START: Tablet size
           border-bottom: 1px dashed $color-monochrome-aluminium;
@@ -397,9 +414,11 @@ header {
     padding: 20px 0;
     border-bottom: 1px dashed $color-monochrome-silver;
     font-size: 1rem;
+
     svg {
       width: 25px;
       height: 25px;
+
       &.account-list-icon {
         #{$ltr} & {
           margin-right: 1rem;
@@ -415,6 +434,7 @@ header {
         height: 20px;
         color: $color-primary-red;
         fill: $color-primary-red;
+
         #{$ltr} & {
           margin-left: auto;
           margin-right: -5px;
@@ -439,14 +459,17 @@ header {
 .bank-list {
   display: flex;
   overflow-x: scroll;
+
   &-item {
     display: inline-block;
+
     &.active {
       .bank-list-link {
         border-color: $color-secondary-aqua-blue;
         background: $color-primary-white;
       }
     }
+
     #{$ltr} & {
       margin-right: 1rem;
     }
@@ -463,6 +486,7 @@ header {
     background: $color-monochrome-light-grey;
     color: $color-monochrome-dark-grey;
     text-decoration: none;
+
     svg {
       width: 16px;
       height: 16px;
