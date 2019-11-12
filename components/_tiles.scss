@@ -18,12 +18,14 @@
     @include media-breakpoint-up(md) {
       // START: Tablet size
       padding: 1.66rem;
-    } // END: Tablet size
+    }
+    // END: Tablet size
 
     @include media-breakpoint-up(lg) {
       // START: Desktop size
       padding: 2rem;
-    } // END: Desktop size
+    }
+    // END: Desktop size
   }
 
   &-img {
@@ -45,37 +47,43 @@
       @include media-breakpoint-up(md) {
         // START: Tablet size
         height: 100px;
-      } // END: Tablet size
+      }
+      // END: Tablet size
 
       @include media-breakpoint-up(lg) {
         // START: Desktop size
         height: 150px;
-      } // END: Desktop size
+      }
+      // END: Desktop size
     }
 
     &-md {
       @include media-breakpoint-up(md) {
         // START: Tablet size
         height: 200px;
-      } // END: Tablet size
+      }
+      // END: Tablet size
 
       @include media-breakpoint-up(lg) {
         // START: Desktop size
         // height: 300px;
         // height: 100%;
-      } // END: Desktop size
+      }
+      // END: Desktop size
     }
 
     &-lg {
       @include media-breakpoint-up(md) {
         // START: Tablet size
         height: 250px;
-      } // END: Tablet size
+      }
+      // END: Tablet size
 
       @include media-breakpoint-up(lg) {
         // START: Desktop size
         height: 400px;
-      } // END: Desktop size
+      }
+      // END: Desktop size
     }
   }
 
@@ -94,6 +102,7 @@
     #{$ltr} & {
       margin-left: 0.5rem;
     }
+
     #{$rtl} & {
       margin-right: 0.5rem;
     }
@@ -121,7 +130,8 @@
       @include media-breakpoint-up(lg) {
         // START: Desktop size
         height: 240px;
-      } // END: Desktop size
+      }
+      // END: Desktop size
     }
 
     &-title {
@@ -143,15 +153,18 @@
       @include media-breakpoint-up(md) {
         // START: Tablet size
         padding: 0.75rem;
-      } // END: Tablet size
+      }
+      // END: Tablet size
 
       @include media-breakpoint-up(lg) {
         // START: Desktop size
         padding: 1rem;
-      } // END: Desktop size
+      }
+      // END: Desktop size
     }
   }
 }
+
 /******** END: Tiles ********/
 .tiles-text {
   display: -webkit-box;
@@ -161,14 +174,17 @@
 
   @include media-breakpoint-up(sm) {
     // START: Mobile (Landscape) size
-  } // END: Mobile (Landscape) size
+  }
+  // END: Mobile (Landscape) size
 
   @include media-breakpoint-up(md) {
     // START: Tablet size
     -webkit-line-clamp: 2;
-  } // END: Tablet size
+  }
+  // END: Tablet size
 
   @include media-breakpoint-up(lg) {
     // START: Desktop size
-  } // END: Desktop size
+  }
+  // END: Desktop size
 }
