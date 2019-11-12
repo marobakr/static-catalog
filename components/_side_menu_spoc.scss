@@ -149,11 +149,6 @@
 
     }
 
-    // Add red line at left 
-    .menu-icon {
-      display: none;
-    }
-
     &.close {
 
       @include media-breakpoint-up(md) {
@@ -257,13 +252,13 @@
         }
       }
 
-      .menu-icon {
-        display: block;
+      // .menu-icon {
+      //   display: block;
 
-        @include media-breakpoint-up(md) {
-          background: $color-white;
-        }
-      }
+      //   @include media-breakpoint-up(md) {
+      //     background: $color-white;
+      //   }
+      // }
 
     }
 
@@ -310,6 +305,10 @@
     top: 0;
     padding: 17px;
     cursor: pointer;
+
+    &.menu-opend{
+      z-index: 99;
+    }
 
     @include media-breakpoint-up(lg) {
       top: 27px;
