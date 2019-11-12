@@ -30,9 +30,11 @@
     color: $color-primary-white;
 
     @include media-breakpoint-up(md) {
+      // START: Tablet size
       display: flex;
       justify-content: space-between;
       padding: 2rem;
+      // END: Tablet size
     }
   }
 
@@ -68,7 +70,9 @@
   }
 
   @include media-breakpoint-up(md) {
+    // START: Tablet size
     margin: 30px 0 0 0;
+    // END: Tablet size
   }
 }
 /******** END: Banner Upgrade Spoc ********/

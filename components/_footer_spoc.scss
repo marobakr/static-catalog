@@ -6,16 +6,14 @@
   // .footer-spoc
   &-spoc {
     background: $color-monochrome-dark-grey;
-    padding: 1rem;
-    margin-top: 1rem;
+    padding: 1rem 0;
     display: flex;
     align-items: center;
     flex-direction: column;
 
     @include media-breakpoint-up(md) {
       // START: Tablet size
-      padding: 2rem 1rem;
-      margin-top: 50px;
+      padding: 2rem 0rem;
       flex-direction: row;
       justify-content: space-between;
       // END: Tablet size
