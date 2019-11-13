@@ -112,12 +112,12 @@
     border-radius: 10px 10px 0 0;
     transition: all 0.5s ease-in-out;
     display: inline-block;
-    max-height: calc(100vh - 200px);
     overflow-y: auto;
-    
+
     @include media-breakpoint-up(md) {
       height: auto;
       border-radius: 10px;
+      max-height: calc(100vh - 200px);
       &.overlay-sm {
         max-width: 500px;
       }
