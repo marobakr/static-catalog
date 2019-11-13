@@ -7,21 +7,15 @@
 
   /******** START: Modal ********/
   .modal {
-    overflow-x: hidden;
-    overflow-y: auto;
-    display: flex !important;
-    justify-content: center;
-    align-items: center;
-    position: fixed;
-    right: 0;
-    left: 0;
-    top: 0;
-    display: none;
     width: 100%;
     height: 100%;
+    position: fixed;
+    top: 0;
     z-index: 99;
     transition: all 0.5s ease-in-out;
     background: rgba(0, 0, 0, 0.5);
+    overflow-x: hidden;
+    overflow-y: auto;
 
     .modal-dialog {
       width: 100%;
@@ -46,9 +40,6 @@
       margin-top: 0;
       transition: all 0.5s ease-in-out;
       transition-delay: 0.7s;
-      @include media-breakpoint-up(md) {
-        margin-top: -119px;
-      }
     }
 
     //Opened Overlay Body Styles
@@ -68,6 +59,7 @@
 .overlay-container {
   display: flex;
   flex-direction: column;
+  align-items: center;
   height: 100%;
   @include media-breakpoint-up(md) {
     height: auto;
@@ -79,7 +71,6 @@
     justify-content: center;
     padding-top: 2rem;
     width: 100%;
-    display: inline-block;
     text-align: center;
 
     //Close Icon
@@ -117,7 +108,8 @@
     @include media-breakpoint-up(md) {
       height: auto;
       border-radius: 10px;
-      max-height: calc(100vh - 200px);
+      margin-bottom: 30px;
+      
       &.overlay-sm {
         max-width: 500px;
       }
