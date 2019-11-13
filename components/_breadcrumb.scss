@@ -72,6 +72,11 @@
 
       &:last-child {
         // color: lighten( $color-monochrome-dark-grey, 20% );
+        a{
+          text-decoration-line: none;
+          cursor: auto;
+        }
+        
         #{$ltr} & {
           padding-right: 0;
         }
