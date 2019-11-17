@@ -75,16 +75,38 @@
   overflow-x: auto;
   overflow-y: hidden;
 
-  /* Not touchscreens */
-  @media (any-hover: hover) {
-    @include scroll-bar(0.5rem, none, $color-transparent);
-  }
   &:hover {
     @include scroll-bar(
       0.5rem,
       inset 0 0 3px rgba(0, 0, 0, 0.3),
       lighten($color-monochrome-mid-grey, 20%)
     );
+  }
+
+  /* Not touchscreens */
+  @media (any-hover: hover) {
+    @include scroll-bar(0.5rem, none, $color-transparent);
+  }
+
+  // Container padding handling
+  @each $container in map-keys($container-max-widths) {
+    @include media-breakpoint-up(#{$container}) {
+      //  LTR
+      #{$ltr-global} & {
+        padding-left: calc(
+          ((100vw - #{map-get($container-max-widths, #{$container})}) / 2) +
+            10px
+        );
+      }
+
+      //  RTL
+      #{$rtl-global} & {
+        padding-right: calc(
+          ((100vw - #{map-get($container-max-widths, #{$container})}) / 2) +
+            10px
+        );
+      }
+    }
   }
 
   .d-table-cell {

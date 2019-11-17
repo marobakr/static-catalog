@@ -1,6 +1,5 @@
 // Imports
-@import '../imports/functions';
-
+@import "../imports/functions";
 
 /******** START: Breadcrumb ********/
 @mixin breadcrumb-chevron {
@@ -21,7 +20,6 @@
   }
 
   &-item {
-
     &:nth-last-child(2) {
       &:before {
         content: "";
@@ -39,20 +37,26 @@
         }
       }
 
-      @include media-breakpoint-up(md) {  // START: Tablet size
+      @include media-breakpoint-up(md) {
+        // START: Tablet size
         &:before {
           display: none;
         }
-      }  // END: Tablet size
+      } // END: Tablet size
     }
 
-    &:not( :nth-last-child(2) ) {
+    &:not(:nth-last-child(2)) {
       display: none;
     }
 
-    @include media-breakpoint-up(md) {  // START: Tablet size
-      #{$ltr} & { padding-right: 0.75rem; }
-      #{$rtl} & { padding-left: 0.75rem; }
+    @include media-breakpoint-up(md) {
+      // START: Tablet size
+      #{$ltr} & {
+        padding-right: 0.75rem;
+      }
+      #{$rtl} & {
+        padding-left: 0.75rem;
+      }
 
       &:after {
         content: "";
@@ -71,12 +75,8 @@
       }
 
       &:last-child {
-        // color: lighten( $color-monochrome-dark-grey, 20% );
-        a{
-          text-decoration-line: none;
-          cursor: auto;
-        }
-        
+        // color: lighten($color-monochrome-dark-grey, 20%);
+
         #{$ltr} & {
           padding-right: 0;
         }
@@ -89,34 +89,47 @@
         }
       }
 
-      &:not( :nth-last-child(2) ) {
+      &:not(:nth-last-child(2)) {
         display: inline-block;
       }
-    }  // END: Tablet size
+    } // END: Tablet size
   }
 
   &-link {
     vertical-align: middle;
     text-decoration: underline;
-    #{$ltr} & { margin-left: 0.35rem; }
-    #{$rtl} & { margin-right: 0.35rem; }
+
+    .breadcrumb-item:last-child & {
+      color: lighten($color-monochrome-dark-grey, 20%);
+      text-decoration-line: none;
+      cursor: auto;
+      pointer-events: none;
+    }
+
+    #{$ltr} & {
+      margin-left: 0.35rem;
+    }
+    #{$rtl} & {
+      margin-right: 0.35rem;
+    }
 
     &:hover {
       color: $color-primary-red;
     }
 
-    @include media-breakpoint-up(md) {  // START: Tablet size
+    @include media-breakpoint-up(md) {
+      // START: Tablet size
       #{$ltr} & {
         margin-left: 0;
         margin-right: 0.35rem;
       }
+
       #{$rtl} & {
         margin-right: 0;
         margin-left: 0.35rem;
       }
-    }  // END: Tablet size
+    } // END: Tablet size
   }
-
 
   // .breadcrumb-light
   &-light {

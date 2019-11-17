@@ -11,6 +11,7 @@
     height: 100%;
     position: fixed;
     top: 0;
+    left: 0;
     z-index: 99;
     transition: all 0.5s ease-in-out;
     background: rgba(0, 0, 0, 0.5);
@@ -109,7 +110,7 @@
       height: auto;
       border-radius: 10px;
       margin-bottom: 30px;
-      
+
       &.overlay-sm {
         max-width: 500px;
       }
