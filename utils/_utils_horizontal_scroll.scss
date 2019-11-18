@@ -94,7 +94,7 @@
       //  LTR
       #{$ltr-global} & {
         padding-left: calc(
-          ((100vw - #{map-get($container-max-widths, #{$container})}) / 2) +
+          ((100% - #{map-get($container-max-widths, #{$container})}) / 2) +
             10px
         );
       }
@@ -102,7 +102,7 @@
       //  RTL
       #{$rtl-global} & {
         padding-right: calc(
-          ((100vw - #{map-get($container-max-widths, #{$container})}) / 2) +
+          ((100% - #{map-get($container-max-widths, #{$container})}) / 2) +
             10px
         );
       }
