@@ -68,7 +68,7 @@ a {
   }
 }
 
-.not-scroll{
+.not-scroll {
   margin: 0;
   height: 100%;
   overflow: hidden;
@@ -106,15 +106,16 @@ a {
 /******** START: Routing List ********/
 .routing-list {
   display: flex;
-  list-style: none;
-  background: #333333;
+  flex-direction: column;
   padding: 1rem;
+  color: $color-monochrome-light-grey;
+  background: $color-monochrome-dark-grey;
+  list-style: none;
   position: fixed;
   bottom: 10px;
   right: 0;
-  z-index: 99999;
-  flex-direction: column;
-  color: #f4f4f4;
+  z-index: 999;
+
   @include media-breakpoint-up(md) {
     top: 90px;
     bottom: auto;
