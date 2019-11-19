@@ -4,11 +4,13 @@
 .carousel-container {
   position: relative;
 
+  // OWL Navigation 
   ::ng-deep {
     .carousel-navigatipn {
       display: none;
       cursor: pointer;
 
+      // Handle big screens 
       @include media-breakpoint-up(md) {
         display: block;
         width: 25px;
@@ -25,35 +27,43 @@
 
     }
 
+    // carousel anvigation dots 
     .owl-dots {
       width: 100%;
       position: absolute;
       bottom: 0;
 
+      // Genaral dots style 
       .owl-dot {
         span {
           background: $color-white;
         }
 
+        // handel active dot 
         &.active {
           span {
             border: 2px solid $color-white;
             background: $color-primary-red;
           }
         }
+
       }
+
     }
 
   }
 
-  &.home-slider {
+  // Full width carousel
+  &.full-width-carousel {
 
     ::ng-deep {
 
+      // Next arrow 
       .nav-next {
         right: 70px;
       }
 
+      // Prev arrow
       .nav-prev {
         left: 70px;
       }
@@ -62,10 +72,12 @@
 
   }
 
-  &.card-slider{
+  // Cardes carousel
+  &.card-carousel{
 
     ::ng-deep {
 
+      // cardes carousel navigation
       .carousel-navigatipn{
         width: 60px;
         height: 60px;
@@ -75,10 +87,12 @@
         padding: 20px;
       }
 
+      // Next arrow
       &.nav-next {
         right: -30px;
       }
 
+      // Prev arrow
       &.nav-prev {
         left: -30px;
       }
