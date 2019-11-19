@@ -1,0 +1,18 @@
+// Font family
+
+.font {
+  // .font-regular
+  &-regular {
+    @include font-regular;
+  }
+
+  // .font-bold
+  &-bold {
+    @include font-bold;
+  }
+
+  // .font-light
+  &-light {
+    @include font-light;
+  }
+}
