@@ -1,0 +1,208 @@
+// Imports
+@import "../variables/_variables";
+
+
+//Define Variables
+$usage-border-width: 7px;
+$usage-xl: 170px;
+$usage-md: 120px;
+$usage-sm: 100px;
+
+$usage-sizes: () !default;
+
+$usage-sizes: map_merge(
+    (
+      xl:$usage-xl,
+      md:$usage-md,
+      sm:$usage-sm
+    ),
+    $usage-sizes
+);
+
+
+/******** START: Banner ********/
+.usage {
+  position: relative;
+  border: $usage-border-width solid $color-monochrome-silver;
+  border-radius: 50%;
+
+  //Loop for Usage sizes
+  @each $size in map_keys($usage-sizes){
+    &-#{$size} {
+      width: map_get($usage-sizes,#{$size});
+      height: map_get($usage-sizes,#{$size});
+      & > span {
+        width: map_get($usage-sizes,#{$size})/2;
+        height: map_get($usage-sizes,#{$size});
+      }
+    }
+  }
+
+
+  &:after {
+    content: "";
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 12px solid #fff;
+    position: absolute;
+    top: 0;
+
+    #{$ltr} & {
+      left: 0;
+    }
+
+    #{$rtl} & {
+      right: 0;
+    }
+  }
+
+
+  //Shared Styles for spans
+  & > span {
+    overflow: hidden;
+    position: absolute;
+    top: -$usage-border-width;
+    z-index: 1;
+  }
+
+
+  //Left Span
+  .usage-left {
+    left: -$usage-border-width;
+
+    //Animated Span
+    .usage-bar {
+      left: 100%;
+      border-top-right-radius: 100px;
+      border-bottom-right-radius: 100px;
+      border-left: 0;
+      -webkit-transform-origin: center left;
+      transform-origin: center left;
+    }
+  }
+
+
+  //Left Span
+  .usage-right {
+    right: -$usage-border-width;
+
+
+    //White Start Point
+    &:after {
+      content: '';
+      width: 3px;
+      height: 3px;
+      background: $color-white;
+      display: block;
+      border-radius: 50%;
+      position: absolute;
+      top: (($border-radius-default)-3)/2;
+      left: (($border-radius-default)-3)/2;
+    }
+
+    //Animated Span
+    .usage-bar {
+      left: -100%;
+      border-top-left-radius: 100px;
+      border-bottom-left-radius: 100px;
+      border-right: 0;
+      -webkit-transform-origin: center right;
+      transform-origin: center right;
+    }
+  }
+
+
+  //Shared styles for usage bar
+  .usage-bar {
+    width: 100%;
+    height: 100%;
+    background: none;
+    border-width: $usage-border-width;
+    border-style: solid;
+    position: absolute;
+    top: 0;
+    border-color: $color-secondary-red-violet;
+  }
+
+
+  //Text Space
+  .usage-text {
+    width: 95%;
+    height: 95%;
+    border-radius: 50%;
+    background: $color-white;
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    margin: auto;
+    z-index: 1;
+  }
+
+
+  //Percentage classes
+  &.still-have {
+    @for $i from 0 through 50 {
+      &-#{$i} {
+        .usage-right {
+          .usage-bar {
+            animation: loading-#{$i} 1s linear forwards;
+            -webkit-animation-timing-function: ease-in-out; /* Chrome, Safari, Opera */
+            animation-timing-function: ease-in-out;
+          }
+        }
+      }
+    }
+    @for $i from 1 through 100 {
+      &-#{ $i+50 } {
+        .usage-right {
+          .usage-bar {
+            animation: loading-50 1s linear forwards;
+            -webkit-animation-timing-function: ease-in-out; /* Chrome, Safari, Opera */
+            animation-timing-function: ease-in-out;
+          }
+        }
+
+        .usage-left {
+          .usage-bar {
+            animation: loading-#{ $i+50 } 1s linear forwards 0.9s;
+            -webkit-animation-timing-function: ease-in-out; /* Chrome, Safari, Opera */
+            animation-timing-function: ease-in-out;
+          }
+        }
+      }
+    }
+  }
+}
+
+
+//Animation Keyframes from 0 to 50
+@for $i from 0 through 50 {
+  @keyframes loading-#{$i} {
+    0% {
+      -webkit-transform: rotate(0deg);
+      transform: rotate(0deg);
+    }
+    100% {
+      -webkit-transform: rotate(#{3.6*$i}deg);
+      transform: rotate(#{3.6*$i}deg);
+    }
+  }
+}
+
+
+//Animation Keyframes from 51 to 100
+@for $i from 1 through 50 {
+  @keyframes loading-#{$i+50} {
+    0% {
+      -webkit-transform: rotate(0deg);
+      transform: rotate(0deg);
+    }
+    100% {
+      -webkit-transform: rotate(#{3.6*$i}deg);
+      transform: rotate(#{3.6*$i}deg);
+    }
+  }
+}

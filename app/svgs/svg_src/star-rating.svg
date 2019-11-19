@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+  <defs>
+    <style>.a{fill:none;}.b{clip-path:url(#a);}.c{fill:#fecb00;}</style>
+    <clipPath id="a">
+      <rect class="a" width="24" height="24"/>
+    </clipPath>
+  </defs>
+  <g class="b">
+    <path class="c" d="M12,18.4,4.24,24l2.88-9.12L0,8.88H8.96L12,0l2.88,8.88H24l-7.28,6L19.76,24Z"/>
+  </g>
+</svg>

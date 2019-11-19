@@ -1,0 +1,346 @@
+@import "../imports/functions";
+@import "../utils/utils_font";
+
+
+// Start with page container
+.page-container {
+  width: 100%;
+  height: calc(100% - 64px);
+  display: flex;
+  position: absolute;
+  bottom: 0;
+  background: $color-monochrome-light-grey;
+
+  @include media-breakpoint-up(lg) {
+    height: calc(100% - 93px);
+  }
+
+  // Side menu styles which all menu items will be contained
+
+  .side-menu {
+    background: $color-white;
+    width: 100%;
+    position: fixed;
+    top: 0;
+    height: 100%;
+    z-index: 9;
+    transition: all 0.5s ease-out;
+    overflow-y: auto;
+
+    @include media-breakpoint-up(md){
+      z-index: 2;
+    }
+
+
+    #{$ltr} & {
+      right: -100%;
+    }
+
+    #{$rtl} & {
+      left: -100%;
+    }
+
+
+    // Handel large views
+    @include media-breakpoint-up(md) {
+      position: absolute;
+      width: 59px;
+      overflow: hidden;
+
+      #{$ltr} & {
+        right: auto;
+      }
+
+      #{$rtl} & {
+        left: auto;
+      }
+
+      span {
+        width: 0;
+        overflow: hidden;
+      }
+
+    }
+
+    @media (min-width:992px) and (max-width:1055px) {
+      position: relative;
+    }
+
+    // Set navigation lest styles
+    ul {
+      display: flex;
+      flex-direction: column;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+
+      li {
+
+        // Set links styles
+        a {
+          display: flex;
+          align-items: center;
+
+          svg {
+            width: 25px;
+            min-width: 25px;
+            height: 25px;
+            margin: 17px;
+          }
+
+          // Link active status
+          &.active {
+            position: relative;
+            background: $color-monochrome-light-grey;
+            @extend .font-bold;
+
+            // Add red line at left
+            &:after {
+              content: "";
+              width: 5px;
+              height: 100%;
+              position: absolute;
+              background: $color-primary-red;
+            }
+
+            // color SVG to be red if active
+
+            svg {
+              fill: $color-primary-red;
+            }
+
+            // handle IE befor and after bug
+            @media all and (-ms-high-contrast: none) {
+              /* IE11 */
+              *::-ms-backdrop,
+              & {
+
+                &::after {
+                  display: none;
+                }
+
+                #{$ltr} & {
+                  border-left: 5px solid $color-primary-red;
+
+                  svg {
+                    margin-left: 12px;
+                  }
+
+                }
+
+                #{$rtl} & {
+                  border-right: 5px solid $color-primary-red;
+
+                  svg {
+                    margin-right: 12px;
+                  }
+
+                }
+
+              }
+
+            }
+
+          }
+
+        }
+
+      }
+
+    }
+
+    &.close {
+
+      @include media-breakpoint-up(md) {
+
+        a {
+
+          &:hover {
+
+            span {
+              position: fixed;
+              display: flex;
+              align-items: center;
+              z-index: 2;
+              margin: auto;
+              padding: 0 10px;
+              width: auto;
+              height: 30px;
+              font-size: 0.88rem;
+              background: $color-secondary-lemon-yellow;
+              // @extend .font-regular;
+
+              #{$ltr} & {
+                left: 53px;
+                border-radius: 1px 4px 4px 1px;
+              }
+
+              #{$rtl} & {
+                right: 53px;
+                border-radius: 4px 1px 1px 4px;
+              }
+
+              @media all and (-ms-high-contrast: none) {
+                /* IE11 */
+                *::-ms-backdrop,
+                & {
+                  border-radius: 4px !important;
+                }
+              }
+
+              &::before {
+                content: "";
+                position: fixed;
+                width: 0;
+                height: 0;
+                border-top: 15px solid transparent;
+                border-bottom: 15px solid transparent;
+
+                #{$ltr} & {
+                  left: 40px;
+                  border-right: 13px solid $color-secondary-lemon-yellow;
+                }
+
+                #{$rtl} & {
+                  right: 40px;
+                  border-left: 13px solid $color-secondary-lemon-yellow;
+                }
+
+                @media all and (-ms-high-contrast: none) {
+                  /* IE11 */
+                  *::-ms-backdrop,
+                  & {
+                    display: none;
+                  }
+                }
+              }
+
+            }
+
+          }
+
+        }
+
+      }
+
+    }
+
+    // define open status styles for side menu
+
+    &.open {
+      transition: all 0.5s ease-out;
+
+      #{$ltr} & {
+        right: 0;
+      }
+
+      #{$rtl} & {
+        left: 0;
+      }
+
+      // Handel open status at large views
+
+      @include media-breakpoint-up(md) {
+        position: relative;
+        width: 260px;
+        span {
+          width: auto;
+        }
+
+        & + .page-content {
+          padding: 0;
+        }
+      }
+
+      // .menu-icon {
+      //   display: block;
+
+      //   @include media-breakpoint-up(md) {
+      //     background: $color-white;
+      //   }
+      // }
+
+    }
+
+  }
+
+  // Page content container
+
+  .page-content {
+    width: 100%;
+    overflow-y: auto;
+
+    @media screen and (min-width: 767px) and (max-width: 830px) {
+
+      #{$ltr} & {
+        padding-left: 59px;
+      }
+
+      #{$rtl} & {
+        padding-right: 59px;
+      }
+
+    }
+
+    &::-webkit-scrollbar {
+      width: 3px;
+    }
+
+    &::-webkit-scrollbar-track {
+      box-shadow: inset 0 0 $color-monochrome-platinum;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background-color: $color-monochrome-anthracite;
+      border-radius: 3px;
+    }
+
+  }
+
+  // Set open menu icon styles
+
+  .menu-icon {
+    position: fixed;
+    z-index: 9;
+    top: 0;
+    padding: 17px;
+    cursor: pointer;
+
+    &.menu-opend{
+      z-index: 99;
+    }
+
+    @include media-breakpoint-up(lg) {
+      top: 27px;
+    }
+
+    #{$ltr} & {
+      right: 0;
+    }
+
+    #{$rtl} & {
+      left: 0;
+    }
+
+    @include media-breakpoint-up(md) {
+      // box-shadow: 0 8px 6px -6px $color-monochrome-silver;
+      // padding: 18px;
+      #{$ltr} & {
+        right: auto;
+      }
+
+      #{$rtl} & {
+        left: auto;
+      }
+    }
+
+    svg {
+      width: 30px;
+      height: 30px;
+    }
+
+    @include media-breakpoint-up(lg) {
+      top: 27px;
+    }
+  }
+}

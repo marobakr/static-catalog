@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+  <defs>
+    <style>
+      .a,.d{fill:none;}.b{clip-path:url(#a);}.c{fill:rgba(216,216,216,0);}.d{stroke:#333;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:10;}
+    </style>
+    <clipPath id="a">
+      <rect class="a" width="24" height="24"/>
+    </clipPath>
+  </defs>
+  <g class="b">
+    <path class="c" d="M0,0H24V24H0Z"/>
+    <path class="d" d="M0,17.5V1.5H0A1.5,1.5,0,0,1,1.5,0h6L11,3.5v14h0A1.5,1.5,0,0,1,9.5,19h-8A1.5,1.5,0,0,1,0,17.5H0Z" transform="translate(6.5 2.5)"/>
+    <path class="d" d="M1,8A1,1,0,0,1,0,7V1A1,1,0,0,1,1,0H4A1,1,0,0,1,5,1V7A1,1,0,0,1,4,8Z" transform="translate(9.5 10.5)"/>
+  </g>
+</svg>

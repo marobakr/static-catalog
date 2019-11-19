@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="description" content="" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Home</title>
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <!-- Place favicon.ico in the root directory -->
+    <!-- build:css styles/style.css -->
+    <link rel="stylesheet" href="styles/style.css" />
+    <!-- endbuild -->
+  </head>
+  <body dir="ltr">
+    <!--------- START: Header --------->
+    <header class="d-none">
+      <nav class="nav-switcher font-light d-none d-lg-block" aria-label="nav-switcher">
+        <div class="container">
+          <div class="d-flex justify-content-between">
+            <ul class="switcher-list">
+              <li class="switcher-active">
+                <a href="" class="switcher-link">Personal</a>
+              </li>
+              <li><a href="" class="switcher-link">Business</a></li>
+            </ul>
+            <span class="switcher-link switcher-lang text-end">
+              العربيه
+            </span>
+          </div>
+        </div>
+      </nav>
+      <!-- /.nav-switcher -->
+    
+      <div id="header-fixed-handling" class="d-none d-lg-block"></div>
+    
+      <nav id="nav-header" class="nav-header shadow-sm" aria-label="nav-header">
+        <div class="container">
+          <div class="d-flex justify-content-between">
+            <div class="flex-fill">
+              <div class="header-wrapper">
+                <a href="" class="nav-link nav-logo">
+                  <svg focusable="false" aria-hidden="true" class="nav-logo-item">
+                    <use xlink:href="#icon-vodafone-logo"></use>
+                  </svg>
+                </a>
+    
+                <ul class="nav-list-items nav-step-one">
+                  <li class="d-lg-none">
+                    <span
+                      *ngIf="direction === 'ltr'"
+                      (click)="setLang('ar'); navToggling($event)"
+                      class="nav-item-link nav-lang font-light"
+                      >{{ "lang" | translate }}</span
+                    >
+                    <span
+                      *ngIf="direction === 'rtl'"
+                      (click)="setLang('en'); navToggling($event)"
+                      class="nav-item-link nav-lang font-light"
+                      >{{ "lang" | translate }}</span
+                    >
+                  </li>
+    
+                  <li>
+                    <input
+                      type="checkbox"
+                      name=""
+                      id="shop"
+                      class="nav-flag d-lg-none"
+                    />
+    
+                    <!-- For Mobile / Tablet -->
+                    <label for="shop" class="nav-item-link d-lg-none">
+                      Shop
+                      <svg
+                        focusable="false"
+                        aria-hidden="true"
+                        class="icon nav-chevron"
+                      >
+                        <use xlink:href="#icon-chevron-down"></use>
+                      </svg>
+                    </label>
+    
+                    <!-- For Desktop -->
+                    <a href="" class="nav-item-link d-none d-lg-block">Shop</a>
+    
+                    <div class="nav-step-two">
+                      <ul>
+                        <li>
+                          <a href="" class="nav-item-link d-lg-none">
+                            Go to Shop
+                            <svg
+                              focusable="false"
+                              aria-hidden="true"
+                              class="icon nav-chevron nav-chevron-direction d-lg-none"
+                            >
+                              <use xlink:href="#icon-chevron-right"></use>
+                            </svg>
+                          </a>
+                        </li>
+                        <li>
+                          <input
+                            type="checkbox"
+                            name=""
+                            id="shop2-1"
+                            class="nav-flag d-lg-none"
+                          />
+    
+                          <!-- For Mobile / Tablet -->
+                          <label for="shop2-1" class="nav-item-link d-lg-none">
+                            label 2
+                            <svg
+                              focusable="false"
+                              aria-hidden="true"
+                              class="icon nav-chevron"
+                            >
+                              <use xlink:href="#icon-chevron-down"></use>
+                            </svg>
+                          </label>
+    
+                          <!-- For Desktop -->
+                          <a href="" class="nav-item-link d-none d-lg-block"
+                            >Label 2</a
+                          >
+    
+                          <div class="nav-step-three">
+                            <ul>
+                              <li>
+                                <a href="" class="nav-item-link d-lg-none">
+                                  Go to Label 2
+                                </a>
+                              </li>
+                              <li>
+                                <a href="" class="nav-item-link">
+                                  Link 3
+                                </a>
+                              </li>
+                              <li>
+                                <a href="" class="nav-item-link">
+                                  Link 3
+                                </a>
+                              </li>
+                            </ul>
+                          </div>
+                        </li>
+                        <li>
+                          <a href="" class="nav-item-link">
+                            Text 2
+                            <svg
+                              focusable="false"
+                              aria-hidden="true"
+                              class="icon nav-chevron nav-chevron-direction d-lg-none"
+                            >
+                              <use xlink:href="#icon-chevron-right"></use>
+                            </svg>
+                          </a>
+                        </li>
+    
+                        <li>
+                          <input
+                            type="checkbox"
+                            name=""
+                            id="shop2-2"
+                            class="nav-flag d-lg-none"
+                          />
+                          <label for="shop2-2" class="nav-item-link">
+                            label 2
+                            <svg
+                              focusable="false"
+                              aria-hidden="true"
+                              class="icon nav-chevron"
+                            >
+                              <use xlink:href="#icon-chevron-down"></use>
+                            </svg>
+                          </label>
+    
+                          <div class="nav-step-three">
+                            <ul>
+                              <li>
+                                <a href="" class="nav-item-link">
+                                  Link 3
+                                </a>
+                              </li>
+                              <li>
+                                <a href="" class="nav-item-link">
+                                  Link 3
+                                </a>
+                              </li>
+                            </ul>
+                          </div>
+                        </li>
+                      </ul>
+                    </div>
+                  </li>
+    
+                  <li>
+                    <input
+                      type="checkbox"
+                      name=""
+                      id="services"
+                      class="nav-flag d-lg-none"
+                    />
+                    <label for="services" class="nav-item-link">
+                      Services
+                      <svg
+                        focusable="false"
+                        aria-hidden="true"
+                        class="icon nav-chevron d-lg-none"
+                      >
+                        <use xlink:href="#icon-chevron-down"></use>
+                      </svg>
+                    </label>
+                  </li>
+    
+                  <li>
+                    <input
+                      type="checkbox"
+                      name=""
+                      id="promotions"
+                      class="nav-flag d-lg-none"
+                    />
+                    <label for="promotions" class="nav-item-link">
+                      Promotions
+                      <svg
+                        focusable="false"
+                        aria-hidden="true"
+                        class="icon nav-chevron d-lg-none"
+                      >
+                        <use xlink:href="#icon-chevron-down"></use>
+                      </svg>
+                    </label>
+                  </li>
+                </ul>
+              </div>
+            </div>
+    
+            <ul class="nav-list">
+              <li>
+                <span class="nav-link">
+                  <svg
+                    focusable="false"
+                    aria-hidden="true"
+                    class="nav-link-svg rtl-flip-v"
+                  >
+                    <use xlink:href="#icon-search"></use>
+                  </svg>
+                </span>
+              </li>
+              <li class="active">
+                <span class="nav-link">
+                  <svg focusable="false" aria-hidden="true" class="nav-link-svg">
+                    <use xlink:href="#icon-vodafone-profile"></use>
+                  </svg>
+                </span>
+    
+                <div class="nav-startup shadow-sm">
+                  <div class="font-light">
+                    <h4 class="h4-3x mb-0">Welcome</h4>
+                    <h5 class="text-transform-none">Want to log in ?</h5>
+                  </div>
+    
+                  <ul class="nav-startup-list">
+                    <li>
+                      <button class="btn btn-primary w-100">Yes, Log me in</button>
+                    </li>
+                    <li>
+                      <button class="btn btn-secondary w-100">No thanks</button>
+                    </li>
+                  </ul>
+                </div>
+              </li>
+    
+              <!-- START: This it if account is logged in -->
+              <li>
+                <input
+                  type="checkbox"
+                  name=""
+                  id="user-options"
+                  class="nav-flag d-lg-none"
+                />
+                <label
+                  for="user-options"
+                  class="__nav-item-link"
+                  (click)="navUserToggling($event)"
+                >
+                  <span class="nav-link nav-big">
+                    <svg focusable="false" aria-hidden="true" class="avatar-item">
+                      <use xlink:href="#icon-avatar-user"></use>
+                    </svg>
+                    <span class="nav-close">
+                      <svg
+                        focusable="false"
+                        aria-hidden="true"
+                        class="icon icon-sm"
+                      >
+                        <use xlink:href="#icon-close"></use>
+                      </svg>
+                    </span>
+                  </span>
+                </label>
+    
+                <div class="nav-step-three nav-radius-down shadow-sm">
+                  <ul class="nav-user-list">
+                    <li>
+                      <a href="" class="nav-item-link">
+                        my profile
+                      </a>
+                    </li>
+                    <li>
+                      <a href="" class="nav-item-link">
+                        my vodafone
+                      </a>
+                    </li>
+                    <li>
+                      <a href="" class="nav-item-link">
+                        logout
+                      </a>
+                    </li>
+                  </ul>
+                </div>
+              </li>
+              <!-- END: This it if account is logged in -->
+    
+              <li class="d-lg-none">
+                <span
+                  class="nav-link"
+                  (click)="navToggling($event)"
+                  id="nav-toggle"
+                >
+                  <svg focusable="false" aria-hidden="true" class="nav-link-svg">
+                    <use xlink:href="#icon-burger-toggle"></use>
+                  </svg>
+                </span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+      <!-- /.nav-header -->
+    </header>
+    <!--------- END: Header --------->
+
+
+
+    <!--------- START: Quick Links --------->
+    <nav class="quick-links" aria-label="quick-links">
+      <div class="container">
+        <div class="row">
+          <div class="col-12">
+            <div class="horizontal-scroll scroll-shadow-dark">
+              <div class="row align-items-start table-md">
+                <div class="col table-cell-md">
+                  <div class="quick-link">
+                    <span class="quick-link-item">
+                      <svg
+                        focusable="false"
+                        aria-hidden="true"
+                        class="quick-link-icon"
+                      >
+                        <use xlink:href="#icon-vodafone-logo"></use>
+                      </svg>
+                      <span class="quick-link-title"
+                        >Recharge your balance</span
+                      >
+                    </span>
+                  </div>
+                </div>
+                <!-- /.col -->
+
+                <div class="col table-cell-md">
+                  <div class="quick-link">
+                    <span class="quick-link-item">
+                      <svg
+                        focusable="false"
+                        aria-hidden="true"
+                        class="quick-link-icon"
+                      >
+                        <use xlink:href="#icon-quicklink-1"></use>
+                      </svg>
+                      <span class="quick-link-title">Pay your bill</span>
+                    </span>
+                  </div>
+                </div>
+                <!-- /.col -->
+
+                <div class="col table-cell-md">
+                  <div class="quick-link">
+                    <span class="quick-link-item">
+                      <svg
+                        focusable="false"
+                        aria-hidden="true"
+                        class="quick-link-icon"
+                      >
+                        <use xlink:href="#icon-quicklink-2"></use>
+                      </svg>
+                      <span class="quick-link-title">Pay your bill</span>
+                    </span>
+                  </div>
+                </div>
+                <!-- /.col -->
+
+                <div class="col table-cell-md">
+                  <div class="quick-link">
+                    <span class="quick-link-item">
+                      <svg
+                        focusable="false"
+                        aria-hidden="true"
+                        class="quick-link-icon"
+                      >
+                        <use xlink:href="#icon-quicklink-1"></use>
+                      </svg>
+                      <span class="quick-link-title">Pay your bill</span>
+                    </span>
+                  </div>
+                </div>
+                <!-- /.col -->
+
+                <div class="col table-cell-md">
+                  <div class="quick-link">
+                    <span class="quick-link-item">
+                      <svg
+                        focusable="false"
+                        aria-hidden="true"
+                        class="quick-link-icon"
+                      >
+                        <use xlink:href="#icon-quicklink-2"></use>
+                      </svg>
+                      <span class="quick-link-title">Pay your bill</span>
+                    </span>
+                  </div>
+                </div>
+                <!-- /.col -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!--/.container-->
+    </nav>
+    <!--------- END: Quick Links --------->
+
+    <section class="section bg-aluminium">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-6 col-mb">
+            <!--------- START: Tiles --------->
+            <div class="tiles shadow radius-2x">
+              <a class="tiles-link">
+                <div class="tiles-content p-0">
+                  <!-- START: Use the below element on browswers except IE -->
+                  <div class="tiles-img tiles-img-md">
+                    <div class="h-100">
+                      <img src="images/tile.png" alt="" />
+                    </div>
+                  </div>
+                  <!-- END: Use the above element on browswers except IE -->
+
+                  <!-- START: Use the below element on IE -->
+                  <div
+                    class="tiles-img tiles-img-md d-none"
+                    style="background-image: url(images/tile.png)"
+                  ></div>
+                </div>
+                <!-- END: Use the above element on IE -->
+
+                <div class="tiles-content">
+                  <h3 class="tiles-title h4-3x font-light mb-3">
+                    <span>Lorem ipsum dolor</span>
+                    <span class="tiles-chevron">
+                      <svg
+                        focusable="false"
+                        aria-hidden="true"
+                        class="icon icon-sm rtl-flip-v"
+                      >
+                        <use xlink:href="#icon-chevron-right"></use>
+                      </svg>
+                    </span>
+                  </h3>
+                  <p class="tiles-text mb-0">
+                    Lorem ipsum dolor sit amet, consectetur adipisicing elit.
+                    Mollitia nihil sint consequatur sed obcaecati earum?
+                  </p>
+                </div>
+              </a>
+            </div>
+            <!--------- END: Tiles --------->
+
+            <!--------- START: Tiles Shimmer --------->
+            <div class="tiles tiles-shimmer shadow radius-2x shimmer d-none">
+              <div class="tiles-content p-0">
+                <div class="shimmer-bg shimmer-img"></div>
+              </div>
+
+              <div class="tiles-content">
+                <div class="shimmer-bg shimmer-title mb-4"></div>
+                <div class="shimmer-bg shimmer-content"></div>
+                <div class="shimmer-bg shimmer-content shimmer-end"></div>
+              </div>
+            </div>
+            <!--------- END: Tiles Shimmer --------->
+          </div>
+
+          <div class="col-md-6 col-mb">
+            <!--------- START: Tiles --------->
+            <div class="tiles shadow radius-2x">
+              <a class="tiles-link">
+                <div class="tiles-content p-0">
+                  <!-- START: Use the below element on browswers except IE -->
+                  <div class="tiles-img tiles-img-md">
+                    <div class="h-100">
+                      <img src="images/tile.png" alt="" />
+                    </div>
+                  </div>
+                  <!-- END: Use the above element on browswers except IE -->
+
+                  <!-- START: Use the below element on IE -->
+                  <div
+                    class="tiles-img tiles-img-md d-none"
+                    style="background-image: url(images/tile.png)"
+                  ></div>
+                </div>
+                <!-- END: Use the above element on IE -->
+
+                <div class="tiles-content">
+                  <h3 class="tiles-title h4-3x font-light mb-3">
+                    <span>Lorem ipsum dolor</span>
+                    <span class="tiles-chevron">
+                      <svg
+                        focusable="false"
+                        aria-hidden="true"
+                        class="icon icon-sm rtl-flip-v"
+                      >
+                        <use xlink:href="#icon-chevron-right"></use>
+                      </svg>
+                    </span>
+                  </h3>
+                  <p class="tiles-text mb-0">
+                    Lorem ipsum dolor sit amet, consectetur adipisicing elit.
+                    Mollitia nihil sint consequatur sed obcaecati earum?
+                  </p>
+                </div>
+              </a>
+            </div>
+            <!--------- END: Tiles --------->
+
+            <!--------- START: Tiles Shimmer --------->
+            <div class="tiles tiles-shimmer shadow radius-2x shimmer d-none">
+              <div class="tiles-content p-0">
+                <div class="shimmer-bg shimmer-img"></div>
+              </div>
+
+              <div class="tiles-content">
+                <div class="shimmer-bg shimmer-title mb-4"></div>
+                <div class="shimmer-bg shimmer-content"></div>
+                <div class="shimmer-bg shimmer-content shimmer-end"></div>
+              </div>
+            </div>
+            <!--------- END: Tiles Shimmer --------->
+          </div>
+
+          <div class="col-md-6 col-mb">
+            <!--------- START: Tiles --------->
+            <div class="tiles shadow radius-2x">
+              <a class="tiles-link">
+                <div class="tiles-content p-0">
+                  <!-- START: Use the below element on browswers except IE -->
+                  <div class="tiles-img tiles-img-md">
+                    <div class="h-100">
+                      <img src="images/tile.png" alt="" />
+                    </div>
+                  </div>
+                  <!-- END: Use the above element on browswers except IE -->
+
+                  <!-- START: Use the below element on IE -->
+                  <div
+                    class="tiles-img tiles-img-md d-none"
+                    style="background-image: url(images/tile.png)"
+                  ></div>
+                </div>
+                <!-- END: Use the above element on IE -->
+
+                <div class="tiles-content">
+                  <h3 class="tiles-title h4-3x font-light mb-3">
+                    <span>Lorem ipsum dolor</span>
+                    <span class="tiles-chevron">
+                      <svg
+                        focusable="false"
+                        aria-hidden="true"
+                        class="icon icon-sm rtl-flip-v"
+                      >
+                        <use xlink:href="#icon-chevron-right"></use>
+                      </svg>
+                    </span>
+                  </h3>
+                  <p class="tiles-text mb-0">
+                    Lorem ipsum dolor sit amet, consectetur adipisicing elit.
+                    Mollitia nihil sint consequatur sed obcaecati earum?
+                  </p>
+                </div>
+              </a>
+            </div>
+            <!--------- END: Tiles --------->
+
+            <!--------- START: Tiles Shimmer --------->
+            <div class="tiles tiles-shimmer shadow radius-2x shimmer d-none">
+              <div class="tiles-content p-0">
+                <div class="shimmer-bg shimmer-img"></div>
+              </div>
+
+              <div class="tiles-content">
+                <div class="shimmer-bg shimmer-title mb-4"></div>
+                <div class="shimmer-bg shimmer-content"></div>
+                <div class="shimmer-bg shimmer-content shimmer-end"></div>
+              </div>
+            </div>
+            <!--------- END: Tiles Shimmer --------->
+          </div>
+
+          <div class="col-md-6 col-mb">
+            <!--------- START: Tiles --------->
+            <div class="tiles shadow radius-2x">
+              <a class="tiles-link">
+                <div class="tiles-content p-0">
+                  <!-- START: Use the below element on browswers except IE -->
+                  <div class="tiles-img tiles-img-md">
+                    <div class="h-100">
+                      <img src="images/tile.png" alt="" />
+                    </div>
+                  </div>
+                  <!-- END: Use the above element on browswers except IE -->
+
+                  <!-- START: Use the below element on IE -->
+                  <div
+                    class="tiles-img tiles-img-md d-none"
+                    style="background-image: url(images/tile.png)"
+                  ></div>
+                </div>
+                <!-- END: Use the above element on IE -->
+
+                <div class="tiles-content">
+                  <h3 class="tiles-title h4-3x font-light mb-3">
+                    <span>Lorem ipsum dolor</span>
+                    <span class="tiles-chevron">
+                      <svg
+                        focusable="false"
+                        aria-hidden="true"
+                        class="icon icon-sm rtl-flip-v"
+                      >
+                        <use xlink:href="#icon-chevron-right"></use>
+                      </svg>
+                    </span>
+                  </h3>
+                  <p class="tiles-text mb-0">
+                    Lorem ipsum dolor sit amet, consectetur adipisicing elit.
+                    Mollitia nihil sint consequatur sed obcaecati earum?
+                  </p>
+                </div>
+              </a>
+            </div>
+            <!--------- END: Tiles --------->
+
+            <!--------- START: Tiles Shimmer --------->
+            <div class="tiles tiles-shimmer shadow radius-2x shimmer d-none">
+              <div class="tiles-content p-0">
+                <div class="shimmer-bg shimmer-img"></div>
+              </div>
+
+              <div class="tiles-content">
+                <div class="shimmer-bg shimmer-title mb-4"></div>
+                <div class="shimmer-bg shimmer-content"></div>
+                <div class="shimmer-bg shimmer-content shimmer-end"></div>
+              </div>
+            </div>
+            <!--------- END: Tiles Shimmer --------->
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-md-4">
+            <!--------- START: Card Mini --------->
+            <div class="card-mini text-center">
+              <div class="card-visual">
+                <svg focusable="false" aria-hidden="true" class="card-icon">
+                  <use xlink:href="#icon-vodafone-logo"></use>
+                </svg>
+              </div>
+              <h3 class="card-title h4 font-light">ana vodafone app</h3>
+              <button class="btn btn-primary card-btn">Call to action</button>
+            </div>
+            <!--------- END: Card Mini --------->
+          </div>
+
+          <div class="col-md-4">
+            <!--------- START: Card Mini --------->
+            <div class="card-mini text-center">
+              <div class="card-visual">
+                <svg focusable="false" aria-hidden="true" class="card-icon">
+                  <use xlink:href="#icon-vodafone-logo"></use>
+                </svg>
+              </div>
+              <h3 class="card-title h4 font-light">ana vodafone app</h3>
+              <button class="btn btn-primary card-btn">Call to action</button>
+            </div>
+            <!--------- END: Card Mini --------->
+          </div>
+
+          <div class="col-md-4">
+            <!--------- START: Card Mini --------->
+            <div class="card-mini text-center">
+              <div class="card-visual">
+                <svg focusable="false" aria-hidden="true" class="card-icon">
+                  <use xlink:href="#icon-vodafone-logo"></use>
+                </svg>
+              </div>
+              <h3 class="card-title h4 font-light">ana vodafone app</h3>
+              <button class="btn btn-primary card-btn">Call to action</button>
+            </div>
+            <!--------- END: Card Mini --------->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!--------- START: SVG Symbols --------->
+    <svg class="d-none">
+      <symbol
+        id="icon-vodafone-logo"
+        viewBox="0 0 48 48"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <g class="ab" clip-path="url(#a)">
+          <path
+            class="ac"
+            d="M47.95 23.952a23.993 23.993 0 0 1-24 24 23.907 23.907 0 0 1-23.9-24 23.886 23.886 0 0 1 23.9-23.9 23.972 23.972 0 0 1 24 23.9"
+            fill="#e60000"
+            fill-rule="evenodd"
+          />
+          <path
+            class="ad"
+            d="M47.95 23.952a23.993 23.993 0 0 1-24 24 23.907 23.907 0 0 1-23.9-24 23.886 23.886 0 0 1 23.9-23.9 23.972 23.972 0 0 1 24 23.9z"
+            fill="none"
+            stroke="#fff"
+            stroke-miterlimit="2.613"
+            stroke-width=".216"
+          />
+          <path
+            class="ae"
+            d="M37.877 25.142a13.023 13.023 0 0 1-13.222 12.822c-8.051 0-13.536-7.04-13.395-14.929 0-11.532 9.626-20.867 21.519-20.867q.743 0 1.472.049c-4.245 2.056-7.143 5.907-7.288 10.353a12.92 12.92 0 0 1 10.914 12.572"
+            fill="#fff"
+            fill-rule="evenodd"
+          />
+        </g>
+      </symbol>
+
+      <symbol
+        id="icon-vodafone-profile"
+        viewBox="0 0 40 40"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          class="aa"
+          d="M32.5 34.187c-1.35-9.141-6.91-13.381-12.425-13.381S8.852 25.044 7.5 34.185"
+          fill="none"
+          stroke="#333"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+        />
+        <path class="ab" fill="none" d="M0 0h40v40H0z" />
+        <circle
+          class="aa"
+          cx="7.5"
+          cy="7.5"
+          r="7.5"
+          transform="translate(12.5 5.806)"
+          fill="none"
+          stroke="#333"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+        />
+      </symbol>
+
+      <symbol
+        id="icon-search"
+        viewBox="0 0 40 40"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path class="aa" fill="none" d="M0 0h40v40H0z" />
+        <circle
+          class="ab"
+          cx="11.667"
+          cy="11.667"
+          r="11.667"
+          transform="translate(4.167 4.167)"
+          fill="none"
+          stroke="#333"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+        />
+        <path
+          class="ab"
+          fill="none"
+          stroke="#333"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          d="M24.081 24.081l11.752 11.752"
+        />
+      </symbol>
+
+      <symbol
+        id="icon-burger-toggle"
+        viewBox="0 0 24 47.925"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <g fill="none" data-name="Mask Group 1" clip-path="url(#a)">
+          <path
+            data-name="&lt;Pfad>"
+            stroke="#333"
+            stroke-linecap="round"
+            stroke-miterlimit="10"
+            d="M21.5 30.462h-19M21.5 23.962h-19M21.5 17.462h-19"
+          />
+          <path data-name="Rectangle 44" d="M0 11.962h24v24H0z" />
+        </g>
+      </symbol>
+
+      <symbol
+        id="icon-avatar-user"
+        viewBox="0 0 40 40"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <circle class="aa" cx="20" cy="20" r="20" fill="#ccc" />
+        <path class="ac" d="M8.986 8.86h21.6v22.5h-21.6z" fill="transparent" />
+        <path
+          class="ad"
+          d="M26.536 28.091c-.729-5.142-3.732-7.527-6.709-7.527s-6.061 2.384-6.791 7.526"
+          fill="none"
+          stroke="#fff"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-miterlimit="10"
+        />
+        <path
+          class="ad"
+          d="M22.65 13.362a4.344 4.344 0 0 1 0 5.966 3.936 3.936 0 0 1-5.728 0 4.344 4.344 0 0 1 0-5.966 3.936 3.936 0 0 1 5.728 0"
+          fill="none"
+          stroke="#fff"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-miterlimit="10"
+        />
+      </symbol>
+
+      <symbol id="icon-chevron-down" viewBox="0 0 144 76">
+        <title>main_icn_Chevron_down</title>
+        <path
+          data-name="&lt;Pfad&gt;"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          d="M140 4L72 72 4 4"
+        />
+      </symbol>
+
+      <symbol id="icon-chevron-right" viewBox="0 0 76 144">
+        <title>main_icn_Chevron_right</title>
+        <path
+          data-name="&lt;Pfad&gt;"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          d="M4 4l68 68-68 68"
+        />
+      </symbol>
+
+      <symbol id="icon-my-vodafone" viewBox="0 0 128 144.28">
+        <title>main_icn_My_Vodafone</title>
+        <circle
+          data-name="&lt;Pfad&gt;"
+          cx="64"
+          cy="40.09"
+          r="36.09"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <path
+          data-name="&lt;Pfad&gt;"
+          d="M124 140.28c-6.48-43.88-33.17-64.23-59.64-64.23S10.49 96.39 4 140.27"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </symbol>
+
+      <symbol id="icon-close" viewBox="0 0 144 144">
+        <title>main_icn_Close</title>
+        <path
+          data-name="&lt;Pfad&gt;"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          d="M4 4l136 136M4 140L140 4"
+        />
+      </symbol>
+      
+      <symbol
+        id="icon-quicklink-1"
+        viewBox="0 0 44 44"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          class="aa"
+          d="M18.541 33.839h-7.869a1.409 1.409 0 0 1-1.254-.648 1.373 1.373 0 0 1 .031-1.4l3.944-7.455a1.315 1.315 0 0 1 2.388 0l3.987 7.452a1.371 1.371 0 0 1 .031 1.4 1.409 1.409 0 0 1-1.258.651zM14.62 19.092a4.472 4.472 0 1 1 4.472-4.472 4.472 4.472 0 0 1-4.472 4.472z"
+          fill="none"
+          stroke="rgba(255,255,255,.99)"
+          stroke-linecap="round"
+          stroke-miterlimit="10"
+          stroke-width="1.5"
+        />
+        <path
+          class="ab"
+          d="M29.391 23.328l5.254 4.2-2.1 6.305h-6.308l-2.1-6.305z"
+          fill="none"
+          stroke="rgba(255,255,255,.99)"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="1.5"
+        />
+        <path class="ac" fill="none" d="M0 0h44v44H0z" />
+        <rect
+          class="aa"
+          width="8.944"
+          height="8.944"
+          rx="4.472"
+          transform="translate(24.908 10.148)"
+          fill="none"
+          stroke="rgba(255,255,255,.99)"
+          stroke-linecap="round"
+          stroke-miterlimit="10"
+          stroke-width="1.5"
+        />
+        <rect
+          class="ab"
+          width="35.056"
+          height="35.056"
+          rx="6"
+          transform="translate(4.472 4.472)"
+          fill="none"
+          stroke="rgba(255,255,255,.99)"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="1.5"
+        />
+      </symbol>
+
+      <symbol
+        id="icon-quicklink-2"
+        viewBox="0 0 44 44"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path class="aa" d="M0 0h44v44H0z" fill="none" />
+        <path
+          class="ab"
+          d="M33.371 27.192a8.132 8.132 0 0 0 6.163-7.287 8.029 8.029 0 0 0-3.689-7.614 10.1 10.1 0 0 0-4.327-1.2 18.768 18.768 0 0 0-2.588.113 10.044 10.044 0 0 0-8.768-6.754 10.062 10.062 0 0 0-8.261 3.34 9.609 9.609 0 0 0-2.061 3.861c-.1.374-.3 1.422-.3 1.422a7.834 7.834 0 0 0-2.745 1.5 7.1 7.1 0 0 0-1.663 8.426 9.511 9.511 0 0 0 5.375 4.413"
+          fill="none"
+          stroke="#fff"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="1.5"
+        />
+        <g>
+          <path
+            class="ab"
+            d="M22.001 17.51l-7.73 1.728v9.961a5.346 5.346 0 0 0 1.391 2.847 14.536 14.536 0 0 0 2.845 2.705 30.841 30.841 0 0 0 3.494 2.341 30.25 30.25 0 0 0 3.494-2.346 14.107 14.107 0 0 0 2.843-2.705 5.336 5.336 0 0 0 1.393-2.842v-9.961z"
+            fill="none"
+            stroke="#fff"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="1.5"
+          />
+          <path
+            class="ab"
+            d="M23.221 25.884a2.3 2.3 0 0 0 .734-3.174 2.3 2.3 0 0 0-3.174-.734 2.3 2.3 0 0 0-.734 3.174 2.308 2.308 0 0 0 .734.734l-1.083 5.18a.819.819 0 0 0 .761.874.833.833 0 0 0 .1 0h2.879a.823.823 0 0 0 .865-.779.842.842 0 0 0 0-.093l-.56-2.365z"
+            fill="none"
+            stroke="#fff"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="1.5"
+          />
+        </g>
+      </symbol>
+    </svg>
+    <!--------- END: SVG Symbols --------->
+
+
+
+    <!-- build:js scripts/scripts.js -->
+    <script
+      type="text/javascript"
+      src="/node_modules/jquery/dist/jquery.min.js"
+    ></script>
+    <script src="scripts/scripts.js"></script>
+    <!-- endbuild -->
+  </body>
+</html>

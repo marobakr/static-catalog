@@ -1,0 +1,78 @@
+// Imports
+@import "../imports/functions";
+
+/******** START: Banner Upgrade Spoc ********/
+.banner-promotion {
+  width: 100%;
+  min-height: 240px;
+  margin-bottom: 1rem;
+  position: relative;
+
+  // .banner-promotion-bg
+  &-bg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 6px;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+  }
+
+  // .banner-promotion-body
+  &-body {
+    width: 100%;
+    border-radius: 6px;
+    position: relative;
+    padding: 1rem;
+    color: $color-primary-white;
+
+    @include media-breakpoint-up(md) {
+      // START: Tablet size
+      display: flex;
+      justify-content: space-between;
+      padding: 2rem;
+      // END: Tablet size
+    }
+  }
+
+  // .banner-promotion-img
+  &-img {
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+
+    svg {
+      width: 100px;
+      height: 100px;
+    }
+  }
+}
+
+//Btn
+.btn-link {
+  color: $color-primary-white;
+  font-size: 18px;
+  margin-bottom: 0;
+
+  &:after {
+    border-color: $color-primary-white;
+  }
+
+  #{$ltr} & {
+    padding-left: 0;
+  }
+
+  #{$rtl} & {
+    padding-right: 0;
+  }
+
+  @include media-breakpoint-up(md) {
+    // START: Tablet size
+    margin: 30px 0 0 0;
+    // END: Tablet size
+  }
+}
+/******** END: Banner Upgrade Spoc ********/

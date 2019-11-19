@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="75" height="75" viewBox="0 0 75 75">
+  <defs>
+    <style>.a{fill:#428600;}.b,.c{fill:none;}.c{stroke:#fff;stroke-linecap:round;stroke-linejoin:round;stroke-width:2px;}</style>
+  </defs>
+  <g transform="translate(-3171 -231)">
+    <circle class="a" cx="37.5" cy="37.5" r="37.5" transform="translate(3171 231)"/>
+    <g transform="translate(3184 244)">
+      <rect class="b" width="50" height="50"/>
+      <path class="c"
+            d="M47.156,66.475,61.244,44.931a2.394,2.394,0,0,0,.544-1.375,2.016,2.016,0,0,0-2.023-2.016,2.271,2.271,0,0,0-1.87,1.266l-13.8,17.5L40.6,64.735l-8.505-7.4h0a2.561,2.561,0,0,0-1.807-.878,2.3,2.3,0,0,0-2.292,2.307,2.422,2.422,0,0,0,.49,1.562l.211.26L39.111,72.105a2.968,2.968,0,0,0,2.159,1.341,2.962,2.962,0,0,0,2.273-1.609l3.622-5.346"
+            transform="translate(-20.702 -30.722)"/>
+    </g>
+  </g>
+</svg>
