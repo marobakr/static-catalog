@@ -1,105 +1,98 @@
+// Imports
 @import "../imports/functions";
 
-/******** START: Card Promo ********/
-.carousel-container {
-  position: relative;
+/******** START: Carousel ********/
+.carousel {
+  &-container {
+    position: relative;
 
-  // OWL Navigation 
-  ::ng-deep {
-    .carousel-navigatipn {
-      display: none;
-      cursor: pointer;
+    // OPTION: full width carousel
+    &.full-width-carousel {
+      ::ng-deep {
+        .nav {
+          // .nav-next (Next arrow)
+          &-next {
+            right: 70px;
+          }
 
-      // Handle big screens 
-      @include media-breakpoint-up(md) {
-        display: block;
-        width: 25px;
-        height: 25px;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        position: absolute;
-        top: 0;
-        bottom: 0;
-        margin: auto;
-        z-index: 2;
-      }
-
-    }
-
-    // carousel anvigation dots 
-    .owl-dots {
-      width: 100%;
-      position: absolute;
-      bottom: 0;
-
-      // Genaral dots style 
-      .owl-dot {
-        span {
-          background: $color-white;
-        }
-
-        // handel active dot 
-        &.active {
-          span {
-            border: 2px solid $color-white;
-            background: $color-primary-red;
+          // .nav-prev (Prev arrow) arrow
+          &-prev {
+            left: 70px;
           }
         }
-
       }
-
     }
 
-  }
+    // OPTION: card carousel
+    &.card-carousel {
+      ::ng-deep {
+        // cardes carousel navigation
+        .carousel-navigation {
+          width: 60px;
+          height: 60px;
+          background: $color-white;
+          box-shadow: 0px 2px 5px $color-monochrome-platinum;
+          border-radius: 50%;
+          padding: 20px;
+        }
 
-  // Full width carousel
-  &.full-width-carousel {
+        // Next arrow
+        &.nav-next {
+          right: -30px;
+        }
 
-    ::ng-deep {
-
-      // Next arrow 
-      .nav-next {
-        right: 70px;
+        // Prev arrow
+        &.nav-prev {
+          left: -30px;
+        }
       }
-
-      // Prev arrow
-      .nav-prev {
-        left: 70px;
-      }
-
     }
-
   }
 
-  // Cardes carousel
-  &.card-carousel{
+  // OWL Navigation
+  &-navigation {
+    display: none;
+    cursor: pointer;
 
-    ::ng-deep {
-
-      // cardes carousel navigation
-      .carousel-navigatipn{
-        width: 60px;
-        height: 60px;
-        background: $color-white;
-        box-shadow: 0px 2px 5px $color-monochrome-platinum;
-        border-radius: 50%;
-        padding: 20px;
-      }
-
-      // Next arrow
-      &.nav-next {
-        right: -30px;
-      }
-
-      // Prev arrow
-      &.nav-prev {
-        left: -30px;
-      }
-
+    // Handle Large screens
+    @include media-breakpoint-up(md) {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 25px;
+      height: 25px;
+      margin: auto;
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      z-index: 2;
     }
-
   }
-
 }
-/******** END: Card Promo ********/
+
+// Carousel navigation dots
+::ng-deep {
+  .owl {
+    &-dot {
+      // .owl-dots
+      &s {
+        width: 100%;
+        position: absolute;
+        bottom: 0;
+      }
+
+      span {
+        background: $color-white;
+      }
+
+      // handel active dot
+      &.active {
+        span {
+          border: 2px solid $color-white;
+          background: $color-primary-red;
+        }
+      }
+    }
+  }
+}
+/******** END: Carousel ********/
