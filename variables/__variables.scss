@@ -1,7 +1,18 @@
 // Variables
-@import 'shared_vars';
-@import 'colors';
-@import 'colors_list';
-@import 'fonts';
-@import 'lang_dir';
-@import 'units';
+@import "shared_vars";
+@import "colors";
+@import "colors_list";
+@import "fonts";
+@import "lang_dir";
+@import "units";
+// Project path
+@import "project_paths";
+
+/*
+Please set the below variable "$project-path" with the following options
+
+Angular Project  >>  $path-ng
+Static Project   >>  $path-static
+*/
+
+$project-path: $path-ng;
