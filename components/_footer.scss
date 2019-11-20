@@ -9,19 +9,44 @@
   :focus {
     outline: none !important;
   }
+
   //Footer Main
-  &-main{
+  &-main {
     padding: 2rem 0 0;
     @include media-breakpoint-up(lg) {
+      // START: Desktop size
       padding: 3rem 0 0;
-    }
+    }// END: Desktop size
   }
+
   /*Footer Social*/
-  &-social {
-    margin-bottom: 1rem;
-    list-style: none;
+  &-social{
     display: flex;
-    justify-content: center;
+    flex-direction: column;
+    @include media-breakpoint-up(md) {
+      flex-direction: row;
+      justify-content: space-between;
+    }
+
+    // .footer-social-link
+    &-list {
+      margin-bottom: 1rem;
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      @include media-breakpoint-up(md) {
+        // START: Tablet size
+        justify-content: flex-start;
+        margin-bottom: 1.5rem;
+      } // END: Tablet size
+
+      @include media-breakpoint-up(lg) {
+        // START: Desktop size
+        margin-bottom: 0;
+      } // END: Desktop size
+    }
+
+    // .footer-social-item
     &-item {
       padding: 0 0.5rem;
       margin: 0;
@@ -29,105 +54,88 @@
         #{$ltr-global} & {
           padding-right: 0;
         }
+
         #{$rtl-global} & {
           padding-left: 0;
         }
       }
+
       &:first-child {
         #{$ltr-global} & {
           padding-left: 0;
         }
+
         #{$rtl-global} & {
           padding-right: 0;
         }
       }
     }
+
+    // .footer-social-icon
     &-icon {
       width: 2rem;
       height: 2rem;
       @include media-breakpoint-up(md) {
+        // START: Tablet size
         width: 2.5rem;
         height: 2.5rem;
-      }
+      } // END: Tablet size
     }
-    @include media-breakpoint-up(md) {
-      justify-content: flex-start;
-      margin-bottom: 1.5rem;
-    }
-    @include media-breakpoint-up(lg) {
-      margin-bottom: 0;
-    }
-  }
-  /*Footer Ask Community*/
-  &-ask-community {
-    font-size: 1.5rem;
-    text-align: center;
-    margin-bottom: 1.5rem;
-    display: block;
-    &-icon {
-      #{$ltr-global} & {
-        margin-left: 0.5rem;
-      }
-      #{$rtl-global} & {
-        margin-right: 0.5rem;
-      }
-    }
-    @include media-breakpoint-up(md) {
-      margin-bottom: 0;
+
+    &-link {
       font-size: 1.5rem;
+      text-align: center;
       margin-bottom: 1.5rem;
-      @include font-light;
-    }
-    @include media-breakpoint-up(lg) {
-      margin-bottom: 0;
-      @include font-regular;
-    }
-    #{$ltr-global} & {
-      @include media-breakpoint-up(md) {
-        text-align: right;
+      display: block;
+      &-icon {
+        #{$ltr-global} & {
+          margin-left: 0.5rem;
+        }
+
+        #{$rtl-global} & {
+          margin-right: 0.5rem;
+        }
       }
-    }
-    #{$rtl-global} & {
-      @include media-breakpoint-up(md) {
-        text-align: left;
-      }
-    }
-  }
-  /*Footer Contact Find Switch*/
-  &-contact-find-switch {
-    margin-bottom: 1.5rem;
-    .footer-list-link {
-      font-size: 1.5rem;
-      cursor: pointer !important;
-      pointer-events: auto;
-      // @extend .font-regular;
-      @include media-breakpoint-up(md) {
-        @include font-light;
-      }
-      @include media-breakpoint-up(lg) {
-        font-size: 1.5rem;
-      }
-    }
-    @include media-breakpoint-up(lg) {
-      margin-bottom: 3.5rem;
-      margin-top: 0;
-    }
-  }
-  /*Footer Copyright*/
-  &-copyright {
-    // .footer-spoc
-      padding: 1rem 0;
-      display: flex;
-      align-items: flex-start;
-      flex-direction: column;
 
       @include media-breakpoint-up(md) {
         // START: Tablet size
-        padding: 2rem 0rem;
-        flex-direction: row;
-        justify-content: space-between;
-        // END: Tablet size
-      }
+        // font-size: 1.5rem;
+        // margin-bottom: 1.5rem;
+        @include font-light;
+      } // END: Tablet size
+
+      @include media-breakpoint-up(lg) {
+        // START: Desktop size
+        margin-bottom: 0;
+        @include font-regular;
+      } // END: Desktop size
+    }
+  }
+
+  /*Footer Contact Find Switch*/
+  &-contact-find-switch {
+    margin-bottom: 1.5rem;
+    @include media-breakpoint-up(lg) {
+      // START: Desktop size
+      margin-bottom: 3.5rem;
+      margin-top: 0;
+    } // END: Desktop size
+  }
+
+  /*Footer Copyright*/
+  &-copyright {
+    // .footer-spoc
+    padding: 1rem 0;
+    display: flex;
+    align-items: flex-start;
+    flex-direction: column;
+
+    @include media-breakpoint-up(md) {
+      // START: Tablet size
+      padding: 2rem 0rem;
+      flex-direction: row;
+      justify-content: space-between;
+    } // END: Tablet size
 
     // .footer-list
     .footer-list {
@@ -149,6 +157,7 @@
           }
 
           @include media-breakpoint-up(md) {
+            // START: Tablet size
             #{$ltr-global} & {
               margin-right: 20px;
             }
@@ -156,7 +165,7 @@
             #{$rtl-global} & {
               margin-left: 20px;
             }
-          }
+          } // END: Tablet size
 
           &::after {
             content: "";
@@ -176,6 +185,7 @@
             }
 
             @include media-breakpoint-up(md) {
+              // START: Tablet size
               #{$ltr-global} & {
                 right: -10px;
               }
@@ -183,7 +193,7 @@
               #{$rtl-global} & {
                 left: -10px;
               }
-            }
+            } // END: Tablet size
           }
         }
       }
@@ -211,11 +221,11 @@
 }
 /******** START: Footer Accordion ********/
 .footer-accordion {
-  &.footer-contact-find-switch{
-    width: 100%;
-    margin-top: 0;
-    margin-bottom: 1rem;
-  }
+  // &.footer-contact-find-switch {
+  //   width: 100%;
+  //   margin-top: 0;
+  //   margin-bottom: 1rem;
+  // }
   /*Footer Accordion Arrow*/
   &-arrow {
     top: 8px;
@@ -241,31 +251,37 @@
       left: 15px;
     }
     @include media-breakpoint-up(lg) {
+      // START: Desktop size
       display: none;
-    }
+    } // END: Desktop size
   }
+
   .card-header {
     border: 0;
     background: $color-monochrome-transparent;
     padding: 0;
     @include media-breakpoint-up(lg) {
+      // START: Desktop size
       cursor: default !important;
       pointer-events: none;
-    }
+    } // END: Desktop size
   }
+
   .accordion-heading-toggle {
     @include media-breakpoint-up(lg) {
+      // START: Desktop size
       cursor: default !important;
       pointer-events: none;
-    }
+    } // END: Desktop size
   }
+
   .btn-accordion {
     background: $color-monochrome-transparent;
     width: 100%;
     color: $white;
     box-shadow: none;
     font-size: 1.5rem;
-    padding: 0.6rem 0 1rem 0.6rem;
+    padding: 0.5rem 0 1rem 0.5rem;
     border: 0;
     border-top: 1px solid rgba($color: $color-white, $alpha: 0.5);
     border-radius: 0;
@@ -276,45 +292,56 @@
     cursor: default !important;
     // pointer-events: none;
     @include media-breakpoint-up(md) {
+      // START: Tablet size
       font-weight: normal;
       @include font-light;
-    }
+    } // END: Tablet size
+
     @include media-breakpoint-up(lg) {
+      // START: Desktop size
       border-top: 0;
-      margin-bottom: 1.7rem;
+      margin-bottom: 1.5rem;
       padding: 0;
       font-size: 1.5rem;
       cursor: pointer !important;
       pointer-events: auto;
-    }
+    } // END: Desktop size
   }
+
   .card-body {
-    padding: 0.8rem 1.4rem;
+    padding: 0 1.5rem 1rem 1.5rem;
     @include media-breakpoint-up(lg) {
+      // START: Desktop size
       padding: 0;
-    }
+    } // END: Desktop size
   }
+
   .footerList {
     background: $color-monochrome-transparent;
     box-shadow: none;
     border: 0;
   }
+
   .footer-list {
     list-style: none;
     .footer-list-item {
       margin-bottom: 1rem;
       @include media-breakpoint-up(lg) {
-        margin-bottom: 0.9rem;
-      }
+        // START: Desktop size
+        margin-bottom: 1rem;
+      } // END: Desktop size
     }
+
     .footer-list-link {
       font-size: 1rem;
     }
   }
+
   @include media-breakpoint-up(lg) {
-    margin-top: 4.3rem;
-    margin-bottom: 3.75rem;
-  }
+    // START: Desktop size
+    margin-top: 4rem;
+    margin-bottom: 4rem;
+  } // END: Desktop size
 }
 /******** END: Footer Accordion ********/
 /******** END: Footer ********/
