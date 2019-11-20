@@ -1,6 +1,12 @@
 // Imports
 @import "../imports/functions";
 
+::ng-deep{
+  @import "../vendors/owl-carousel/owl.carousel";
+}
+
+// sass-lint:disable border-zero, quotes
+
 /******** START: Carousel ********/
 .carousel {
   &-container {
@@ -16,6 +22,44 @@
         border-radius: 50%;
         background: $color-white;
         box-shadow: 0px 2px 5px $color-monochrome-platinum;
+      }
+    }
+
+
+    // Carousel dots
+    ::ng-deep {
+      .owl {
+        &-dots {
+          width: 100%;
+          text-align: center;
+          -webkit-tap-highlight-color: transparent;
+          position: absolute;
+          bottom: 10px;
+
+          // Dot style
+           .owl-dot {
+            display: inline-block;
+            margin: 0 3px;
+            zoom: 1;
+
+            span {
+              width: $dot-width;
+              height: $dot-height;
+              margin: 2px 5px;
+              border-radius: 50%;
+              border: 1px solid $color-white;
+              background: $color-white;
+            }
+
+            // Active style
+            &.active {
+              span {
+                border-color: $color-white;
+                background: $color-primary-red;
+              }
+            }
+          }
+        }
       }
     }
   }
@@ -45,22 +89,46 @@
   // .nav-next (Next arrow)
   &-next {
     .full-width-carousel & {
-      right: 70px;
+      #{$ltr} &{
+        right: 70px;
+      }
+      #{$rtl} &{
+        left: 70px;
+        transform: rotate(180deg);
+      }
     }
 
     .card-carousel & {
-      right: -30px;
+      #{$ltr} &{
+        right: -30px;
+      }
+      #{$rtl} &{
+        left: -30px;
+        transform: rotate(180deg);
+      }
     }
   }
 
   // .nav-prev (Prev arrow) arrow
   &-prev {
     .full-width-carousel & {
-      left: 70px;
+      #{$ltr} &{
+        left: 70px;
+      }
+      #{$rtl} &{
+        right: 70px;
+        transform: rotate(-180deg);
+      }
     }
 
     .card-carousel & {
-      left: -30px;
+      #{$ltr} &{
+        left: -30px;
+      }
+      #{$rtl} &{
+        right: -30px;
+        transform: rotate(-180deg);
+      }
     }
   }
 }
