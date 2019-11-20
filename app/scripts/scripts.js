@@ -4,11 +4,12 @@ $(document).ready(function() {
   const windowDesktop = document.body.offsetWidth;
   if (windowDesktop > 991) {
     $('.collapse').addClass('show');
-    $('.btn-accordion').attr('data-toggle', '');
+    $('.btn-accordion:not(.footer-list-link)').attr('data-toggle', '');
     console.log('desktop');
   } else {
     $('.collapse').removeClass('show');
-    $('.btn-accordion').attr('data-toggle', 'collapse');
+    $('.btn-accordion:not(.footer-list-link)').attr('data-toggle', '');
+    $('.btn-accordion:not(.footer-list-link)').attr('data-toggle', 'collapse');
     console.log('mpobile');
   }
   // Handling Footer through resizing window
@@ -16,11 +17,11 @@ $(document).ready(function() {
     const windowResize = document.body.offsetWidth;
     if (windowResize > 991) {
       $('.collapse').addClass('show');
-      $('.btn-accordion').attr('data-toggle', '');
+      $('.btn-accordion:not(.footer-list-link)').attr('data-toggle', '');
       console.log('desktop');
     } else {
       $('.collapse').removeClass('show');
-      $('.btn-accordion').attr('data-toggle', 'collapse');
+      $('.btn-accordion:not(.footer-list-link)').attr('data-toggle', 'collapse');
       console.log('mpobile');
     }
   };
