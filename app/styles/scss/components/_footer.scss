@@ -100,7 +100,7 @@
       font-size: 1.5rem;
       cursor: pointer !important;
       pointer-events: auto;
-      @extend .font-regular;
+      // @extend .font-regular;
       @include media-breakpoint-up(md) {
         @include font-light;
       }
@@ -116,7 +116,6 @@
   /*Footer Copyright*/
   &-copyright {
     // .footer-spoc
-    background: $color-monochrome-dark-grey;
       padding: 1rem 0;
       display: flex;
       align-items: flex-start;
