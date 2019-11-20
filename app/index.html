@@ -12,313 +12,354 @@
     <!-- endbuild -->
   </head>
   <body dir="ltr">
-    <!--------- START: Header --------->
-    <header class="">
-      <nav
-        class="nav-switcher font-light d-none d-lg-block"
-        aria-label="nav-switcher"
-      >
-        <div class="container">
-          <div class="d-flex justify-content-between">
-            <ul class="switcher-list">
-              <li class="switcher-active">
-                <a href="" class="switcher-link">Personal</a>
-              </li>
-              <li><a href="" class="switcher-link">Business</a></li>
-            </ul>
-            <span class="switcher-link switcher-lang text-end">
-              العربيه
-            </span>
-          </div>
+   <!--------- START: Header --------->
+   <header>
+    <nav
+      class="nav-switcher font-light d-none d-lg-block"
+      aria-label="nav-switcher"
+    >
+      <div class="container">
+        <div class="d-flex justify-content-between">
+          <ul class="switcher-list">
+            <li class="switcher-active">
+              <a href="" class="switcher-link">Personal</a>
+            </li>
+            <li><a href="" class="switcher-link">Business</a></li>
+          </ul>
+          <span class="switcher-link switcher-lang text-end">
+            العربيه
+          </span>
         </div>
-      </nav>
-      <!-- /.nav-switcher -->
+      </div>
+    </nav>
+    <!-- /.nav-switcher -->
 
-      <div id="header-fixed-handling" class="d-none d-lg-block"></div>
+    <div id="header-fixed-handling" class="d-none d-lg-block"></div>
 
-      <nav id="nav-header" class="nav-header shadow-sm" aria-label="nav-header">
-        <div class="container">
-          <div class="d-flex justify-content-between">
-            <div class="flex-fill">
-              <div class="header-wrapper">
-                <a href="" class="nav-link nav-logo">
-                  <svg
-                    focusable="false"
-                    aria-hidden="true"
-                    class="nav-logo-item"
+    <nav id="nav-header" class="nav-header shadow-sm" aria-label="nav-header">
+      <div class="container">
+        <div class="d-flex justify-content-between">
+          <div class="flex-fill">
+            <div class="header-wrapper">
+              <a href="" class="nav-link nav-logo">
+                <svg
+                  focusable="false"
+                  aria-hidden="true"
+                  class="nav-logo-item"
+                >
+                  <use xlink:href="#icon-vodafone-logo"></use>
+                </svg>
+              </a>
+
+              <ul class="nav-list-items nav-step-one">
+                <li class="d-lg-none">
+                  <span
+                    *ngIf="direction === 'ltr'"
+                    (click)="setLang('ar'); navToggling($event)"
+                    class="nav-item-link nav-lang font-light"
+                    >{{ "lang" | translate }}</span
                   >
-                    <use xlink:href="#icon-vodafone-logo"></use>
-                  </svg>
-                </a>
+                  <span
+                    *ngIf="direction === 'rtl'"
+                    (click)="setLang('en'); navToggling($event)"
+                    class="nav-item-link nav-lang font-light"
+                    >{{ "lang" | translate }}</span
+                  >
+                </li>
 
-                <ul class="nav-list-items nav-step-one">
-                  <li class="d-lg-none">
-                    <span
-                      *ngIf="direction === 'ltr'"
-                      (click)="setLang('ar'); navToggling($event)"
-                      class="nav-item-link nav-lang font-light"
-                      >{{ "lang" | translate }}</span
+                <li>
+                  <input
+                    type="checkbox"
+                    name=""
+                    id="shop"
+                    class="nav-flag d-lg-none"
+                  />
+
+                  <!-- For Mobile / Tablet -->
+                  <label for="shop" class="nav-item-link d-lg-none">
+                    Shop
+                    <svg
+                      focusable="false"
+                      aria-hidden="true"
+                      class="icon nav-chevron"
                     >
-                    <span
-                      *ngIf="direction === 'rtl'"
-                      (click)="setLang('en'); navToggling($event)"
-                      class="nav-item-link nav-lang font-light"
-                      >{{ "lang" | translate }}</span
-                    >
-                  </li>
+                      <use xlink:href="#icon-chevron-down"></use>
+                    </svg>
+                  </label>
 
-                  <li>
-                    <input
-                      type="checkbox"
-                      name=""
-                      id="shop"
-                      class="nav-flag d-lg-none"
-                    />
+                  <!-- For Desktop -->
+                  <a href="" class="nav-item-link d-none d-lg-block">Shop</a>
 
-                    <!-- For Mobile / Tablet -->
-                    <label for="shop" class="nav-item-link d-lg-none">
-                      Shop
-                      <svg
-                        focusable="false"
-                        aria-hidden="true"
-                        class="icon nav-chevron"
-                      >
-                        <use xlink:href="#icon-chevron-down"></use>
-                      </svg>
-                    </label>
-
-                    <!-- For Desktop -->
-                    <a href="" class="nav-item-link d-none d-lg-block">Shop</a>
-
-                    <div class="nav-step-two">
-                      <ul>
-                        <li>
-                          <a href="" class="nav-item-link d-lg-none">
-                            Go to Shop
-                            <svg
-                              focusable="false"
-                              aria-hidden="true"
-                              class="icon nav-chevron nav-chevron-direction d-lg-none"
-                            >
-                              <use xlink:href="#icon-chevron-right"></use>
-                            </svg>
-                          </a>
-                        </li>
-                        <li>
-                          <input
-                            type="checkbox"
-                            name=""
-                            id="shop2-1"
-                            class="nav-flag d-lg-none"
-                          />
-
-                          <!-- For Mobile / Tablet -->
-                          <label for="shop2-1" class="nav-item-link d-lg-none">
-                            label 2
-                            <svg
-                              focusable="false"
-                              aria-hidden="true"
-                              class="icon nav-chevron"
-                            >
-                              <use xlink:href="#icon-chevron-down"></use>
-                            </svg>
-                          </label>
-
-                          <!-- For Desktop -->
-                          <a href="" class="nav-item-link d-none d-lg-block"
-                            >Label 2</a
+                  <div class="nav-step-two">
+                    <ul>
+                      <li>
+                        <a href="" class="nav-item-link d-lg-none">
+                          Go to Shop
+                          <svg
+                            focusable="false"
+                            aria-hidden="true"
+                            class="icon nav-chevron nav-chevron-direction d-lg-none"
                           >
+                            <use xlink:href="#icon-chevron-right"></use>
+                          </svg>
+                        </a>
+                      </li>
+                      <li>
+                        <input
+                          type="checkbox"
+                          name=""
+                          id="shop2-1"
+                          class="nav-flag d-lg-none"
+                        />
 
-                          <div class="nav-step-three">
-                            <ul>
-                              <li>
-                                <a href="" class="nav-item-link d-lg-none">
-                                  Go to Label 2
-                                </a>
-                              </li>
-                              <li>
-                                <a href="" class="nav-item-link">
-                                  Link 3
-                                </a>
-                              </li>
-                              <li>
-                                <a href="" class="nav-item-link">
-                                  Link 3
-                                </a>
-                              </li>
-                            </ul>
-                          </div>
-                        </li>
-                        <li>
-                          <a href="" class="nav-item-link">
-                            Text 2
-                            <svg
-                              focusable="false"
-                              aria-hidden="true"
-                              class="icon nav-chevron nav-chevron-direction d-lg-none"
-                            >
-                              <use xlink:href="#icon-chevron-right"></use>
-                            </svg>
-                          </a>
-                        </li>
+                        <!-- For Mobile / Tablet -->
+                        <label for="shop2-1" class="nav-item-link d-lg-none">
+                          label 2
+                          <svg
+                            focusable="false"
+                            aria-hidden="true"
+                            class="icon nav-chevron"
+                          >
+                            <use xlink:href="#icon-chevron-down"></use>
+                          </svg>
+                        </label>
 
-                        <li>
-                          <input
-                            type="checkbox"
-                            name=""
-                            id="shop2-2"
-                            class="nav-flag d-lg-none"
-                          />
-                          <label for="shop2-2" class="nav-item-link">
-                            label 2
-                            <svg
-                              focusable="false"
-                              aria-hidden="true"
-                              class="icon nav-chevron"
-                            >
-                              <use xlink:href="#icon-chevron-down"></use>
-                            </svg>
-                          </label>
+                        <!-- For Desktop -->
+                        <a href="" class="nav-item-link d-none d-lg-block"
+                          >Label 2</a
+                        >
 
-                          <div class="nav-step-three">
-                            <ul>
-                              <li>
-                                <a href="" class="nav-item-link">
-                                  Link 3
-                                </a>
-                              </li>
-                              <li>
-                                <a href="" class="nav-item-link">
-                                  Link 3
-                                </a>
-                              </li>
-                            </ul>
-                          </div>
-                        </li>
-                      </ul>
-                    </div>
-                  </li>
+                        <div class="nav-step-three">
+                          <ul>
+                            <li>
+                              <a href="" class="nav-item-link d-lg-none">
+                                Go to Label 2
+                              </a>
+                            </li>
+                            <li>
+                              <a href="" class="nav-item-link">
+                                Link 3
+                              </a>
+                            </li>
+                            <li>
+                              <a href="" class="nav-item-link">
+                                Link 3
+                              </a>
+                            </li>
+                          </ul>
+                        </div>
+                      </li>
+                      <li>
+                        <a href="" class="nav-item-link">
+                          Text 2
+                          <svg
+                            focusable="false"
+                            aria-hidden="true"
+                            class="icon nav-chevron nav-chevron-direction d-lg-none"
+                          >
+                            <use xlink:href="#icon-chevron-right"></use>
+                          </svg>
+                        </a>
+                      </li>
 
+                      <li>
+                        <input
+                          type="checkbox"
+                          name=""
+                          id="shop2-2"
+                          class="nav-flag d-lg-none"
+                        />
+                        <label for="shop2-2" class="nav-item-link">
+                          label 2
+                          <svg
+                            focusable="false"
+                            aria-hidden="true"
+                            class="icon nav-chevron"
+                          >
+                            <use xlink:href="#icon-chevron-down"></use>
+                          </svg>
+                        </label>
+
+                        <div class="nav-step-three">
+                          <ul>
+                            <li>
+                              <a href="" class="nav-item-link">
+                                Link 3
+                              </a>
+                            </li>
+                            <li>
+                              <a href="" class="nav-item-link">
+                                Link 3
+                              </a>
+                            </li>
+                          </ul>
+                        </div>
+                      </li>
+                    </ul>
+                  </div>
+                </li>
+
+                <li>
+                  <input
+                    type="checkbox"
+                    name=""
+                    id="services"
+                    class="nav-flag d-lg-none"
+                  />
+                  <label for="services" class="nav-item-link">
+                    Services
+                    <svg
+                      focusable="false"
+                      aria-hidden="true"
+                      class="icon nav-chevron d-lg-none"
+                    >
+                      <use xlink:href="#icon-chevron-down"></use>
+                    </svg>
+                  </label>
+                </li>
+
+                <li>
+                  <input
+                    type="checkbox"
+                    name=""
+                    id="promotions"
+                    class="nav-flag d-lg-none"
+                  />
+                  <label for="promotions" class="nav-item-link">
+                    Promotions
+                    <svg
+                      focusable="false"
+                      aria-hidden="true"
+                      class="icon nav-chevron d-lg-none"
+                    >
+                      <use xlink:href="#icon-chevron-down"></use>
+                    </svg>
+                  </label>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <ul class="nav-list">
+            <li>
+              <span class="nav-link">
+                <svg
+                  focusable="false"
+                  aria-hidden="true"
+                  class="nav-link-svg rtl-flip-v"
+                >
+                  <use xlink:href="#icon-search"></use>
+                </svg>
+              </span>
+            </li>
+            <li class="active">
+              <span class="nav-link">
+                <svg
+                  focusable="false"
+                  aria-hidden="true"
+                  class="nav-link-svg"
+                >
+                  <use xlink:href="#icon-vodafone-profile"></use>
+                </svg>
+              </span>
+
+              <div class="nav-startup shadow-sm">
+                <div class="font-light">
+                  <h4 class="h4-3x mb-0">Welcome</h4>
+                  <h5 class="text-transform-none">Want to log in ?</h5>
+                </div>
+
+                <ul class="nav-startup-list">
                   <li>
-                    <button class="btn btn-primary w-100">Yes, Log me in</button>
+                    <button class="btn btn-primary w-100">
+                      Yes, Log me in
+                    </button>
                   </li>
                   <li>
                     <button class="btn btn-secondary w-100">No thanks</button>
                   </li>
                 </ul>
               </div>
-            </div>
+            </li>
 
-            <ul class="nav-list">
-              <li>
-                <span class="nav-link">
+            <!-- START: This it if account is logged in -->
+            <li>
+              <input
+                type="checkbox"
+                name=""
+                id="user-options"
+                class="nav-flag d-lg-none"
+              />
+              <label
+                for="user-options"
+                class="__nav-item-link"
+                (click)="navUserToggling($event)"
+              >
+                <span class="nav-link nav-big">
                   <svg
                     focusable="false"
                     aria-hidden="true"
-                    class="nav-link-svg rtl-flip-v"
+                    class="avatar-item"
                   >
-                    <use xlink:href="#icon-search"></use>
+                    <use xlink:href="#icon-avatar-user"></use>
                   </svg>
-                </span>
-              </li>
-              <li class="active">
-                <span class="nav-link">
-                  <svg
-                    focusable="false"
-                    aria-hidden="true"
-                    class="nav-link-svg"
-                  >
-                    <use xlink:href="#icon-vodafone-profile"></use>
-                  </svg>
-                </span>
-
-                <div class="nav-startup shadow-sm">
-                  <div class="font-light">
-                    <h4 class="h4-3x mb-0">Welcome</h4>
-                    <h5 class="text-transform-none">Want to log in ?</h5>
-                  </div>
-
-                  <ul class="nav-startup-list">
-                    <li>
-                      <button class="btn btn-primary w-100">
-                        Yes, Log me in
-                      </button>
-                    </li>
-                    <li>
-                      <button class="btn btn-secondary w-100">No thanks</button>
-                    </li>
-                  </ul>
-                </div>
-              </li>
-
-              <!-- START: This it if account is logged in -->
-              <li>
-                <input
-                  type="checkbox"
-                  name=""
-                  id="user-options"
-                  class="nav-flag d-lg-none"
-                />
-                <label
-                  for="user-options"
-                  class="__nav-item-link"
-                  (click)="navUserToggling($event)"
-                >
-                  <span class="nav-link nav-big">
+                  <span class="nav-close">
                     <svg
                       focusable="false"
                       aria-hidden="true"
-                      class="avatar-item"
+                      class="icon icon-sm"
                     >
-                      <use xlink:href="#icon-avatar-user"></use>
+                      <use xlink:href="#icon-close"></use>
                     </svg>
                   </span>
-                </label>
-
-                <div class="nav-step-three nav-radius-down shadow-sm">
-                  <ul class="nav-user-list">
-                    <li>
-                      <a href="" class="nav-item-link">
-                        my profile
-                      </a>
-                    </li>
-                    <li>
-                      <a href="" class="nav-item-link">
-                        my vodafone
-                      </a>
-                    </li>
-                    <li>
-                      <a href="" class="nav-item-link">
-                        logout
-                      </a>
-                    </li>
-                  </ul>
-                </div>
-              </li>
-              <!-- END: This it if account is logged in -->
-
-              <li class="d-lg-none">
-                <span
-                  class="nav-link"
-                  (click)="navToggling($event)"
-                  id="nav-toggle"
-                >
-                  <svg
-                    focusable="false"
-                    aria-hidden="true"
-                    class="nav-link-svg"
-                  >
-                    <use xlink:href="#icon-burger-toggle"></use>
-                  </svg>
                 </span>
-              </li>
-            </ul>
-          </div>
+              </label>
+
+              <div class="nav-step-three nav-radius-down shadow-sm">
+                <ul class="nav-user-list">
+                  <li>
+                    <a href="" class="nav-item-link">
+                      my profile
+                    </a>
+                  </li>
+                  <li>
+                    <a href="" class="nav-item-link">
+                      my vodafone
+                    </a>
+                  </li>
+                  <li>
+                    <a href="" class="nav-item-link">
+                      logout
+                    </a>
+                  </li>
+                </ul>
+              </div>
+            </li>
+            <!-- END: This it if account is logged in -->
+
+            <li class="d-lg-none">
+              <span
+                class="nav-link"
+                (click)="navToggling($event)"
+                id="nav-toggle"
+              >
+                <svg
+                  focusable="false"
+                  aria-hidden="true"
+                  class="nav-link-svg"
+                >
+                  <use xlink:href="#icon-burger-toggle"></use>
+                </svg>
+              </span>
+            </li>
+          </ul>
         </div>
-      </nav>
-      <!-- /.nav-header -->
-    </header>
-    <!--------- END: Header --------->
+      </div>
+    </nav>
+    <!-- /.nav-header -->
+  </header>
+  <!--------- END: Header --------->
+
 
     <!--------- START: Quick Links --------->
     <nav class="quick-links" aria-label="quick-links">
