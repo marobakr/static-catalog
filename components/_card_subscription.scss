@@ -2,6 +2,19 @@
 @import "../imports/functions";
 @import "../utils/utils_font";
 
+// Mixins card_subscription
+@mixin _card_subscription_icon-subscribe {
+  .icon-subscribe {
+    width: 20px;
+    height: 20px;
+
+    @include media-breakpoint-up(lg) {
+      // START: Desktop size
+      width: 24px;
+      height: 24px;
+    } // END: Desktop size
+  }
+}
 /******** START: Card Subscription ********/
 .card {
   &-subscription {
@@ -27,17 +40,13 @@
       &-icon {
         margin-bottom: 0.5rem;
 
-        .icon-subscribe {
-          ::ng-deep & {
-            width: 20px;
-            height: 20px;
-
-            @include media-breakpoint-up(lg) {
-              // START: Desktop size
-              width: 24px;
-              height: 24px;
-            } // END: Desktop size
+        // Project conditions
+        @if $project-path == $path-ng {
+          #{$ng-deep} & {
+            @include _card_subscription_icon-subscribe;
           }
+        } @else if $project-path == $path-static {
+          @include _card_subscription_icon-subscribe;
         }
       }
 

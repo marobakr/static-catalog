@@ -2,6 +2,11 @@
 @import "../imports/functions";
 $nav-nested-color: rgba(255, 255, 255, 0.92);
 
+@mixin _header_icons($dimension) {
+  width: $dimension + "px";
+  height: $dimension + "px";
+}
+
 @mixin nav--active-border {
   content: "";
   width: 0;
@@ -127,10 +132,15 @@ header {
     height: 50px;
     padding: 13px 7px;
 
-    &-svg,
-    ::ng-deep &-svg {
-      width: 24px;
-      height: 24px;
+    &-svg {
+      // Project conditions
+      @if $project-path == $path-ng {
+        #{$ng-deep} & {
+          @include _header_icons(24);
+        }
+      } @else if $project-path == $path-static {
+        @include _header_icons(24);
+      }
     }
 
     &.nav-logo {
@@ -141,10 +151,15 @@ header {
         padding: 11px 0 11px 7px;
       }
 
-      .nav-logo-item,
-      ::ng-deep .nav-logo-item {
-        width: 28px;
-        height: 28px;
+      .nav-logo-item {
+        // Project conditions
+        @if $project-path == $path-ng {
+          #{$ng-deep} & {
+            @include _header_icons(28);
+          }
+        } @else if $project-path == $path-static {
+          @include _header_icons(28);
+        }
       }
     }
 
@@ -180,10 +195,15 @@ header {
       height: 56px;
       padding: 13px 12px;
 
-      &-svg,
-      ::ng-deep &-svg {
-        width: 30px;
-        height: 30px;
+      &-svg {
+        // Project conditions
+        @if $project-path == $path-ng {
+          #{$ng-deep} & {
+            @include _header_icons(30);
+          }
+        } @else if $project-path == $path-static {
+          @include _header_icons(30);
+        }
       }
 
       &.nav-logo {
@@ -194,10 +214,14 @@ header {
           padding: 10px 0 10px 12px;
         }
 
-        .nav-logo-item,
-        ::ng-deep .nav-logo-item {
-          width: 36px;
-          height: 36px;
+        .nav-logo-item {
+          @if $project-path == $path-ng {
+            #{$ng-deep} & {
+              @include _header_icons(36);
+            }
+          } @else if $project-path == $path-static {
+            @include _header_icons(36);
+          }
         }
       }
 
@@ -216,10 +240,14 @@ header {
       height: auto;
       padding: 17px 16px;
 
-      &-svg,
-      ::ng-deep &-svg {
-        width: 34px;
-        height: 34px;
+      &-svg {
+        @if $project-path == $path-ng {
+          #{$ng-deep} & {
+            @include _header_icons(34);
+          }
+        } @else if $project-path == $path-static {
+          @include _header_icons(34);
+        }
       }
 
       &.nav-logo {
@@ -232,10 +260,14 @@ header {
           padding: 13px 0 13px 10px;
         }
 
-        .nav-logo-item,
-        ::ng-deep .nav-logo-item {
-          width: 42px;
-          height: 42px;
+        .nav-logo-item {
+          @if $project-path == $path-ng {
+            #{$ng-deep} & {
+              @include _header_icons(42);
+            }
+          } @else if $project-path == $path-static {
+            @include _header_icons(42);
+          }
         }
       }
 
@@ -486,7 +518,7 @@ header {
   }
 
   &-chevron,
-  ::ng-deep &-chevron {
+  #{$ng-deep} &-chevron {
     color: $color-primary-red;
     width: 20px;
     height: 20px;

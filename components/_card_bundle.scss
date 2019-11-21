@@ -3,13 +3,13 @@
 @import "../utils/utils_font";
 
 // Mixins card_bundle
-@mixin card_bundle-progress-bar {
+@mixin _card_bundle_progress-bar {
   .progress-bar {
     background-color: $color-secondary-fresh-orange;
   }
 }
 
-@mixin card_bundle-card-header-icon {
+@mixin _card_bundle_card-header-icon {
   width: 20px;
   height: 20px;
 
@@ -22,12 +22,12 @@
   }
 }
 
-@mixin card_bundle-shimmer-title-icon {
+@mixin _card_bundle_shimmer-title-icon {
   width: 20px;
   height: 20px;
 }
 
-@mixin card_bundle-shimmer-icon {
+@mixin _card_bundle_shimmer-icon {
   width: 32px;
   height: 32px;
 }
@@ -55,13 +55,13 @@
         color: $color-secondary-fresh-orange;
       }
 
-      // Project condition
+      // Project conditions
       @if $project-path == $path-ng {
-        ::ng-deep {
-          @include card_bundle-progress-bar;
+        #{$ng-deep} {
+          @include _card_bundle_progress-bar;
         }
       } @else if $project-path == $path-static {
-        @include card_bundle-progress-bar;
+        @include _card_bundle_progress-bar;
       }
     }
   }
@@ -76,13 +76,13 @@
     }
 
     &-icon {
-      // Project condition
+      // Project conditions
       @if $project-path == $path-ng {
-        ::ng-deep & {
-          @include card_bundle-card-header-icon;
+        #{$ng-deep} & {
+          @include _card_bundle_card-header-icon;
         }
       } @else if $project-path == $path-static {
-        @include card_bundle-card-header-icon;
+        @include _card_bundle_card-header-icon;
       }
     }
   }
@@ -171,13 +171,13 @@
     width: 75%;
 
     &-icon {
-      // Project condition
+      // Project conditions
       @if $project-path == $path-ng {
-        ::ng-deep & {
-          @include card_bundle-shimmer-icon;
+        #{$ng-deep} & {
+          @include _card_bundle_shimmer-icon;
         }
       } @else if $project-path == $path-static {
-        @include card_bundle-shimmer-icon;
+        @include _card_bundle_shimmer-icon;
       }
     }
 
@@ -217,13 +217,13 @@
   }
 
   &-icon {
-    // Project condition
+    // Project conditions
     @if $project-path == $path-ng {
-      ::ng-deep & {
-        @include card_bundle-shimmer-icon;
+      #{$ng-deep} & {
+        @include _card_bundle_shimmer-icon;
       }
     } @else if $project-path == $path-static {
-      @include card_bundle-shimmer-icon;
+      @include _card_bundle_shimmer-icon;
     }
   }
 }
