@@ -6,6 +6,48 @@ $nav-nested-color: rgba(255, 255, 255, 0.92);
   width: $dimension + "px";
   height: $dimension + "px";
 }
+@mixin _header_nav-chevron($deep: "") {
+  #{$deep} &-chevron {
+    color: $color-primary-red;
+    width: 20px;
+    height: 20px;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+    transition: all 0.25s linear;
+
+    #{$ltr} & {
+      right: 0;
+    }
+
+    #{$rtl} & {
+      left: 0;
+    }
+
+    &.nav-chevron-direction {
+      #{$rtl} & {
+        transform: translateY(-50%) scaleX(-1);
+        filter: flipv;
+      }
+    }
+
+    @include media-breakpoint-up(lg) {
+      // START: Desktop size
+      width: 10px;
+      height: 10px;
+      top: 52%;
+      display: none;
+
+      #{$ltr} & {
+        right: 1;
+      }
+      #{$rtl} & {
+        left: 1;
+      }
+    } // END: Desktop size
+  }
+}
 
 @mixin nav--active-border {
   content: "";
@@ -19,6 +61,7 @@ $nav-nested-color: rgba(255, 255, 255, 0.92);
   opacity: 0;
   transition: all 0.3s ease;
 }
+
 /******** START: Header ********/
 header {
   * {
@@ -517,46 +560,11 @@ header {
     } // END: Desktop size
   }
 
-  &-chevron,
-  #{$ng-deep} &-chevron {
-    color: $color-primary-red;
-    width: 20px;
-    height: 20px;
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    pointer-events: none;
-    transition: all 0.25s linear;
-
-    #{$ltr} & {
-      right: 0;
-    }
-
-    #{$rtl} & {
-      left: 0;
-    }
-
-    &.nav-chevron-direction {
-      #{$rtl} & {
-        transform: translateY(-50%) scaleX(-1);
-        filter: flipv;
-      }
-    }
-
-    @include media-breakpoint-up(lg) {
-      // START: Desktop size
-      width: 10px;
-      height: 10px;
-      top: 52%;
-      display: none;
-
-      #{$ltr} & {
-        right: 1;
-      }
-      #{$rtl} & {
-        left: 1;
-      }
-    } // END: Desktop size
+  // Project condition
+  @if $project-path == $path-ng {
+    @include _header_nav-chevron($ng-deep);
+  } @else if $project-path == $path-static {
+    @include _header_nav-chevron();
   }
 
   &-flag {
