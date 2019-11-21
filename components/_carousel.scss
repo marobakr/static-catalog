@@ -1,7 +1,7 @@
 // Imports
 @import "../imports/functions";
 
-::ng-deep{
+#{$ng-deep} {
   @import "../vendors/owl-carousel/owl.carousel";
 }
 
@@ -23,9 +23,8 @@
       }
     }
 
-
     // Carousel dots
-    ::ng-deep {
+    #{$ng-deep} {
       .owl {
         &-dots {
           width: 100%;
@@ -35,7 +34,7 @@
           bottom: 10px;
 
           // Dot style
-           .owl-dot {
+          .owl-dot {
             display: inline-block;
             margin: 0 3px;
             zoom: 1;
@@ -87,20 +86,20 @@
   // .nav-next (Next arrow)
   &-next {
     .full-width-carousel & {
-      #{$ltr} &{
+      #{$ltr} & {
         right: 70px;
       }
-      #{$rtl} &{
+      #{$rtl} & {
         left: 70px;
         transform: rotate(180deg);
       }
     }
 
     .card-carousel & {
-      #{$ltr} &{
+      #{$ltr} & {
         right: -30px;
       }
-      #{$rtl} &{
+      #{$rtl} & {
         left: -30px;
         transform: rotate(180deg);
       }
@@ -110,20 +109,20 @@
   // .nav-prev (Prev arrow) arrow
   &-prev {
     .full-width-carousel & {
-      #{$ltr} &{
+      #{$ltr} & {
         left: 70px;
       }
-      #{$rtl} &{
+      #{$rtl} & {
         right: 70px;
         transform: rotate(-180deg);
       }
     }
 
     .card-carousel & {
-      #{$ltr} &{
+      #{$ltr} & {
         left: -30px;
       }
-      #{$rtl} &{
+      #{$rtl} & {
         right: -30px;
         transform: rotate(-180deg);
       }

@@ -9,7 +9,7 @@ accordion {
     overflow: hidden;
   }
 }
-::ng-deep {
+#{$ng-deep} {
   // Deep selector for angular access
   .accordion {
     &-title {

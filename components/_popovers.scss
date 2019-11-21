@@ -2,7 +2,7 @@
 @import "../imports/functions";
 
 /******** START: Popover ********/
-::ng-deep .popover {
+#{$ng-deep} .popover {
   position: absolute;
   top: 0;
   left: 0;
@@ -36,7 +36,7 @@
   }
 }
 
-::ng-deep .bs-popover-bottom {
+#{$ng-deep} .bs-popover-bottom {
   margin-top: $popover-arrow-height;
 
   > .arrow {
@@ -59,12 +59,12 @@
   }
 }
 
-::ng-deep .popover-body {
+#{$ng-deep} .popover-body {
   padding: $popover-body-padding-y $popover-body-padding-x;
   color: $popover-body-color;
 }
 
-::ng-deep .popover-icon {
+#{$ng-deep} .popover-icon {
   .popover-body {
     &::before {
       content: "!";
@@ -86,13 +86,13 @@
   }
 }
 
-::ng-deep .popover.dark {
+#{$ng-deep} .popover.dark {
   background: $white;
   & > .arrow:after {
     border-bottom-color: $white;
   }
 }
-::ng-deep .popover.bg-dark {
+#{$ng-deep} .popover.bg-dark {
   background: $color-monochrome-dark-grey;
   border-color: $color-monochrome-dark-grey;
   .popover-body {
