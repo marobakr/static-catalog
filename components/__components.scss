@@ -1,27 +1,16 @@
 // Components
 
 // Shared components
-
-// Project conditions
-// @import "mohab";
 @import "buttons";
 @import "cards";
 @import "tabs";
 @import "progressbar";
 @import "shimmer";
 
-// @import "header";
-// @import "footer";
+// Project conditions
 
-// // Pages
-// //[1] Home
-// @import "quick_links";
-// @import "tiles";
-// @import "card_mini";
-
-// Project condition
-@if $project-path == $path-static {
-}
+@import "project-components/components-ng";
+// @import "project-components/components-static";
 
 /*******
 To Add a spesific component to Shared section [UP],
