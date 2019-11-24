@@ -32,6 +32,8 @@
     "gulp-uglify": "^3.0.2",
     "gulp-useref": "^3.1.6",
     "mocha": "^6.2.2",
+    "ng-svg-icon-sprite": "^1.7.0",
+    "svg2sprite-cli": "^2.0.0",
     "yargs": "13.2.4"
   },
   "scripts": {
@@ -40,7 +42,9 @@
     "start": "gulp serve",
     "build": "cross-env NODE_ENV=production gulp",
     "test": "npm run serve:test",
-    "tasks": "gulp --tasks"
+    "tasks": "gulp --tasks",
+    "svg:output": "svg2sprite ./app/svgs/svg_src ./app/svgs/svg_output/all.svg id",
+    "generate:svg-multicolor-sprite": "svg2sprite ./app/svgs/svg_multi_src ./app/svgs/svg_multi_output/all-multi.svg id"
   },
   "browserslist": [
     "> 1%",
