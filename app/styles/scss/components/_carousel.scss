@@ -5,6 +5,81 @@
   @import "../vendors/owl-carousel/owl.carousel";
 }
 
+
+@mixin ngOwlDost {
+  #{$ng-deep} {
+    .owl {
+      &-dots {
+        width: 100%;
+        text-align: center;
+        -webkit-tap-highlight-color: transparent;
+        position: absolute;
+        bottom: 10px;
+
+        // Dot style
+        .owl-dot {
+          display: inline-block;
+          margin: 0 3px;
+          zoom: 1;
+
+          span {
+            width: $dot-width;
+            height: $dot-height;
+            margin: 2px 5px;
+            border-radius: 50%;
+            border: 1px solid $color-white;
+            background: $color-white;
+          }
+
+          // Active style
+          &.active {
+            span {
+              border-color: $color-white;
+              background: $color-primary-red;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+@mixin staticOwlDost {
+    .owl {
+      &-dots {
+        width: 100%;
+        text-align: center;
+        -webkit-tap-highlight-color: transparent;
+        position: absolute;
+        bottom: 10px;
+
+        // Dot style
+        .owl-dot {
+          display: inline-block;
+          margin: 0 3px;
+          zoom: 1;
+
+          span {
+            width: $dot-width;
+            height: $dot-height;
+            margin: 2px 5px;
+            border-radius: 50%;
+            border: 1px solid $color-white;
+            background: $color-white;
+          }
+
+          // Active style
+          &.active {
+            span {
+              border-color: $color-white;
+              background: $color-primary-red;
+            }
+          }
+        }
+      }
+  }
+}
+
 /******** START: Carousel ********/
 .carousel {
   &-container {
@@ -24,41 +99,13 @@
     }
 
     // Carousel dots
-    #{$ng-deep} {
-      .owl {
-        &-dots {
-          width: 100%;
-          text-align: center;
-          -webkit-tap-highlight-color: transparent;
-          position: absolute;
-          bottom: 10px;
-
-          // Dot style
-          .owl-dot {
-            display: inline-block;
-            margin: 0 3px;
-            zoom: 1;
-
-            span {
-              width: $dot-width;
-              height: $dot-height;
-              margin: 2px 5px;
-              border-radius: 50%;
-              border: 1px solid $color-white;
-              background: $color-white;
-            }
-
-            // Active style
-            &.active {
-              span {
-                border-color: $color-white;
-                background: $color-primary-red;
-              }
-            }
-          }
-        }
-      }
+    @if $project-path == "assets" {
+      @include owlDost();
     }
+    @else if $project-path == ".." {
+      @include staticOwlDost();
+    }
+    
   }
 
   // OWL Navigation
