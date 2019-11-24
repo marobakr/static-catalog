@@ -10,7 +10,6 @@ footer {
   :focus {
     outline: none !important;
   }
-
   @include media-breakpoint-up(lg) {
     padding: 3.4rem 0;
     // #{$ng-deep} .panel-collapse.collapse {
@@ -18,7 +17,6 @@ footer {
     // }
   }
 }
-
 /******** END: Main Footer ********/
 
 /*Start Footer Social*/
@@ -27,32 +25,26 @@ footer {
   list-style: none;
   display: flex;
   justify-content: center;
-
   .footer-social-item {
     padding: 0 0.7rem;
     margin: 0;
-
     &:last-child {
       #{$ltr} & {
         padding-right: 0;
       }
-
       #{$rtl} & {
         padding-left: 0;
       }
     }
-
     &:first-child {
       #{$ltr} & {
         padding-left: 0;
       }
-
       #{$rtl} & {
         padding-right: 0;
       }
     }
   }
-
   @include media-breakpoint-up(md) {
     justify-content: flex-start;
     margin-bottom: 1rem;
@@ -77,17 +69,14 @@ footer {
   text-align: center;
   margin-bottom: 1.6rem;
   display: block;
-
   .icon-social-footer {
     #{$ltr} & {
       margin-left: 0.3rem;
     }
-
     #{$rtl} & {
       margin-right: 0.3rem;
     }
   }
-
   @include media-breakpoint-up(md) {
     margin-bottom: 0;
     font-size: 1.5rem;
@@ -98,13 +87,11 @@ footer {
     margin-bottom: 0;
     @include font-regular;
   }
-
   #{$ltr} & {
     @include media-breakpoint-up(md) {
       text-align: right;
     }
   }
-
   #{$rtl} & {
     @include media-breakpoint-up(md) {
       text-align: left;
@@ -194,31 +181,25 @@ footer {
   top: 8px;
   position: absolute;
   fill: $color-monochrome-light-grey;
-
   svg {
     width: 1.5rem;
     height: 1.5rem;
     color: $color-monochrome-light-grey;
   }
-
   &.accordion-arrow-down {
     transition: all 0.25s linear;
     fill: transparent;
   }
-
   #{$ltr} & {
     right: 15px;
   }
-
   #{$rtl} & {
     left: 15px;
   }
-
   @include media-breakpoint-up(lg) {
     display: none;
   }
 }
-
 #{$ng-deep} .panel.panel-open .btn-accordion .accordion-arrow-down {
   transform: scaleY(-1);
   filter: fliph;
@@ -227,7 +208,6 @@ footer {
 /*Start Footer Contact Find Switch*/
 .footer-contact-find-switch {
   margin-bottom: 1.5rem;
-
   .footer-list-link {
     font-size: 1.3rem;
     cursor: pointer !important;
@@ -240,7 +220,6 @@ footer {
       font-size: 1.5rem;
     }
   }
-
   @include media-breakpoint-up(lg) {
     margin-bottom: 3.75rem;
     margin-top: 0;
@@ -251,28 +230,23 @@ footer {
 .footer-contracts {
   display: flex;
   list-style: none;
-
   .footer-list-item {
     &:last-child {
       border: none;
-
       #{$ltr} & {
         padding-right: 0;
         margin-right: 0;
         border-right: 0;
       }
-
       #{$rtl} & {
         padding-left: 0;
         margin-left: 0;
         border-left: 0;
       }
     }
-
     .footer-list-link {
       font-size: 1rem;
     }
-
     #{$ltr} & {
       padding-right: 0.3rem;
       margin-right: 0.5rem;
@@ -282,7 +256,6 @@ footer {
         margin-right: 0.9rem;
       }
     }
-
     #{$rtl} & {
       padding-left: 0.3rem;
       margin-left: 0.5rem;
@@ -302,14 +275,12 @@ footer {
   @include media-breakpoint-up(md) {
     margin-top: 0;
   }
-
   #{$ltr} & {
     text-align: left;
     @include media-breakpoint-up(md) {
       text-align: right;
     }
   }
-
   #{$rtl} & {
     text-align: right;
     @include media-breakpoint-up(md) {

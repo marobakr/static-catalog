@@ -6,7 +6,6 @@ $nav-nested-color: rgba(255, 255, 255, 0.92);
   width: $dimension + px;
   height: $dimension + px;
 }
-
 @mixin _header_nav-chevron($deep: "") {
   #{$deep} &-chevron {
     color: $color-primary-red;
@@ -46,8 +45,7 @@ $nav-nested-color: rgba(255, 255, 255, 0.92);
       #{$rtl} & {
         left: 1;
       }
-    }
-    // END: Desktop size
+    } // END: Desktop size
   }
 }
 
