@@ -9,7 +9,6 @@ accordion {
     overflow: hidden;
   }
 }
-
 #{$ng-deep} {
   // Deep selector for angular access
   .accordion {
@@ -25,14 +24,12 @@ accordion {
       @include media-breakpoint-up(md) {
         // START: Tablet size
         padding: 0.75rem 0.8rem;
-      }
-      // END: Tablet size
+      } // END: Tablet size
 
       @include media-breakpoint-up(lg) {
         // START: Desktop size
         padding: 0.75rem 1rem;
-      }
-      // END: Desktop size
+      } // END: Desktop size
 
       &-sub {
         display: none;
@@ -52,8 +49,7 @@ accordion {
           // START: Desktop size
           top: 2px;
           @include font-size(75%);
-        }
-        // END: Tablet size
+        } // END: Tablet size
       }
     }
 
@@ -68,8 +64,7 @@ accordion {
           // START: Tablet size
           text-align: left;
           flex-direction: unset;
-        }
-        // END: Tablet size
+        } // END: Tablet size
 
         &-heading {
           margin-right: 2rem;
@@ -82,8 +77,7 @@ accordion {
             // START: Tablet size
             margin-top: 0;
             margin-right: 2rem;
-          }
-          // END: Tablet size
+          } // END: Tablet size
         }
 
         &-chevron {
@@ -114,14 +108,12 @@ accordion {
         @include media-breakpoint-up(md) {
           // START: Tablet size
           padding: 0.75rem 1.2rem;
-        }
-        // END: Tablet size
+        } // END: Tablet size
 
         @include media-breakpoint-up(lg) {
           // START: Desktop size
           padding: 1rem 1.5rem;
-        }
-        // END: Desktop size
+        } // END: Desktop size
       }
 
       &-body {
@@ -133,15 +125,13 @@ accordion {
           // START: Tablet size
           padding: 1.5rem 0.8rem;
           margin: 0 1.2rem;
-        }
-        // END: Tablet size
+        } // END: Tablet size
 
         @include media-breakpoint-up(lg) {
           // START: Desktop size
           padding: 1.75rem 1rem;
           margin: 0 1.5rem;
-        }
-        // END: Desktop size
+        } // END: Desktop size
       }
     }
 
