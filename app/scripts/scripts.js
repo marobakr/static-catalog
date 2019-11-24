@@ -1,23 +1,23 @@
-$(document).ready(function () {
+$(document).ready(function() {
   //Footer
   // Handling Footer through Desktop window
   const windowDesktop = document.body.offsetWidth;
   if (windowDesktop > 991) {
     $('.collapse').addClass('show');
-    $('.btn-accordion').attr('data-toggle', '');
+    $('.js-btn-accordion').attr('data-toggle', '');
   } else {
     $('.collapse').removeClass('show');
-    $('.btn-accordion').attr('data-toggle', 'collapse');
+    $('.js-btn-accordion').attr('data-toggle', 'collapse');
   }
   // Handling Footer through resizing window
   window.onresize = () => {
     const windowResize = document.body.offsetWidth;
     if (windowResize > 991) {
       $('.collapse').addClass('show');
-      $('.btn-accordion').attr('data-toggle', '');
+      $('.js-btn-accordion').attr('data-toggle', '');
     } else {
       $('.collapse').removeClass('show');
-      $('.btn-accordion').attr('data-toggle', 'collapse');
+      $('.js-btn-accordion').attr('data-toggle', 'collapse');
     }
   };
 });
@@ -109,21 +109,20 @@ function fixedHeader() {
   }
 }
 
-$(document).on('click', function () {
+$(document).on('click', function() {
   removeNavActive();
   // navUserToggling();
 });
-$(window).on('scroll', function () {
+$(window).on('scroll', function() {
   removeNavActive();
   fixedHeader();
 });
 
-$(window).on('resize', function () {
+$(window).on('resize', function() {
   removeNavActive();
   onResize();
 });
 
-$('body').on('click', function () {
-
+$('body').on('click', function() {
   // hideNav();
 });

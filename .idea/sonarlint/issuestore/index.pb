@@ -43,3 +43,13 @@ F
 package.json,7/0/7030d0b2f71b999ff89a343de08c414af32fc93a
 \
 ,app/styles/scss/components/__components.scss,d/2/d25238dc87763d9e2dd61c6236269ad2bb6deaa5
+\
+,app/styles/scss/mixins/_mixin_font_face.scss,f/0/f00e849ab2443699ae8a7755a698f7cf1b4ae0bf
+q
+Aapp/styles/scss/components/project-components/_components-ng.scss,0/8/08bad5fdbb786980ea3729d71b58545b32f947a6
+9
+	yarn.lock,5/3/53585a096fe3a3b96321113856ae62602995a33b
+u
+Eapp/styles/scss/components/project-components/_components-static.scss,6/6/664992d2dc8d10862320884889b21f4e9f846735
+]
+-app/styles/scss/variables/_vars_lang_dir.scss,d/4/d44184237b99ce4714fbc2121bb5a28d3309358e
