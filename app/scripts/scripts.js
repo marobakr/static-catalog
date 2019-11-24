@@ -28,6 +28,38 @@ $(document).ready(function () {
 let windowWidth;
 let navIsOpened;
 
+
+$(document).on('click', function () {
+  removeNavActive();
+  // navUserToggling();
+});
+
+$(window).on('scroll', function () {
+  removeNavActive();
+  fixedHeader();
+});
+
+$(window).on('resize', function () {
+  removeNavActive();
+  navResize();
+});
+
+$('#bodyContainer').on('click', function () {
+  navToggling();
+});
+
+
+$('#user-options').on('change', function (){
+  let navOpened = $('#nav-header').hasClass('nav-opened');
+  if ( navOpened ) {
+    console.log('Has');
+  } else {
+    console.log(' Not Has');
+  }
+})
+$('#nav-header').hasClass('nav-opened')
+
+//  Navigation toggling
 function navToggling() {
   navIsOpened = true;
   let userListOptions = $('#user-options');
@@ -43,19 +75,15 @@ function navToggling() {
 }
 
 // To Close UserListOption when navMenu is opened
-// function navUserToggling() {
-//   const navToggle = document.getElementById("nav-toggle");
-//   if (navToggle.classList.contains("toggle-opened")) {
-//     navToggling();
-//   }
-// }
+function navUserToggling() {
+  const navToggle = $("#nav-toggle");
+  if (navToggle.hasClass("toggle-opened")) {
+    navToggling();
+  }
+}
 
+// To remove Welcome list
 function removeNavActive() {
-  // const WelcomeLogin = document.querySelectorAll('.nav-list > li');
-  // [].forEach.call(WelcomeLogin, e => {
-  //   e.classList.remove('active');
-  // });
-
   const WelcomeLogin = $('.nav-list > li');
   WelcomeLogin.removeClass('active');
 }
@@ -70,7 +98,8 @@ function hideNav() {
   navToggling();
 }
 
-function onResize() {
+// Handling navigation on page resize
+function navResize() {
   windowWidth = document.body.offsetWidth;
 
   if (windowWidth > 991) {
@@ -88,6 +117,7 @@ function onResize() {
   }
 }
 
+// Handling fixed header
 function fixedHeader() {
   // Get the nav-header & nav-switcher
   const navHeader = document.getElementById('nav-header');
@@ -108,22 +138,3 @@ function fixedHeader() {
     headerFixedHandling.style.height = '0';
   }
 }
-
-$(document).on('click', function () {
-  removeNavActive();
-  // navUserToggling();
-});
-$(window).on('scroll', function () {
-  removeNavActive();
-  fixedHeader();
-});
-
-$(window).on('resize', function () {
-  removeNavActive();
-  onResize();
-});
-
-$('body').on('click', function () {
-
-  // hideNav();
-});
