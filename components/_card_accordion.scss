@@ -3,7 +3,7 @@
 @import "../components/checkbox_radio";
 
 /******** START: Card Accordion ********/
-::ng-deep .card{
+#{$ng-deep} .card {
   &-accordion {
     background: $white;
     color: $color-monochrome-dark-grey;
@@ -175,7 +175,6 @@
   }
 }
 /******** END: Card Accordion ********/
-
 
 /******** START: Card Accordion Shimmer ********/
 .shimmer {

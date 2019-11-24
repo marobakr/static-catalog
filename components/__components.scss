@@ -2,21 +2,16 @@
 
 // Shared components
 @import "buttons";
-@import "header";
-@import "footer";
 @import "cards";
 @import "tabs";
 @import "progressbar";
 @import "shimmer";
-
-// Pages
-//[1] Home
-@import "quick_links";
-@import "tiles";
-@import "card_mini";
+// Project conditions
+//@import "project-components/components-ng";
+@import "project-components/components-static";
 
 /*******
-To Add a spesific component to Shared section [UP],
+To Add a specific component to Shared section [UP],
 please move the below @import UP to Shared components
 
 @import "accordion";
@@ -28,7 +23,7 @@ please move the below @import UP to Shared components
 @import "card_accordion";
 @import "card_bundle";
 @import "card_deprecated";
-
+@import "card_mini";
 @import "card_promo";
 @import "card_balance";
 @import "checkbox_radio";
@@ -37,10 +32,10 @@ please move the below @import UP to Shared components
 @import "disclaimer";
 @import "dropdown";
 
-
+@import "footer";
 @import "forms";
 
-
+@import "header";
 @import "header_spoc";
 
 @import "list_link";
@@ -48,6 +43,7 @@ please move the below @import UP to Shared components
 @import "popovers";
 
 
-
+@import "quick_links";
+@import "tiles";
 
 *******/
