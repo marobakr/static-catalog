@@ -25,4 +25,13 @@ $(document).ready(function() {
       console.log('mpobile');
     }
   };
+
+  //Home OWL Carousel
+  $(document).ready(function(){
+    $(".owl-carousel").owlCarousel({
+      items:1,
+      nav:true,
+    });
+  });
+
 });
