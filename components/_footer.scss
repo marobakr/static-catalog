@@ -2,6 +2,119 @@
 @import "../imports/functions";
 @import "../utils/utils_font";
 
+@mixin _footer_accordion($deep: "") {
+  #{$deep} .footer-accordion {
+    width: 100%;
+    margin-bottom: 0;
+    .card-header {
+      border: 0;
+      background: $color-monochrome-transparent;
+      padding: 0;
+      @include media-breakpoint-up(lg) {
+        cursor: default !important;
+        pointer-events: none;
+      }
+    }
+    .accordion-heading-toggle {
+      @include media-breakpoint-up(lg) {
+        cursor: default !important;
+        pointer-events: none;
+      }
+    }
+    .btn-accordion {
+      background: $color-monochrome-transparent;
+      width: 100%;
+      color: $white;
+      box-shadow: none;
+      font-size: 1.3rem;
+      padding: 0.6rem 0 1rem 0.6rem;
+      border: 0;
+      border-top: 1px solid rgba($color: $color-white, $alpha: 0.5);
+      border-radius: 0;
+      margin-bottom: 0;
+      display: flex;
+      justify-content: space-between;
+      white-space: normal;
+      cursor: default !important;
+      // pointer-events: none;
+      @include media-breakpoint-up(md) {
+        font-weight: normal;
+        @include font-light;
+      }
+      @include media-breakpoint-up(lg) {
+        border-top: 0;
+        margin-bottom: 1.7rem;
+        padding: 0;
+        font-size: 1.5rem;
+        cursor: pointer !important;
+        pointer-events: auto;
+      }
+    }
+    .card-body {
+      padding: 0 0.8rem 1.4rem;
+      @include media-breakpoint-up(lg) {
+        padding: 0;
+      }
+    }
+    .footerList {
+      background: $color-monochrome-transparent;
+      box-shadow: none;
+      border: 0;
+    }
+    .footer-list {
+      list-style: none;
+      .footer-list-item {
+        margin-bottom: 1rem;
+        @include media-breakpoint-up(lg) {
+          margin-bottom: 0.9rem;
+        }
+      }
+      .footer-list-link {
+        font-size: 1rem;
+      }
+    }
+    @include media-breakpoint-up(lg) {
+      margin-top: 4.3rem;
+      margin-bottom: 3.75rem;
+    }
+  }
+}
+
+@mixin _accordion_arrow($deep: "") {
+  #{$deep} .accordion-arrow {
+    top: 8px;
+    position: absolute;
+    fill: $color-monochrome-light-grey;
+    svg {
+      width: 1.5rem;
+      height: 1.5rem;
+      color: $color-monochrome-light-grey;
+    }
+    &.accordion-arrow-down {
+      transition: all 0.25s linear;
+      fill: transparent;
+      .btn-accordion[aria-expanded="true"]:not(.collapsed) & {
+        transform: scaleY(-1);
+        filter: fliph;
+      }
+    }
+    #{$ltr} & {
+      right: 15px;
+    }
+    #{$rtl} & {
+      left: 15px;
+    }
+    @include media-breakpoint-up(lg) {
+      display: none;
+    }
+  }
+
+  #{$deep} .panel.panel-open .btn-accordion .accordion-arrow-down {
+    transform: scaleY(-1);
+    filter: fliph;
+  }
+}
+
 /******** START: Main Footer ********/
 footer {
   background: $color-monochrome-dark-grey;
@@ -12,9 +125,6 @@ footer {
   }
   @include media-breakpoint-up(lg) {
     padding: 3.4rem 0;
-    // #{$ng-deep} .panel-collapse.collapse {
-    //   display: block !important;
-    // }
   }
 }
 /******** END: Main Footer ********/
@@ -100,109 +210,19 @@ footer {
 }
 
 /*Start Footer Accordion*/
-#{$ng-deep} .footer-accordion {
-  width: 100%;
-  margin-bottom: 0;
-  .card-header {
-    border: 0;
-    background: $color-monochrome-transparent;
-    padding: 0;
-    @include media-breakpoint-up(lg) {
-      cursor: default !important;
-      pointer-events: none;
-    }
-  }
-  .accordion-heading-toggle {
-    @include media-breakpoint-up(lg) {
-      cursor: default !important;
-      pointer-events: none;
-    }
-  }
-  .btn-accordion {
-    background: $color-monochrome-transparent;
-    width: 100%;
-    color: $white;
-    box-shadow: none;
-    font-size: 1.3rem;
-    padding: 0.6rem 0 1rem 0.6rem;
-    border: 0;
-    border-top: 1px solid rgba($color: $color-white, $alpha: 0.5);
-    border-radius: 0;
-    margin-bottom: 0;
-    display: flex;
-    justify-content: space-between;
-    white-space: normal;
-    cursor: default !important;
-    pointer-events: none;
-    @include media-breakpoint-up(md) {
-      font-weight: normal;
-      @include font-light;
-    }
-    @include media-breakpoint-up(lg) {
-      border-top: 0;
-      margin-bottom: 1.7rem;
-      padding: 0;
-      font-size: 1.5rem;
-      cursor: pointer !important;
-      pointer-events: auto;
-    }
-  }
-  .card-body {
-    padding: 0.8rem 1.4rem;
-    @include media-breakpoint-up(lg) {
-      padding: 0;
-    }
-  }
-  .footerList {
-    background: $color-monochrome-transparent;
-    box-shadow: none;
-    border: 0;
-  }
-  .footer-list {
-    list-style: none;
-    .footer-list-item {
-      margin-bottom: 1rem;
-      @include media-breakpoint-up(lg) {
-        margin-bottom: 0.9rem;
-      }
-    }
-    .footer-list-link {
-      font-size: 1rem;
-    }
-  }
-  @include media-breakpoint-up(lg) {
-    margin-top: 4.3rem;
-    margin-bottom: 3.75rem;
-  }
+// Project condition
+@if $project-path == $path-ng {
+  @include _footer_accordion($ng-deep);
+} @else if $project-path == $path-static {
+  @include _footer_accordion();
 }
 
 /*Start Footer Accordion Arrow*/
-#{$ng-deep} .accordion-arrow {
-  top: 8px;
-  position: absolute;
-  fill: $color-monochrome-light-grey;
-  svg {
-    width: 1.5rem;
-    height: 1.5rem;
-    color: $color-monochrome-light-grey;
-  }
-  &.accordion-arrow-down {
-    transition: all 0.25s linear;
-    fill: transparent;
-  }
-  #{$ltr} & {
-    right: 15px;
-  }
-  #{$rtl} & {
-    left: 15px;
-  }
-  @include media-breakpoint-up(lg) {
-    display: none;
-  }
-}
-#{$ng-deep} .panel.panel-open .btn-accordion .accordion-arrow-down {
-  transform: scaleY(-1);
-  filter: fliph;
+// Project condition
+@if $project-path == $path-ng {
+  @include _accordion_arrow($ng-deep);
+} @else if $project-path == $path-static {
+  @include _accordion_arrow();
 }
 
 /*Start Footer Contact Find Switch*/
