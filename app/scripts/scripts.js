@@ -1,4 +1,25 @@
 $(document).ready(function() {
+  // Owl Carousel
+  (function() {
+    let homeCarousel = $(".owl-carousel");
+    homeCarousel.owlCarousel({
+      items: 1,
+      nav: false,
+      lazyLoad: true,
+      loop: true
+    });
+
+    $(".nav-next").click(function() {
+      homeCarousel.trigger("next.owl.carousel");
+    });
+    // Go to the previous item
+    $(".nav-prev").click(function() {
+      // With optional speed parameter
+      // Parameters has to be in square bracket '[]'
+      homeCarousel.trigger("prev.owl.carousel", [300]);
+    });
+  })();
+
   //Footer
   // Handling Footer through Desktop window
   const windowDesktop = document.body.offsetWidth;

@@ -1330,26 +1330,5 @@
     <script src="scripts/scripts.js"></script>
     <!-- endbuild -->
 
-    <script>
-        $(document).ready(function () {
-          var HomeCarousel = $(".owl-carousel");
-          HomeCarousel.owlCarousel({
-            items: 1,
-            nav: false,
-            lazyLoad: true,
-            loop:true
-          });
-    
-          $('.nav-next').click(function () {
-            HomeCarousel.trigger('next.owl.carousel');
-          })
-          // Go to the previous item
-          $('.nav-prev').click(function () {
-            // With optional speed parameter
-            // Parameters has to be in square bracket '[]'
-            HomeCarousel.trigger('prev.owl.carousel', [300]);
-          })
-        });
-      </script>
   </body>
 </html>
