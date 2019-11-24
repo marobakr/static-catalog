@@ -54,17 +54,11 @@
               <ul class="nav-list-items nav-step-one">
                 <li class="d-lg-none">
                   <span
-                    *ngIf="direction === 'ltr'"
-                    (click)="setLang('ar'); navToggling($event)"
+
                     class="nav-item-link nav-lang font-light"
-                    >{{ "lang" | translate }}</span
-                  >
-                  <span
-                    *ngIf="direction === 'rtl'"
-                    (click)="setLang('en'); navToggling($event)"
-                    class="nav-item-link nav-lang font-light"
-                    >{{ "lang" | translate }}</span
-                  >
+                    onclick="navToggling()">
+                    العربيه
+                    </span>
                 </li>
 
                 <li>
@@ -340,7 +334,7 @@
             <li class="d-lg-none">
               <span
                 class="nav-link"
-                (click)="navToggling($event)"
+                onclick="navToggling()"
                 id="nav-toggle"
               >
                 <svg

@@ -196,7 +196,7 @@ header {
 /******** END: Main Header ********/
 
 /******** START: Accordion ********/
-::ng-deep .nav-header-spoc-account {
+#{$ng-deep} .nav-header-spoc-account {
   position: fixed;
   top: 63px;
   bottom: 0;

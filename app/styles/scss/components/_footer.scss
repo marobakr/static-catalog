@@ -2,248 +2,120 @@
 @import "../imports/functions";
 @import "../utils/utils_font";
 
-/******** START: Footer ********/
-.footer {
+/******** START: Main Footer ********/
+footer {
   background: $color-monochrome-dark-grey;
   color: $white;
+  padding: 2rem 0;
   :focus {
     outline: none !important;
   }
-  //Footer Main
-  &-main{
-    padding: 2rem 0 0;
-    @include media-breakpoint-up(lg) {
-      padding: 3rem 0 0;
+
+  @include media-breakpoint-up(lg) {
+    padding: 3.4rem 0;
+    // #{$ng-deep} .panel-collapse.collapse {
+    //   display: block !important;
+    // }
+  }
+}
+
+/******** END: Main Footer ********/
+
+/*Start Footer Social*/
+.footer-social {
+  margin-bottom: 1rem;
+  list-style: none;
+  display: flex;
+  justify-content: center;
+
+  .footer-social-item {
+    padding: 0 0.7rem;
+    margin: 0;
+
+    &:last-child {
+      #{$ltr} & {
+        padding-right: 0;
+      }
+
+      #{$rtl} & {
+        padding-left: 0;
+      }
+    }
+
+    &:first-child {
+      #{$ltr} & {
+        padding-left: 0;
+      }
+
+      #{$rtl} & {
+        padding-right: 0;
+      }
     }
   }
-  /*Footer Social*/
-  &-social {
+
+  @include media-breakpoint-up(md) {
+    justify-content: flex-start;
     margin-bottom: 1rem;
-    list-style: none;
-    display: flex;
-    justify-content: center;
-    &-item {
-      padding: 0 0.5rem;
-      margin: 0;
-      &:last-child {
-        #{$ltr-global} & {
-          padding-right: 0;
-        }
-        #{$rtl-global} & {
-          padding-left: 0;
-        }
-      }
-      &:first-child {
-        #{$ltr-global} & {
-          padding-left: 0;
-        }
-        #{$rtl-global} & {
-          padding-right: 0;
-        }
-      }
+  }
+  @include media-breakpoint-up(lg) {
+    margin-bottom: 0;
+  }
+}
+
+.icon-social-footer {
+  width: 2.14rem;
+  height: 2.14rem;
+  @include media-breakpoint-up(md) {
+    width: 2.6rem;
+    height: 2.6rem;
+  }
+}
+
+/*Start Footer Ask Community*/
+.footer-ask-community {
+  font-size: 1.3rem;
+  text-align: center;
+  margin-bottom: 1.6rem;
+  display: block;
+
+  .icon-social-footer {
+    #{$ltr} & {
+      margin-left: 0.3rem;
     }
-    &-icon {
-      width: 2rem;
-      height: 2rem;
-      @include media-breakpoint-up(md) {
-        width: 2.5rem;
-        height: 2.5rem;
-      }
-    }
-    @include media-breakpoint-up(md) {
-      justify-content: flex-start;
-      margin-bottom: 1.5rem;
-    }
-    @include media-breakpoint-up(lg) {
-      margin-bottom: 0;
+
+    #{$rtl} & {
+      margin-right: 0.3rem;
     }
   }
-  /*Footer Ask Community*/
-  &-ask-community {
+
+  @include media-breakpoint-up(md) {
+    margin-bottom: 0;
     font-size: 1.5rem;
-    text-align: center;
-    margin-bottom: 1.5rem;
-    display: block;
-    &-icon {
-      #{$ltr-global} & {
-        margin-left: 0.5rem;
-      }
-      #{$rtl-global} & {
-        margin-right: 0.5rem;
-      }
-    }
+    margin-bottom: 1rem;
+    @include font-light;
+  }
+  @include media-breakpoint-up(lg) {
+    margin-bottom: 0;
+    @include font-regular;
+  }
+
+  #{$ltr} & {
     @include media-breakpoint-up(md) {
-      margin-bottom: 0;
-      font-size: 1.5rem;
-      margin-bottom: 1.5rem;
-      @include font-light;
-    }
-    @include media-breakpoint-up(lg) {
-      margin-bottom: 0;
-      @include font-regular;
-    }
-    #{$ltr-global} & {
-      @include media-breakpoint-up(md) {
-        text-align: right;
-      }
-    }
-    #{$rtl-global} & {
-      @include media-breakpoint-up(md) {
-        text-align: left;
-      }
+      text-align: right;
     }
   }
-  /*Footer Contact Find Switch*/
-  &-contact-find-switch {
-    margin-bottom: 1.5rem;
-    .footer-list-link {
-      font-size: 1.5rem;
-      cursor: pointer !important;
-      pointer-events: auto;
-      // @extend .font-regular;
-      @include media-breakpoint-up(md) {
-        @include font-light;
-      }
-      @include media-breakpoint-up(lg) {
-        font-size: 1.5rem;
-      }
-    }
-    @include media-breakpoint-up(lg) {
-      margin-bottom: 3.5rem;
-      margin-top: 0;
-    }
-  }
-  /*Footer Copyright*/
-  &-copyright {
-    // .footer-spoc
-      padding: 1rem 0;
-      display: flex;
-      align-items: flex-start;
-      flex-direction: column;
 
-      @include media-breakpoint-up(md) {
-        // START: Tablet size
-        padding: 2rem 0rem;
-        flex-direction: row;
-        justify-content: space-between;
-        // END: Tablet size
-      }
-
-    // .footer-list
-    .footer-list {
-      display: flex;
-      list-style: none;
-
-      // .footer-list-ltem
-      &-item {
-        line-height: 1;
-        position: relative;
-
-        &:not(:last-child) {
-          #{$ltr-global} & {
-            margin-right: 10px;
-          }
-
-          #{$rtl-global} & {
-            margin-left: 10px;
-          }
-
-          @include media-breakpoint-up(md) {
-            #{$ltr-global} & {
-              margin-right: 20px;
-            }
-
-            #{$rtl-global} & {
-              margin-left: 20px;
-            }
-          }
-
-          &::after {
-            content: "";
-            width: 1px;
-            height: 80%;
-            display: inline-block;
-            background-color: $color-white;
-            position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
-            #{$ltr-global} & {
-              right: -5px;
-            }
-
-            #{$rtl-global} & {
-              left: -5px;
-            }
-
-            @include media-breakpoint-up(md) {
-              #{$ltr-global} & {
-                right: -10px;
-              }
-
-              #{$rtl-global} & {
-                left: -10px;
-              }
-            }
-          }
-        }
-      }
-
-      // .footer-list-link
-      &-link {
-        font-size: 1rem;
-        color: $color-white;
-      }
-    }
-
-    // .footer-copyright
-    .footer-rights {
-      margin: 5px 0 0;
-      color: $color-white;
-      font-size: 1rem;
-
-      @include media-breakpoint-up(md) {
-        // START: Tablet size
-        margin-top: 0;
-        // END: Tablet size
-      }
+  #{$rtl} & {
+    @include media-breakpoint-up(md) {
+      text-align: left;
     }
   }
 }
-/******** START: Footer Accordion ********/
-.footer-accordion {
-  &.footer-contact-find-switch{
-    width: 100%;
-    margin-top: 0;
-    margin-bottom: 1rem;
-  }
-  /*Footer Accordion Arrow*/
-  &-arrow {
-    top: 8px;
-    position: absolute;
-    fill: $color-monochrome-light-grey;
-    svg {
-      width: 1.5rem;
-      height: 1.5rem;
-      color: $color-monochrome-light-grey;
-    }
-    &.accordion-arrow-down {
-      transition: all 0.25s linear;
-      fill: transparent;
-      .btn-accordion[aria-expanded="true"]:not(.collapsed) & {
-        transform: scaleY(-1);
-        filter: fliph;
-      }
-    }
-    #{$ltr-global} & {
-      right: 15px;
-    }
-    #{$rtl-global} & {
-      left: 15px;
-    }
-    @include media-breakpoint-up(lg) {
-      display: none;
-    }
-  }
+
+/*Start Footer Accordion*/
+#{$ng-deep} .footer-accordion {
+  width: 100%;
+  margin-bottom: 0;
   .card-header {
     border: 0;
     background: $color-monochrome-transparent;
@@ -264,7 +136,7 @@
     width: 100%;
     color: $white;
     box-shadow: none;
-    font-size: 1.5rem;
+    font-size: 1.3rem;
     padding: 0.6rem 0 1rem 0.6rem;
     border: 0;
     border-top: 1px solid rgba($color: $color-white, $alpha: 0.5);
@@ -274,7 +146,7 @@
     justify-content: space-between;
     white-space: normal;
     cursor: default !important;
-    // pointer-events: none;
+    pointer-events: none;
     @include media-breakpoint-up(md) {
       font-weight: normal;
       @include font-light;
@@ -316,5 +188,133 @@
     margin-bottom: 3.75rem;
   }
 }
-/******** END: Footer Accordion ********/
+
+/*Start Footer Accordion Arrow*/
+#{$ng-deep} .accordion-arrow {
+  top: 8px;
+  position: absolute;
+  fill: $color-monochrome-light-grey;
+
+  svg {
+    width: 1.5rem;
+    height: 1.5rem;
+    color: $color-monochrome-light-grey;
+  }
+
+  &.accordion-arrow-down {
+    transition: all 0.25s linear;
+    fill: transparent;
+  }
+
+  #{$ltr} & {
+    right: 15px;
+  }
+
+  #{$rtl} & {
+    left: 15px;
+  }
+
+  @include media-breakpoint-up(lg) {
+    display: none;
+  }
+}
+
+#{$ng-deep} .panel.panel-open .btn-accordion .accordion-arrow-down {
+  transform: scaleY(-1);
+  filter: fliph;
+}
+
+/*Start Footer Contact Find Switch*/
+.footer-contact-find-switch {
+  margin-bottom: 1.5rem;
+
+  .footer-list-link {
+    font-size: 1.3rem;
+    cursor: pointer !important;
+    pointer-events: auto;
+    @extend .font-regular;
+    @include media-breakpoint-up(md) {
+      @include font-light;
+    }
+    @include media-breakpoint-up(lg) {
+      font-size: 1.5rem;
+    }
+  }
+
+  @include media-breakpoint-up(lg) {
+    margin-bottom: 3.75rem;
+    margin-top: 0;
+  }
+}
+
+/*Start Footer contracts*/
+.footer-contracts {
+  display: flex;
+  list-style: none;
+
+  .footer-list-item {
+    &:last-child {
+      border: none;
+
+      #{$ltr} & {
+        padding-right: 0;
+        margin-right: 0;
+        border-right: 0;
+      }
+
+      #{$rtl} & {
+        padding-left: 0;
+        margin-left: 0;
+        border-left: 0;
+      }
+    }
+
+    .footer-list-link {
+      font-size: 1rem;
+    }
+
+    #{$ltr} & {
+      padding-right: 0.3rem;
+      margin-right: 0.5rem;
+      border-right: 1px solid $color-monochrome-light-grey;
+      @include media-breakpoint-up(md) {
+        padding-right: 0.9rem;
+        margin-right: 0.9rem;
+      }
+    }
+
+    #{$rtl} & {
+      padding-left: 0.3rem;
+      margin-left: 0.5rem;
+      border-left: 1px solid $color-monochrome-light-grey;
+      @include media-breakpoint-up(md) {
+        padding-left: 0.9rem;
+        margin-left: 0.9rem;
+      }
+    }
+  }
+}
+
+/*Start Footer Copyright*/
+.footer-copyright {
+  font-size: 1rem;
+  margin-top: 1rem;
+  @include media-breakpoint-up(md) {
+    margin-top: 0;
+  }
+
+  #{$ltr} & {
+    text-align: left;
+    @include media-breakpoint-up(md) {
+      text-align: right;
+    }
+  }
+
+  #{$rtl} & {
+    text-align: right;
+    @include media-breakpoint-up(md) {
+      text-align: left;
+    }
+  }
+}
 /******** END: Footer ********/
