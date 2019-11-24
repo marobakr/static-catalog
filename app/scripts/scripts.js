@@ -1,4 +1,4 @@
-$(document).ready(function() {
+$(document).ready(function () {
   //Footer
   // Handling Footer through Desktop window
   const windowDesktop = document.body.offsetWidth;
@@ -30,7 +30,7 @@ let navIsOpened;
 
 function navToggling() {
   navIsOpened = true;
-  var userListOptions = $('#user-options');
+  let userListOptions = $('#user-options');
 
   $('#nav-toggle').toggleClass('toggle-opened');
   $('#nav-header').toggleClass('nav-opened');
@@ -51,10 +51,13 @@ function navToggling() {
 // }
 
 function removeNavActive() {
-  const WelcomeLogin = document.querySelectorAll('.nav-list > li');
-  [].forEach.call(WelcomeLogin, e => {
-    e.classList.remove('active');
-  });
+  // const WelcomeLogin = document.querySelectorAll('.nav-list > li');
+  // [].forEach.call(WelcomeLogin, e => {
+  //   e.classList.remove('active');
+  // });
+
+  const WelcomeLogin = $('.nav-list > li');
+  WelcomeLogin.removeClass('active');
 }
 
 function navFlagFunc(disabled, checked) {
