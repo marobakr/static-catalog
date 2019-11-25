@@ -1,0 +1,179 @@
+// Imports
+@import "../imports/functions";
+
+#{$ng-deep} {
+  @import "../vendors/owl-carousel/owl.carousel";
+}
+
+
+@mixin ngOwlDost {
+  #{$ng-deep} {
+    .owl {
+      &-dots {
+        width: 100%;
+        text-align: center;
+        -webkit-tap-highlight-color: transparent;
+        position: absolute;
+        bottom: 10px;
+
+        // Dot style
+        .owl-dot {
+          display: inline-block;
+          margin: 0 3px;
+          zoom: 1;
+
+          span {
+            width: $dot-width;
+            height: $dot-height;
+            margin: 2px 5px;
+            border-radius: 50%;
+            border: 1px solid $color-white;
+            background: $color-white;
+          }
+
+          // Active style
+          &.active {
+            span {
+              border-color: $color-white;
+              background: $color-primary-red;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+@mixin staticOwlDost {
+    .owl {
+      &-dots {
+        width: 100%;
+        text-align: center;
+        -webkit-tap-highlight-color: transparent;
+        position: absolute;
+        bottom: 10px;
+
+        // Dot style
+        .owl-dot {
+          display: inline-block;
+          margin: 0 3px;
+          zoom: 1;
+
+          span {
+            width: $dot-width;
+            height: $dot-height;
+            margin: 2px 5px;
+            border-radius: 50%;
+            border: 1px solid $color-white;
+            background: $color-white;
+          }
+
+          // Active style
+          &.active {
+            span {
+              border-color: $color-white;
+              background: $color-primary-red;
+            }
+          }
+        }
+      }
+  }
+}
+
+/******** START: Carousel ********/
+.carousel {
+  &-container {
+    position: relative;
+
+    // Card Carousel
+    &.card-carousel {
+      // cardes carousel navigation
+      .carousel-navigation {
+        width: 60px;
+        height: 60px;
+        padding: 20px;
+        border-radius: 50%;
+        background: $color-white;
+        box-shadow: 0px 2px 5px $color-monochrome-platinum;
+      }
+    }
+
+    // Carousel dots
+    @if $project-path == "assets" {
+      @include owlDost();
+    }
+    @else if $project-path == ".." {
+      @include staticOwlDost();
+    }
+    
+  }
+
+  // OWL Navigation
+  &-navigation {
+    display: none;
+    cursor: pointer;
+
+    // Handle Large screens
+    @include media-breakpoint-up(md) {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 25px;
+      height: 25px;
+      margin: auto;
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      z-index: 2;
+    }
+  }
+}
+
+.nav {
+  // .nav-next (Next arrow)
+  &-next {
+    .full-width-carousel & {
+      #{$ltr} & {
+        right: 70px;
+      }
+      #{$rtl} & {
+        left: 70px;
+        transform: rotate(180deg);
+      }
+    }
+
+    .card-carousel & {
+      #{$ltr} & {
+        right: -30px;
+      }
+      #{$rtl} & {
+        left: -30px;
+        transform: rotate(180deg);
+      }
+    }
+  }
+
+  // .nav-prev (Prev arrow) arrow
+  &-prev {
+    .full-width-carousel & {
+      #{$ltr} & {
+        left: 70px;
+      }
+      #{$rtl} & {
+        right: 70px;
+        transform: rotate(-180deg);
+      }
+    }
+
+    .card-carousel & {
+      #{$ltr} & {
+        left: -30px;
+      }
+      #{$rtl} & {
+        right: -30px;
+        transform: rotate(-180deg);
+      }
+    }
+  }
+}
+/******** END: Carousel ********/

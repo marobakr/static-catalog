@@ -1,0 +1,533 @@
+// Imports
+@import "../imports/functions";
+@import "../utils/utils_font";
+
+@mixin accordion-arrow {
+  content: "";
+  position: absolute;
+  left: 7px;
+  top: 30px;
+  height: 0;
+  width: 0;
+  display: none;
+  border: solid transparent;
+  pointer-events: none;
+}
+
+/******** START: Header Spoc ********/
+header {
+  * {
+    outline: none !important;
+
+    &:focus {
+      outline: none !important;
+    }
+  }
+
+  ul {
+    list-style: none;
+  }
+}
+
+/***** START: Nav Switcher Header *****/
+.nav {
+  &-switcher {
+    font-size: 0.8rem;
+    color: darken($color-white, 10%);
+    background-color: $color-monochrome-dark-grey;
+  }
+}
+
+.switcher {
+  &-list {
+    li {
+      display: inline-block;
+    }
+  }
+
+  &-link {
+    // Switcher button
+    padding: 4px 20px;
+    color: $color-monochrome-silver;
+    transition: all 0.15s ease;
+
+    &:hover {
+      color: $color-monochrome-dark-grey;
+      background-color: $color-primary-white;
+    }
+
+    &.switcher-lang {
+      &:hover {
+        color: $color-monochrome-silver;
+        background-color: darken($color-monochrome-dark-grey, 4%);
+      }
+    }
+  }
+
+  &-active {
+    .switcher-link {
+      color: $color-monochrome-dark-grey;
+      background-color: $color-primary-white;
+    }
+  }
+}
+/***** END: Switcher Header *****/
+
+/***** START: Main Header *****/
+//Nav
+.nav {
+  //Nav Header Spoc
+  &-header-spoc {
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    // width: 100%;
+    padding: 1rem 0;
+    z-index: 3;
+    font-size: 1.5rem;
+    line-height: 1;
+    background-color: $color-primary-white;
+    // box-shadow: 0 8px 6px -6px $color-monochrome-silver;
+
+    &.nav-fixed {
+      position: fixed;
+      top: 0;
+      width: 100%;
+    }
+
+    &-content {
+      @media screen and (min-width: 767px) and (max-width: 1024px) {
+        padding-left: 59px;
+      }
+    }
+
+    @include media-breakpoint-up(lg) {
+      // START: Desktop size
+      top: 27px;
+    } // END: Desktop size
+  }
+
+  //Logo
+  &-logo {
+    //Logo Icon
+    &-icon {
+      width: 34px;
+      height: 34px;
+
+      #{$ltr} & {
+        margin-right: 1.5rem;
+      }
+
+      #{$rtl} & {
+        margin-left: 1.5rem;
+      }
+    }
+
+    //Logo Text
+    &-text {
+      display: none;
+
+      @include media-breakpoint-up(md) {
+        // START: Tablet size
+        display: inline-block;
+      } // END: Tablet size
+    }
+  }
+
+  //Nav List
+  &-list {
+    position: initial;
+
+    @include media-breakpoint-up(md) {
+      // START: Tablet size
+      position: relative;
+      display: flex;
+      flex-direction: row-reverse;
+    } // END: Tablet size
+  }
+
+  //Nav - item
+  &-item {
+    display: inline-block;
+
+    #{$ltr} & {
+      margin-right: 1rem;
+    }
+
+    #{$rtl} & {
+      margin-left: 1rem;
+    }
+
+    &:last-of-type,
+    &-notification {
+      margin: 0 !important;
+    }
+
+    @include media-breakpoint-up(md) {
+      // START: Tablet size
+      #{$ltr} & {
+        margin-left: 1rem;
+        margin-right: 0;
+      }
+
+      #{$rtl} & {
+        margin-right: 1rem;
+        margin-left: 0;
+      }
+    } // END: Tablet size
+  }
+
+  // Nav - link
+  &-link {
+    padding: 0;
+
+    * {
+      width: 24px;
+      height: 24px;
+    }
+
+    .nav-avatar {
+      width: 34px;
+      height: 34px;
+    }
+  }
+}
+/******** END: Main Header ********/
+
+/******** START: Accordion ********/
+#{$ng-deep} .nav-header-spoc-account {
+  position: fixed;
+  top: 63px;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  display: none !important;
+  background: $color-primary-white;
+
+  @include media-breakpoint-up(md) {
+    // START: Tablet size
+    position: absolute;
+    top: 49px;
+    bottom: auto;
+    width: 330px;
+    border: 1px solid $color-monochrome-silver;
+    box-shadow: 0 0 6px $color-monochrome-silver;
+    #{$ltr} & {
+      left: auto;
+    }
+
+    #{$rtl} & {
+      right: auto;
+    }
+  } // END: Tablet size
+
+  &.open {
+    display: block !important;
+  }
+}
+
+//Accordion
+.accordion {
+  //Accordion Btn
+  &-btn {
+    width: 100%;
+    padding: 1rem 1rem 0;
+    border: 0;
+    border-radius: 0;
+    text-decoration: none;
+    background: $color-monochrome-light-grey;
+    color: $color-monochrome-dark-grey;
+    cursor: pointer;
+    box-shadow: 0 0 0;
+    margin: 0;
+
+    #{$ltr} & {
+      text-align: left;
+    }
+
+    #{$rtl} & {
+      text-align: right;
+    }
+
+    @include media-breakpoint-up(md) {
+      // START: Tablet size
+      background: $color-primary-white;
+    } // END: Tablet size
+
+    &-body {
+      display: flex;
+      align-items: center;
+      width: 100%;
+      padding-bottom: 1rem;
+      border-bottom: 1px dashed $color-monochrome-silver;
+
+      .panel-open & {
+        border: 0;
+        border-bottom: 1px solid $color-monochrome-light-grey;
+
+        @include media-breakpoint-up(md) {
+          // START: Tablet size
+          border-color: $color-primary-white;
+          padding-bottom: 0;
+        } // END: Tablet size
+      }
+
+      .panel:last-child & {
+        border: 0;
+      }
+
+      @include media-breakpoint-up(md) {
+        // START: Tablet size
+        border-color: $color-monochrome-aluminium;
+      } // END: Tablet size
+    }
+
+    &-img {
+      height: 50px;
+      width: 50px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border: 1px solid $color-monochrome-silver;
+      border-radius: 50px;
+      background: $color-white;
+
+      > .accordion-btn-avatar {
+        height: 50px;
+        width: 50px;
+        border-radius: 50px;
+      }
+
+      #{$ltr} & {
+        margin-right: 1rem;
+      }
+
+      #{$rtl} & {
+        margin-left: 1rem;
+      }
+    }
+
+    &-name {
+      margin-bottom: 5px;
+      font-size: 16px;
+      @extend .font-bold;
+    }
+
+    &-num {
+      margin: 0;
+      font-size: 14px;
+    }
+
+    &-icon {
+      width: 20px;
+      height: 20px;
+      opacity: 0.7;
+      transition: all 0.25s linear;
+
+      .panel.panel-open .accordion-btn & {
+        transform: scaleY(-1);
+        filter: fliph;
+      }
+
+      #{$ltr} & {
+        margin-left: auto;
+      }
+
+      #{$rtl} & {
+        margin-right: auto;
+      }
+    }
+  }
+
+  //Accordion Body
+  &-body {
+    background: $color-primary-white;
+
+    &-title {
+      padding: 1rem;
+      margin: 0;
+      font-size: 14px;
+    }
+  }
+}
+
+//Accordion Arrow
+.switch-account {
+  position: relative;
+  z-index: 1;
+
+  &:after {
+    @include accordion-arrow;
+    top: 32px;
+    left: 8px;
+    border-color: rgba(136, 183, 213, 0);
+    border-bottom-color: $color-monochrome-light-grey;
+    border-width: 9px;
+
+    @include media-breakpoint-up(md) {
+      // START: Tablet size
+      border-bottom-color: $color-white;
+    } // END: Tablet size
+  }
+
+  &:before {
+    @include accordion-arrow;
+    border-color: rgba(194, 225, 245, 0);
+    border-bottom-color: $color-monochrome-light-grey;
+    border-width: 10px;
+    @include media-breakpoint-up(md) {
+      // START: Tablet size
+      border-bottom-color: $color-monochrome-silver;
+    } // END: Tablet size
+  }
+
+  .panel-group.open ~ & {
+    &::after,
+    &::before {
+      display: block;
+    }
+  }
+}
+
+//Account List
+.account-list {
+  &-item {
+    padding: 0 20px;
+
+    &:last-of-type {
+      .account-list-link {
+        border: 0;
+
+        @include media-breakpoint-up(md) {
+          // START: Tablet size
+          border-bottom: 1px dashed $color-monochrome-aluminium;
+        } // END: Tablet size
+      }
+    }
+  }
+
+  &-link {
+    display: flex;
+    align-items: center;
+    padding: 20px 0;
+    border-bottom: 1px dashed $color-monochrome-silver;
+    font-size: 1rem;
+
+    svg {
+      width: 25px;
+      height: 25px;
+
+      &.account-list-icon {
+        #{$ltr} & {
+          margin-right: 1rem;
+        }
+
+        #{$rtl} & {
+          margin-left: 1rem;
+        }
+      }
+
+      &.account-list-arrow {
+        width: 20px;
+        height: 20px;
+        color: $color-primary-red;
+        fill: $color-primary-red;
+
+        #{$ltr} & {
+          margin-left: auto;
+          margin-right: -5px;
+        }
+
+        #{$rtl} & {
+          margin-right: auto;
+          margin-left: -5px;
+          transform: rotateZ(-180deg);
+        }
+      }
+    }
+
+    @include media-breakpoint-up(md) {
+      // START: Tablet size
+      border-color: $color-monochrome-aluminium;
+    } // END: Tablet size
+  }
+}
+
+//Bank List
+.bank-list {
+  display: flex;
+  overflow-x: scroll;
+
+  &-item {
+    display: inline-block;
+
+    &.active {
+      .bank-list-link {
+        border-color: $color-secondary-aqua-blue;
+        background: $color-primary-white;
+      }
+    }
+
+    #{$ltr} & {
+      margin-right: 1rem;
+    }
+
+    #{$rtl} & {
+      margin-left: 1rem;
+    }
+  }
+
+  &-link {
+    margin-bottom: 1rem;
+    border: 1px solid $color-monochrome-light-grey;
+    border-radius: $border-radius-default;
+    background: $color-monochrome-light-grey;
+    color: $color-monochrome-dark-grey;
+    text-decoration: none;
+
+    svg {
+      width: 16px;
+      height: 16px;
+      margin-top: -3px;
+    }
+
+    p {
+      margin: 0;
+      font-size: 12px;
+    }
+  }
+
+  #{$ltr} & {
+    padding-left: 1rem;
+  }
+
+  #{$rtl} & {
+    padding-right: 1rem;
+  }
+}
+/******** End: Accordion ********/
+
+/******** START: Custom Scroll bar ********/
+/* Height */
+::-webkit-scrollbar {
+  height: 5px;
+}
+
+/* Track */
+::-webkit-scrollbar-track {
+  background: $color-monochrome-light-grey;
+}
+
+/* Handle */
+::-webkit-scrollbar-thumb {
+  background: $color-monochrome-mid-grey;
+}
+
+/* Handle on hover */
+::-webkit-scrollbar-thumb:hover {
+  background: $color-monochrome-anthracite;
+}
+/******** END: Custom Scroll bar ********/
+/******** END: Header Spoc ********/
