@@ -23,10 +23,38 @@
     justify-content: space-between;
     align-items: center;
     cursor: pointer;
+    .search-list-link & {
+      padding: 1rem 0;
+    }
   }
 
   &-text {
     text-transform: capitalize;
+    .search-list-link & {
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+    }
+    &-icon {
+      .search-list-link & {
+        display: none;
+      }
+      .search-list-pages & {
+        width: 2rem;
+        height: 2rem;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: $color-monochrome-aluminium;
+        border-radius: 50%;
+        #{$ltr} & {
+          margin-right: 1rem;
+        }
+        #{$rtl} & {
+          margin-left: 1rem;
+        }
+      }
+    }
   }
 
   &-chevron {
