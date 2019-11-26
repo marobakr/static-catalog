@@ -1,0 +1,19 @@
+// Imports
+@import "../imports/functions";
+@import "../utils/utils_font";
+
+/******** START: Search Page ********/
+.search {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: calc(100% - 61px);
+  background: $color-monochrome-light-grey;
+  @include media-breakpoint-up(lg) {
+    // START: Desktop size
+    position: absolute;
+    bottom: 0;
+    overflow: hidden;
+  } // END: Desktop size
+}
+/******** END: Search Page ********/
