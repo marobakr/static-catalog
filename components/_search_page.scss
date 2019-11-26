@@ -7,12 +7,14 @@
   display: flex;
   flex-direction: column;
   width: 100%;
-  height: calc(100% - 61px);
+  height: calc(100% - 50px);
+  padding-top: 3rem;
   background: $color-monochrome-light-grey;
   @include media-breakpoint-up(lg) {
     // START: Desktop size
     position: absolute;
     bottom: 0;
+    padding-top: 0;
     overflow: hidden;
   } // END: Desktop size
 }
