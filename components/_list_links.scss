@@ -36,9 +36,7 @@
       align-items: center;
     }
     &-icon {
-      .search-list-link & {
-        display: none;
-      }
+      display: none;
       .search-list-pages & {
         width: 2rem;
         height: 2rem;
@@ -53,6 +51,11 @@
         #{$rtl} & {
           margin-left: 1rem;
         }
+      }
+    }
+    .result {
+      .search-result & {
+        color: $color-primary-red;
       }
     }
   }
