@@ -2,6 +2,7 @@
 @import "../imports/functions";
 @import "../utils/utils_font";
 
+// Footer Accordion Mixin
 @mixin _footer_accordion($deep: "") {
   #{$deep} .footer-accordion {
     width: 100%;
@@ -11,15 +12,17 @@
       background: $color-monochrome-transparent;
       padding: 0;
       @include media-breakpoint-up(lg) {
+        // START: Desktop size
         cursor: default !important;
         pointer-events: none;
-      }
+      } // END: Desktop size
     }
     .accordion-heading-toggle {
       @include media-breakpoint-up(lg) {
+        // START: Desktop size
         cursor: default !important;
         pointer-events: none;
-      }
+      } // END: Desktop size
     }
     .btn-accordion {
       background: $color-monochrome-transparent;
@@ -38,23 +41,26 @@
       cursor: default !important;
       // pointer-events: none;
       @include media-breakpoint-up(md) {
+        // START: Tablet size
         font-weight: normal;
         @include font-light;
-      }
+      } // END: Tablet size
       @include media-breakpoint-up(lg) {
+        // START: Desktop size
         border-top: 0;
         margin-bottom: 1.7rem;
         padding: 0;
         font-size: 1.5rem;
         cursor: pointer !important;
         pointer-events: auto;
-      }
+      } // END: Desktop size
     }
     .card-body {
       padding: 0 0.8rem 1.4rem;
       @include media-breakpoint-up(lg) {
+        // START: Desktop size
         padding: 0;
-      }
+      } // END: Desktop size
     }
     .footerList {
       background: $color-monochrome-transparent;
@@ -66,17 +72,19 @@
       .footer-list-item {
         margin-bottom: 1rem;
         @include media-breakpoint-up(lg) {
+          // START: Desktop size
           margin-bottom: 0.9rem;
-        }
+        } // END: Desktop size
       }
       .footer-list-link {
         font-size: 1rem;
       }
     }
     @include media-breakpoint-up(lg) {
+      // START: Desktop size
       margin-top: 4.3rem;
       margin-bottom: 3.75rem;
-    }
+    } // END: Desktop size
   }
 }
 
@@ -105,8 +113,9 @@
       left: 15px;
     }
     @include media-breakpoint-up(lg) {
+      // START: Desktop size
       display: none;
-    }
+    } // END: Desktop size
   }
 
   #{$deep} .panel.panel-open .btn-accordion .accordion-arrow-down {
@@ -124,8 +133,9 @@ footer {
     outline: none !important;
   }
   @include media-breakpoint-up(lg) {
+    // START: Desktop size
     padding: 3.4rem 0;
-  }
+  } // END: Desktop size
 }
 /******** END: Main Footer ********/
 
@@ -156,21 +166,24 @@ footer {
     }
   }
   @include media-breakpoint-up(md) {
+    // START: Tablet size
     justify-content: flex-start;
     margin-bottom: 1rem;
-  }
+  } // END: Tablet size
   @include media-breakpoint-up(lg) {
+    // START: Desktop size
     margin-bottom: 0;
-  }
+  } // END: Desktop size
 }
 
 .icon-social-footer {
   width: 2.14rem;
   height: 2.14rem;
   @include media-breakpoint-up(md) {
+    // START: Tablet size
     width: 2.6rem;
     height: 2.6rem;
-  }
+  } // END: Tablet size
 }
 
 /*Start Footer Ask Community*/
@@ -188,24 +201,28 @@ footer {
     }
   }
   @include media-breakpoint-up(md) {
+    // START: Tablet size
     margin-bottom: 0;
     font-size: 1.5rem;
     margin-bottom: 1rem;
     @include font-light;
-  }
+  } // END: Tablet size
   @include media-breakpoint-up(lg) {
+    // START: Desktop size
     margin-bottom: 0;
     @include font-regular;
-  }
+  } // END: Desktop size
   #{$ltr} & {
     @include media-breakpoint-up(md) {
+      // START: Tablet size
       text-align: right;
-    }
+    } // END: Tablet size
   }
   #{$rtl} & {
     @include media-breakpoint-up(md) {
+      // START: Tablet size
       text-align: left;
-    }
+    } // END: Tablet size
   }
 }
 
@@ -234,16 +251,19 @@ footer {
     pointer-events: auto;
     @extend .font-regular;
     @include media-breakpoint-up(md) {
+      // START: Tablet size
       @include font-light;
-    }
+    } // END: Tablet size
     @include media-breakpoint-up(lg) {
+      // START: Desktop size
       font-size: 1.5rem;
-    }
+    } // END: Desktop size
   }
   @include media-breakpoint-up(lg) {
+    // START: Desktop size
     margin-bottom: 3.75rem;
     margin-top: 0;
-  }
+  } // END: Desktop size
 }
 
 /*Start Footer contracts*/
@@ -272,18 +292,20 @@ footer {
       margin-right: 0.5rem;
       border-right: 1px solid $color-monochrome-light-grey;
       @include media-breakpoint-up(md) {
+        // START: Tablet size
         padding-right: 0.9rem;
         margin-right: 0.9rem;
-      }
+      } // END: Tablet size
     }
     #{$rtl} & {
       padding-left: 0.3rem;
       margin-left: 0.5rem;
       border-left: 1px solid $color-monochrome-light-grey;
       @include media-breakpoint-up(md) {
+        // START: Tablet size
         padding-left: 0.9rem;
         margin-left: 0.9rem;
-      }
+      } // END: Tablet size
     }
   }
 }
@@ -293,19 +315,22 @@ footer {
   font-size: 1rem;
   margin-top: 1rem;
   @include media-breakpoint-up(md) {
+    // START: Tablet size
     margin-top: 0;
-  }
+  } // END: Tablet size
   #{$ltr} & {
     text-align: left;
     @include media-breakpoint-up(md) {
+      // START: Tablet size
       text-align: right;
-    }
+    } // END: Tablet size
   }
   #{$rtl} & {
     text-align: right;
     @include media-breakpoint-up(md) {
+      // START: Tablet size
       text-align: left;
-    }
+    } // END: Tablet size
   }
 }
 /******** END: Footer ********/

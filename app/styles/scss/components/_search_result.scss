@@ -1,0 +1,51 @@
+// Imports
+@import "../imports/functions";
+@import "../utils/utils_font";
+
+/******** START: Search Result ********/
+.search-result {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  @include media-breakpoint-up(lg) {
+    // START: Desktop size
+    position: absolute;
+    bottom: 0;
+    // right: 0;
+    // left: 0;
+    overflow-y: scroll;
+    -webkit-overflow-scrolling: touch;
+
+    #{$ltr} & {
+      padding-right: 1rem;
+    }
+
+    #{$rtl} & {
+      padding-left: 1rem;
+    }
+  } // END: Desktop size
+}
+/******** END: Search Result ********/
+/******** START: Scrollbar ********/
+/* width */
+::-webkit-scrollbar {
+  width: 5px;
+}
+
+/* Track */
+::-webkit-scrollbar-track {
+  background: $color-monochrome-aluminium;
+  border-radius: 1rem;
+}
+
+/* Handle */
+::-webkit-scrollbar-thumb {
+  background: $color-primary-red;
+  border-radius: 1rem;
+}
+
+/* Handle on hover */
+::-webkit-scrollbar-thumb:hover {
+  background: $color-primary-red;
+}
+/******** END: Scrollbar ********/
