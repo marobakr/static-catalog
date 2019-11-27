@@ -1,7 +1,7 @@
 $(document).ready(function() {
   // Owl Carousel
   (function() {
-    let homeCarousel = $(".owl-carousel");
+    let homeCarousel = $('.owl-carousel');
     homeCarousel.owlCarousel({
       items: 1,
       nav: false,
@@ -9,14 +9,14 @@ $(document).ready(function() {
       loop: true
     });
 
-    $(".nav-next").click(function() {
-      homeCarousel.trigger("next.owl.carousel");
+    $('.nav-next').click(function() {
+      homeCarousel.trigger('next.owl.carousel');
     });
     // Go to the previous item
-    $(".nav-prev").click(function() {
+    $('.nav-prev').click(function() {
       // With optional speed parameter
       // Parameters has to be in square bracket '[]'
-      homeCarousel.trigger("prev.owl.carousel", [300]);
+      homeCarousel.trigger('prev.owl.carousel', [300]);
     });
   })();
 
@@ -24,21 +24,21 @@ $(document).ready(function() {
   // Handling Footer through Desktop window
   const windowDesktop = document.body.offsetWidth;
   if (windowDesktop > 991) {
-    $(".collapse").addClass("show");
-    $(".js-btn-accordion").attr("data-toggle", "");
+    $('.collapse').addClass('show');
+    $('.js-btn-accordion').attr('data-toggle', '');
   } else {
-    $(".collapse").removeClass("show");
-    $(".js-btn-accordion").attr("data-toggle", "collapse");
+    $('.collapse').removeClass('show');
+    $('.js-btn-accordion').attr('data-toggle', 'collapse');
   }
   // Handling Footer through resizing window
   window.onresize = () => {
     const windowResize = document.body.offsetWidth;
     if (windowResize > 991) {
-      $(".collapse").addClass("show");
-      $(".js-btn-accordion").attr("data-toggle", "");
+      $('.collapse').addClass('show');
+      $('.js-btn-accordion').attr('data-toggle', '');
     } else {
-      $(".collapse").removeClass("show");
-      $(".js-btn-accordion").attr("data-toggle", "collapse");
+      $('.collapse').removeClass('show');
+      $('.js-btn-accordion').attr('data-toggle', 'collapse');
     }
   };
 });
@@ -49,45 +49,45 @@ $(document).ready(function() {
 let windowWidth;
 let navIsOpened;
 
-$(document).on("click", function() {
+$(document).on('click', function() {
   removeNavActive();
   // navUserToggling();
 });
 
-$(window).on("scroll", function() {
+$(window).on('scroll', function() {
   removeNavActive();
   fixedHeader();
 });
 
-$(window).on("resize", function() {
+$(window).on('resize', function() {
   removeNavActive();
   navResize();
 });
 
-$("#bodyContainer").on("click", function() {
+$('#bodyContainer').on('click', function() {
   navToggling();
 });
 
-$("#user-options").on("change", function() {
-  let navOpened = $("#nav-header").hasClass("nav-opened");
+$('#user-options').on('change', function() {
+  let navOpened = $('#nav-header').hasClass('nav-opened');
   if (navOpened) {
-    console.log("Has");
+    console.log('Has');
   } else {
-    console.log(" Not Has");
+    console.log(' Not Has');
   }
 });
-$("#nav-header").hasClass("nav-opened");
+$('#nav-header').hasClass('nav-opened');
 
 //  Navigation toggling
 function navToggling() {
   navIsOpened = true;
-  let userListOptions = $("#user-options");
+  let userListOptions = $('#user-options');
 
-  $("#nav-toggle").toggleClass("toggle-opened");
-  $("#nav-header").toggleClass("nav-opened");
-  $("body").toggleClass("overflow-hidden");
-  $("html").toggleClass("overflow-hidden");
-  $("#bodyContainer").toggleClass("nav-backdrop");
+  $('#nav-toggle').toggleClass('toggle-opened');
+  $('#nav-header').toggleClass('nav-opened');
+  $('body').toggleClass('overflow-hidden');
+  $('html').toggleClass('overflow-hidden');
+  $('#bodyContainer').toggleClass('nav-backdrop');
 
   // To Close navMenu when UserListOption is opened
   userListOptions.checked = false;
@@ -95,20 +95,20 @@ function navToggling() {
 
 // To Close UserListOption when navMenu is opened
 function navUserToggling() {
-  const navToggle = $("#nav-toggle");
-  if (navToggle.hasClass("toggle-opened")) {
+  const navToggle = $('#nav-toggle');
+  if (navToggle.hasClass('toggle-opened')) {
     navToggling();
   }
 }
 
 // To remove Welcome list
 function removeNavActive() {
-  const WelcomeLogin = $(".nav-list > li");
-  WelcomeLogin.removeClass("active");
+  const WelcomeLogin = $('.nav-list > li');
+  WelcomeLogin.removeClass('active');
 }
 
 function navFlagFunc(disabled, checked) {
-  const navFlagCheckbox = document.querySelector(".nav-flag");
+  const navFlagCheckbox = document.querySelector('.nav-flag');
   navFlagCheckbox.disabled = disabled;
   navFlagCheckbox.checked = checked;
 }
@@ -125,12 +125,12 @@ function navResize() {
     // Desktop Size
     navFlagFunc(true, false);
 
-    $("body").removeClass("overflow-hidden");
-    $("html").removeClass("overflow-hidden");
-    $("#nav-toggle").removeClass("toggle-opened");
-    $("#nav-header").removeClass("nav-opened");
+    $('body').removeClass('overflow-hidden');
+    $('html').removeClass('overflow-hidden');
+    $('#nav-toggle').removeClass('toggle-opened');
+    $('#nav-header').removeClass('nav-opened');
     // Backdrop toggling
-    $("#bodyContainer").removeClass("nav-backdrop");
+    $('#bodyContainer').removeClass('nav-backdrop');
   } else {
     navFlagFunc(false);
   }
@@ -139,21 +139,21 @@ function navResize() {
 // Handling fixed header
 function fixedHeader() {
   // Get the nav-header & nav-switcher
-  const navHeader = document.getElementById("nav-header");
+  const navHeader = document.getElementById('nav-header');
 
   // Get the header-fixed-handling
-  const headerFixedHandling = document.getElementById("header-fixed-handling");
+  const headerFixedHandling = document.getElementById('header-fixed-handling');
 
   // Get the offset position of the nav-header
   const sticky = navHeader.offsetTop;
 
-  const navHeaderHeight = document.getElementById("nav-header").offsetHeight;
+  const navHeaderHeight = document.getElementById('nav-header').offsetHeight;
 
   if (window.pageYOffset > sticky) {
-    navHeader.classList.add("nav-fixed");
-    headerFixedHandling.style.height = navHeaderHeight + "px";
+    navHeader.classList.add('nav-fixed');
+    headerFixedHandling.style.height = navHeaderHeight + 'px';
   } else {
-    navHeader.classList.remove("nav-fixed");
-    headerFixedHandling.style.height = "0";
+    navHeader.classList.remove('nav-fixed');
+    headerFixedHandling.style.height = '0';
   }
 }

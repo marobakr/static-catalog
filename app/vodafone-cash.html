@@ -1,0 +1,1283 @@
+<!DOCTYPE html>
+<html lang="">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="description" content="" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Vodafone Cash</title>
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <!-- Place favicon.ico in the root directory -->
+    <!-- build:css styles/style.css -->
+    <link href="styles/style.css" rel="stylesheet"/>
+    <!-- endbuild -->
+  </head>
+  <body dir="ltr">
+
+    <div id="bodyContainer"></div>
+    <!--------- START: Header --------->
+    <header>
+      <nav
+        class="nav-switcher font-light d-none d-lg-block"
+        aria-label="nav-switcher"
+      >
+        <div class="container">
+          <div class="d-flex justify-content-between">
+            <ul class="switcher-list">
+              <li class="switcher-active">
+                <a href="" class="switcher-link">Personal</a>
+              </li>
+              <li><a href="" class="switcher-link">Business</a></li>
+            </ul>
+            <span class="switcher-link switcher-lang text-end">
+              العربيه
+            </span>
+          </div>
+        </div>
+      </nav>
+      <!-- /.nav-switcher -->
+
+      <div id="header-fixed-handling" class="d-none d-lg-block"></div>
+
+      <nav id="nav-header" class="nav-header shadow-sm" aria-label="nav-header">
+        <div class="container">
+          <div class="d-flex justify-content-between">
+            <div class="flex-fill">
+              <div class="header-wrapper">
+                <a href="" class="nav-link nav-logo">
+                  <svg focusable="false" aria-hidden="true" class="nav-logo-item">
+                    <use xlink:href="#icon-vodafone-logo"></use>
+                  </svg>
+                </a>
+
+                <ul class="nav-list-items nav-step-one">
+                  <li class="d-lg-none">
+                    <span class="nav-item-link nav-lang font-light" onclick="navToggling()">
+                      العربيه
+                    </span>
+                  </li>
+
+                  <li>
+                    <input type="checkbox" name="" id="shop" class="nav-flag d-lg-none" />
+
+                    <!-- For Mobile / Tablet -->
+                    <label for="shop" class="nav-item-link d-lg-none">
+                      Shop
+                      <svg focusable="false" aria-hidden="true" class="icon nav-chevron">
+                        <use xlink:href="#icon-chevron-down"></use>
+                      </svg>
+                    </label>
+
+                    <!-- For Desktop -->
+                    <a href="" class="nav-item-link d-none d-lg-block">Shop</a>
+
+                    <div class="nav-step-two">
+                      <ul>
+                        <li>
+                          <a href="" class="nav-item-link d-lg-none">
+                            Go to Shop
+                            <svg focusable="false" aria-hidden="true"
+                              class="icon nav-chevron nav-chevron-direction d-lg-none">
+                              <use xlink:href="#icon-chevron-right"></use>
+                            </svg>
+                          </a>
+                        </li>
+                        <li>
+                          <input type="checkbox" name="" id="shop2-1" class="nav-flag d-lg-none" />
+
+                          <!-- For Mobile / Tablet -->
+                          <label for="shop2-1" class="nav-item-link d-lg-none">
+                            label 2
+                            <svg focusable="false" aria-hidden="true" class="icon nav-chevron">
+                              <use xlink:href="#icon-chevron-down"></use>
+                            </svg>
+                          </label>
+
+                          <!-- For Desktop -->
+                          <a href="" class="nav-item-link d-none d-lg-block">Label 2</a>
+
+                          <div class="nav-step-three">
+                            <ul>
+                              <li>
+                                <a href="" class="nav-item-link d-lg-none">
+                                  Go to Label 2
+                                </a>
+                              </li>
+                              <li>
+                                <a href="" class="nav-item-link">
+                                  Link 3
+                                </a>
+                              </li>
+                              <li>
+                                <a href="" class="nav-item-link">
+                                  Link 3
+                                </a>
+                              </li>
+                            </ul>
+                          </div>
+                        </li>
+                        <li>
+                          <a href="" class="nav-item-link">
+                            Text 2
+                            <svg focusable="false" aria-hidden="true"
+                              class="icon nav-chevron nav-chevron-direction d-lg-none">
+                              <use xlink:href="#icon-chevron-right"></use>
+                            </svg>
+                          </a>
+                        </li>
+
+                        <li>
+                          <input type="checkbox" name="" id="shop2-2" class="nav-flag d-lg-none" />
+                          <label for="shop2-2" class="nav-item-link">
+                            label 2
+                            <svg focusable="false" aria-hidden="true" class="icon nav-chevron">
+                              <use xlink:href="#icon-chevron-down"></use>
+                            </svg>
+                          </label>
+
+                          <div class="nav-step-three">
+                            <ul>
+                              <li>
+                                <a href="" class="nav-item-link">
+                                  Link 3
+                                </a>
+                              </li>
+                              <li>
+                                <a href="" class="nav-item-link">
+                                  Link 3
+                                </a>
+                              </li>
+                            </ul>
+                          </div>
+                        </li>
+                      </ul>
+                    </div>
+                  </li>
+
+                  <li>
+                    <input type="checkbox" name="" id="services" class="nav-flag d-lg-none" />
+                    <label for="services" class="nav-item-link">
+                      Services
+                      <svg focusable="false" aria-hidden="true" class="icon nav-chevron d-lg-none">
+                        <use xlink:href="#icon-chevron-down"></use>
+                      </svg>
+                    </label>
+                  </li>
+
+                  <li>
+                    <input type="checkbox" name="" id="promotions" class="nav-flag d-lg-none" />
+                    <label for="promotions" class="nav-item-link">
+                      Promotions
+                      <svg focusable="false" aria-hidden="true" class="icon nav-chevron d-lg-none">
+                        <use xlink:href="#icon-chevron-down"></use>
+                      </svg>
+                    </label>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <ul class="nav-list">
+              <li>
+                <span class="nav-link">
+                  <svg focusable="false" aria-hidden="true" class="nav-link-svg rtl-flip-v">
+                    <use xlink:href="#icon-search"></use>
+                  </svg>
+                </span>
+              </li>
+              <li class="active">
+                <span class="nav-link">
+                  <svg focusable="false" aria-hidden="true" class="nav-link-svg">
+                    <use xlink:href="#icon-vodafone-profile"></use>
+                  </svg>
+                </span>
+
+                <div class="nav-startup shadow-sm">
+                  <div class="font-light">
+                    <h4 class="h4-3x mb-0">Welcome</h4>
+                    <h5 class="text-transform-none">Want to log in ?</h5>
+                  </div>
+
+                  <ul class="nav-startup-list">
+                    <li>
+                      <button class="btn btn-primary w-100">
+                        Yes, Log me in
+                      </button>
+                    </li>
+                    <li>
+                      <button class="btn btn-secondary w-100">No thanks</button>
+                    </li>
+                  </ul>
+                </div>
+              </li>
+
+              <!-- START: This it if account is logged in -->
+              <li>
+                <input type="checkbox" name="" id="user-options" class="nav-flag d-lg-none" />
+                <label for="user-options" class="__nav-item-link" (click)="navUserToggling($event)">
+                  <span class="nav-link nav-big">
+                    <svg focusable="false" aria-hidden="true" class="avatar-item">
+                      <use xlink:href="#icon-avatar-user"></use>
+                    </svg>
+                    <span class="nav-close">
+                      <svg focusable="false" aria-hidden="true" class="icon icon-sm">
+                        <use xlink:href="#icon-close"></use>
+                      </svg>
+                    </span>
+                  </span>
+                </label>
+
+                <div class="nav-step-three nav-radius-down shadow-sm">
+                  <ul class="nav-user-list">
+                    <li>
+                      <a href="" class="nav-item-link">
+                        my profile
+                      </a>
+                    </li>
+                    <li>
+                      <a href="" class="nav-item-link">
+                        my vodafone
+                      </a>
+                    </li>
+                    <li>
+                      <a href="" class="nav-item-link">
+                        logout
+                      </a>
+                    </li>
+                  </ul>
+                </div>
+              </li>
+              <!-- END: This it if account is logged in -->
+
+              <li class="d-lg-none">
+                <span class="nav-link" onclick="navToggling()" id="nav-toggle">
+                  <svg focusable="false" aria-hidden="true" class="nav-link-svg">
+                    <use xlink:href="#icon-burger-toggle"></use>
+                  </svg>
+                </span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+      <!-- /.nav-header -->
+    </header>
+    <!--------- END: Header --------->
+
+
+    <!--------- START: Section --------->
+    <div class="banner bg-aluminium color-white pb-0">
+      <div class="banner-img-wrapper">
+        <img src="images/vf-cash/bg-dark.jpg" alt="" class="banner-img" />
+      </div>
+    
+      <div class="container">
+        <div class="row">
+          <div class="col-12">
+            <div class="banner-vf-cash">
+              <div class="row justify-content-center">
+                <div class="col-md-8 col-lg-9">
+                  <div class="d-flex">
+                      <svg class="icon-vf-cash d-none d-lg-block">
+                      <use xlink:href="#icon-vf-cash" xmlns:xlink="http://www.w3.org/1999/xlink"></use>
+                    </svg>
+                    <div class="w-100">
+                      <h2 class="h3-2x font-bold">Cash With One Click</h2>
+                      <h4>Download Ana Vodafone App And Enjoy <span class="color-red align-baseline">Vodafone Cash</span>.</h4>
+                    </div>
+                  </div>
+      
+                  <ul class="banner-vf-cash-actions">
+                    <li class="">
+                      <a href="#">
+                        <svg focusable="false" aria-hidden="true" class="">
+                          <use xlink:href="#icon-app-store"></use>
+                        </svg>
+                      </a>
+                    </li>
+                    <li class="">
+                      <a href="#">
+                        <svg focusable="false" aria-hidden="true" class="">
+                          <use xlink:href="#icon-app-store"></use>
+                        </svg>
+                      </a>
+                    </li>
+                  </ul>
+                </div>
+                <div class="col-7 col-md-4 col-lg-3 mt-4 mt-md-0 align-self-end">
+                  <img src="images/vf-cash/Mobile@2x.png" class="img-fluid" alt="">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        </div>
+    </div>
+    <!--------- END: Section --------->
+
+
+    <!--------- END: Section --------->
+    <section class="section-md bg-light-grey">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-md-9">
+            <h3 class="h4-3x text-center">
+                Vodafone Cash is an E-Wallet provided by Vodafone to make your life easier and run all your errands with a click.
+            </h3>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!--------- END: Section --------->
+
+    <!--------- START: Eligibility --------->
+    <section class="section-md bg-white text-center">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-12">
+            <h2 class="section-title h3">Customers who eligible to use VF Cash service</h2>
+          </div>
+
+          <div class="clear"></div>
+
+          <div class="col-md-4">
+            <svg focusable="false" aria-hidden="true" class="icon-xl">
+              <use xlink:href="#icon-vodafone-logo"></use>
+            </svg>
+            <h4 class="h5-2x mt-2 mb-5 mb-md-0">Prepaid</h4>
+          </div>
+        
+          <div class="col-md-4">
+            <svg focusable="false" aria-hidden="true" class="icon-xl">
+              <use xlink:href="#icon-vodafone-logo"></use>
+            </svg>
+            <h4 class="h5-2x mt-2 mb-5 mb-md-0">Postpaid</h4>
+          </div>
+         
+          <div class="col-md-4">
+            <svg focusable="false" aria-hidden="true" class="icon-xl">
+              <use xlink:href="#icon-vodafone-logo"></use>
+            </svg>
+            <h4 class="h5-2x mt-2 mb-0">Business line (Enterprise)</h4>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!--------- END: Eligibility --------->
+
+    <!--------- START: Section Dark --------->
+    <div class="banner bg-aluminium color-white text-center ">
+      <div class="banner-img-wrapper">
+        <img src="images/vf-cash/bg-dark-light.jpg" alt="" class="banner-img" />
+      </div>
+    
+      <div class="container">
+          <div class="row justify-content-center">
+            <div class="col-12">
+              <h2 class="section-title h3">Customers who eligible to use VF Cash service</h2>
+            </div>
+  
+            <div class="clear"></div>
+  
+            <div class="col-md-4">
+              <svg focusable="false" aria-hidden="true" class="icon-xl">
+                <use xlink:href="#icon-vodafone-logo"></use>
+              </svg>
+              <div class="mt-4 mb-5 mb-md-0">
+                <h5 class="font-bold mb-3">Visit the nearest Vodafone Store</h5>
+                <p class="mb-0">Visit any of Vodafone’s stores or exclusive dealers and register for free with your national ID</p>
+              </div>
+              
+              
+              
+              
+              
+            </div>
+          
+            <div class="col-md-4">
+              <svg focusable="false" aria-hidden="true" class="icon-xl">
+                <use xlink:href="#icon-vodafone-logo"></use>
+              </svg>
+  
+              <div class="mt-4 mb-5 mb-md-0">
+                <h5 class="font-bold mb-3">Create your PIN</h5>
+                <p class="mb-0">You will receive an SMS confirming your registration and asking you to create a 6 digits PIN for your account through *9*5# to activate the service.</p>
+              </div>
+            </div>
+            
+            <div class="col-md-4">
+              <svg focusable="false" aria-hidden="true" class="icon-xl">
+                <use xlink:href="#icon-vodafone-logo"></use>
+              </svg>
+  
+              <div class="mt-4 mb-5 mb-md-0">
+                <h5 class="font-bold mb-3">Deposit/Withdraw your Money</h5>
+                <p class="mb-0">Deposit/Withdraw money in your account through Vodafone’s stores ,exclusive dealers, Aman , Fawry branches or ATM machines and enjoy the different services of Vodafone Cash</p>
+              </div>
+            </div>
+          </div>
+        </div>
+    </div>
+    <!--------- END: Section Dark --------->
+  
+
+    <!--------- START: Section Tiles --------->
+    <section class="section-md bg-aluminium">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-6 col-mb">
+            <!--------- START: Tiles --------->
+            <div class="tiles shadow radius-2x">
+              <a class="tiles-link">
+                <div class="tiles-content p-0">
+                  <!-- START: Use the below element on browswers except IE -->
+                  <div class="tiles-img tiles-img-md">
+                    <div class="h-100">
+                      <img src="images/tile.png" alt="" />
+                    </div>
+                  </div>
+                  <!-- END: Use the above element on browswers except IE -->
+
+                  <!-- START: Use the below element on IE -->
+                  <div class="tiles-img tiles-img-md d-none" style="background-image: url(images/tile.png)"></div>
+                </div>
+                <!-- END: Use the above element on IE -->
+
+                <div class="tiles-content">
+                  <h3 class="tiles-title h4-3x font-light mb-3">
+                    <span>Lorem ipsum dolor</span>
+                    <span class="tiles-chevron">
+                      <svg focusable="false" aria-hidden="true" class="icon icon-sm rtl-flip-v">
+                        <use xlink:href="#icon-chevron-right"></use>
+                      </svg>
+                    </span>
+                  </h3>
+                  <p class="tiles-text mb-0">
+                    Lorem ipsum dolor sit amet, consectetur adipisicing elit.
+                    Mollitia nihil sint consequatur sed obcaecati earum?
+                  </p>
+                </div>
+              </a>
+            </div>
+            <!--------- END: Tiles --------->
+
+            <!--------- START: Tiles Shimmer --------->
+            <div class="tiles tiles-shimmer shadow radius-2x shimmer d-none">
+              <div class="tiles-content p-0">
+                <div class="shimmer-bg shimmer-img"></div>
+              </div>
+
+              <div class="tiles-content">
+                <div class="shimmer-bg shimmer-title mb-4"></div>
+                <div class="shimmer-bg shimmer-content"></div>
+                <div class="shimmer-bg shimmer-content shimmer-end"></div>
+              </div>
+            </div>
+            <!--------- END: Tiles Shimmer --------->
+          </div>
+
+          <div class="col-md-6 col-mb">
+            <!--------- START: Tiles --------->
+            <div class="tiles shadow radius-2x">
+              <a class="tiles-link">
+                <div class="tiles-content p-0">
+                  <!-- START: Use the below element on browswers except IE -->
+                  <div class="tiles-img tiles-img-md">
+                    <div class="h-100">
+                      <img src="images/tile.png" alt="" />
+                    </div>
+                  </div>
+                  <!-- END: Use the above element on browswers except IE -->
+
+                  <!-- START: Use the below element on IE -->
+                  <div class="tiles-img tiles-img-md d-none" style="background-image: url(images/tile.png)"></div>
+                </div>
+                <!-- END: Use the above element on IE -->
+
+                <div class="tiles-content">
+                  <h3 class="tiles-title h4-3x font-light mb-3">
+                    <span>Lorem ipsum dolor</span>
+                    <span class="tiles-chevron">
+                      <svg focusable="false" aria-hidden="true" class="icon icon-sm rtl-flip-v">
+                        <use xlink:href="#icon-chevron-right"></use>
+                      </svg>
+                    </span>
+                  </h3>
+                  <p class="tiles-text mb-0">
+                    Lorem ipsum dolor sit amet, consectetur adipisicing elit.
+                    Mollitia nihil sint consequatur sed obcaecati earum?
+                  </p>
+                </div>
+              </a>
+            </div>
+            <!--------- END: Tiles --------->
+          </div>
+
+          <div class="col-md-6 col-mb">
+            <!--------- START: Tiles --------->
+            <div class="tiles shadow radius-2x">
+              <a class="tiles-link">
+                <div class="tiles-content p-0">
+                  <!-- START: Use the below element on browswers except IE -->
+                  <div class="tiles-img tiles-img-md">
+                    <div class="h-100">
+                      <img src="images/tile.png" alt="" />
+                    </div>
+                  </div>
+                  <!-- END: Use the above element on browswers except IE -->
+
+                  <!-- START: Use the below element on IE -->
+                  <div class="tiles-img tiles-img-md d-none" style="background-image: url(images/tile.png)"></div>
+                </div>
+                <!-- END: Use the above element on IE -->
+
+                <div class="tiles-content">
+                  <h3 class="tiles-title h4-3x font-light mb-3">
+                    <span>Lorem ipsum dolor</span>
+                    <span class="tiles-chevron">
+                      <svg focusable="false" aria-hidden="true" class="icon icon-sm rtl-flip-v">
+                        <use xlink:href="#icon-chevron-right"></use>
+                      </svg>
+                    </span>
+                  </h3>
+                  <p class="tiles-text mb-0">
+                    Lorem ipsum dolor sit amet, consectetur adipisicing elit.
+                    Mollitia nihil sint consequatur sed obcaecati earum?
+                  </p>
+                </div>
+              </a>
+            </div>
+            <!--------- END: Tiles --------->
+
+            <!--------- START: Tiles Shimmer --------->
+            <div class="tiles tiles-shimmer shadow radius-2x shimmer d-none">
+              <div class="tiles-content p-0">
+                <div class="shimmer-bg shimmer-img"></div>
+              </div>
+
+              <div class="tiles-content">
+                <div class="shimmer-bg shimmer-title mb-4"></div>
+                <div class="shimmer-bg shimmer-content"></div>
+                <div class="shimmer-bg shimmer-content shimmer-end"></div>
+              </div>
+            </div>
+            <!--------- END: Tiles Shimmer --------->
+          </div>
+
+          <div class="col-md-6 col-mb">
+            <!--------- START: Tiles --------->
+            <div class="tiles shadow radius-2x">
+              <a class="tiles-link">
+                <div class="tiles-content p-0">
+                  <!-- START: Use the below element on browswers except IE -->
+                  <div class="tiles-img tiles-img-md">
+                    <div class="h-100">
+                      <img src="images/tile.png" alt="" />
+                    </div>
+                  </div>
+                  <!-- END: Use the above element on browswers except IE -->
+
+                  <!-- START: Use the below element on IE -->
+                  <div class="tiles-img tiles-img-md d-none" style="background-image: url(images/tile.png)"></div>
+                </div>
+                <!-- END: Use the above element on IE -->
+
+                <div class="tiles-content">
+                  <h3 class="tiles-title h4-3x font-light mb-3">
+                    <span>Lorem ipsum dolor</span>
+                    <span class="tiles-chevron">
+                      <svg focusable="false" aria-hidden="true" class="icon icon-sm rtl-flip-v">
+                        <use xlink:href="#icon-chevron-right"></use>
+                      </svg>
+                    </span>
+                  </h3>
+                  <p class="tiles-text mb-0">
+                    Lorem ipsum dolor sit amet, consectetur adipisicing elit.
+                    Mollitia nihil sint consequatur sed obcaecati earum?
+                  </p>
+                </div>
+              </a>
+            </div>
+            <!--------- END: Tiles --------->
+          </div>
+
+          <div class="col-md-6 col-mb mb-md-0">
+            <!--------- START: Tiles --------->
+            <div class="tiles shadow radius-2x">
+              <a class="tiles-link">
+                <div class="tiles-content p-0">
+                  <!-- START: Use the below element on browswers except IE -->
+                  <div class="tiles-img tiles-img-md">
+                    <div class="h-100">
+                      <img src="images/tile.png" alt="" />
+                    </div>
+                  </div>
+                  <!-- END: Use the above element on browswers except IE -->
+
+                  <!-- START: Use the below element on IE -->
+                  <div class="tiles-img tiles-img-md d-none" style="background-image: url(images/tile.png)"></div>
+                </div>
+                <!-- END: Use the above element on IE -->
+
+                <div class="tiles-content">
+                  <h3 class="tiles-title h4-3x font-light mb-3">
+                    <span>Lorem ipsum dolor</span>
+                    <span class="tiles-chevron">
+                      <svg focusable="false" aria-hidden="true" class="icon icon-sm rtl-flip-v">
+                        <use xlink:href="#icon-chevron-right"></use>
+                      </svg>
+                    </span>
+                  </h3>
+                  <p class="tiles-text mb-0">
+                    Lorem ipsum dolor sit amet, consectetur adipisicing elit.
+                    Mollitia nihil sint consequatur sed obcaecati earum?
+                  </p>
+                </div>
+              </a>
+            </div>
+            <!--------- END: Tiles --------->
+          </div>
+
+          <div class="col-md-6 col-mb mb-0">
+            <!--------- START: Tiles --------->
+            <div class="tiles shadow radius-2x">
+              <a class="tiles-link">
+                <div class="tiles-content p-0">
+                  <!-- START: Use the below element on browswers except IE -->
+                  <div class="tiles-img tiles-img-md">
+                    <div class="h-100">
+                      <img src="images/tile.png" alt="" />
+                    </div>
+                  </div>
+                  <!-- END: Use the above element on browswers except IE -->
+
+                  <!-- START: Use the below element on IE -->
+                  <div class="tiles-img tiles-img-md d-none" style="background-image: url(images/tile.png)"></div>
+                </div>
+                <!-- END: Use the above element on IE -->
+
+                <div class="tiles-content">
+                  <h3 class="tiles-title h4-3x font-light mb-3">
+                    <span>Lorem ipsum dolor</span>
+                    <span class="tiles-chevron">
+                      <svg focusable="false" aria-hidden="true" class="icon icon-sm rtl-flip-v">
+                        <use xlink:href="#icon-chevron-right"></use>
+                      </svg>
+                    </span>
+                  </h3>
+                  <p class="tiles-text mb-0">
+                    Lorem ipsum dolor sit amet, consectetur adipisicing elit.
+                    Mollitia nihil sint consequatur sed obcaecati earum?
+                  </p>
+                </div>
+              </a>
+            </div>
+            <!--------- END: Tiles --------->
+          </div>
+        </div>
+    </section>
+    <!--------- END: Section Tiles --------->
+
+    <!--------- START: Wallet --------->
+    <section class="section-md bg-white text-center">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-12">
+            <h2 class="section-title h3">What are the wallets limits</h2>
+          </div>
+
+          <div class="col-md-7">
+            <div class="row">
+              <div class="col-md-6">
+                <div class="card-wallet">
+                  <div class="icon-circle bg-silver icon-circle-md">
+                      <svg focusable="false" aria-hidden="true" class="">
+                          <use xlink:href="#icon-vodafone-logo"></use>
+                        </svg>
+                  </div>
+                  <p class="mt-4 mb-0">
+                    Wallet transactions limits
+                    <br>
+                    <strong>50</strong>
+                    <br>
+                    Monthly
+                  </p>
+                </div>
+              </div>
+              <div class="col-md-6">
+                  <div class="card-wallet">
+                    <div class="icon-circle bg-silver icon-circle-md">
+                        <svg focusable="false" aria-hidden="true" class="">
+                            <use xlink:href="#icon-vodafone-logo"></use>
+                          </svg>
+                    </div>
+                    <p class="mt-4 mb-0">
+                      Wallet transactions limits
+                      <br>
+                      <strong>50</strong>
+                      <br>
+                      Monthly
+                    </p>
+                  </div>
+                </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!--------- END: Wallet --------->
+
+    <!--------- START: Footer --------->
+    <footer class="footer">
+      <!--START: Main Footer-->
+      <div class="footer-main">
+        <div class="container">
+          <!--Start Footer Social and Ask community-->
+          <div class="row">
+            <div class="col-12 col-md-6">
+              <ul class="footer-social">
+                <li class="footer-social-item">
+                  <a href="">
+                    <svg class="icon-social-footer">
+                      <use xlink:href="#icon-facebook" xmlns:xlink="http://www.w3.org/1999/xlink"></use>
+                    </svg>
+                  </a>
+                </li>
+                <li class="footer-social-item">
+                  <a href="">
+                    <svg class="icon-social-footer">
+                      <use xlink:href="#icon-twitter" xmlns:xlink="http://www.w3.org/1999/xlink"></use>
+                    </svg>
+                  </a>
+                </li>
+                <li class="footer-social-item">
+                  <a href="">
+                    <svg class="icon-social-footer">
+                      <use xlink:href="#icon-youtub" xmlns:xlink="http://www.w3.org/1999/xlink"></use>
+                    </svg>
+                  </a>
+                </li>
+              </ul>
+            </div>
+            <div class="col-12 col-md-6">
+              <a class="footer-ask-community" href="">
+                <span>Ask our community</span>
+                <span>
+                  <svg class="icon-social-footer">
+                    <use xlink:href="#icon-community" xmlns:xlink="http://www.w3.org/1999/xlink"></use>
+                  </svg>
+                </span>
+              </a>
+            </div>
+          </div>
+          <!--End Footer Social and Ask community-->
+
+          <!--Start Footer Accordion-->
+          <div class="row">
+            <div class="col-12">
+              <div id="accordion" class="footer-accordion">
+                <div class="row">
+                  <div class="col-12 col-lg-3">
+                    <div class="footerList p-0">
+                      <div class="accordion-heading-toggle" id="headingSecurity" accordion-heading>
+                        <a href="#" data-toggle="collapse" data-target="#security" aria-expanded="false"
+                          aria-controls="security" class="btn-accordion js-btn-accordion">
+                          Ready Security
+                          <span class="accordion-arrow accordion-arrow-down">
+                            <svg class="account-switch-icon icon icon-sm" viewBox="0 0 144 76">
+                              <polyline id="chevron-down-00134c7b-b10c-486b-af1b-ea0801b1e1c2" data-name="<Pfad>"
+                                points="140 4 72 72 4 4" stroke-linecap="round" stroke-linejoin="round"></polyline>
+                            </svg>
+                          </span>
+                        </a>
+                      </div>
+                      <div id="security" class="collapse panel-body card-block card-body"
+                        aria-labelledby="headingSecurity" data-parent="#accordion">
+                        <ul class="footer-list">
+                          <li class="footer-list-item">
+                            <a class="footer-list-link" href="">V Tracker</a>
+                          </li>
+                          <li class="footer-list-item">
+                            <a class="footer-list-link" href="">V Fleet</a>
+                          </li>
+                          <li class="footer-list-item">
+                            <a class="footer-list-link" href="">V Secure</a>
+                          </li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                  <!--------->
+                  <div class="col-12 col-lg-3">
+                    <div class="footerList p-0">
+                      <div class="accordion-heading-toggle" id="headingConnectivity" accordion-heading>
+                        <a href="#" data-toggle="collapse" data-target="#connectivity" aria-expanded="false"
+                          aria-controls="connectivity" class="btn-accordion js-btn-accordion">
+                          Ready Connectivity
+                          <span class="accordion-arrow accordion-arrow-down">
+                            <svg class="account-switch-icon icon icon-sm" viewBox="0 0 144 76">
+                              <polyline id="chevron-down-00134c7b-b10c-486b-af1b-ea0801b1e1c2" data-name="<Pfad>"
+                                points="140 4 72 72 4 4" stroke-linecap="round" stroke-linejoin="round"></polyline>
+                            </svg>
+                          </span>
+                        </a>
+                      </div>
+                      <div id="connectivity" class="collapse panel-body card-block card-body"
+                        aria-labelledby="headingConnectivity" data-parent="#accordion">
+                        <ul class="footer-list">
+                          <li class="footer-list-item">
+                            <a class="footer-list-link" href="">Voice Flex</a>
+                          </li>
+                          <li class="footer-list-item"><a class="footer-list-link" href="">Voice RED</a></li>
+                          <li class="footer-list-item"><a class="footer-list-link" href="">Business Bundle</a></li>
+                          <li class="footer-list-item"><a class="footer-list-link" href="">International &amp; Roming</a>
+                          </li>
+                          <li class="footer-list-item"><a class="footer-list-link" href="">Internet Bundles</a></li>
+                          <li class="footer-list-item"><a class="footer-list-link" href="">Data Wallets</a></li>
+                          <li class="footer-list-item"><a class="footer-list-link" href="">Business ADSL</a></li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                  <!--------->
+                  <div class="col-12 col-lg-3">
+                    <div class="footerList p-0">
+                      <div class="accordion-heading-toggle" id="headingCloud" accordion-heading>
+                        <a href="#" data-toggle="collapse" data-target="#cloud" aria-expanded="false"
+                          aria-controls="cloud" class="btn-accordion js-btn-accordion">
+                          Cloud & Hosting
+                          <span class="accordion-arrow accordion-arrow-down">
+                            <svg class="account-switch-icon icon icon-sm" viewBox="0 0 144 76">
+                              <polyline id="chevron-down-00134c7b-b10c-486b-af1b-ea0801b1e1c2" data-name="<Pfad>"
+                                points="140 4 72 72 4 4" stroke-linecap="round" stroke-linejoin="round"></polyline>
+                            </svg>
+                          </span>
+                        </a>
+                      </div>
+                      <div id="cloud" class="collapse panel-body card-block card-body" aria-labelledby="headingCloud"
+                        data-parent="#accordion">
+                        <ul class="footer-list">
+                          <li class="footer-list-item"><a class="footer-list-link" href="">AppHub</a></li>
+                          <li class="footer-list-item"><a class="footer-list-link" href="">Public Cloud</a></li>
+                          <li class="footer-list-item"><a class="footer-list-link" href="">Private Cloud</a></li>
+                          <li class="footer-list-item"><a class="footer-list-link" href="">Azure Stack</a></li>
+                          <li class="footer-list-item"><a class="footer-list-link" href="">Managed Cloud</a></li>
+                          <li class="footer-list-item"><a class="footer-list-link" href="">Co-location</a></li>
+                          <li class="footer-list-item"><a class="footer-list-link" href="">Cloud Professional</a></li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                  <!--------->
+                  <div class="col-12 col-lg-3">
+                    <div class="footerList p-0">
+                      <div class="accordion-heading-toggle" id="headingDigital" accordion-heading>
+                        <a href="#" data-toggle="collapse" data-target="#digital" aria-expanded="false"
+                          aria-controls="digital" class="btn-accordion js-btn-accordion">
+                          Ready Digital
+                          <span class="accordion-arrow accordion-arrow-down">
+                            <svg class="account-switch-icon icon icon-sm" viewBox="0 0 144 76">
+                              <polyline id="chevron-down-00134c7b-b10c-486b-af1b-ea0801b1e1c2" data-name="<Pfad>"
+                                points="140 4 72 72 4 4" stroke-linecap="round" stroke-linejoin="round"></polyline>
+                            </svg>
+                          </span>
+                        </a>
+                      </div>
+                      <div id="digital" class="collapse panel-body card-block card-body" aria-labelledby="headingDigital"
+                        data-parent="#accordion">
+                        <ul class="footer-list">
+                          <li class="footer-list-item"><a class="footer-list-link" href="">Digital Advertising</a></li>
+                          <li class="footer-list-item"><a class="footer-list-link" href="">Digital SMS</a></li>
+                          <li class="footer-list-item"><a class="footer-list-link" href="">Payment Methods</a></li>
+                          <li class="footer-list-item"><a class="footer-list-link" href="">Advertising</a></li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!--End Footer Accordion-->
+          <!--Start Footer Contact, Find and Switch-->
+          <div class="row">
+            <div class="col-12">
+              <div class="footer-contact-find-switch footer-accordion">
+                <div class="row">
+                  <div class="col-12 col-lg-3">
+                    <a class="btn-accordion footer-list-link" href="#">
+                      <span>Contact Us</span>
+                      <span class="accordion-arrow">
+                        <svg>
+                          <use xlink:href="#icon-next" xmlns:xlink="http://www.w3.org/1999/xlink"></use>
+                        </svg>
+                      </span>
+                    </a>
+                  </div>
+                  <div class="col-12 col-lg-3">
+                    <a class="btn-accordion footer-list-link" href="#">
+                      <span>Find a store</span>
+                      <span class="accordion-arrow">
+                        <svg>
+                          <use xlink:href="#icon-next" xmlns:xlink="http://www.w3.org/1999/xlink"></use>
+                        </svg>
+                      </span>
+                    </a>
+                  </div>
+                  <div class="col-12 col-lg-3">
+                    <a class="btn-accordion footer-list-link" href="#">
+                      <span>Switch to Personal</span>
+                      <span class="accordion-arrow">
+                        <svg>
+                          <use xlink:href="#icon-next" xmlns:xlink="http://www.w3.org/1999/xlink"></use>
+                        </svg>
+                      </span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!--End Footer Contact, Find and Switch-->
+          <!--Start Footer Contracts and Copyrights-->
+          <div class="row">
+            <div class="col-12 col-md-8">
+              <ul class="footer-contracts">
+                <li class="footer-list-item">
+                  <a class="footer-list-link" href="sitemap">Site map</a>
+                </li>
+                <li class="footer-list-item">
+                  <a class="footer-list-link" href="website-terms-conditions">Terms &amp; conditions</a>
+                </li>
+                <li class="footer-list-item">
+                  <a class="footer-list-link" href="privacy-policy-of-vodafone-egypt">Privacy policy</a>
+                </li>
+              </ul>
+            </div>
+            <div class="col-12 col-md-4">
+              <p class="footer-copyright mb-0">© 2019 Vodafone Egypt</p>
+            </div>
+          </div>
+          <!--End Footer Contracts and Copyrights-->
+        </div>
+      </div>
+      <!--END: Main Footer-->
+    </footer>
+    <!--------- END: Footer --------->
+
+
+    <!--------- START: SVG Symbols --------->
+    <svg class="d-none">
+      <symbol
+        id="icon-vodafone-logo"
+        viewBox="0 0 48 48"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <g class="ab" clip-path="url(#a)">
+          <path
+            class="ac"
+            d="M47.95 23.952a23.993 23.993 0 0 1-24 24 23.907 23.907 0 0 1-23.9-24 23.886 23.886 0 0 1 23.9-23.9 23.972 23.972 0 0 1 24 23.9"
+            fill="#e60000"
+            fill-rule="evenodd"
+          />
+          <path
+            class="ad"
+            d="M47.95 23.952a23.993 23.993 0 0 1-24 24 23.907 23.907 0 0 1-23.9-24 23.886 23.886 0 0 1 23.9-23.9 23.972 23.972 0 0 1 24 23.9z"
+            fill="none"
+            stroke="#fff"
+            stroke-miterlimit="2.613"
+            stroke-width=".216"
+          />
+          <path
+            class="ae"
+            d="M37.877 25.142a13.023 13.023 0 0 1-13.222 12.822c-8.051 0-13.536-7.04-13.395-14.929 0-11.532 9.626-20.867 21.519-20.867q.743 0 1.472.049c-4.245 2.056-7.143 5.907-7.288 10.353a12.92 12.92 0 0 1 10.914 12.572"
+            fill="#fff"
+            fill-rule="evenodd"
+          />
+        </g>
+      </symbol>
+
+      <symbol
+        id="icon-vodafone-profile"
+        viewBox="0 0 40 40"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          class="aa"
+          d="M32.5 34.187c-1.35-9.141-6.91-13.381-12.425-13.381S8.852 25.044 7.5 34.185"
+          fill="none"
+          stroke="#333"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+        />
+        <path class="ab" fill="none" d="M0 0h40v40H0z" />
+        <circle
+          class="aa"
+          cx="7.5"
+          cy="7.5"
+          r="7.5"
+          transform="translate(12.5 5.806)"
+          fill="none"
+          stroke="#333"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+        />
+      </symbol>
+
+      <symbol
+        id="icon-search"
+        viewBox="0 0 40 40"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path class="aa" fill="none" d="M0 0h40v40H0z" />
+        <circle
+          class="ab"
+          cx="11.667"
+          cy="11.667"
+          r="11.667"
+          transform="translate(4.167 4.167)"
+          fill="none"
+          stroke="#333"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+        />
+        <path
+          class="ab"
+          fill="none"
+          stroke="#333"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          d="M24.081 24.081l11.752 11.752"
+        />
+      </symbol>
+
+      <symbol
+        id="icon-burger-toggle"
+        viewBox="0 0 24 47.925"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <g fill="none" data-name="Mask Group 1" clip-path="url(#a)">
+          <path
+            data-name="&lt;Pfad>"
+            stroke="#333"
+            stroke-linecap="round"
+            stroke-miterlimit="10"
+            d="M21.5 30.462h-19M21.5 23.962h-19M21.5 17.462h-19"
+          />
+          <path data-name="Rectangle 44" d="M0 11.962h24v24H0z" />
+        </g>
+      </symbol>
+
+      <symbol
+        id="icon-avatar-user"
+        viewBox="0 0 40 40"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <circle class="aa" cx="20" cy="20" r="20" fill="#ccc" />
+        <path class="ac" d="M8.986 8.86h21.6v22.5h-21.6z" fill="transparent" />
+        <path
+          class="ad"
+          d="M26.536 28.091c-.729-5.142-3.732-7.527-6.709-7.527s-6.061 2.384-6.791 7.526"
+          fill="none"
+          stroke="#fff"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-miterlimit="10"
+        />
+        <path
+          class="ad"
+          d="M22.65 13.362a4.344 4.344 0 0 1 0 5.966 3.936 3.936 0 0 1-5.728 0 4.344 4.344 0 0 1 0-5.966 3.936 3.936 0 0 1 5.728 0"
+          fill="none"
+          stroke="#fff"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-miterlimit="10"
+        />
+      </symbol>
+
+      <symbol id="icon-chevron-down" viewBox="0 0 144 76">
+        <title>main_icn_Chevron_down</title>
+        <path
+          data-name="&lt;Pfad&gt;"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          d="M140 4L72 72 4 4"
+        />
+      </symbol>
+
+      <symbol id="icon-chevron-right" viewBox="0 0 76 144">
+        <title>main_icn_Chevron_right</title>
+        <path
+          data-name="&lt;Pfad&gt;"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          d="M4 4l68 68-68 68"
+        />
+      </symbol>
+
+      <symbol id="icon-my-vodafone" viewBox="0 0 128 144.28">
+        <title>main_icn_My_Vodafone</title>
+        <circle
+          data-name="&lt;Pfad&gt;"
+          cx="64"
+          cy="40.09"
+          r="36.09"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <path
+          data-name="&lt;Pfad&gt;"
+          d="M124 140.28c-6.48-43.88-33.17-64.23-59.64-64.23S10.49 96.39 4 140.27"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </symbol>
+
+      <symbol id="icon-close" viewBox="0 0 144 144">
+        <title>main_icn_Close</title>
+        <path
+          data-name="&lt;Pfad&gt;"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          d="M4 4l136 136M4 140L140 4"
+        />
+      </symbol>
+
+      <symbol
+        id="icon-facebook"
+        viewBox="0 0 38 38"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path fill="none" d="M0 0h38v38H0z" />
+        <path fill="none" d="M0 0h38v38H0z" />
+        <path
+          d="M29.884 3.452H8.117a4.678 4.678 0 0 0-4.665 4.665v21.767a4.678 4.678 0 0 0 4.665 4.668h11.855V21.527h-2.72v-4.475h2.72v-2.6c0-3.59 1.415-5.749 5.613-5.749h3.716v4.47h-2.186c-1.613 0-1.7.531-1.7 1.7v2.179h3.761l-.472 4.47h-3.29v13.03h4.47a4.678 4.678 0 0 0 4.668-4.668V8.117a4.678 4.678 0 0 0-4.668-4.665z"
+          fill="#fff"
+        />
+      </symbol>
+
+      <symbol
+        id="icon-twitter"
+        viewBox="0 0 42 42"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          d="M36.139 11.569a12.851 12.851 0 0 1-3.559.985 6.342 6.342 0 0 0 2.738-3.46 12.168 12.168 0 0 1-3.948 1.522 6.224 6.224 0 0 0-10.59 5.7A17.622 17.622 0 0 1 7.957 9.784a6.277 6.277 0 0 0 1.942 8.348 6 6 0 0 1-2.806-.78v.068a6.228 6.228 0 0 0 4.975 6.119 6.443 6.443 0 0 1-2.806.115 6.221 6.221 0 0 0 5.8 4.328 12.51 12.51 0 0 1-9.196 2.56 17.572 17.572 0 0 0 9.51 2.826c11.437 0 17.684-9.51 17.684-17.762 0-.274 0-.55-.022-.8a11.926 11.926 0 0 0 3.101-3.237z"
+          fill="#fff"
+        />
+        <path fill="none" d="M0 0h42v42H0z" />
+      </symbol>
+
+      <symbol
+        id="icon-youtub"
+        viewBox="0 0 42 42"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          d="M38.153 13.619a4.536 4.536 0 0 0-3.926-4 101.942 101.942 0 0 0-26.454 0 4.514 4.514 0 0 0-3.9 4 66.617 66.617 0 0 0 0 14.782 4.514 4.514 0 0 0 3.9 4 102.09 102.09 0 0 0 13.249.857 101.809 101.809 0 0 0 13.239-.863 4.514 4.514 0 0 0 3.892-4 64.128 64.128 0 0 0 .417-7.4 63.748 63.748 0 0 0-.417-7.38zm-12.042 8.087l-7.195 5.1a.631.631 0 0 1-.877-.155.582.582 0 0 1-.11-.376V15.696a.634.634 0 0 1 .614-.641.735.735 0 0 1 .373.11l7.195 5.1a.864.864 0 0 1 .2 1.215.661.661 0 0 1-.2.221z"
+          fill="#fff"
+        />
+        <path fill="none" d="M0 0h42v42H0z" />
+      </symbol>
+
+      <symbol
+        id="icon-community"
+        viewBox="0 0 42 42"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <circle
+          cx="3.9"
+          cy="3.9"
+          r="3.9"
+          transform="translate(17.1 29.717)"
+          fill="none"
+          stroke="#fff"
+          stroke-miterlimit="10"
+          stroke-width="1.5"
+        />
+        <circle
+          cx="3.9"
+          cy="3.9"
+          r="3.9"
+          transform="rotate(-30 37.917 -43.132)"
+          fill="none"
+          stroke="#fff"
+          stroke-miterlimit="10"
+          stroke-width="1.5"
+        />
+        <circle
+          cx="3.914"
+          cy="3.914"
+          r="3.914"
+          transform="rotate(-60.113 16.204 3.91)"
+          fill="none"
+          stroke="#fff"
+          stroke-miterlimit="10"
+          stroke-width="1.5"
+        />
+        <path
+          d="M24.848 33.031a12.688 12.688 0 0 0 6.018-4.128M11.132 28.893a12.688 12.688 0 0 0 6.013 4.128M8.617 18.242a12.7 12.7 0 0 0 .571 7.276M19.051 8.422a12.624 12.624 0 0 0-6.582 3.152M29.531 11.572a12.624 12.624 0 0 0-6.582-3.15M32.813 25.517a12.7 12.7 0 0 0 .564-7.273"
+          fill="none"
+          stroke="#fff"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="1.5"
+        />
+        <path fill="none" d="M0 0h42v42H0z" />
+      </symbol>
+
+      <symbol id="icon-vf-cash" viewBox="0 0 91.571 82.227" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+        <lineargradient id="ab" x1=".631" y1="1" x2=".618" gradientUnits="objectBoundingBox">
+        <stop offset="0" stop-color="#afafaf" stop-opacity="0"/>
+        <stop offset="1" stop-color="#b4b4b4"/>
+        </lineargradient>
+        <lineargradient id="ad" x1=".162" y1="1" x2=".973" y2="1" gradientUnits="objectBoundingBox">
+        <stop offset="0" stop-color="#8a0202"/>
+        <stop offset=".668" stop-color="#e60000"/>
+        <stop offset="1" stop-color="#f50100"/>
+        </lineargradient>
+        </defs>
+        <rect class="aa" width="43.89" height="82.227" rx="8" transform="translate(19.48)" fill="#fafafa"/>
+        <path class="ab" d="M1.029 2.27l44.144-1.182v18.317l-33.531-.228z" transform="translate(18.384 47.665)" fill="url(#a)" opacity=".6"/>
+        <path class="ac" d="M0 1.015L44.144 0v15.721l-33.531-.2z" transform="rotate(180 31.779 19.954)" fill="url(#ab)"/>
+        <path class="ad" d="M20 91.607S35.044 92.915 47.853 75.2c0 0 4.361 7.467 9.375 8.83s-3.38 11.694-3.38 11.694z" transform="translate(-20 -45.424)" fill="url(#c)"/>
+        <path class="ae" d="M79.14 45.8l32.431 15.752s-11.283 22.075-44.1 22.075c0 0-35.32.382-47.475-5.4.004.004 42.737 5.346 59.144-32.427z" transform="translate(-20 -32.049)" fill="url(#ad)"/>
+        <path class="af" d="M.247 1.6L14.263.074l5.208 7.647H4.912z" transform="translate(34.165 72.947)" fill="url(#a)" opacity=".3"/>
+        <path class="ag" fill="none" stroke="#b3b4b4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M34.884 73.817h13.082"/>
+      </symbol>
+
+      <symbol id="icon-app-store" viewBox="0 0 157.572 47.222" xmlns="http://www.w3.org/2000/svg">
+        <path class="aa" d="M150.772 47.222H5.8a5.869 5.869 0 0 1-5.8-5.9V5.903a5.869 5.869 0 0 1 5.8-5.9h144.972a5.869 5.869 0 0 1 5.8 5.9V41.32a5.869 5.869 0 0 1-5.8 5.902z" fill="#fff"/>
+        <path class="ab" d="M151.742.944a4.933 4.933 0 0 1 4.9 4.958v35.417a4.933 4.933 0 0 1-4.9 4.958H5.975a4.934 4.934 0 0 1-4.9-4.958V5.903a4.934 4.934 0 0 1 4.9-4.958h145.767m0-.944H5.975a5.884 5.884 0 0 0-5.832 5.9v35.417a5.884 5.884 0 0 0 5.832 5.9h145.767a5.884 5.884 0 0 0 5.83-5.9V5.903a5.884 5.884 0 0 0-5.83-5.9z" fill="#a6a6a6"/>
+        <path d="M29.777 23.558a6.074 6.074 0 0 1 2.892-5.1 6.217 6.217 0 0 0-4.9-2.648c-2.061-.217-4.06 1.234-5.111 1.234-1.071 0-2.688-1.212-4.431-1.177a6.526 6.526 0 0 0-5.491 3.349c-2.374 4.111-.6 10.152 1.67 13.475 1.138 1.627 2.469 3.445 4.209 3.38 1.7-.071 2.339-1.086 4.394-1.086 2.036 0 2.633 1.086 4.408 1.045 1.827-.029 2.978-1.634 4.076-3.276a13.435 13.435 0 0 0 1.864-3.8 5.871 5.871 0 0 1-3.58-5.396zM26.423 13.627a5.982 5.982 0 0 0 1.368-4.285 6.088 6.088 0 0 0-3.938 2.036 5.7 5.7 0 0 0-1.4 4.127 5.035 5.035 0 0 0 3.97-1.878zM57.059 32.118H51.47l-1.341 3.963h-2.367l5.292-14.66h2.459l5.292 14.66h-2.407zm-5.01-1.827h4.432l-2.183-6.432h-.061zM72.238 30.736c0 3.322-1.778 5.457-4.46 5.457a3.626 3.626 0 0 1-3.363-1.87h-.051v5.294H62.17V25.395h2.124v1.778h.04a3.792 3.792 0 0 1 3.4-1.89c2.715-.004 4.504 2.141 4.504 5.453zm-2.255 0c0-2.164-1.118-3.586-2.825-3.586-1.676 0-2.8 1.453-2.8 3.586 0 2.155 1.127 3.6 2.8 3.6 1.707 0 2.825-1.412 2.825-3.6zM84.002 30.736c0 3.322-1.778 5.457-4.46 5.457a3.626 3.626 0 0 1-3.363-1.87h-.051v5.294h-2.194V25.395h2.123v1.778h.041a3.79 3.79 0 0 1 3.4-1.89c2.715-.004 4.504 2.141 4.504 5.453zm-2.255 0c0-2.164-1.119-3.586-2.825-3.586-1.676 0-2.8 1.453-2.8 3.586 0 2.155 1.127 3.6 2.8 3.6 1.706-.004 2.825-1.416 2.825-3.6zM91.775 31.996c.163 1.453 1.575 2.408 3.505 2.408 1.85 0 3.179-.955 3.179-2.265 0-1.138-.8-1.819-2.7-2.287l-1.9-.457c-2.692-.651-3.942-1.909-3.942-3.953 0-2.53 2.2-4.267 5.334-4.267 3.1 0 5.223 1.737 5.294 4.267h-2.216c-.132-1.463-1.342-2.346-3.11-2.346s-2.976.894-2.976 2.193c0 1.037.772 1.647 2.662 2.113l1.615.4c3.008.712 4.256 1.92 4.256 4.063 0 2.744-2.183 4.461-5.658 4.461-3.251 0-5.446-1.678-5.588-4.329zM105.514 22.863v2.529h2.033v1.734h-2.033v5.9c0 .915.407 1.342 1.3 1.342a7.029 7.029 0 0 0 .721-.051v1.727a6.111 6.111 0 0 1-1.218.1c-2.164 0-3.008-.813-3.008-2.886v-6.132h-1.555v-1.738h1.555v-2.529zM108.723 30.736c0-3.362 1.981-5.475 5.069-5.475s5.071 2.113 5.071 5.475-1.961 5.477-5.071 5.477-5.069-2.104-5.069-5.477zm7.9 0c0-2.307-1.057-3.668-2.835-3.668s-2.836 1.372-2.836 3.668c0 2.316 1.058 3.668 2.836 3.668s2.835-1.352 2.835-3.668zM120.671 25.395h2.092v1.819h.051a2.551 2.551 0 0 1 2.571-1.931 3.432 3.432 0 0 1 .752.083v2.052a3.034 3.034 0 0 0-.986-.132 2.21 2.21 0 0 0-2.3 2.119 2.185 2.185 0 0 0 .012.34v6.34h-2.193zM136.252 32.942c-.3 1.94-2.184 3.271-4.6 3.271-3.11 0-5.04-2.084-5.04-5.426s1.941-5.526 4.948-5.526c2.957 0 4.817 2.031 4.817 5.272v.751h-7.55v.133a2.783 2.783 0 0 0 2.528 3.017 2.632 2.632 0 0 0 .348.009 2.418 2.418 0 0 0 2.469-1.5zm-7.416-3.191h5.343a2.569 2.569 0 0 0-2.424-2.708 1.85 1.85 0 0 0-.2 0 2.706 2.706 0 0 0-2.722 2.689z"/>
+        <g>
+        <path d="M51.775 8.386a3.116 3.116 0 0 1 3.332 2.885 3.151 3.151 0 0 1-.016.615c0 2.25-1.217 3.544-3.315 3.544h-2.544V8.386zm-1.45 6.048h1.328a2.215 2.215 0 0 0 2.342-2.079 2.166 2.166 0 0 0-.02-.455 2.219 2.219 0 0 0-1.9-2.5 2.12 2.12 0 0 0-.424-.018h-1.328zM56.326 12.767a2.518 2.518 0 1 1 0 .489 2.418 2.418 0 0 1 0-.489zm3.935 0c0-1.152-.518-1.826-1.426-1.826s-1.425.674-1.425 1.826.512 1.83 1.425 1.83 1.426-.673 1.426-1.83zM68.005 15.429h-1.088l-1.1-3.915h-.084l-1.093 3.915h-1.079l-1.465-5.315h1.065l.952 4.056h.079l1.092-4.056h1.007l1.093 4.056h.083l.948-4.056h1.048zM70.696 10.115h1.011v.844h.078a1.591 1.591 0 0 1 1.587-.947 1.728 1.728 0 0 1 1.853 1.594 1.8 1.8 0 0 1-.013.383v3.441h-1.049v-3.177c0-.855-.372-1.28-1.148-1.28a1.22 1.22 0 0 0-1.275 1.162 1.386 1.386 0 0 0 .006.185v3.11h-1.05zM76.883 8.039h1.052v7.39h-1.048zM79.391 12.767a2.519 2.519 0 1 1 0 .488 2.4 2.4 0 0 1 0-.488zm3.935 0c0-1.152-.518-1.826-1.426-1.826s-1.425.674-1.425 1.826.512 1.83 1.425 1.83 1.426-.67 1.426-1.83zM85.51 13.927c0-.957.712-1.509 1.977-1.587l1.439-.084v-.458c0-.562-.371-.878-1.088-.878-.586 0-.991.215-1.107.59h-1.016c.106-.913.966-1.5 2.171-1.5 1.333 0 2.085.663 2.085 1.786v3.631h-1.009v-.746h-.084a1.788 1.788 0 0 1-1.6.835 1.607 1.607 0 0 1-1.764-1.432 1.431 1.431 0 0 1-.004-.157zm3.417-.455v-.444l-1.3.083c-.732.05-1.065.3-1.065.767s.416.757.986.757a1.253 1.253 0 0 0 1.373-1.121zM91.348 12.765c0-1.68.863-2.744 2.206-2.744a1.749 1.749 0 0 1 1.63.933h.078v-2.92h1.049v7.39h-1v-.839h-.084a1.846 1.846 0 0 1-1.669.928c-1.353.005-2.21-1.06-2.21-2.748zm1.084 0c0 1.127.531 1.806 1.42 1.806s1.431-.688 1.431-1.8-.552-1.806-1.431-1.806-1.42.684-1.42 1.8zM100.655 12.767a2.518 2.518 0 1 1 0 .489 2.42 2.42 0 0 1 0-.489zm3.935 0c0-1.152-.518-1.826-1.426-1.826s-1.425.674-1.425 1.826.512 1.83 1.425 1.83 1.426-.67 1.426-1.83zM107.076 10.115h1.011v.844h.078a1.591 1.591 0 0 1 1.587-.947 1.728 1.728 0 0 1 1.853 1.594 1.8 1.8 0 0 1-.013.383v3.441h-1.05v-3.177c0-.855-.372-1.28-1.147-1.28a1.217 1.217 0 0 0-1.269 1.347v3.11h-1.05zM117.52 8.79v1.348h1.152v.884h-1.152v2.733c0 .557.229.8.752.8a3.51 3.51 0 0 0 .4-.024v.874a3.318 3.318 0 0 1-.571.053c-1.166 0-1.632-.41-1.632-1.434v-3h-.843v-.884h.843V8.79zM120.104 8.039h1.04v2.926h.084a1.634 1.634 0 0 1 1.621-.952 1.749 1.749 0 0 1 1.843 1.652 1.7 1.7 0 0 1-.013.328v3.432h-1.05v-3.173c0-.849-.4-1.279-1.137-1.279a1.24 1.24 0 0 0-1.339 1.136 1.273 1.273 0 0 0 0 .212v3.1h-1.048zM130.795 13.995a2.157 2.157 0 0 1-2.3 1.537 2.415 2.415 0 0 1-2.478-2.349 3.387 3.387 0 0 1 2.127-3.15 2.419 2.419 0 0 1 .346-.021c1.479 0 2.372 1.011 2.372 2.68v.366h-3.754v.059a1.4 1.4 0 0 0 1.282 1.517 1.561 1.561 0 0 0 1.4-.639zm-3.69-1.714h2.686a1.282 1.282 0 0 0-1.185-1.373 1.077 1.077 0 0 0-.124 0 1.36 1.36 0 0 0-1.377 1.342v.034z"/>
+        </g>
+      </symbol>
+
+      <symbol id="icon-google-play" viewBox="0 0 157.572 47.222" xmlns="http://www.w3.org/2000/svg">
+        <path class="aa" d="M150.772 47.222H5.8a5.869 5.869 0 0 1-5.8-5.9V5.903a5.869 5.869 0 0 1 5.8-5.9h144.972a5.869 5.869 0 0 1 5.8 5.9V41.32a5.869 5.869 0 0 1-5.8 5.902z" fill="#fff"/>
+        <path class="ab" d="M151.742.944a4.933 4.933 0 0 1 4.9 4.958v35.417a4.933 4.933 0 0 1-4.9 4.958H5.975a4.934 4.934 0 0 1-4.9-4.958V5.903a4.934 4.934 0 0 1 4.9-4.958h145.767m0-.944H5.975a5.884 5.884 0 0 0-5.832 5.9v35.417a5.884 5.884 0 0 0 5.832 5.9h145.767a5.884 5.884 0 0 0 5.83-5.9V5.903a5.884 5.884 0 0 0-5.83-5.9z" fill="#a6a6a6"/>
+        <path d="M29.777 23.558a6.074 6.074 0 0 1 2.892-5.1 6.217 6.217 0 0 0-4.9-2.648c-2.061-.217-4.06 1.234-5.111 1.234-1.071 0-2.688-1.212-4.431-1.177a6.526 6.526 0 0 0-5.491 3.349c-2.374 4.111-.6 10.152 1.67 13.475 1.138 1.627 2.469 3.445 4.209 3.38 1.7-.071 2.339-1.086 4.394-1.086 2.036 0 2.633 1.086 4.408 1.045 1.827-.029 2.978-1.634 4.076-3.276a13.435 13.435 0 0 0 1.864-3.8 5.871 5.871 0 0 1-3.58-5.396zM26.423 13.627a5.982 5.982 0 0 0 1.368-4.285 6.088 6.088 0 0 0-3.938 2.036 5.7 5.7 0 0 0-1.4 4.127 5.035 5.035 0 0 0 3.97-1.878zM57.059 32.118H51.47l-1.341 3.963h-2.367l5.292-14.66h2.459l5.292 14.66h-2.407zm-5.01-1.827h4.432l-2.183-6.432h-.061zM72.238 30.736c0 3.322-1.778 5.457-4.46 5.457a3.626 3.626 0 0 1-3.363-1.87h-.051v5.294H62.17V25.395h2.124v1.778h.04a3.792 3.792 0 0 1 3.4-1.89c2.715-.004 4.504 2.141 4.504 5.453zm-2.255 0c0-2.164-1.118-3.586-2.825-3.586-1.676 0-2.8 1.453-2.8 3.586 0 2.155 1.127 3.6 2.8 3.6 1.707 0 2.825-1.412 2.825-3.6zM84.002 30.736c0 3.322-1.778 5.457-4.46 5.457a3.626 3.626 0 0 1-3.363-1.87h-.051v5.294h-2.194V25.395h2.123v1.778h.041a3.79 3.79 0 0 1 3.4-1.89c2.715-.004 4.504 2.141 4.504 5.453zm-2.255 0c0-2.164-1.119-3.586-2.825-3.586-1.676 0-2.8 1.453-2.8 3.586 0 2.155 1.127 3.6 2.8 3.6 1.706-.004 2.825-1.416 2.825-3.6zM91.775 31.996c.163 1.453 1.575 2.408 3.505 2.408 1.85 0 3.179-.955 3.179-2.265 0-1.138-.8-1.819-2.7-2.287l-1.9-.457c-2.692-.651-3.942-1.909-3.942-3.953 0-2.53 2.2-4.267 5.334-4.267 3.1 0 5.223 1.737 5.294 4.267h-2.216c-.132-1.463-1.342-2.346-3.11-2.346s-2.976.894-2.976 2.193c0 1.037.772 1.647 2.662 2.113l1.615.4c3.008.712 4.256 1.92 4.256 4.063 0 2.744-2.183 4.461-5.658 4.461-3.251 0-5.446-1.678-5.588-4.329zM105.514 22.863v2.529h2.033v1.734h-2.033v5.9c0 .915.407 1.342 1.3 1.342a7.029 7.029 0 0 0 .721-.051v1.727a6.111 6.111 0 0 1-1.218.1c-2.164 0-3.008-.813-3.008-2.886v-6.132h-1.555v-1.738h1.555v-2.529zM108.723 30.736c0-3.362 1.981-5.475 5.069-5.475s5.071 2.113 5.071 5.475-1.961 5.477-5.071 5.477-5.069-2.104-5.069-5.477zm7.9 0c0-2.307-1.057-3.668-2.835-3.668s-2.836 1.372-2.836 3.668c0 2.316 1.058 3.668 2.836 3.668s2.835-1.352 2.835-3.668zM120.671 25.395h2.092v1.819h.051a2.551 2.551 0 0 1 2.571-1.931 3.432 3.432 0 0 1 .752.083v2.052a3.034 3.034 0 0 0-.986-.132 2.21 2.21 0 0 0-2.3 2.119 2.185 2.185 0 0 0 .012.34v6.34h-2.193zM136.252 32.942c-.3 1.94-2.184 3.271-4.6 3.271-3.11 0-5.04-2.084-5.04-5.426s1.941-5.526 4.948-5.526c2.957 0 4.817 2.031 4.817 5.272v.751h-7.55v.133a2.783 2.783 0 0 0 2.528 3.017 2.632 2.632 0 0 0 .348.009 2.418 2.418 0 0 0 2.469-1.5zm-7.416-3.191h5.343a2.569 2.569 0 0 0-2.424-2.708 1.85 1.85 0 0 0-.2 0 2.706 2.706 0 0 0-2.722 2.689z"/>
+        <g>
+        <path d="M51.775 8.386a3.116 3.116 0 0 1 3.332 2.885 3.151 3.151 0 0 1-.016.615c0 2.25-1.217 3.544-3.315 3.544h-2.544V8.386zm-1.45 6.048h1.328a2.215 2.215 0 0 0 2.342-2.079 2.166 2.166 0 0 0-.02-.455 2.219 2.219 0 0 0-1.9-2.5 2.12 2.12 0 0 0-.424-.018h-1.328zM56.326 12.767a2.518 2.518 0 1 1 0 .489 2.418 2.418 0 0 1 0-.489zm3.935 0c0-1.152-.518-1.826-1.426-1.826s-1.425.674-1.425 1.826.512 1.83 1.425 1.83 1.426-.673 1.426-1.83zM68.005 15.429h-1.088l-1.1-3.915h-.084l-1.093 3.915h-1.079l-1.465-5.315h1.065l.952 4.056h.079l1.092-4.056h1.007l1.093 4.056h.083l.948-4.056h1.048zM70.696 10.115h1.011v.844h.078a1.591 1.591 0 0 1 1.587-.947 1.728 1.728 0 0 1 1.853 1.594 1.8 1.8 0 0 1-.013.383v3.441h-1.049v-3.177c0-.855-.372-1.28-1.148-1.28a1.22 1.22 0 0 0-1.275 1.162 1.386 1.386 0 0 0 .006.185v3.11h-1.05zM76.883 8.039h1.052v7.39h-1.048zM79.391 12.767a2.519 2.519 0 1 1 0 .488 2.4 2.4 0 0 1 0-.488zm3.935 0c0-1.152-.518-1.826-1.426-1.826s-1.425.674-1.425 1.826.512 1.83 1.425 1.83 1.426-.67 1.426-1.83zM85.51 13.927c0-.957.712-1.509 1.977-1.587l1.439-.084v-.458c0-.562-.371-.878-1.088-.878-.586 0-.991.215-1.107.59h-1.016c.106-.913.966-1.5 2.171-1.5 1.333 0 2.085.663 2.085 1.786v3.631h-1.009v-.746h-.084a1.788 1.788 0 0 1-1.6.835 1.607 1.607 0 0 1-1.764-1.432 1.431 1.431 0 0 1-.004-.157zm3.417-.455v-.444l-1.3.083c-.732.05-1.065.3-1.065.767s.416.757.986.757a1.253 1.253 0 0 0 1.373-1.121zM91.348 12.765c0-1.68.863-2.744 2.206-2.744a1.749 1.749 0 0 1 1.63.933h.078v-2.92h1.049v7.39h-1v-.839h-.084a1.846 1.846 0 0 1-1.669.928c-1.353.005-2.21-1.06-2.21-2.748zm1.084 0c0 1.127.531 1.806 1.42 1.806s1.431-.688 1.431-1.8-.552-1.806-1.431-1.806-1.42.684-1.42 1.8zM100.655 12.767a2.518 2.518 0 1 1 0 .489 2.42 2.42 0 0 1 0-.489zm3.935 0c0-1.152-.518-1.826-1.426-1.826s-1.425.674-1.425 1.826.512 1.83 1.425 1.83 1.426-.67 1.426-1.83zM107.076 10.115h1.011v.844h.078a1.591 1.591 0 0 1 1.587-.947 1.728 1.728 0 0 1 1.853 1.594 1.8 1.8 0 0 1-.013.383v3.441h-1.05v-3.177c0-.855-.372-1.28-1.147-1.28a1.217 1.217 0 0 0-1.269 1.347v3.11h-1.05zM117.52 8.79v1.348h1.152v.884h-1.152v2.733c0 .557.229.8.752.8a3.51 3.51 0 0 0 .4-.024v.874a3.318 3.318 0 0 1-.571.053c-1.166 0-1.632-.41-1.632-1.434v-3h-.843v-.884h.843V8.79zM120.104 8.039h1.04v2.926h.084a1.634 1.634 0 0 1 1.621-.952 1.749 1.749 0 0 1 1.843 1.652 1.7 1.7 0 0 1-.013.328v3.432h-1.05v-3.173c0-.849-.4-1.279-1.137-1.279a1.24 1.24 0 0 0-1.339 1.136 1.273 1.273 0 0 0 0 .212v3.1h-1.048zM130.795 13.995a2.157 2.157 0 0 1-2.3 1.537 2.415 2.415 0 0 1-2.478-2.349 3.387 3.387 0 0 1 2.127-3.15 2.419 2.419 0 0 1 .346-.021c1.479 0 2.372 1.011 2.372 2.68v.366h-3.754v.059a1.4 1.4 0 0 0 1.282 1.517 1.561 1.561 0 0 0 1.4-.639zm-3.69-1.714h2.686a1.282 1.282 0 0 0-1.185-1.373 1.077 1.077 0 0 0-.124 0 1.36 1.36 0 0 0-1.377 1.342v.034z"/>
+        </g>
+      </symbol>
+    </svg>
+    <!--------- END: SVG Symbols --------->
+
+    <!-- build:js scripts/scripts.js -->
+    <script src="/node_modules/jquery/dist/jquery.min.js"></script>
+    <script src="scripts/bootstrap/bootstrap.bundle.min.js"></script>
+    <script src="scripts/owl_carousel/owl.carousel.min.js"></script>
+
+    <!-- Custom scripts -->
+    <script src="scripts/scripts.js"></script>
+    <!-- endbuild -->
+
+  </body>
+</html>
