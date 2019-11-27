@@ -706,15 +706,17 @@ header {
 
     @include media-breakpoint-up(lg) {
       // START: Desktop size
-      overflow: hidden !important;
-      position: absolute;
-      background: $nav-nested-color;
+      display: none;
       min-width: 180%;
+      background: $nav-nested-color;
+      border-bottom-left-radius: $card-border-radius * 2;
+      border-bottom-right-radius: $card-border-radius * 2;
+      position: absolute;
       top: 68px;
       // z-index: -6;
       z-index: 4;
-      display: none;
       opacity: 0;
+      overflow: hidden !important;
       transition: all 1.3s ease;
 
       & > ul {

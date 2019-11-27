@@ -6,14 +6,14 @@
 @import "tabs";
 @import "progressbar";
 @import "shimmer";
+@import "forms";
 
 // Project conditions
-
-@import "project-components/components-ng";
-// @import "project-components/components-static";
+// @import "project-components/components-ng";
+@import "project-components/components-static";
 
 /*******
-To Add a spesific component to Shared section [UP],
+To Add a specific component to Shared section [UP],
 please move the below @import UP to Shared components
 
 @import "accordion";
@@ -35,7 +35,6 @@ please move the below @import UP to Shared components
 @import "dropdown";
 
 @import "footer";
-@import "forms";
 
 @import "header";
 @import "header_spoc";

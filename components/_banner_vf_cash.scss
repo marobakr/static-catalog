@@ -1,0 +1,82 @@
+// Imports
+@import "../imports/functions";
+
+/******** START: Banner vf cash ********/
+.banner {
+  &-vf-cash {
+    text-align: center;
+
+    @include media-breakpoint-up(md) {
+      // START: Tablet size
+      text-align: left;
+      padding-top: 1.25rem;
+      // END: Tablet size
+    }
+
+    @include media-breakpoint-up(lg) {
+      // START: Desktop size
+      padding-top: 2rem;
+      // END: Desktop size
+    }
+
+    .icon-vf-cash {
+      width: 90px;
+      height: 80px;
+    }
+
+    &-actions {
+      padding-left: 0;
+      list-style: none;
+
+
+      @include media-breakpoint-up(md) {
+        // START: Tablet size
+        margin-top: 0.5rem;
+        // END: Tablet size
+      }
+
+      @include media-breakpoint-up(lg) {
+        // START: Desktop size
+        margin-top: 1.25rem;
+        // END: Desktop size
+      }
+
+
+      >li {
+        display: inline-block;
+
+        &:not(:last-child) {
+          margin-right: 10px;
+        }
+      }
+
+      a {
+        width: 120px;
+        height: 50px;
+
+        @include media-breakpoint-up(md) {
+          // START: Tablet size
+          width: 150px;
+          height: 60px;
+          // END: Tablet size
+        }
+
+
+        @include media-breakpoint-up(lg) {
+          // START: Desktop size
+          width: 170px;
+          height: 70px;
+          // END: Desktop size
+        }
+
+        svg {
+          width: 100%;
+          height: 100%;
+        }
+      }
+    }
+  }
+
+}
+
+/******** END: Banner vf cash ********/
