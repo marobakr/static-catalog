@@ -1,7 +1,7 @@
 // Imports
 @import "../imports/functions";
 
-/******** START: List Links ********/
+/******** START: List Tips ********/
 .list {
   &-tips {
     list-style: none;
@@ -18,18 +18,18 @@
 
 .link {
   &-item {
-    padding: 1rem;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    padding: 1rem;
     cursor: pointer;
   }
 
   &-text {
-    text-transform: capitalize;
-    font-size: 1rem;
     display: flex;
     align-items: center;
+    font-size: 1rem;
+    text-transform: capitalize;
     &-icon {
       #{$ltr} & {
         margin-right: 1rem;
@@ -50,4 +50,4 @@
     }
   }
 }
-/******** START: List Links ********/
+/******** START: List Tips ********/
