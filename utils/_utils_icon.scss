@@ -1,5 +1,4 @@
 // Icon
-
 .icon {
   display: inline-block;
   fill: none;
@@ -16,13 +15,17 @@
       // START: Tablet size
       width: 18px;
       height: 18px;
-    } // END: Tablet size
+    }
+
+    // END: Tablet size
 
     @include media-breakpoint-up(lg) {
       // START: Desktop size
       width: 20px;
       height: 20px;
-    } // END: Desktop size
+    }
+
+    // END: Desktop size
   }
 
   &-sm {
@@ -34,13 +37,17 @@
       // START: Tablet size
       width: 24px;
       height: 24px;
-    } // END: Tablet size
+    }
+
+    // END: Tablet size
 
     @include media-breakpoint-up(lg) {
       // START: Desktop size
       width: 28px;
       height: 28px;
-    } // END: Desktop size
+    }
+
+    // END: Desktop size
   }
 
   &-md {
@@ -52,7 +59,9 @@
       // START: Tablet size
       width: 36px;
       height: 36px;
-    } // END: Tablet size
+    }
+
+    // END: Tablet size
   }
 
   &-lg {
@@ -64,7 +73,9 @@
       // START: Tablet size
       width: 44px;
       height: 44px;
-    } // END: Tablet size
+    }
+
+    // END: Tablet size
   }
 
   &-xl {
@@ -76,7 +87,9 @@
       // START: Desktop size
       width: 60px;
       height: 60px;
-    } // END: Desktop size
+    }
+
+    // END: Desktop size
   }
 
   &-rounded {
@@ -84,15 +97,11 @@
     border-radius: 50%;
   }
 
-  &-bgRed {
-    // .icon-bgRed
-    background: $color-primary-red;
-  }
   &-circle {
     display: inline-block;
     border-radius: 50%;
 
-    > svg {
+    >svg {
       display: block;
       width: 100%;
       height: 100%;
@@ -109,20 +118,192 @@
       height: 64px;
       padding: 0.25rem;
     }
+
     &-md {
       width: 128px;
       height: 128px;
       padding: 1.5rem;
     }
+
     &-lg {
       width: 256px;
       height: 256px;
       padding: 0.75rem;
     }
+
     &-xl {
       width: 512px;
       height: 512px;
       padding: 1rem;
+    }
+  }
+}
+
+
+.icon {
+
+  // icon-xs
+  &--xs {
+    @include square-dimensions($icon-xs);
+
+    &-2x {
+      @include square-dimensions($icon-xs * 1.2);
+    }
+  }
+
+  // icon-sm
+  &--sm {
+    @include square-dimensions($icon-sm);
+
+    @include media-breakpoint-up(md) {
+      // START: Tablet size
+      @include square-dimensions($icon-sm);
+      // END: Tablet size
+    }
+
+    @include media-breakpoint-up(lg) {
+      // START: Desktop size
+      @include square-dimensions($icon-sm);
+      // END: Desktop size
+    }
+
+    &-2x {
+      @include square-dimensions($icon-sm * 1.125);
+
+      @include media-breakpoint-up(md) {
+        // START: Tablet size
+        @include square-dimensions($icon-sm * 1.125);
+        // END: Tablet size
+      }
+
+      @include media-breakpoint-up(lg) {
+        // START: Desktop size
+        @include square-dimensions($icon-sm * 1.125);
+        // END: Desktop size
+      }
+    }
+
+    &-3x {
+      @include square-dimensions($icon-sm * 1.5);
+
+      @include media-breakpoint-up(md) {
+        // START: Tablet size
+        @include square-dimensions($icon-sm * 1.5);
+        // END: Tablet size
+      }
+
+      @include media-breakpoint-up(lg) {
+        // START: Desktop size
+        @include square-dimensions($icon-sm * 1.5);
+        // END: Desktop size
+      }
+    }
+  }
+
+  // icon-md
+  &--md {
+    @include square-dimensions($icon-md);
+
+    @include media-breakpoint-up(md) {
+      // START: Tablet size
+      @include square-dimensions($icon-md);
+      // END: Tablet size
+    }
+
+    @include media-breakpoint-up(lg) {
+      // START: Desktop size
+      @include square-dimensions($icon-md);
+      // END: Desktop size
+    }
+
+    &-2x {
+      @include square-dimensions($icon-md * 1.125);
+
+      @include media-breakpoint-up(md) {
+        // START: Tablet size
+        @include square-dimensions($icon-md * 1.125);
+        // END: Tablet size
+      }
+
+      @include media-breakpoint-up(lg) {
+        // START: Desktop size
+        @include square-dimensions($icon-md * 1.125);
+        // END: Desktop size
+      }
+    }
+
+    &-3x {
+      @include square-dimensions($icon-md * 1.5);
+
+      @include media-breakpoint-up(md) {
+        // START: Tablet size
+        @include square-dimensions($icon-md * 1.5);
+        // END: Tablet size
+      }
+
+      @include media-breakpoint-up(lg) {
+        // START: Desktop size
+        @include square-dimensions($icon-md * 1.5);
+        // END: Desktop size
+      }
+    }
+  }
+
+  // icon-lg
+  &--lg {
+    @include square-dimensions($icon-lg);
+
+    @include media-breakpoint-up(md) {
+      // START: Tablet size
+      @include square-dimensions($icon-lg);
+      // END: Tablet size
+    }
+
+    @include media-breakpoint-up(lg) {
+      // START: Desktop size
+      @include square-dimensions($icon-lg);
+      // END: Desktop size
+    }
+
+    &-2x {
+      @include square-dimensions($icon-lg * 1.125);
+
+      @include media-breakpoint-up(md) {
+        // START: Tablet size
+        @include square-dimensions($icon-lg * 1.125);
+        // END: Tablet size
+      }
+
+      @include media-breakpoint-up(lg) {
+        // START: Desktop size
+        @include square-dimensions($icon-lg * 1.125);
+        // END: Desktop size
+      }
+    }
+
+    &-3x {
+      @include square-dimensions($icon-lg * 1.3125);
+
+      @include media-breakpoint-up(md) {
+        // START: Tablet size
+        @include square-dimensions($icon-lg * 1.3125);
+        // END: Tablet size
+      }
+
+      @include media-breakpoint-up(lg) {
+        // START: Desktop size
+        @include square-dimensions($icon-lg * 1.3125);
+        // END: Desktop size
+      }
+    }
+  }
+
+  // icon-xl
+  &--xl {
+    @include square-dimensions($icon-xl);
+
+    &-2x {
+      @include square-dimensions($icon-xl * 1.25);
     }
   }
 }
