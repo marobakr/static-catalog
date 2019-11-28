@@ -1,5 +1,5 @@
 // Mixins
-@mixin icon-sizes {
+@mixin icon-sizes() {
   &-1 {
     @include square-dimensions (1, rem);
   }
@@ -45,7 +45,6 @@
     @include square-dimensions (7.5, rem);
   }
 }
-
 
 /******** START: Icons ********/
 .icon {
@@ -94,45 +93,10 @@
   }
 
   // icon-circle
-  &-circle {
+  &-circle,
+  [class*="icon-circle"] {
     display: inline-block;
     border-radius: 50%;
-
-    >svg {
-      display: block;
-      width: 100%;
-      height: 100%;
-    }
-
-    &-xs {
-      width: 32px;
-      height: 32px;
-      padding: 0.25rem;
-    }
-
-    &-sm {
-      width: 64px;
-      height: 64px;
-      padding: 0.25rem;
-    }
-
-    &-md {
-      width: 128px;
-      height: 128px;
-      padding: 1.5rem;
-    }
-
-    &-lg {
-      width: 256px;
-      height: 256px;
-      padding: 0.75rem;
-    }
-
-    &-xl {
-      width: 512px;
-      height: 512px;
-      padding: 1rem;
-    }
   }
 }
 
