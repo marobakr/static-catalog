@@ -1,5 +1,5 @@
 // Square Dimensions
-@mixin square-dimensions($unit) {
-  width: $unit + px;
-  height: $unit + px;
+@mixin square-dimensions($number, $unit) {
+  width: $number + $unit;
+  height: $number + $unit;
 }

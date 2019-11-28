@@ -1,4 +1,53 @@
-// Icon
+// Mixins
+@mixin icon-sizes {
+  &-1 {
+    @include square-dimensions (1, rem);
+  }
+
+  &-2 {
+    @include square-dimensions (1.125, rem);
+  }
+
+  &-3 {
+    @include square-dimensions (1.5, rem);
+  }
+
+  &-4 {
+    @include square-dimensions (2, rem);
+  }
+
+  &-5 {
+    @include square-dimensions (2.25, rem);
+  }
+
+  &-6 {
+    @include square-dimensions (3, rem);
+  }
+
+  &-7 {
+    @include square-dimensions (4, rem);
+  }
+
+  &-8 {
+
+    @include square-dimensions (4.5, rem);
+  }
+
+  &-9 {
+    @include square-dimensions (5.25, rem);
+  }
+
+  &-10 {
+    @include square-dimensions (6, rem);
+  }
+
+  &-11 {
+    @include square-dimensions (7.5, rem);
+  }
+}
+
+
+/******** START: Icons ********/
 .icon {
   display: inline-block;
   fill: none;
@@ -6,97 +55,46 @@
   stroke-width: 0.4rem;
   vertical-align: middle;
 
-  &-xs {
-    // .icon-xs
-    width: 16px;
-    height: 16px;
+  @include icon-sizes;
 
-    @include media-breakpoint-up(md) {
-      // START: Tablet size
-      width: 18px;
-      height: 18px;
-    }
-
-    // END: Tablet size
-
-    @include media-breakpoint-up(lg) {
-      // START: Desktop size
-      width: 20px;
-      height: 20px;
-    }
-
-    // END: Desktop size
-  }
-
+  // icon-sm-
   &-sm {
-    // .icon-sm
-    width: 20px;
-    height: 20px;
-
-    @include media-breakpoint-up(md) {
+    @include media-breakpoint-up(sm) {
       // START: Tablet size
-      width: 24px;
-      height: 24px;
+      @include icon-sizes;
+      // END: Tablet size
     }
-
-    // END: Tablet size
-
-    @include media-breakpoint-up(lg) {
-      // START: Desktop size
-      width: 28px;
-      height: 28px;
-    }
-
-    // END: Desktop size
   }
 
+  // icon-md-
   &-md {
-    // .icon-md
-    width: 28px;
-    height: 28px;
-
     @include media-breakpoint-up(md) {
       // START: Tablet size
-      width: 36px;
-      height: 36px;
+      @include icon-sizes;
+      // END: Tablet size
     }
-
-    // END: Tablet size
   }
 
+  // icon-lg-
   &-lg {
-    // .icon-lg
-    width: 36px;
-    height: 36px;
-
-    @include media-breakpoint-up(md) {
-      // START: Tablet size
-      width: 44px;
-      height: 44px;
-    }
-
-    // END: Tablet size
-  }
-
-  &-xl {
-    // .icon-xl
-    width: 52px;
-    height: 52px;
-
     @include media-breakpoint-up(lg) {
-      // START: Desktop size
-      width: 60px;
-      height: 60px;
+      // START: Tablet size
+      @include icon-sizes;
+      // END: Tablet size
     }
-
-    // END: Desktop size
   }
 
-  &-rounded {
-    // .icon-rounded
-    border-radius: 50%;
+  // icon-xl-
+  &-xl {
+    @include media-breakpoint-up(xl) {
+      // START: Tablet size
+      @include icon-sizes;
+      // END: Tablet size
+    }
   }
 
+
+  // icon-circle
   &-circle {
     display: inline-block;
     border-radius: 50%;
@@ -139,171 +137,4 @@
   }
 }
 
-
-.icon {
-
-  // icon-xs
-  &--xs {
-    @include square-dimensions($icon-xs);
-
-    &-2x {
-      @include square-dimensions($icon-xs * 1.2);
-    }
-  }
-
-  // icon-sm
-  &--sm {
-    @include square-dimensions($icon-sm);
-
-    @include media-breakpoint-up(md) {
-      // START: Tablet size
-      @include square-dimensions($icon-sm);
-      // END: Tablet size
-    }
-
-    @include media-breakpoint-up(lg) {
-      // START: Desktop size
-      @include square-dimensions($icon-sm);
-      // END: Desktop size
-    }
-
-    &-2x {
-      @include square-dimensions($icon-sm * 1.125);
-
-      @include media-breakpoint-up(md) {
-        // START: Tablet size
-        @include square-dimensions($icon-sm * 1.125);
-        // END: Tablet size
-      }
-
-      @include media-breakpoint-up(lg) {
-        // START: Desktop size
-        @include square-dimensions($icon-sm * 1.125);
-        // END: Desktop size
-      }
-    }
-
-    &-3x {
-      @include square-dimensions($icon-sm * 1.5);
-
-      @include media-breakpoint-up(md) {
-        // START: Tablet size
-        @include square-dimensions($icon-sm * 1.5);
-        // END: Tablet size
-      }
-
-      @include media-breakpoint-up(lg) {
-        // START: Desktop size
-        @include square-dimensions($icon-sm * 1.5);
-        // END: Desktop size
-      }
-    }
-  }
-
-  // icon-md
-  &--md {
-    @include square-dimensions($icon-md);
-
-    @include media-breakpoint-up(md) {
-      // START: Tablet size
-      @include square-dimensions($icon-md);
-      // END: Tablet size
-    }
-
-    @include media-breakpoint-up(lg) {
-      // START: Desktop size
-      @include square-dimensions($icon-md);
-      // END: Desktop size
-    }
-
-    &-2x {
-      @include square-dimensions($icon-md * 1.125);
-
-      @include media-breakpoint-up(md) {
-        // START: Tablet size
-        @include square-dimensions($icon-md * 1.125);
-        // END: Tablet size
-      }
-
-      @include media-breakpoint-up(lg) {
-        // START: Desktop size
-        @include square-dimensions($icon-md * 1.125);
-        // END: Desktop size
-      }
-    }
-
-    &-3x {
-      @include square-dimensions($icon-md * 1.5);
-
-      @include media-breakpoint-up(md) {
-        // START: Tablet size
-        @include square-dimensions($icon-md * 1.5);
-        // END: Tablet size
-      }
-
-      @include media-breakpoint-up(lg) {
-        // START: Desktop size
-        @include square-dimensions($icon-md * 1.5);
-        // END: Desktop size
-      }
-    }
-  }
-
-  // icon-lg
-  &--lg {
-    @include square-dimensions($icon-lg);
-
-    @include media-breakpoint-up(md) {
-      // START: Tablet size
-      @include square-dimensions($icon-lg);
-      // END: Tablet size
-    }
-
-    @include media-breakpoint-up(lg) {
-      // START: Desktop size
-      @include square-dimensions($icon-lg);
-      // END: Desktop size
-    }
-
-    &-2x {
-      @include square-dimensions($icon-lg * 1.125);
-
-      @include media-breakpoint-up(md) {
-        // START: Tablet size
-        @include square-dimensions($icon-lg * 1.125);
-        // END: Tablet size
-      }
-
-      @include media-breakpoint-up(lg) {
-        // START: Desktop size
-        @include square-dimensions($icon-lg * 1.125);
-        // END: Desktop size
-      }
-    }
-
-    &-3x {
-      @include square-dimensions($icon-lg * 1.3125);
-
-      @include media-breakpoint-up(md) {
-        // START: Tablet size
-        @include square-dimensions($icon-lg * 1.3125);
-        // END: Tablet size
-      }
-
-      @include media-breakpoint-up(lg) {
-        // START: Desktop size
-        @include square-dimensions($icon-lg * 1.3125);
-        // END: Desktop size
-      }
-    }
-  }
-
-  // icon-xl
-  &--xl {
-    @include square-dimensions($icon-xl);
-
-    &-2x {
-      @include square-dimensions($icon-xl * 1.25);
-    }
-  }
-}
+/******** END: Icons ********/
