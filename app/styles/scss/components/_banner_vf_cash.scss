@@ -7,8 +7,16 @@
     text-align: center;
 
     @include media-breakpoint-up(md) {
+      #{$ltr} & {
+        text-align: left;
+      }
+
+      #{$rtl} & {
+        text-align: right;
+      }
+
       // START: Tablet size
-      text-align: left;
+
       padding-top: 1.25rem;
       // END: Tablet size
     }
@@ -25,7 +33,14 @@
     }
 
     &-actions {
-      padding-left: 0;
+      #{$ltr} & {
+        padding-left: 0;
+      }
+
+      #{$rtl} & {
+        padding-right: 0;
+      }
+
       list-style: none;
 
 
@@ -46,7 +61,13 @@
         display: inline-block;
 
         &:not(:last-child) {
-          margin-right: 10px;
+          #{$ltr} & {
+            margin-right: 10px;
+          }
+
+          #{$rtl} & {
+            margin-left: 10px;
+          }
         }
       }
 
@@ -60,7 +81,6 @@
           height: 60px;
           // END: Tablet size
         }
-
 
         @include media-breakpoint-up(lg) {
           // START: Desktop size
@@ -76,7 +96,6 @@
       }
     }
   }
-
 }
 
 /******** END: Banner vf cash ********/
