@@ -1,0 +1,93 @@
+// Typography
+$headings: [ h1,
+h2,
+h3,
+h4,
+h5,
+h6];
+
+@mixin h1 {
+  font-size: $h1-size;
+  @include font-light;
+
+  &-2x {
+    font-size: $h1-size-2x;
+  }
+
+  &-3x {
+    font-size: $h1-size-3x;
+  }
+}
+
+@mixin h2 {
+  font-size: $h2-size;
+
+  @include media-breakpoint-up(sm) {
+    // START: Mobile (Landscape) size
+    @include font-light;
+    // END: Mobile (Landscape) size
+  }
+
+  &-2x {
+    font-size: $h2-size-2x;
+  }
+
+  &-3x {
+    font-size: $h2-size-3x;
+  }
+}
+
+@mixin h3 {
+  font-size: $h3-size;
+
+  @include media-breakpoint-up(lg) {
+    // START: Desktop size
+    @include font-light;
+    // END: Desktop size
+  }
+
+
+  &-2x {
+    font-size: $h3-size-2x;
+  }
+
+  &-3x {
+    font-size: $h3-size-3x;
+  }
+}
+
+@mixin h4 {
+  font-size: $h4-size;
+
+  &-2x {
+    font-size: $h4-size-2x;
+  }
+
+  &-3x {
+    font-size: $h4-size-3x;
+  }
+}
+
+@mixin h5 {
+  font-size: $h5-size;
+
+  &-2x {
+    font-size: $h5-size-2x;
+  }
+
+  &-3x {
+    font-size: $h5-size-3x;
+  }
+}
+
+@mixin h6 {
+  font-size: $h6-size;
+
+  &-2x {
+    font-size: $h6-size-2x;
+  }
+
+  &-3x {
+    font-size: $h6-size-3x;
+  }
+}

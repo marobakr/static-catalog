@@ -59,9 +59,9 @@
   // icon-sm-
   &-sm {
     @include media-breakpoint-up(sm) {
-      // START: Tablet size
+      // START: Mobile size
       @include icon-sizes;
-      // END: Tablet size
+      // END: Mobile size
     }
   }
 
@@ -77,18 +77,18 @@
   // icon-lg-
   &-lg {
     @include media-breakpoint-up(lg) {
-      // START: Tablet size
+      // START: Desktop size
       @include icon-sizes;
-      // END: Tablet size
+      // END: Desktop size
     }
   }
 
   // icon-xl-
   &-xl {
     @include media-breakpoint-up(xl) {
-      // START: Tablet size
+      // START: Large screen size
       @include icon-sizes;
-      // END: Tablet size
+      // END: Large screen size
     }
   }
 
