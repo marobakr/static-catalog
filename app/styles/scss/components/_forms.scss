@@ -1,0 +1,123 @@
+// Imports
+@import "../imports/functions";
+
+/******** START: Form Validation ********/
+@each $state, $data in $form-validation-states {
+  @include form-validation-state(
+    $state,
+    map-get($data, color),
+    map-get($data, icon)
+  );
+}
+.was-validated {
+  .form-control {
+    &:valid,
+    &:valid:hover,
+    &:valid:focus,
+    &:valid:active {
+      border-color: $color-digital-green;
+      box-shadow: none;
+    }
+
+    &:invalid,
+    &:invalid:hover,
+    &:invalid:focus,
+    &:invalid:active {
+      border-color: $color-primary-red;
+      box-shadow: none;
+    }
+    #{$ltr} & {
+      padding-right: calc(1.5em + 0.75rem);
+      padding-left: 1rem;
+      &:valid,
+      &.is-valid,
+      &:invalid,
+      &.is-invalid {
+        background-position: center right calc(0.375em + 0.1875rem);
+      }
+    }
+    #{$rtl} & {
+      padding-left: calc(1.5em + 0.75rem);
+      padding-right: 1rem;
+      &:valid,
+      &.is-valid,
+      &:invalid,
+      &.is-invalid {
+        background-position: center left calc(0.375em + 0.1875rem);
+      }
+    }
+  }
+}
+.valid-feedback {
+  color: $color-digital-green;
+}
+.invalid-feedback {
+  color: $color-primary-red;
+}
+/******** End: Form Validation ********/
+
+/******** Start: Normal Form ********/
+.form-group {
+  margin-bottom: 1.5rem;
+}
+label {
+  color: $black;
+  display: block;
+}
+.form-control {
+  display: block;
+  width: 100%;
+  padding: $font-size-base * 0.75 $font-size-base;
+  font-size: $font-size-base;
+  line-height: $font-size-base;
+  color: $black;
+  background-color: $white;
+  background-clip: padding-box;
+  border: 1px solid $color-monochrome-silver;
+  border-radius: 6px;
+  // Hover
+  &:hover {
+    border-color: $color-secondary-aqua-blue;
+  }
+  // Focus and Active
+  &:focus,
+  &:active,
+  &:focus:hover,
+  &:active:hover {
+    border-color: $color-black;
+    box-shadow: none;
+    outline: 0;
+  }
+  // Placeholder
+  &::placeholder {
+    color: $color-monochrome-platinum;
+    opacity: 1;
+  }
+  //Disabled and read only
+  &:disabled,
+  &[readonly] {
+    background: $color-monochrome-light-grey;
+    cursor: not-allowed;
+    border-color: $color-monochrome-silver;
+    opacity: 0.5;
+  }
+}
+/******** End: Normal Form ********/
+
+/******** START: Dark Form ********/
+.form-dark {
+  label {
+    color: $white;
+  }
+}
+.form-control.form-control-dark {
+    &:disabled {
+      background: rgba(255, 255, 255, 0.25);
+      border-color: rgba(204, 204, 204, 0.25);
+      &::placeholder {
+        color: $color-monochrome-platinum;
+        opacity: 0.5;
+      }
+    }
+  }
+/******** End: Dark Form ********/

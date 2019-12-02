@@ -1,0 +1,124 @@
+html,
+body {
+  overflow-x: hidden;
+}
+
+body {
+  // padding-top: 50px;
+  &:before {
+    content: "";
+    transition: all 0.35s;
+  }
+
+  @include media-breakpoint-up(md) {
+    // START: Tablet size
+    // padding-top: 56px;
+  } // END: Tablet size
+
+  @include media-breakpoint-up(lg) {
+    // START: Desktop size
+    padding-top: 0;
+  } // END: Desktop size
+}
+// border blue in focus on items
+// :focus{
+//   outline: 2px solid #00b0ca !important;
+// }
+:focus {
+  outline: none !important;
+}
+
+ul,
+ol,
+li {
+  margin: 0;
+  padding: 0;
+}
+
+a,
+span,
+small,
+strong,
+img {
+  display: inline-block;
+  vertical-align: middle;
+}
+
+a {
+  color: inherit;
+  &:hover {
+    color: inherit;
+    text-decoration: none;
+  }
+}
+
+[class*="link"] {
+  &:hover {
+    cursor: pointer;
+  }
+}
+
+.rtl-flip {
+  &-v {
+    /// .rtl-flip-v
+    #{$rtl-global} & {
+      transform: scaleX(-1);
+      filter: flipv;
+    }
+  }
+}
+
+.not-scroll {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+}
+
+/******** START: Nav backdrop Header ********/
+.nav {
+  &-backdrop {
+    &:before {
+      content: "";
+      background-color: rgba(0, 0, 0, 0.7);
+      display: block;
+      width: 100%;
+      height: 100%;
+      position: fixed;
+      z-index: 1;
+      top: 50px;
+      bottom: 0;
+      left: 0;
+      right: 0;
+
+      @include media-breakpoint-up(md) {
+        // START: Tablet size
+        top: 56px;
+      } // END: Tablet size
+
+      @include media-breakpoint-up(lg) {
+        // START: Desktop size
+      } // END: Desktop size
+    }
+  }
+}
+/******** END: Nav backdrop Header ********/
+
+/******** START: Routing List ********/
+.routing-list {
+  display: flex;
+  flex-direction: column;
+  padding: 1rem;
+  color: $color-monochrome-light-grey;
+  background: $color-monochrome-dark-grey;
+  list-style: none;
+  position: fixed;
+  bottom: 10px;
+  right: 0;
+  z-index: 999;
+
+  @include media-breakpoint-up(md) {
+    top: 90px;
+    bottom: auto;
+  }
+}
+/******** END: Routing List ********/

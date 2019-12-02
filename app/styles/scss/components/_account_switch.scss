@@ -1,0 +1,183 @@
+// Imports
+@import "../imports/functions";
+@import "../components/dropdown";
+@import "../components/checkbox_radio";
+
+/******** START: Account Switch ********/
+%account-switch-btn {
+  width: 100%;
+  color: $black;
+  display: flex;
+  padding: 1rem 0.75rem;
+  align-items: center;
+  line-height: 1;
+  box-shadow: none;
+  border: 0;
+  border-top: 1px solid $color-monochrome-silver;
+  margin-bottom: 0;
+  // margin-bottom: 1rem;
+
+  #{$ltr} & {
+    text-align: left;
+  }
+  #{$rtl} & {
+    text-align: right;
+  }
+}
+
+/******** START: Service Selector ********/
+.account-switch {
+  &-btn {
+    @extend %account-switch-btn;
+    background: $color-transparent;
+    justify-content: space-between;
+    position: relative;
+
+    &:focus {
+      outline: 0;
+    }
+
+    &.btn-active {
+      background: $white;
+      border-top: 0;
+
+      .open & {
+        border-bottom-left-radius: 0;
+        border-bottom-right-radius: 0;
+      }
+    }
+  }
+
+  &-img {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    overflow: hidden;
+
+    #{$ltr} & {
+      margin-right: 0.6rem;
+    }
+    #{$rtl} & {
+      margin-left: 0.6rem;
+    }
+
+    & > *,
+    #{$ng-deep} & > * {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  &-name {
+    margin-bottom: 0.3rem;
+  }
+
+  &-number {
+    margin-bottom: 0;
+    color: $color-primary-grey;
+
+    .badge {
+      color: $white;
+      background-color: $color-monochrome-anthracite;
+      padding: 0.25em 0.4em;
+      font-size: 75%;
+      line-height: 1;
+      white-space: nowrap;
+      border-radius: 0.25rem;
+      text-transform: uppercase;
+      vertical-align: bottom;
+
+      #{$ltr} & {
+        margin-left: 5px;
+        letter-spacing: 0.13rem;
+      }
+
+      #{$rtl} & {
+        margin-right: 5px;
+      }
+    }
+  }
+
+  &-list {
+    background-color: $color-monochrome-aluminium;
+    border: 1px solid $color-monochrome-mid-grey;
+    border-bottom-right-radius: $border-radius-default;
+    border-bottom-left-radius: $border-radius-default;
+
+    li:first-child .account-switch-btn {
+      border-top: 0;
+    }
+
+    .custom-control {
+      position: initial;
+      #{$ltr} & {
+        .custom-control-label {
+          &:after {
+            left: -2.12rem;
+          }
+        }
+      }
+      #{$rtl} & {
+        .custom-control-label {
+          &:before {
+            right: -1.87rem;
+          }
+          &:after {
+            right: -1.6rem;
+          }
+        }
+      }
+    }
+    .custom-control-input {
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      cursor: pointer;
+    }
+  }
+
+  &-icon {
+    color: $color-primary-red;
+    transition: all 0.3s ease;
+
+    #{$ltr} & {
+      margin-right: 2px;
+    }
+    #{$rtl} & {
+      margin-left: 2px;
+    }
+
+    .open & {
+      transform: scaleY(-1);
+      filter: fliph;
+    }
+  }
+}
+/******** END: Account Switch ********/
+
+/******** START: Account Switch Shimmer ********/
+.shimmer {
+  &-icon {
+    width: 50px;
+    height: 50px;
+    #{$ltr} & {
+      margin-right: 0.6rem;
+    }
+    #{$rtl} & {
+      margin-left: 0.6rem;
+    }
+  }
+  &-arrow {
+    color: #e9e9ed;
+    background: transparent;
+  }
+  &-title {
+    width: 70%;
+  }
+}
+/******** END: Account Switch Shimmer ********/

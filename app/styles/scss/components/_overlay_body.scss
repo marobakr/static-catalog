@@ -1,0 +1,63 @@
+// Imports
+@import "../imports/functions";
+@import "../utils/utils_font";
+
+/******** START: Overlay Body ********/
+.overlay-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  &-type {
+    font-size: 1.87rem;
+    @extend .font-bold;
+    margin-bottom: 1rem;
+  }
+
+  &-title {
+    @extend .font-regular;
+    font-size: 1.12rem;
+    margin-bottom: 0;
+  }
+
+  &-text {
+    @extend .font-regular;
+    font-size: 1.12rem;
+    margin-bottom: 2rem;
+    color: $color-monochrome-anthracite;
+  }
+}
+.icon-overlay-body {
+  margin-bottom: 1rem;
+  width: 75px;
+  height: 75px;
+  border-radius: 50px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  svg {
+    width: 50px;
+    height: 50px;
+
+    &.svgWithBG {
+      width: 75px;
+      height: 75px;
+    }
+  }
+  .overlay-body-complete & {
+    background: $color-digital-green;
+  }
+  .overlay-body-out & {
+    background: $color-monochrome-light-grey;
+  }
+}
+
+.row-item {
+  width: 100%;
+  padding: 15px 0;
+  border-bottom: 1px solid $color-monochrome-silver;
+  p {
+    margin: 0;
+    text-align: center;
+  }
+}
+/******** END: Overlay Body ********/
