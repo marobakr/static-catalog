@@ -28,8 +28,13 @@
     }
 
     .icon-vf-cash {
-      width: 90px;
-      height: 80px;
+      #{$ltr} & {
+        margin-right: 1rem;
+      }
+
+      #{$rtl} & {
+        margin-left: 1rem;
+      }
     }
 
     &-actions {
@@ -43,7 +48,6 @@
 
       list-style: none;
 
-
       @include media-breakpoint-up(md) {
         // START: Tablet size
         margin-top: 0.5rem;
@@ -52,7 +56,7 @@
 
       @include media-breakpoint-up(lg) {
         // START: Desktop size
-        margin-top: 1.25rem;
+        margin-top: 2.5rem;
         // END: Desktop size
       }
 
