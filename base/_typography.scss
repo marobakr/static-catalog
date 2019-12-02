@@ -4,9 +4,11 @@
 @font-face {
   @include font-face($font-family-regular);
 }
+
 @font-face {
   @include font-face($font-family-bold);
 }
+
 @font-face {
   @include font-face($font-family-light);
 }
@@ -15,9 +17,11 @@
 @font-face {
   @include font-face-en($font-family-regular-en);
 }
+
 @font-face {
   @include font-face-en($font-family-bold-en);
 }
+
 @font-face {
   @include font-face-en($font-family-light-en);
 }
@@ -25,9 +29,11 @@
 @font-face {
   @include font-face-ar($font-family-regular-ar);
 }
+
 @font-face {
   @include font-face-ar($font-family-bold-ar);
 }
+
 @font-face {
   @include font-face-ar($font-family-light-ar);
 }
@@ -38,7 +44,9 @@ html {
   @include media-breakpoint-up(md) {
     // START: Tablet size
     font-size: 16px;
-  } // END: Tablet size
+  }
+
+  // END: Tablet size
 }
 
 body {
@@ -84,26 +92,19 @@ h6,
 h1,
 .h1 {
   font-size: $h1-size;
-  @extend .font-light;
+  @include h1;
 }
 
 h2,
 .h2 {
   font-size: $h2-size;
-
-  @include media-breakpoint-up(sm) {
-    // START: Mobile (Landscape) size
-    @include font-light;
-  } // END: Mobile (Landscape) size
+  @include h2;
 }
+
 h3,
 .h3 {
   font-size: $h3-size;
-
-  @include media-breakpoint-up(lg) {
-    // START: Desktop size
-    @include font-light;
-  } // END: Desktop size
+  @include h3;
 }
 
 h4,
@@ -115,50 +116,84 @@ h5,
 .h5 {
   font-size: $h5-size;
 }
+
 h6,
 .h6 {
   font-size: $h6-size;
 }
 
 //[3.2]  Size 2x
-.h1-2x {
-  font-size: $h1-size-2x;
-}
-.h2-2x {
-  font-size: $h2-size-2x;
-}
-.h3-2x {
-  font-size: $h3-size-2x;
-}
-.h4-2x {
-  font-size: $h4-size-2x;
-}
-.h5-2x {
-  font-size: $h5-size-2x;
-}
-.h6-2x {
-  font-size: $h6-size-2x;
+.h1 {
+  &-2x {
+    font-size: $h1-size-2x;
+    @include h1;
+  }
+
+  &-3x {
+    font-size: $h1-size-3x;
+    @include h1;
+  }
 }
 
-//[3.3]  Size 3x
-.h1-3x {
-  font-size: $h1-size-3x;
+.h2 {
+  &-2x {
+    font-size: $h2-size-2x;
+    @include h2;
+  }
+
+  &-3x {
+    font-size: $h2-size-3x;
+    @include h2;
+  }
 }
-.h2-3x {
-  font-size: $h2-size-3x;
+
+.h3 {
+  &-2x {
+    font-size: $h3-size-2x;
+    @include h3;
+  }
+
+  &-3x {
+    font-size: $h3-size-3x;
+    @include h3;
+  }
 }
-.h3-3x {
-  font-size: $h3-size-3x;
+
+.h4 {
+  &-2x {
+    font-size: $h4-size-2x;
+  }
+
+  &-3x {
+    font-size: $h4-size-3x;
+  }
 }
-.h4-3x {
-  font-size: $h4-size-3x;
+
+.h5 {
+  &-2x {
+    font-size: $h5-size-2x;
+  }
+
+  &-3x {
+    font-size: $h5-size-3x;
+  }
 }
-.h5-3x {
-  font-size: $h5-size-3x;
+
+.h6 {
+  &-2x {
+    font-size: $h6-size-2x;
+  }
+
+  &-3x {
+    font-size: $h6-size-3x;
+  }
 }
-.h6-3x {
-  font-size: $h6-size-3x;
-}
+
+
+
+
+
+
 
 //[4]  Small
 
