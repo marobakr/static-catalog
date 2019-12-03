@@ -5334,6 +5334,13 @@ next-tick@1, next-tick@~1.0.0:
   resolved "https://registry.yarnpkg.com/next-tick/-/next-tick-1.0.0.tgz#ca86d1fe8828169b0120208e3dc8424b9db8342c"
   integrity sha1-yobR/ogoFpsBICCOPchCS524NCw=
 
+ng-svg-icon-sprite@^1.7.0:
+  version "1.7.0"
+  resolved "https://registry.yarnpkg.com/ng-svg-icon-sprite/-/ng-svg-icon-sprite-1.7.0.tgz#26ee9de86ff930fdb9597b07af83d6faab7de0fe"
+  integrity sha512-RYdMlfuDzaDLE1eV7axkiIaGy+r0QlP62pDstXgjdMGyt0bQYXNP1FT9xr3j3aS8rrQUhq6Pqaseo1rEF2yvNA==
+  dependencies:
+    tslib "^1.9.0"
+
 nice-try@^1.0.4:
   version "1.0.5"
   resolved "https://registry.yarnpkg.com/nice-try/-/nice-try-1.0.5.tgz#a3378a7696ce7d223e88fc9b764bd7ef1089e366"
@@ -6566,6 +6573,13 @@ rechoir@^0.6.2:
   dependencies:
     resolve "^1.1.6"
 
+recursive-readdir@^2.1.0:
+  version "2.2.2"
+  resolved "https://registry.yarnpkg.com/recursive-readdir/-/recursive-readdir-2.2.2.tgz#9946fb3274e1628de6e36b2f6714953b4845094f"
+  integrity sha512-nRCcW9Sj7NuZwa2XvH9co8NPeXUBhZP7CRKJtU+cS6PW9FpCIFoI5ib0NT1ZrbNuPoRy0ylyCaUL8Gih4LSyFg==
+  dependencies:
+    minimatch "3.0.4"
+
 redent@^1.0.0:
   version "1.0.0"
   resolved "https://registry.yarnpkg.com/redent/-/redent-1.0.0.tgz#cf916ab1fd5f1f16dfb20822dd6ec7f730c2afde"
@@ -7533,6 +7547,30 @@ sver-compat@^1.5.0:
   dependencies:
     es6-iterator "^2.0.1"
     es6-symbol "^3.1.1"
+
+svg-parser@^1.0.5:
+  version "1.0.6"
+  resolved "https://registry.yarnpkg.com/svg-parser/-/svg-parser-1.0.6.tgz#fdf104b9263b30e81e4738218bcb10293a816764"
+  integrity sha512-EPd4xbh+MnF0eaiJgQziJHCKEWnrNEYMIuvRoiyPi/XmSO+gb65gMdGid9/JrucsQ80Y84NTChxE5FW0WxuO3w==
+
+svg2sprite-cli@^2.0.0:
+  version "2.0.1"
+  resolved "https://registry.yarnpkg.com/svg2sprite-cli/-/svg2sprite-cli-2.0.1.tgz#0bff6a3a88fc347f9c5b0008876c550798e74bd2"
+  integrity sha1-C/9qOoj8NH+cWwAIh2xVB5jnS9I=
+  dependencies:
+    chalk "^1.1.3"
+    meow "^3.7.0"
+    mkdirp "^0.5.1"
+    pify "^2.3.0"
+    recursive-readdir "^2.1.0"
+    svg2sprite "^2.0.0"
+
+svg2sprite@^2.0.0:
+  version "2.0.1"
+  resolved "https://registry.yarnpkg.com/svg2sprite/-/svg2sprite-2.0.1.tgz#d2347d600d97a69cf2e93e57ee55c45306a70ae7"
+  integrity sha1-0jR9YA2Xppzy6T5X7lXEUwanCuc=
+  dependencies:
+    svg-parser "^1.0.5"
 
 svgo@^1.0.0, svgo@^1.0.5:
   version "1.3.2"
