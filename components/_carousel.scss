@@ -5,78 +5,40 @@
   @import "../vendors/owl-carousel/owl.carousel";
 }
 
+// Mixins
+@mixin owlDots {
+  .owl {
+    &-dots {
+      width: 100%;
+      text-align: center;
+      -webkit-tap-highlight-color: transparent;
+      position: absolute;
+      bottom: 10px;
 
-@mixin ngOwlDost {
-  #{$ng-deep} {
-    .owl {
-      &-dots {
-        width: 100%;
-        text-align: center;
-        -webkit-tap-highlight-color: transparent;
-        position: absolute;
-        bottom: 10px;
+      // Dot style
+      .owl-dot {
+        display: inline-block;
+        margin: 0 3px;
+        zoom: 1;
 
-        // Dot style
-        .owl-dot {
-          display: inline-block;
-          margin: 0 3px;
-          zoom: 1;
+        span {
+          width: $dot-width;
+          height: $dot-height;
+          margin: 2px 5px;
+          border-radius: 50%;
+          border: 1px solid $color-white;
+          background: $color-white;
+        }
 
+        // Active style
+        &.active {
           span {
-            width: $dot-width;
-            height: $dot-height;
-            margin: 2px 5px;
-            border-radius: 50%;
-            border: 1px solid $color-white;
-            background: $color-white;
-          }
-
-          // Active style
-          &.active {
-            span {
-              border-color: $color-white;
-              background: $color-primary-red;
-            }
+            border-color: $color-white;
+            background: $color-primary-red;
           }
         }
       }
     }
-  }
-}
-
-@mixin staticOwlDost {
-    .owl {
-      &-dots {
-        width: 100%;
-        text-align: center;
-        -webkit-tap-highlight-color: transparent;
-        position: absolute;
-        bottom: 10px;
-
-        // Dot style
-        .owl-dot {
-          display: inline-block;
-          margin: 0 3px;
-          zoom: 1;
-
-          span {
-            width: $dot-width;
-            height: $dot-height;
-            margin: 2px 5px;
-            border-radius: 50%;
-            border: 1px solid $color-white;
-            background: $color-white;
-          }
-
-          // Active style
-          &.active {
-            span {
-              border-color: $color-white;
-              background: $color-primary-red;
-            }
-          }
-        }
-      }
   }
 }
 
@@ -87,6 +49,7 @@
 
     // Card Carousel
     &.card-carousel {
+
       // cardes carousel navigation
       .carousel-navigation {
         width: 60px;
@@ -99,13 +62,16 @@
     }
 
     // Carousel dots
-    @if $project-path == "assets" {
-      @include owlDost();
+    @if $project-path==$path-ng {
+      #{$ng-deep} {
+        @include owlDots();
+      }
     }
-    @else if $project-path == ".." {
-      @include staticOwlDost();
+
+    @else if $project-path==$path-static {
+      @include owlDots();
     }
-    
+
   }
 
   // OWL Navigation
@@ -130,12 +96,14 @@
 }
 
 .nav {
+
   // .nav-next (Next arrow)
   &-next {
     .full-width-carousel & {
       #{$ltr} & {
         right: 70px;
       }
+
       #{$rtl} & {
         left: 70px;
         transform: rotate(180deg);
@@ -146,6 +114,7 @@
       #{$ltr} & {
         right: -30px;
       }
+
       #{$rtl} & {
         left: -30px;
         transform: rotate(180deg);
@@ -159,6 +128,7 @@
       #{$ltr} & {
         left: 70px;
       }
+
       #{$rtl} & {
         right: 70px;
         transform: rotate(-180deg);
@@ -169,6 +139,7 @@
       #{$ltr} & {
         left: -30px;
       }
+
       #{$rtl} & {
         right: -30px;
         transform: rotate(-180deg);
@@ -176,4 +147,5 @@
     }
   }
 }
+
 /******** END: Carousel ********/
