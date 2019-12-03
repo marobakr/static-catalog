@@ -12,21 +12,17 @@
       // START: Tablet size
       padding: 1rem 0;
       margin-bottom: 1rem;
-    }
-
-    // END: Tablet size
+    } // END: Tablet size
   }
 
   &-icon {
-    // width: 100%;
-    // height: 120px;
+    width: 100%;
+    height: 120px;
 
     @include media-breakpoint-up(lg) {
       // START: Desktop size
-      // height: 150px;
-    }
-
-    // END: Desktop size
+      height: 150px;
+    } // END: Desktop size
   }
 
   &-title {
@@ -36,9 +32,7 @@
     @include media-breakpoint-up(lg) {
       // START: Desktop size
       margin: 1.5rem 0;
-    }
-
-    // END: Desktop size
+    } // END: Desktop size
   }
 
   &-btn {
@@ -48,10 +42,7 @@
     @include media-breakpoint-up(lg) {
       // START: Desktop size
       width: auto;
-    }
-
-    // END: Desktop size
+    } // END: Desktop size
   }
 }
-
 /******** END: Card Mini ********/

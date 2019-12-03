@@ -1,44 +1,26 @@
-.section {
+.section{
   padding: 1.25rem 0;
 
-  &-md {
+
+  &.section-md {
     padding: 1.5rem 0;
-    @include media-breakpoint-up(md) {
-      // START: Tablet size
+    @include media-breakpoint-up(md) {  // START: Tablet size
       padding: 1.75rem 0;
-    } // END: Tablet size
+    }  // END: Tablet size
 
-    @include media-breakpoint-up(lg) {
-      // START: Desktop size
+    @include media-breakpoint-up(lg) {  // START: Desktop size
       padding: 2.5rem 0;
-    } // END: Desktop size
+    }  // END: Desktop size
   }
 
-  &-lg {
+  &.section-lg {
     padding: 2rem 0;
-    @include media-breakpoint-up(md) {
-      // START: Tablet size
+    @include media-breakpoint-up(md) {  // START: Tablet size
       padding: 3rem 0;
-    } // END: Tablet size
+    }  // END: Tablet size
 
-    @include media-breakpoint-up(lg) {
-      // START: Desktop size
+    @include media-breakpoint-up(lg) {  // START: Desktop size
       padding: 4rem 0;
-    } // END: Desktop size
-  }
-
-  &-title {
-    margin-bottom: 2.5rem;
-
-    @include media-breakpoint-up(md) {
-      // START: Tablet size
-      margin-bottom: 3rem;
-    }
-    // END: Tablet size
-
-    @include media-breakpoint-up(lg) {
-      // START: Desktop size
-      margin-bottom: 3.5rem;
-    }
+    }  // END: Desktop size
   }
 }

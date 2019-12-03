@@ -1,101 +1,91 @@
-// Mixins
-@mixin icon-sizes() {
-  &-1 {
-    @include square-dimensions(1, rem);
-  }
+// Icon
 
-  &-2 {
-    @include square-dimensions(1.125, rem);
-  }
-
-  &-3 {
-    @include square-dimensions(1.5, rem);
-  }
-
-  &-4 {
-    @include square-dimensions(2, rem);
-  }
-
-  &-5 {
-    @include square-dimensions(2.25, rem);
-  }
-
-  &-6 {
-    @include square-dimensions(3, rem);
-  }
-
-  &-7 {
-    @include square-dimensions(4, rem);
-  }
-
-  &-8 {
-    @include square-dimensions(4.5, rem);
-  }
-
-  &-9 {
-    @include square-dimensions(5.25, rem);
-  }
-
-  &-10 {
-    @include square-dimensions(6, rem);
-  }
-
-  &-11 {
-    @include square-dimensions(7.5, rem);
-  }
-}
-
-/******** START: Icons ********/
 .icon {
-  // display: inline-block;
+  display: inline-block;
   fill: none;
   stroke: currentColor;
   stroke-width: 0.4rem;
   vertical-align: middle;
 
-  @include icon-sizes;
+  &-xs {
+    // .icon-xs
+    width: 16px;
+    height: 16px;
 
-  // icon-sm-
-  &-sm {
-    @include media-breakpoint-up(sm) {
-      // START: Mobile size
-      @include icon-sizes;
-      // END: Mobile size
-    }
-  }
-
-  // icon-md-
-  &-md {
     @include media-breakpoint-up(md) {
       // START: Tablet size
-      @include icon-sizes;
-      // END: Tablet size
-    }
-  }
+      width: 18px;
+      height: 18px;
+    } // END: Tablet size
 
-  // icon-lg-
-  &-lg {
     @include media-breakpoint-up(lg) {
       // START: Desktop size
-      @include icon-sizes;
-      // END: Desktop size
-    }
+      width: 20px;
+      height: 20px;
+    } // END: Desktop size
   }
 
-  // icon-xl-
+  &-sm {
+    // .icon-sm
+    width: 20px;
+    height: 20px;
+
+    @include media-breakpoint-up(md) {
+      // START: Tablet size
+      width: 24px;
+      height: 24px;
+    } // END: Tablet size
+
+    @include media-breakpoint-up(lg) {
+      // START: Desktop size
+      width: 28px;
+      height: 28px;
+    } // END: Desktop size
+  }
+
+  &-md {
+    // .icon-md
+    width: 28px;
+    height: 28px;
+
+    @include media-breakpoint-up(md) {
+      // START: Tablet size
+      width: 36px;
+      height: 36px;
+    } // END: Tablet size
+  }
+
+  &-lg {
+    // .icon-lg
+    width: 36px;
+    height: 36px;
+
+    @include media-breakpoint-up(md) {
+      // START: Tablet size
+      width: 44px;
+      height: 44px;
+    } // END: Tablet size
+  }
+
   &-xl {
-    @include media-breakpoint-up(xl) {
-      // START: Large screen size
-      @include icon-sizes;
-      // END: Large screen size
-    }
+    // .icon-xl
+    width: 52px;
+    height: 52px;
+
+    @include media-breakpoint-up(lg) {
+      // START: Desktop size
+      width: 60px;
+      height: 60px;
+    } // END: Desktop size
   }
 
-  // icon-circle
-  &-circle,
-  [class*="icon-circle"] {
-    display: inline-block;
+  &-rounded {
+    // .icon-rounded
     border-radius: 50%;
   }
+
+  &-bgRed {
+    // .icon-bgRed
+    background: $color-primary-red;
+  }
 }
-/******** END: Icons ********/
