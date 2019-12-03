@@ -41,6 +41,15 @@ $(document).ready(function() {
       $('.js-btn-accordion').attr('data-toggle', 'collapse');
     }
   };
+
+  //Home OWL Carousel
+  $(document).ready(function(){
+    $(".owl-carousel").owlCarousel({
+      items:1,
+      nav:true,
+    });
+  });
+
 });
 
 // HEADER
