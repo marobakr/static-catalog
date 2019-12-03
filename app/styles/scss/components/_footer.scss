@@ -39,10 +39,7 @@
       justify-content: space-between;
       white-space: normal;
       cursor: default !important;
-      pointer-events: none;
-      &.js-btn-accordion{
-        pointer-events: auto;
-      }
+      // pointer-events: none;
       @include media-breakpoint-up(md) {
         // START: Tablet size
         font-weight: normal;
