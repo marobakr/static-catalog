@@ -10,6 +10,9 @@
 }
 
 @mixin _card_bundle_card-header-icon {
+  width: 20px;
+  height: 20px;
+
   #{$ltr} & {
     margin-right: 8px;
   }
@@ -17,6 +20,16 @@
   #{$rtl} & {
     margin-left: 8px;
   }
+}
+
+@mixin _card_bundle_shimmer-title-icon {
+  width: 20px;
+  height: 20px;
+}
+
+@mixin _card_bundle_shimmer-icon {
+  width: 32px;
+  height: 32px;
 }
 
 /******** START: Card Bundle ********/
@@ -43,13 +56,11 @@
       }
 
       // Project conditions
-      @if $project-path==$path-ng {
+      @if $project-path == $path-ng {
         #{$ng-deep} {
           @include _card_bundle_progress-bar;
         }
-      }
-
-      @else if $project-path==$path-static {
+      } @else if $project-path == $path-static {
         @include _card_bundle_progress-bar;
       }
     }
@@ -65,15 +76,12 @@
     }
 
     &-icon {
-
       // Project conditions
-      @if $project-path==$path-ng {
+      @if $project-path == $path-ng {
         #{$ng-deep} & {
           @include _card_bundle_card-header-icon;
         }
-      }
-
-      @else if $project-path==$path-static {
+      } @else if $project-path == $path-static {
         @include _card_bundle_card-header-icon;
       }
     }
@@ -85,13 +93,14 @@
       margin: 0;
       overflow-wrap: break-word;
     }
-
     &-subtitle {
       margin-top: 0.5rem;
       color: $color-monochrome-mid-grey;
     }
 
     &-icon {
+      width: 32px;
+      height: 32px;
 
       #{$ltr} & {
         margin-right: 0.75rem;
@@ -99,6 +108,11 @@
 
       #{$rtl} & {
         margin-left: 0.75rem;
+      }
+
+      & > * {
+        width: 100%;
+        height: 100%;
       }
     }
 
@@ -110,9 +124,7 @@
       @include media-breakpoint-up(md) {
         // START: Tablet size
         margin-top: 0;
-      }
-
-      // END: Tablet size
+      } // END: Tablet size
     }
   }
 
@@ -122,16 +134,14 @@
     padding-top: 1rem;
     border-top: 1px solid $color-monochrome-silver;
 
-    &>.row {
+    & > .row {
       &:not(:last-child) {
         margin-bottom: 1rem;
 
         @include media-breakpoint-up(md) {
           // START: Tablet size
           margin-bottom: 1.25rem;
-        }
-
-        // END: Tablet size
+        } // END: Tablet size
       }
     }
 
@@ -143,9 +153,7 @@
       @include media-breakpoint-up(md) {
         // START: Tablet size
         margin: 0;
-      }
-
-      // END: Tablet size
+      } // END: Tablet size
     }
   }
 
@@ -155,7 +163,6 @@
     }
   }
 }
-
 /******** END: Card Bundle ********/
 
 /******** START: Card Bundle - Shimmer ********/
@@ -164,23 +171,20 @@
     width: 75%;
 
     &-icon {
-
       // Project conditions
-      // @if $project-path==$path-ng {
-      //   #{$ng-deep} & {
-      //   }
-      // }
-
-      // @else if $project-path==$path-static {
-      // }
+      @if $project-path == $path-ng {
+        #{$ng-deep} & {
+          @include _card_bundle_shimmer-icon;
+        }
+      } @else if $project-path == $path-static {
+        @include _card_bundle_shimmer-icon;
+      }
     }
 
     @include media-breakpoint-up(md) {
       // START: Tablet size
       width: 60%;
-    }
-
-    // END: Tablet size
+    } // END: Tablet size
 
     .bundle-master & {
       width: 50%;
@@ -188,9 +192,7 @@
       @include media-breakpoint-up(md) {
         // START: Tablet size
         width: 40%;
-      }
-
-      // END: Tablet size
+      } // END: Tablet size
     }
   }
 
@@ -200,9 +202,7 @@
     @include media-breakpoint-up(md) {
       // START: Tablet size
       width: 40%;
-    }
-
-    // END: Tablet size
+    } // END: Tablet size
   }
 
   &-btn {
@@ -212,23 +212,19 @@
       @include media-breakpoint-up(lg) {
         // START: Desktop size
         margin-top: 0;
-      }
-
-      // END: Desktop size
+      } // END: Desktop size
     }
   }
 
   &-icon {
-
     // Project conditions
-    // @if $project-path==$path-ng {
-    //   #{$ng-deep} & {
-    //   }
-    // }
-
-    // @else if $project-path==$path-static {
-    // }
+    @if $project-path == $path-ng {
+      #{$ng-deep} & {
+        @include _card_bundle_shimmer-icon;
+      }
+    } @else if $project-path == $path-static {
+      @include _card_bundle_shimmer-icon;
+    }
   }
 }
-
 /******** END: Card Bundle - Shimmer ********/
