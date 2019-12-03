@@ -40,11 +40,7 @@
       white-space: normal;
       cursor: default !important;
       pointer-events: none;
-<<<<<<< HEAD
       &.js-btn-accordion{
-=======
-      &.js-btn-accordion {
->>>>>>> e062d804ec6706ba227cb782f9a24a582a9544a5
         pointer-events: auto;
       }
       @include media-breakpoint-up(md) {
