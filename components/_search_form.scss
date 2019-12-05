@@ -6,10 +6,12 @@
 .search-form {
   display: flex;
   position: relative;
+
   &-icon {
     position: absolute;
     top: 50%;
     transform: translate(0, -50%);
+
     #{$ltr} & {
       left: 1rem;
     }
@@ -17,6 +19,7 @@
     #{$rtl} & {
       right: 1rem;
     }
+
     &-audio {
       #{$ltr} & {
         right: 1rem;
@@ -29,10 +32,13 @@
       }
     }
   }
+
   .form-control {
     padding-left: 3rem;
     padding-right: 3rem;
+
     @include media-breakpoint-up(lg) {
+
       // START: Desktop size
       #{$ltr} & {
         border-top-right-radius: 0;
@@ -43,35 +49,46 @@
         border-top-left-radius: 0;
         border-bottom-left-radius: 0;
       }
-    } // END: Desktop size
+
+      // END: Desktop size
+    }
+
     &:focus {
       #{$ltr} & {
         padding-left: 1rem;
       }
+
       #{$rtl} & {
         padding-right: 1rem;
       }
-      & ~ span {
+
+      &~span {
         display: none;
       }
+
       @include media-breakpoint-up(lg) {
         #{$ltr} & {
           padding-left: 3rem;
         }
+
         #{$rtl} & {
           padding-right: 3rem;
         }
-        & ~ span {
+
+        &~span {
           display: inline-block;
         }
       }
     }
   }
+
   .btn {
     display: none;
+
     @include media-breakpoint-up(lg) {
       // START: Desktop size
       display: inline-block;
+
       #{$ltr} & {
         border-top-left-radius: 0;
         border-bottom-left-radius: 0;
@@ -81,6 +98,10 @@
         border-top-right-radius: 0;
         border-bottom-right-radius: 0;
       }
-    } // END: Desktop size
+
+      // END: Desktop size
+    }
   }
 }
+
+/******** END: Search Form ********/

@@ -4,16 +4,26 @@
 
 /******** START: Caht Now ********/
 .chat-now {
-  &-text {
+  &-content {
     display: flex;
     align-items: center;
     margin-bottom: 1.5rem;
+
     @include media-breakpoint-up(lg) {
       // START: Desktop size
       display: block;
       text-align: center;
       margin-bottom: 2rem;
-    } // END: Desktop size
+    }
+
+    // END: Desktop size
+  }
+
+  &-text {
+    #{$ltr} & {
+      margin-left: 0.75rem;
+    }
   }
 }
+
 /******** END: Caht Now ********/
