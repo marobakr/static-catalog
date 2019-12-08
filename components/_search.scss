@@ -21,12 +21,12 @@
   }
 }
 
-.col-result {
-  @include media-breakpoint-up(lg) {
-    // START: Desktop size
-    height: 100%;
-    // END: Desktop size
-  }
-}
+// .col-result {
+//   @include media-breakpoint-up(lg) {
+//     // START: Desktop size
+//     height: 100%;
+//     // END: Desktop size
+//   }
+// }
 
 /******** END: Search ********/
