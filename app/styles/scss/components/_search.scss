@@ -10,12 +10,23 @@
   height: calc(100% - 50px);
   padding-top: 3rem;
   background: $color-monochrome-light-grey;
+
   @include media-breakpoint-up(lg) {
     // START: Desktop size
     position: absolute;
     bottom: 0;
     padding-top: 0;
     overflow: hidden;
-  } // END: Desktop size
+    // END: Desktop size
+  }
 }
+
+// .col-result {
+//   @include media-breakpoint-up(lg) {
+//     // START: Desktop size
+//     height: 100%;
+//     // END: Desktop size
+//   }
+// }
+
 /******** END: Search ********/
