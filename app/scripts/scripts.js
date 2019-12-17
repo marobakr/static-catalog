@@ -1,25 +1,8 @@
 $(document).ready(function() {
-  // Owl Carousel
-  (function() {
-    let homeCarousel = $('.owl-carousel');
-    homeCarousel.owlCarousel({
-      items: 1,
-      nav: false,
-      lazyLoad: true,
-      loop: true
-    });
-
-    $('.nav-next').click(function() {
-      homeCarousel.trigger('next.owl.carousel');
-    });
-    // Go to the previous item
-    $('.nav-prev').click(function() {
-      // With optional speed parameter
-      // Parameters has to be in square bracket '[]'
-      homeCarousel.trigger('prev.owl.carousel', [300]);
-    });
-  })();
-
+  // Check page lang 
+  const currentLang = lang();
+  // init the home carousel
+  OwlInit(currentLang); 
   //Footer
   // Handling Footer through Desktop window
   const windowDesktop = document.body.offsetWidth;
@@ -41,18 +24,50 @@ $(document).ready(function() {
       $('.js-btn-accordion').attr('data-toggle', 'collapse');
     }
   };
-
-  //Home OWL Carousel
-  $(document).ready(function(){
-    $('.owl-carousel').owlCarousel({
-      items:1,
-      nav:true,
-      lazyLoad:true
-    });
-  });
-
 });
 
+// Get page language 
+function lang(){
+  const pageDir = $('body').attr('dir');
+  if (pageDir === 'rtl'){
+    return 'AR';
+  }else{
+    return 'EN';
+  }
+}
+
+  // Owl Carousel
+  function OwlInit(lang) {
+    let homeCarousel = $('.owl-carousel');
+    if (lang === 'AR'){
+      homeCarousel.owlCarousel({
+        items: 1,
+        nav: false,
+        lazyLoad: true,
+        loop: true,
+        rtl:true
+      });
+    }else{
+      homeCarousel.owlCarousel({
+        items: 1,
+        nav: false,
+        lazyLoad: true,
+        loop: true
+      });
+    }
+
+    $('.nav-next').click(function() {
+      homeCarousel.trigger('next.owl.carousel');
+    });
+    // Go to the previous item
+    $('.nav-prev').click(function() {
+      // With optional speed parameter
+      // Parameters has to be in square bracket '[]'
+      homeCarousel.trigger('prev.owl.carousel', [300]);
+    });
+  };
+
+  
 // HEADER
 
 // Header settings
@@ -167,7 +182,7 @@ function fixedHeader() {
     headerFixedHandling.style.height = '0';
   }
 }
-
+// Handle image lazy loading 
 $(function() {
   $('.lazy').lazy();
 });
