@@ -531,3 +531,21 @@ header {
 }
 /******** END: Custom Scroll bar ********/
 /******** END: Header Spoc ********/
+
+/******** START: Header Spoc Shimmer ********/
+.shimmer {
+  &-icon {
+    // width: 50px;
+    // height: 50px;
+    #{$ltr} & {
+      margin-right: 1rem;
+    }
+    #{$rtl} & {
+      margin-left: 1rem;
+    }
+  }
+  &-content {
+    width: 60%;
+  }
+}
+/******** END: Header Spoc Shimmer ********/
