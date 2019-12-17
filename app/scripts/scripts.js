@@ -44,9 +44,10 @@ $(document).ready(function() {
 
   //Home OWL Carousel
   $(document).ready(function(){
-    $(".owl-carousel").owlCarousel({
+    $('.owl-carousel').owlCarousel({
       items:1,
       nav:true,
+      lazyLoad:true
     });
   });
 
@@ -166,3 +167,7 @@ function fixedHeader() {
     headerFixedHandling.style.height = '0';
   }
 }
+
+$(function() {
+  $('.lazy').lazy();
+});
