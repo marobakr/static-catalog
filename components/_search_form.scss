@@ -3,105 +3,86 @@
 @import "../utils/utils_font";
 
 /******** START: Search Form ********/
+
 .search-form {
-  display: flex;
-  position: relative;
-
-  &-icon {
-    position: absolute;
-    top: 50%;
-    transform: translate(0, -50%);
-
-    #{$ltr} & {
-      left: 1rem;
-    }
-
-    #{$rtl} & {
-      right: 1rem;
-    }
-
-    &-audio {
-      #{$ltr} & {
-        right: 1rem;
-        left: auto;
-      }
-
-      #{$rtl} & {
-        left: 1rem;
-        right: auto;
-      }
-    }
-  }
-
-  .form-control {
-    padding-left: 3rem;
-    padding-right: 3rem;
-
-    @include media-breakpoint-up(lg) {
-
-      // START: Desktop size
-      #{$ltr} & {
-        border-top-right-radius: 0;
-        border-bottom-right-radius: 0;
-      }
-
-      #{$rtl} & {
-        border-top-left-radius: 0;
-        border-bottom-left-radius: 0;
-      }
-
-      // END: Desktop size
-    }
-
-    &:focus {
-      #{$ltr} & {
-        padding-left: 1rem;
-      }
-
-      #{$rtl} & {
-        padding-right: 1rem;
-      }
-
-      &~span {
-        display: none;
-      }
-
-      @include media-breakpoint-up(lg) {
+    display: flex;
+    position: relative;
+    &-icon {
+        position: absolute;
+        top: 50%;
+        transform: translate(0, -50%);
         #{$ltr} & {
-          padding-left: 3rem;
+            left: 1rem;
         }
-
         #{$rtl} & {
-          padding-right: 3rem;
+            right: 1rem;
         }
-
-        &~span {
-          display: inline-block;
+        &-audio {
+            #{$ltr} & {
+                right: 1rem;
+                left: auto;
+            }
+            #{$rtl} & {
+                left: 1rem;
+                right: auto;
+            }
         }
-      }
     }
-  }
-
-  .btn {
-    display: none;
-
-    @include media-breakpoint-up(lg) {
-      // START: Desktop size
-      display: inline-block;
-
-      #{$ltr} & {
-        border-top-left-radius: 0;
-        border-bottom-left-radius: 0;
-      }
-
-      #{$rtl} & {
-        border-top-right-radius: 0;
-        border-bottom-right-radius: 0;
-      }
-
-      // END: Desktop size
+    .form-control {
+        padding-left: 3rem;
+        padding-right: 3rem;
+        @include media-breakpoint-up(lg) {
+            // START: Desktop size
+            #{$ltr} & {
+                border-top-right-radius: 0;
+                border-bottom-right-radius: 0;
+            }
+            #{$rtl} & {
+                border-top-left-radius: 0;
+                border-bottom-left-radius: 0;
+            }
+            // END: Desktop size
+        }
+        &:focus {
+            #{$ltr} & {
+                padding-left: 1rem;
+            }
+            #{$rtl} & {
+                padding-right: 1rem;
+            }
+            &~span {
+                display: none;
+            }
+            @include media-breakpoint-up(lg) {
+                #{$ltr} & {
+                    padding-left: 3rem;
+                }
+                #{$rtl} & {
+                    padding-right: 3rem;
+                }
+                &~span {
+                    display: inline-block;
+                }
+            }
+        }
     }
-  }
+    .btn {
+        display: none;
+        @include media-breakpoint-up(lg) {
+            // START: Desktop size
+            display: inline-block;
+            #{$ltr} & {
+                border-top-left-radius: 0;
+                border-bottom-left-radius: 0;
+            }
+            #{$rtl} & {
+                border-top-right-radius: 0;
+                border-bottom-right-radius: 0;
+            }
+            // END: Desktop size
+        }
+    }
 }
+
 
 /******** END: Search Form ********/
