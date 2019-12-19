@@ -95,6 +95,12 @@
                 // START: Tablet size
                 margin-top: 0;
             }
+            .card-bundle-wallet & {
+                @include media-breakpoint-down(md) {
+                    // START: Tablet size
+                    padding: 0.75rem;
+                }
+            }
             // END: Tablet size
         }
     }
