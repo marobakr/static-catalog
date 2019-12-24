@@ -134,6 +134,17 @@ a {
 
 /******** END: Routing List ********/
 
+.card-disabled {
+    border-color: $color-white !important;
+    user-select: none;
+    position: relative;
+    &::after {
+        content: "";
+        @extend %card-disabled;
+        background-color: rgba(255, 255, 255, 0.7);
+    }
+}
+
 
 /******** START: Search input Symbol ********/
 

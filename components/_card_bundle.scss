@@ -27,6 +27,7 @@
         background-color: $color-white;
         border: 1px solid $color-transparent;
         overflow: hidden;
+        position: relative;
         p,
         span,
         small,
@@ -47,6 +48,24 @@
             }
             @else if $project-path==$path-static {
                 @include _card_bundle_progress-bar;
+            }
+        }
+        &.card-bundle-master {
+            &.card-disabled {
+                &::after {
+                    display: none;
+                }
+                .card {
+                    &-header-title,
+                    &-usage {
+                        position: relative;
+                        &::after {
+                            content: "";
+                            @extend %card-disabled;
+                            background-color: rgba(255, 255, 255, 0.7);
+                        }
+                    }
+                }
             }
         }
     }
@@ -165,8 +184,8 @@
             @include media-breakpoint-up(md) {
                 // START: Tablet size
                 width: 40%;
+                // END: Tablet size
             }
-            // END: Tablet size
         }
     }
     &-subtitle {
