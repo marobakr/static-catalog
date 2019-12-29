@@ -1,0 +1,82 @@
+// Imports
+@import "../imports/functions";
+@import "../utils/utils_font";
+
+/******** START: Mini card dashboard ********/
+.card {
+  &-mini-balance-flex {
+    background: $color-white;
+    background: url(~src/assets/images/flex-mini-card-bg.png);
+    background-repeat: no-repeat;
+    // background-position: top right;
+    background-size: cover;
+    display: flex;
+    align-items: flex-start;
+    flex-direction: column;
+    margin-bottom: 1rem;
+    // height: 100%;
+    &:last-child {
+      margin-bottom: 0;
+    }
+
+    &-link {
+      padding: 1rem;
+      background: rgba(255, 255, 255, 0.8);
+      width: 100%;
+      .red-card & {
+        // background: rgba(230, 0, 0, 0.8);
+        background: rgba(153, 0, 0, 0.8);
+        color: $color-white;
+      }
+    }
+
+    // Card Header
+    &-header {
+      display: flex;
+      align-items: center;
+      margin-bottom: 0.5rem;
+    }
+
+    &-icon {
+      #{$rtl} & {
+        margin-left: 5px;
+      }
+
+      #{$ltr} & {
+        margin-right: 5px;
+      }
+    }
+
+    &-title {
+      font-size: 1rem;
+      margin: 0;
+      @extend .font-bold;
+    }
+
+    // Card Body
+    &-body {
+      margin-bottom: auto;
+    }
+
+    &-amount {
+      font-size: 1.5rem;
+      @extend .font-bold;
+      margin: 0;
+      display: none;
+      small {
+        font-size: 1rem;
+        @extend .font-regular;
+      }
+      .red-card & {
+        display: block;
+      }
+    }
+
+    &-disc {
+      .red-card & {
+        display: none;
+      }
+    }
+  }
+}
+/******** END: Mini card dashboard ********/
