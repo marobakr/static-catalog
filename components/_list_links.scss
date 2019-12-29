@@ -26,6 +26,9 @@
     .search-list-link & {
       padding: 1rem 0;
     }
+    .flex-list-link & {
+      padding: 1rem;
+    }
   }
 
   &-text {
@@ -37,6 +40,15 @@
     }
     &-icon {
       display: none;
+      .flex-list-link & {
+        display: inline-block;
+        #{$ltr} & {
+          margin-right: 1rem;
+        }
+        #{$rtl} & {
+          margin-left: 1rem;
+        }
+      }
       .search-list-pages & {
         width: 2rem;
         height: 2rem;
