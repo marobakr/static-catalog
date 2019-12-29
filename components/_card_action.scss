@@ -1,0 +1,40 @@
+// Imports
+@import "../imports/functions";
+
+/******** START: Card Action ********/
+
+.card {
+    &-action {
+        color: $color-white;
+        position: relative;
+        overflow: hidden;
+        &-img {
+            @extend %img-fit-wrapper;
+            img {
+                object-fit: cover;
+                width: 100%;
+                height: 100%;
+            }
+        }
+        &-body {
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            z-index: 1;
+            min-height: 400px;
+            .card-style-between & {
+                justify-content: space-between;
+            }
+            .card-style-start & {
+                justify-content: flex-start;
+            }
+            .card-style-end & {
+                justify-content: flex-end;
+            }
+        }
+    }
+}
+
+
+/******** END: Card Action ********/
