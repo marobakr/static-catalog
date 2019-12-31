@@ -5,8 +5,8 @@
 
 .card {
     &-action {
-        height: 100%;
-        margin-bottom: 1rem;
+        <<<<<<< HEAD height: 100%;
+        =======>>>>>>>0fb971c5b2d3c732fa53b6c4b049e1a6cc05089e margin-bottom: 1rem;
         color: $color-white;
         position: relative;
         overflow: hidden;
@@ -50,12 +50,6 @@
                 @include media-breakpoint-down(md) {
                     // START: Desktop size
                     width: 170px;
-                    // END: Desktop size
-                    // min-height: 200px;
-                    // @include media-breakpoint-down(md) {
-                    //     // START: Desktop size
-                    //     width: 240px;
-                    //     // END: Desktop size
                 }
             }
         }
