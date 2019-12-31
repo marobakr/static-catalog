@@ -5,6 +5,7 @@
 
 .card {
     &-action {
+        height: 100%;
         margin-bottom: 1rem;
         color: $color-white;
         position: relative;
@@ -23,7 +24,6 @@
             flex-direction: column;
             position: relative;
             z-index: 1;
-            min-height: 200px;
             .card-style-between & {
                 justify-content: space-between;
             }
@@ -32,6 +32,51 @@
             }
             .card-style-end & {
                 justify-content: flex-end;
+            }
+        }
+        &.card-sm {
+            .card-action-body {
+                min-height: 120px;
+                @include media-breakpoint-down(md) {
+                    // START: Desktop size
+                    width: 120px;
+                    // END: Desktop size
+                }
+            }
+        }
+        &.card-md {
+            .card-action-body {
+                min-height: 170px;
+                @include media-breakpoint-down(md) {
+                    // START: Desktop size
+                    width: 170px;
+                    // END: Desktop size
+                    // min-height: 200px;
+                    // @include media-breakpoint-down(md) {
+                    //     // START: Desktop size
+                    //     width: 240px;
+                    //     // END: Desktop size
+                }
+            }
+        }
+        &.card-lg {
+            .card-action-body {
+                min-height: 200px;
+                @include media-breakpoint-down(md) {
+                    // START: Desktop size
+                    width: 240px;
+                    // END: Desktop size
+                }
+            }
+        }
+        &.card-xl {
+            .card-action-body {
+                min-height: 240px;
+                @include media-breakpoint-up(lg) {
+                    // START: Desktop size
+                    min-height: 300px;
+                    // END: Desktop size
+                }
             }
         }
     }
