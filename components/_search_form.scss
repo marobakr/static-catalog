@@ -29,8 +29,12 @@
         }
     }
     .form-control {
-        padding-left: 3rem;
-        padding-right: 3rem;
+        #{$ltr} & {
+            padding-left: 3rem;
+        }
+        #{$rtl} & {
+            padding-right: 3rem;
+        }
         @include media-breakpoint-up(lg) {
             // START: Desktop size
             #{$ltr} & {

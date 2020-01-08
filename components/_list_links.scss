@@ -75,6 +75,7 @@
   &-chevron {
     width: 22px;
     height: 22px;
+    line-height: 1;
     #{$rtl} & {
       transform: rotate(-180deg);
     }

@@ -11,6 +11,10 @@
   padding-top: 3rem;
   background: $color-monochrome-light-grey;
 
+  .h-90 {
+    height: 90%;
+  }
+
   @include media-breakpoint-up(lg) {
     // START: Desktop size
     position: absolute;
