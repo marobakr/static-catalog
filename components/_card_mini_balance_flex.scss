@@ -67,7 +67,7 @@
       display: none;
       small {
         font-size: 1rem;
-        @extend .font-regular;
+        // @extend .font-regular;
       }
       .red-card & {
         display: block;
