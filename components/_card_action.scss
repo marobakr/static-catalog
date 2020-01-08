@@ -12,6 +12,7 @@
         overflow: hidden;
         &-img {
             @extend %img-fit-wrapper;
+            transition: all 0.3s ease-in-out;
             img {
                 object-fit: cover;
                 width: 100%;
@@ -32,6 +33,12 @@
             }
             .card-style-end & {
                 justify-content: flex-end;
+            }
+
+            &:hover {
+                & ~ .card-action-img {
+                    transform: scale(1.1);
+                }
             }
         }
         &.card-sm {
