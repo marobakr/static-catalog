@@ -25,8 +25,13 @@
     #{$rtl} & {
       padding-left: $grid-gutter-width;
     }
-
     // END: Desktop size
+  }
+
+  @include media-breakpoint-down(lg) {
+    // START: Below Desktop size
+    padding: 30px 0;
+    // END: Below Desktop size
   }
 }
 
