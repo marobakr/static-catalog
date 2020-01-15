@@ -5,8 +5,51 @@
 /******** START: Search Form ********/
 
 .search-form {
-  display: flex;
   position: relative;
+  //input
+  .form-control {
+    #{$ltr} & {
+      padding-left: 2.5rem;
+    }
+    #{$rtl} & {
+      padding-right: 2.5rem;
+    }
+    & ~ .btn {
+      display: none;
+    }
+    & ~ .search-form-icon-clear {
+      display: none;
+    }
+    &:focus {
+      #{$ltr} & {
+        padding-left: 1rem;
+      }
+      #{$rtl} & {
+        padding-right: 1rem;
+      }
+      & ~ .search-form-icon {
+        display: none;
+      }
+      & ~ .search-form-icon-clear {
+        display: flex;
+      }
+      @include media-breakpoint-up(lg) {
+        & ~ .btn {
+          display: flex;
+        }
+        #{$ltr} & {
+          padding-left: 2.5rem;
+        }
+        #{$rtl} & {
+          padding-right: 2.5rem;
+        }
+        & ~ .search-form-icon {
+          display: flex;
+        }
+      }
+    }
+  }
+  //icons
   &-icon {
     position: absolute;
     top: 50%;
@@ -18,6 +61,7 @@
       right: 1rem;
     }
     &-clear {
+      right: 1rem;
       #{$ltr} & {
         right: 1rem;
         left: auto;
@@ -26,60 +70,32 @@
         left: 1rem;
         right: auto;
       }
-    }
-  }
-  .form-control {
-    #{$ltr} & {
-      padding-left: 3rem;
-    }
-    #{$rtl} & {
-      padding-right: 3rem;
-    }
-    @include media-breakpoint-up(lg) {
-      // START: Desktop size
-      #{$ltr} & {
-        border-top-right-radius: 0;
-        border-bottom-right-radius: 0;
-      }
-      #{$rtl} & {
-        border-top-left-radius: 0;
-        border-bottom-left-radius: 0;
-      }
-      // END: Desktop size
-    }
-    &:focus {
-      #{$ltr} & {
-        padding-left: 1rem;
-      }
-      #{$rtl} & {
-        padding-right: 1rem;
-      }
-      & ~ span {
-        display: none;
-      }
       @include media-breakpoint-up(lg) {
         #{$ltr} & {
-          padding-left: 3rem;
+          right: 10rem;
         }
         #{$rtl} & {
-          padding-right: 3rem;
-        }
-        & ~ span {
-          display: inline-block;
+          left: 10rem;
         }
       }
     }
   }
+  //button
   .btn {
     display: none;
     @include media-breakpoint-up(lg) {
       // START: Desktop size
       display: inline-block;
+      position: absolute;
+      top: 0;
+      height: 100%;
       #{$ltr} & {
+        right: 0;
         border-top-left-radius: 0;
         border-bottom-left-radius: 0;
       }
       #{$rtl} & {
+        left: 0;
         border-top-right-radius: 0;
         border-bottom-right-radius: 0;
       }
