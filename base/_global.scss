@@ -4,6 +4,7 @@ body {
 }
 
 body {
+  background-color: $color-monochrome-light-grey;
   // padding-top: 50px;
   &:before {
     content: "";
