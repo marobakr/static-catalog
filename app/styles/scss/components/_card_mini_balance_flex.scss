@@ -1,0 +1,120 @@
+// Imports
+@import "../imports/functions";
+@import "../utils/utils_font";
+
+/******** START: Mini card dashboard ********/
+.card {
+  &-mini-balance-flex {
+    background: $color-white;
+    background: url(~src/assets/images/flex-mini-card-bg.png);
+    background-repeat: no-repeat;
+    // background-position: top right;
+    background-size: cover;
+    display: flex;
+    align-items: flex-start;
+    flex-direction: column;
+    // height: 100%;
+
+    &.big-card {
+      height: 100%;
+      background: $color-white;
+    }
+
+    &-link {
+      padding: 1rem;
+      background: rgba($color-white, 0.8);
+      width: 100%;
+
+      .red-card & {
+        background: rgba($color-digital-dark-red, 0.85);
+        color: $color-white;
+      }
+
+      .big-card & {
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+      }
+    }
+
+    // Card Header
+    &-header {
+      display: flex;
+      align-items: center;
+      margin-bottom: 0.5rem;
+
+      .big-card & {
+        margin-bottom: 0;
+      }
+    }
+
+    &-icon {
+      #{$rtl} & {
+        margin-left: 5px;
+      }
+      #{$ltr} & {
+        margin-right: 5px;
+      }
+    }
+
+    &-title {
+      font-size: 1rem;
+      margin: 0;
+      @extend .font-bold;
+    }
+
+    // Card Body
+    &-body {
+      // margin-bottom: auto;
+      margin: auto 0;
+    }
+
+    &-amount {
+      font-size: 1.5rem;
+      @extend .font-bold;
+      margin: 0;
+      display: none;
+
+      small {
+        font-size: 1rem;
+        // @extend .font-regular;
+      }
+      .red-card & {
+        display: block;
+      }
+
+      .big-card & {
+        display: block;
+      }
+    }
+
+    &-disc {
+      .red-card & {
+        display: none;
+      }
+    }
+
+    // Card Footer
+    &-action {
+      color: $color-primary-red;
+      padding: 0;
+      @extend .font-regular;
+      font-size: 1rem;
+      display: none;
+
+      #{$rtl} & {
+        padding-left: 1rem;
+      }
+
+      #{$ltr} & {
+        padding-right: 1rem;
+      }
+
+      .big-card & {
+        display: block;
+      }
+    }
+  }
+}
+
+/******** END: Mini card dashboard ********/
