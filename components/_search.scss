@@ -11,6 +11,10 @@
   padding-top: 3rem;
   background: $color-monochrome-light-grey;
 
+  .h-90 {
+    height: 90%;
+  }
+
   @include media-breakpoint-up(lg) {
     // START: Desktop size
     position: absolute;
@@ -18,6 +22,21 @@
     padding-top: 0;
     overflow: hidden;
     // END: Desktop size
+  }
+
+  &-wrapper-group{
+    @include media-breakpoint-down(lg) {
+      // START: Below Desktop size
+      width: 100%;
+      background-color: $color-monochrome-light-grey;
+      padding: 60px 0 20px;
+      position: fixed;
+      top: 5px;
+      left: 0;
+      right: 0;
+      z-index: 2;
+      // END: Below Desktop size
+    }
   }
 }
 

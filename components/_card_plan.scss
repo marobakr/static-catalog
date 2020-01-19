@@ -1,0 +1,80 @@
+// Imports
+@import "../imports/functions";
+@import "../utils/utils_font";
+
+/******** START: Card plan ********/
+.card {
+  &-plan {
+    background: $color-white;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    border: 1px solid $color-monochrome-light-grey;
+
+    .table-cell-md :host-context & {
+      @include media-breakpoint-down(md) {
+        // START: To Tablet size
+        width: 200px;
+      }
+      // END: To Tablet size
+    }
+
+    // Card Header
+    &-header {
+      padding-bottom: 1rem;
+      border-bottom: 1px solid $color-monochrome-light-grey;
+      &-type {
+        display: flex;
+        align-items: center;
+        margin-bottom: 1rem;
+      }
+
+      &-icon {
+        #{$ltr} & {
+          margin-right: 0.5rem;
+        }
+
+        #{$rtl} & {
+          margin-left: 0.5rem;
+        }
+      }
+
+      &-title {
+        font-size: $h5-size-3x;
+        margin-bottom: 0.5rem;
+      }
+    }
+
+    // Card Body
+    &-body {
+      margin: 1rem 0;
+      &-item {
+        margin-bottom: 1rem;
+        &-icon {
+          #{$ltr} & {
+            margin-right: 0.5rem;
+          }
+
+          #{$rtl} & {
+            margin-left: 0.5rem;
+          }
+        }
+
+        &:last-child {
+          margin-bottom: 0;
+        }
+      }
+    }
+
+    // Card Footer
+    &-footer {
+      text-align: center;
+
+      &-btn {
+        width: 100%;
+        margin: 0;
+      }
+    }
+  }
+}
+
+/******** END: Card plan ********/
