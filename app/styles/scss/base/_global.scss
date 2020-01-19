@@ -47,6 +47,7 @@ img {
 
 // this for Liferay to remove spaces between contents 
 .portlet-boundary { & > span {display: inline;}}
+#hrefFm { & > span {display: inline;}}
 
 a {
   color: inherit;
