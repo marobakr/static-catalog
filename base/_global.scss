@@ -4,22 +4,22 @@ body {
 }
 
 body {
-  background-color: $color-monochrome-light-grey;
   // padding-top: 50px;
   &:before {
     content: "";
     transition: all 0.35s;
   }
+
   @include media-breakpoint-up(md) {
     // START: Tablet size
     // padding-top: 56px;
   } // END: Tablet size
+
   @include media-breakpoint-up(lg) {
     // START: Desktop size
     padding-top: 0;
   } // END: Desktop size
 }
-
 // border blue in focus on items
 // :focus{
 //   outline: 2px solid #00b0ca !important;
@@ -44,12 +44,10 @@ img {
   vertical-align: middle;
 }
 
-// this for Liferay to remove spaces between contents
-.portlet-boundary {
-  & > span {
-    display: inline;
-  }
-}
+
+// this for Liferay to remove spaces between contents 
+.portlet-boundary { & > span {display: inline;}}
+#hrefFm { & > span {display: inline;}}
 
 a {
   color: inherit;
@@ -82,12 +80,11 @@ a {
 }
 
 /******** START: Nav backdrop Header ********/
-
 .nav {
   &-backdrop {
     &:before {
       content: "";
-      background-color: rgba($color-black, 0.7);
+      background-color: rgba(0, 0, 0, 0.7);
       display: block;
       width: 100%;
       height: 100%;
@@ -97,21 +94,21 @@ a {
       bottom: 0;
       left: 0;
       right: 0;
+
       @include media-breakpoint-up(md) {
         // START: Tablet size
         top: 56px;
       } // END: Tablet size
+
       @include media-breakpoint-up(lg) {
         // START: Desktop size
       } // END: Desktop size
     }
   }
 }
-
 /******** END: Nav backdrop Header ********/
 
 /******** START: Routing List ********/
-
 .routing-list {
   display: flex;
   flex-direction: column;
@@ -123,43 +120,10 @@ a {
   bottom: 10px;
   right: 0;
   z-index: 999;
+
   @include media-breakpoint-up(md) {
     top: 90px;
     bottom: auto;
   }
 }
-
 /******** END: Routing List ********/
-
-.card-disabled {
-  border-color: $color-white !important;
-  user-select: none;
-  position: relative;
-  &::after {
-    content: "";
-    @extend %card-disabled;
-    background-color: rgba($color-white, 0.7);
-  }
-}
-
-/******** START: Search input Symbol ********/
-
-/* clears the 'X' from Internet Explorer */
-
-input[type="search"]::-ms-clear,
-input[type="search"]::-ms-reveal {
-  display: none;
-  width: 0;
-  height: 0;
-}
-
-/* clears the 'X' from Chrome */
-
-input[type="search"]::-webkit-search-decoration,
-input[type="search"]::-webkit-search-cancel-button,
-input[type="search"]::-webkit-search-results-button,
-input[type="search"]::-webkit-search-results-decoration {
-  display: none;
-}
-
-/******** END: Search input Symbol ********/
