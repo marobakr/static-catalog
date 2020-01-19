@@ -32,6 +32,16 @@
     }
   }
   &-item {
+    &.active {
+      .nav-links-link {
+        color: $color-primary-red;
+        &:after {
+          opacity: 1;
+          height: 3px;
+          width: 100%;
+        }
+      }
+    }
     &:hover {
       .nav-links-link:after {
         opacity: 1;
