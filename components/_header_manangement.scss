@@ -1,0 +1,35 @@
+// Imports
+@import "../imports/functions";
+@import "../utils/utils_font";
+
+/******** START: Header Manangement ********/
+.header {
+  background: $color-white;
+  margin-top: 5px;
+  padding: 1rem 0;
+  * {
+    margin-bottom: 0;
+  }
+  &-arrow-icon {
+    > * {
+      #{$rtl} & {
+        transform: rotate(180deg);
+      }
+    }
+    #{$ltr} & {
+      margin-right: 1rem;
+    }
+    #{$rtl} & {
+      margin-left: 1rem;
+    }
+    @include media-breakpoint-up(lg) {
+      #{$ltr} & {
+        margin-right: 4rem;
+      }
+      #{$rtl} & {
+        margin-left: 4rem;
+      }
+    }
+  }
+}
+/******** END: Header Manangement ********/
