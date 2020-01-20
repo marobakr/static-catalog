@@ -31,6 +31,7 @@
     font-size: 1rem;
     text-transform: capitalize;
     &-icon {
+      line-height: 1;
       #{$ltr} & {
         margin-right: 1rem;
       }
@@ -43,6 +44,7 @@
   &-chevron {
     width: 22px;
     height: 22px;
+    line-height: 1;
 
     & > * {
       width: 100%;
