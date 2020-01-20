@@ -5,6 +5,7 @@ body {
 
 body {
   // padding-top: 50px;
+  background-color: $color-monochrome-light-grey;
   &:before {
     content: "";
     transition: all 0.35s;
@@ -44,10 +45,17 @@ img {
   vertical-align: middle;
 }
 
-
-// this for Liferay to remove spaces between contents 
-.portlet-boundary { & > span {display: inline;}}
-#hrefFm { & > span {display: inline;}}
+// this for Liferay to remove spaces between contents
+.portlet-boundary {
+  & > span {
+    display: inline;
+  }
+}
+#hrefFm {
+  & > span {
+    display: inline;
+  }
+}
 
 a {
   color: inherit;
