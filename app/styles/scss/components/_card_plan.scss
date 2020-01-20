@@ -100,7 +100,7 @@ $card-plan-border: 1px solid $color-monochrome-silver;
           border-color: transparent;
         }
       }
-      svg {
+      .icon-chevron {
         color: $main-color;
         transform: scaleY(-1);
         filter: fliph;
@@ -131,7 +131,7 @@ $card-plan-border: 1px solid $color-monochrome-silver;
     display: none;
   }
 
-  svg {
+  .icon-chevron {
     transform: scaleY(1);
   }
 }
