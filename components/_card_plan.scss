@@ -2,13 +2,19 @@
 @import "../imports/functions";
 @import "../utils/utils_font";
 
+// Vars
+%card-plan-padding {
+  margin: 1rem;
+}
+$card-plan-border: 1px solid $color-monochrome-silver;
+
 /******** START: Card plan ********/
 .card {
   &-plan {
     background: $color-white;
-    padding: 1rem;
     margin-bottom: 1rem;
-    border: 1px solid $color-monochrome-silver;
+    border: $card-plan-border;
+    overflow: hidden;
 
     .table-cell-md :host-context & {
       @include media-breakpoint-down(md) {
@@ -20,12 +26,12 @@
 
     // Card Header
     &-header {
-      padding-bottom: 1rem;
-      border-bottom: 1px solid $color-monochrome-silver;
+      @extend %card-plan-padding;
+
       &-type {
         display: flex;
         align-items: center;
-        margin-bottom: 1rem;
+        margin-bottom: 0.75rem;
       }
 
       &-icon {
@@ -37,18 +43,37 @@
           margin-left: 0.5rem;
         }
       }
-
-      &-title {
-        font-size: $h5-size-3x;
-        margin-bottom: 0.5rem;
-      }
     }
 
     // Card Body
     &-body {
-      margin: 1rem 0;
+      @extend %card-plan-padding;
+      padding-top: 1rem;
+      border-top: $card-plan-border;
+    }
+
+    // Card Footer
+    &-footer {
+
+      &-btn {
+        width: 100%;
+        margin: 0;
+      }
+    }
+
+
+    &-list {
       &-item {
-        margin-bottom: 1rem;
+        display: flex;
+
+        &:not(:last-child) {
+          margin-bottom: 1rem;
+
+          .list-small & {
+            margin-bottom: 0.5rem;
+          }
+        }
+
         &-icon {
           #{$ltr} & {
             margin-right: 0.5rem;
@@ -59,21 +84,55 @@
           }
         }
 
-        &:last-child {
-          margin-bottom: 0;
+      }
+    }
+
+
+    &-collapse {
+      .btn {
+        background-color: $color-white;
+        box-shadow: none;
+        border-top: $card-plan-border !important;
+        border-radius: 0;
+        font-size: $body-size-2x;
+
+        &:focus {
+          border-color: transparent;
+        }
+      }
+      svg {
+        color: $main-color;
+        transform: scaleY(-1);
+        filter: fliph;
+        transition: all 0.25s linear;
+
+        #{$ltr} & {
+          margin-left: 0.5rem;  
+        }
+
+        #{$rtl} & {
+          margin-right: 0.5rem;  
         }
       }
     }
+  }
+}
 
-    // Card Footer
-    &-footer {
-      text-align: center;
+.more{
+  display: none;
+}
 
-      &-btn {
-        width: 100%;
-        margin: 0;
-      }
-    }
+.collapsed {
+  .more {
+    display: inline-block;
+  }
+ 
+  .less {
+    display: none;
+  }
+
+  svg {
+    transform: scaleY(1);
   }
 }
 
