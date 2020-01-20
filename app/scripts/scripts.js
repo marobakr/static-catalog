@@ -492,7 +492,7 @@ $(function() {
 });
 
 // check if serviceWorker supported or not
-if ('serviceWorker' in navigator) {
+/*if ('serviceWorker' in navigator) {
   window.addEventListener('load', function() {
     // this line should be un commented on build
     navigator.serviceWorker.register('../sw.js').then(
@@ -511,17 +511,17 @@ if ('serviceWorker' in navigator) {
       }
     );
   });
-}
+}*/
 
 // Utag function
-(function(a, b, c, d) {
-  a = '//tags.tiqcdn.com/utag/vodafone/eg-main-new/prod/utag.js';
-  b = document;
-  c = 'script';
-  d = b.createElement(c);
-  d.src = a;
-  d.type = 'text/java' + c;
-  d.async = true;
-  a = b.getElementsByTagName(c)[0];
-  a.parentNode.insertBefore(d, a);
-})();
+// (function(a, b, c, d) {
+//   a = '//tags.tiqcdn.com/utag/vodafone/eg-main-new/prod/utag.js';
+//   b = document;
+//   c = 'script';
+//   d = b.createElement(c);
+//   d.src = a;
+//   d.type = 'text/java' + c;
+//   d.async = true;
+//   a = b.getElementsByTagName(c)[0];
+//   a.parentNode.insertBefore(d, a);
+// })();

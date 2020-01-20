@@ -264,34 +264,63 @@
     <!--------- END: Header --------->
 
 
-    <!--------- START: Section --------->
-    <div class="hello bg-aluminium color-white">
-     <h1>hello section</h1>
+    <!--------- START: Hello --------->
+    <div class="hello bg-red color-white">
+      <div class="section-img-wrapper">
 
-    <!--------- START: Breadcrumb --------->
-    <nav class="breadcrumb breadcrumb-light shadow-sm">
-      <div class="container">
-        <div class="row">
-          <div class="col-12">
-            <ol class="breadcrumb-list">
-              <li class="breadcrumb-item">
-                <a href="" class="breadcrumb-link">Home</a>
-              </li>
-              <li class="breadcrumb-item">
-                <a href="" class="breadcrumb-link">Library</a>
-              </li>
-              <li class="breadcrumb-item">
-                <a href="" class="breadcrumb-link">Library</a>
-              </li>
-              <!-- <li class="breadcrumb-item" aria-current="page"><span>Data</span></li> -->
-            </ol>
+        <picture>
+          <!-- Large screen image -->
+          <source media="(min-width: 992px)" srcset="images/hello/flex-1.png">
+
+          <!-- Medium screen image -->
+          <source media="(min-width: 576px)" srcset="images/hello/flex-2.png">
+
+          <!-- Small screen image -->
+          <img src="images/hello/flex-3.png" class="lazy section-img" alt="hello flex">
+        </picture>
+
+      </div>
+      
+      <div class="hello-content">
+        <div class="container">
+          <div class="row">
+            <div class="col-12">
+              <div class="text-center">
+
+                <!-- Hidden page title -->
+                <h1 class="d-none">Vodafone  Flex..The #1 Tariff</h1>
+
+                <p class="hello-title">Flex..The #1 Tariff</p>
+              </div>
+            </div>
           </div>
         </div>
       </div>
-    </nav>
-    <!--------- END: Breadcrumb --------->
+
+      <!--- START: Breadcrumb --->
+      <nav class="breadcrumb breadcrumb-transparent shadow-sm">
+        <div class="container">
+          <div class="row">
+            <div class="col-12">
+              <ol class="breadcrumb-list">
+                <li class="breadcrumb-item">
+                  <a href="" class="breadcrumb-link">Home</a>
+                </li>
+                <li class="breadcrumb-item">
+                  <a href="" class="breadcrumb-link">Library</a>
+                </li>
+                <li class="breadcrumb-item">
+                  <a href="" class="breadcrumb-link">Library</a>
+                </li>
+                <!-- <li class="breadcrumb-item" aria-current="page"><span>Data</span></li> -->
+              </ol>
+            </div>
+          </div>
+        </div>
+      </nav>
+      <!--- END: Breadcrumb --->
     </div>
-    <!--------- END: Section --------->
+    <!--------- END: Hello --------->
 
 
     <!--------- END: Section --------->
@@ -307,6 +336,133 @@
       </div>
     </section>
     <!--------- END: Section --------->
+
+
+    <!--------- START: Accordion --------->
+    <div class="col-6">
+      <div class="accordion" id="accordionExample">
+        <div class="card accordion-item radius shadow-sm">
+          <div class="card-header" id="headingOne">
+            <h5 class="mb-0">
+              <h4 class="accordion-title font-light h5-3x collapsed" data-toggle="collapse" data-target="#collapseOne" aria-expanded="false" aria-controls="collapseOne">
+                <span class="accordion-title-heading flex-lg-fill">Accordion title</span>
+
+                <span class="accordion-title-chevron">
+                  <svg focusable="false" aria-hidden="true" class="icon icon-3">
+                    <use xlink:href="#icon-chevron-down"></use>
+                  </svg>
+                </span>
+              </h4>
+            </h5>
+          </div>
+      
+          <div id="collapseOne" class="collapsing" aria-labelledby="headingOne">
+            <div class="card-body">
+              Anim pariatur cliche reprehenderit, enim eiusmod high life accusamus terry richardson ad squid. 3 wolf moon officia aute, non cupidatat skateboard dolor brunch. Food truck quinoa nesciunt laborum eiusmod. Brunch 3 wolf moon tempor, sunt aliqua put a bird on it squid single-origin coffee nulla assumenda shoreditch et. Nihil anim keffiyeh helvetica, craft beer labore wes anderson cred nesciunt sapiente ea proident. Ad vegan excepteur butcher vice lomo. Leggings occaecat craft beer farm-to-table, raw denim aesthetic synth nesciunt you probably haven't heard of them accusamus labore sustainable VHS.
+            </div>
+          </div>
+        </div>
+        
+        <div class="card accordion-item radius shadow-sm">
+          <div class="card-header" id="headingTwo">
+            <h5 class="mb-0">
+              <h4 class="accordion-title font-light h5-3x collapsed" data-toggle="collapse" data-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                <span class="accordion-title-heading flex-lg-fill">Accordion title</span>
+    
+                <span class="accordion-title-chevron">
+                  <svg focusable="false" aria-hidden="true" class="icon icon-3">
+                    <use xlink:href="#icon-chevron-down"></use>
+                  </svg>
+                </span>
+              </h4>
+            </h5>
+          </div>
+      
+          <div id="collapseTwo" class="collapsing" aria-labelledby="headingTwo">
+            <div class="card-body">
+              Anim pariatur cliche reprehenderit, enim eiusmod high life accusamus terry richardson ad squid. 3 wolf moon officia aute, non cupidatat skateboard dolor brunch. Food truck quinoa nesciunt laborum eiusmod. Brunch 3 wolf moon tempor, sunt aliqua put a bird on it squid single-origin coffee nulla assumenda shoreditch et. Nihil anim keffiyeh helvetica, craft beer labore wes anderson cred nesciunt sapiente ea proident. Ad vegan excepteur butcher vice lomo. Leggings occaecat craft beer farm-to-table, raw denim aesthetic synth nesciunt you probably haven't heard of them accusamus labore sustainable VHS.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!--------- END: Accordion --------->
+
+
+    <div class="col-3">
+      <!--START: Main plan Cards-->
+      <div class="card-plan radius">
+        <!-- card-header -->
+        <div class="card-plan-header">
+          <div class="card-plan-header-type">
+            <div class="card-plan-header-icon">
+              <svg aria-hidden="true" class="icon-3" focusable="false">
+                <use xlink:href="#icon-adsl"></use>
+              </svg>
+            </div>
+            <span class="font-bold">ADSL plan</span>
+          </div>
+          <h5 class="card-plan-header-title color-red">
+            Up to 16Mbps 100GB
+          </h5>
+          <p class="mb-0 text-2x">
+            EGP 400/month
+          </p>
+        </div>
+
+        <!-- card-body -->
+        <div class="card-plan-body">
+          <p class="font-bold">Plan includes</p>
+          <ul class="card-plan-body-list list-unstyled">
+            <li class="card-plan-body-item">
+              <span class="card-plan-body-item-icon">
+                <svg aria-hidden="true" class="icon-3 bg-green" focusable="false">
+                  <use xlink:href="#icon-check"></use>
+                </svg>
+              </span>
+              <span class="text-2x"
+                ><span class="font-bold align-baseline">16Mbps</span> fast download
+                speed</span
+              >
+            </li>
+            <li class="card-plan-body-item">
+              <span class="card-plan-body-item-icon">
+                <svg aria-hidden="true" class="icon-3 bg-green" focusable="false">
+                  <use xlink:href="#icon-check"></use>
+                </svg>
+              </span>
+              <span class="text-2x"
+                ><span class="font-bold align-baseline">40GB</span> bundle quota</span
+              >
+            </li>
+            <li class="card-plan-body-item">
+              <span class="card-plan-body-item-icon">
+                <svg aria-hidden="true" class="icon-3 bg-green" focusable="false">
+                  <use xlink:href="#icon-check"></use>
+                </svg>
+              </span>
+              <span class="text-2x"
+                ><span class="font-bold align-baseline">1 month</span> valid
+                plan</span
+              >
+            </li>
+          </ul>
+        </div>
+
+        <!-- card-footer -->
+        <div class="card-plan-footer">
+          <!-- Default Button -->
+          <button class="btn btn-primary card-plan-footer-btn">
+            Subscribe
+          </button>
+
+          <!-- Repurchase Button -->
+          <!-- <button class="btn btn-outline-red card-footer-btn">Subscribe</button> -->
+        </div>
+      </div>
+      <!--END: Main plan Cards-->
+    </div>
 
     <!--------- START: Eligibility --------->
     <section class="section-md bg-white text-center">
@@ -344,9 +500,20 @@
     <!--------- END: Eligibility --------->
 
     <!--------- START: Section Dark --------->
-    <div class="banner bg-aluminium color-white text-center ">
-      <div class="banner-img-wrapper">
-        <img src="images/vf-cash/bg-dark-light.jpg" alt="" class="banner-img" />
+    <div class="section-md color-white text-center">
+      <div class="section-img-wrapper">
+
+        <picture>
+          <!-- Large screen image -->
+          <source media="(min-width: 992px)" srcset="images/vf-cash/bg-dark-light.jpg">
+
+          <!-- Medium screen image -->
+          <source media="(min-width: 576px)" srcset="images/vf-cash/bg-dark-light.jpg">
+
+          <!-- Small screen image -->
+          <img src="images/vf-cash/bg-dark-light.jpg" class="lazt section-img" alt="Vodafone cash">
+        </picture>
+        
       </div>
 
       <div class="container">
@@ -1096,6 +1263,85 @@
         <rect class="af" width="40" height="2.5" rx="1.25" transform="translate(40.206 56.25)" fill="#4a4d4e"/>
         <rect class="af" width="12.95" height="2.5" rx="1.25" transform="translate(40.206 79.375)" fill="#4a4d4e"/>
         <path class="ag" d="M85.056 67.868L70.912 82.012a1.25 1.25 0 0 1-1.769 0l-5.303-5.306a1.25 1.25 0 0 0-1.769 0l-1.769 1.769a1.25 1.25 0 0 0 0 1.769l6.188 6.187 2.65 2.65a1.25 1.25 0 0 0 1.769 0l2.65-2.65 15-15a1.25 1.25 0 0 0 0-1.769l-1.769-1.769a1.25 1.25 0 0 0-1.734-.025z" fill="#e60000"/>
+        </g>
+      </symbol>
+ 
+      <symbol
+        id="icon-check"
+        viewBox="0 0 50 50"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path class="aa" fill="none" d="M0 0h50v50H0z" />
+        <path
+          class="ab"
+          d="M26.454 35.753l14.088-21.544a2.394 2.394 0 0 0 .544-1.375 2.016 2.016 0 0 0-2.023-2.016 2.271 2.271 0 0 0-1.87 1.266l-13.8 17.5-3.495 4.429-8.505-7.4h0a2.561 2.561 0 0 0-1.807-.878 2.3 2.3 0 0 0-2.292 2.307 2.422 2.422 0 0 0 .49 1.562l.211.26 10.414 11.519a2.968 2.968 0 0 0 2.159 1.341 2.962 2.962 0 0 0 2.273-1.609l3.622-5.346"
+          fill="none"
+          stroke="#fff"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+        />
+      </symbol>
+      
+      <symbol id="icon-adsl" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <g class="ab" clip-path="url(#a)">
+          <path class="ac" fill="transparent" d="M0 0h24v24H0z" />
+          <rect
+            class="ad"
+            width="17"
+            height="6"
+            rx="1.5"
+            transform="translate(3.5 14.5)"
+            fill="none"
+            stroke="#333"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-miterlimit="10"
+            stroke-width="1.5"
+          />
+          <path
+            class="ad"
+            d="M12.489 5.16a5.662 5.662 0 0 1 8.007 0h0"
+            fill="none"
+            stroke="#333"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-miterlimit="10"
+            stroke-width="1.5"
+          />
+          <path
+            class="ad"
+            d="M14.071 6.487a3.439 3.439 0 0 1 4.864 0h0"
+            fill="none"
+            stroke="#333"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-miterlimit="10"
+            stroke-width="1.5"
+          />
+          <circle
+            class="ad"
+            cx=".5"
+            cy=".5"
+            r=".5"
+            transform="translate(16.009 7.479)"
+            fill="none"
+            stroke="#333"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-miterlimit="10"
+            stroke-width="1.5"
+          />
+          <path
+            class="ad"
+            d="M16.5 8v6.5"
+            fill="none"
+            stroke="#333"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-miterlimit="10"
+            stroke-width="1.5"
+          />
         </g>
       </symbol>
     </svg>

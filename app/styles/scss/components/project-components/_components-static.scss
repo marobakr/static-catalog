@@ -2,10 +2,9 @@
 
 @import "../header";
 @import "../footer";
-@import "../breadcrumb";
 
-// // Pages
-// //[1] Home
+// Pages
+//[1] Home
 @import "../quick_links";
 @import "../tiles";
 @import "../card_mini";
@@ -13,3 +12,10 @@
 @import "../home_slide_container";
 @import "../banner";
 @import "../banner_vf_cash";
+
+//[2] Static pages
+@import "../breadcrumb";
+@import "../hello";
+@import "../accordion";
+@import "../card_accordion";
+@import "../card_plan";
