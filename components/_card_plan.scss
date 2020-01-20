@@ -8,7 +8,7 @@
     background: $color-white;
     padding: 1rem;
     margin-bottom: 1rem;
-    border: 1px solid $color-monochrome-light-grey;
+    border: 1px solid $color-monochrome-silver;
 
     .table-cell-md :host-context & {
       @include media-breakpoint-down(md) {
@@ -21,7 +21,7 @@
     // Card Header
     &-header {
       padding-bottom: 1rem;
-      border-bottom: 1px solid $color-monochrome-light-grey;
+      border-bottom: 1px solid $color-monochrome-silver;
       &-type {
         display: flex;
         align-items: center;

@@ -1,7 +1,11 @@
+// Imports
 @import "../imports/functions";
+
+/******** START: Banner ********/
 .banner {
     position: relative;
     padding: 20px 0;
+    
     &-img {
         object-fit: cover;
         width: 100%;
@@ -11,3 +15,4 @@
         }
     }
 }
+/******** END: Banner ********/

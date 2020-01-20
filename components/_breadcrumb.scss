@@ -100,7 +100,7 @@
     text-decoration: underline;
 
     .breadcrumb-item:last-child & {
-      color: lighten($color-monochrome-dark-grey, 20%);
+      color: lighten($color-monochrome-dark-grey, 25%);
       text-decoration-line: none;
       cursor: auto;
       pointer-events: none;
@@ -146,7 +146,19 @@
   // .breadcrumb-transparent
   &-transparent {
     color: $color-white;
-    background-color: $color-transparent;
+    background-color: rgba($color-black, 0.6);
+
+    .breadcrumb-item:last-child {
+      .breadcrumb-link{
+        color: lighten($color-monochrome-dark-grey, 55%);
+      }
+    }
+    
+    .breadcrumb-link {
+      &:hover {
+        color: inherit;
+      }
+    }
   }
 }
 /******** END: Breadcrumb ********/
