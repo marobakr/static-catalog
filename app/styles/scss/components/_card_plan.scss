@@ -13,12 +13,8 @@ $card-plan-border: 1px solid $color-monochrome-silver;
   &-plan {
     background: $color-white;
     margin-bottom: 1rem;
-<<<<<<< HEAD
     border: $card-plan-border;
     overflow: hidden;
-=======
-    border: 1px solid $color-monochrome-silver;
->>>>>>> 99b4a97c019fd18fce3a2cbd867672ad6b0ca292
 
     .table-cell-md :host-context & {
       @include media-breakpoint-down(md) {
@@ -30,13 +26,8 @@ $card-plan-border: 1px solid $color-monochrome-silver;
 
     // Card Header
     &-header {
-<<<<<<< HEAD
       @extend %card-plan-padding;
 
-=======
-      padding-bottom: 1rem;
-      border-bottom: 1px solid $color-monochrome-silver;
->>>>>>> 99b4a97c019fd18fce3a2cbd867672ad6b0ca292
       &-type {
         display: flex;
         align-items: center;
