@@ -65,11 +65,11 @@ a {
   }
 }
 
-[class*="link"] {
-  &:hover {
-    cursor: pointer;
-  }
-}
+// [class*="link"] {
+//   &:hover {
+//     cursor: pointer;
+//   }
+// }
 
 .rtl-flip {
   &-v {
