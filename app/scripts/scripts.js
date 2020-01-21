@@ -344,6 +344,8 @@ function lang() {
 // Owl Carousel
 function OwlInit(lang) {
   let homeCarousel = $('.owl-carousel');
+  let carouselThree = $('.owl-carousel-3');
+
   if (lang === 'AR') {
     homeCarousel.owlCarousel({
       items: 1,
@@ -352,9 +354,24 @@ function OwlInit(lang) {
       loop: true,
       rtl: true
     });
+
+    carouselThree.owlCarousel({
+      items: 3,
+      nav: false,
+      lazyLoad: true,
+      loop: true,
+      rtl: true
+    });
   } else {
     homeCarousel.owlCarousel({
       items: 1,
+      nav: false,
+      lazyLoad: true,
+      loop: true
+    });
+
+    carouselThree.owlCarousel({
+      items: 3,
       nav: false,
       lazyLoad: true,
       loop: true
