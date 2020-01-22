@@ -21,7 +21,8 @@
 
   @include media-breakpoint-up(lg) {
     // START: Desktop size
-    width: auto;
+    // width: auto;
+    width: 100%;
   }
 
   // END: Desktop size

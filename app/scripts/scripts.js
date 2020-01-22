@@ -371,6 +371,8 @@ function lang() {
 // Owl Carousel
 function OwlInit(lang) {
   let homeCarousel = $('.owl-carousel');
+  let carouselThree = $('.owl-carousel-3');
+
   if (lang === 'AR') {
     homeCarousel.owlCarousel({
       items: 1,
@@ -379,9 +381,24 @@ function OwlInit(lang) {
       loop: true,
       rtl: true
     });
+
+    carouselThree.owlCarousel({
+      items: 3,
+      nav: false,
+      lazyLoad: true,
+      loop: true,
+      rtl: true
+    });
   } else {
     homeCarousel.owlCarousel({
       items: 1,
+      nav: false,
+      lazyLoad: true,
+      loop: true
+    });
+
+    carouselThree.owlCarousel({
+      items: 3,
       nav: false,
       lazyLoad: true,
       loop: true
@@ -519,6 +536,7 @@ $(function() {
 });
 
 // check if serviceWorker supported or not
+<<<<<<< HEAD
 // if ('serviceWorker' in navigator) {
 //   window.addEventListener('load', function() {
 //     // this line should be un commented on build
@@ -539,16 +557,38 @@ $(function() {
 //     );
 //   });
 // }
+=======
+/*if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function() {
+    // this line should be un commented on build
+    navigator.serviceWorker.register('../sw.js').then(
+      function(registration) {
+        // comment next line when build
+        // navigator.serviceWorker.register('../sw.js').then(function(registration) {
+        // Registration was successful
+        console.log(
+          'ServiceWorker registration successful with scope: ',
+          registration.scope
+        );
+      },
+      function(err) {
+        // registration failed :(
+        console.log('ServiceWorker registration failed: ', err);
+      }
+    );
+  });
+}*/
+>>>>>>> abb26c136cb9e2ff8c04373fc0373e8dd40dae98
 
 // Utag function
-(function(a, b, c, d) {
-  a = '//tags.tiqcdn.com/utag/vodafone/eg-main-new/prod/utag.js';
-  b = document;
-  c = 'script';
-  d = b.createElement(c);
-  d.src = a;
-  d.type = 'text/java' + c;
-  d.async = true;
-  a = b.getElementsByTagName(c)[0];
-  a.parentNode.insertBefore(d, a);
-})();
+// (function(a, b, c, d) {
+//   a = '//tags.tiqcdn.com/utag/vodafone/eg-main-new/prod/utag.js';
+//   b = document;
+//   c = 'script';
+//   d = b.createElement(c);
+//   d.src = a;
+//   d.type = 'text/java' + c;
+//   d.async = true;
+//   a = b.getElementsByTagName(c)[0];
+//   a.parentNode.insertBefore(d, a);
+// })();

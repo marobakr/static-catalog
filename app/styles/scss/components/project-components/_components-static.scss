@@ -3,8 +3,8 @@
 @import "../header";
 @import "../footer";
 
-// // Pages
-// //[1] Home
+// Pages
+//[1] Home
 @import "../quick_links";
 @import "../tiles";
 @import "../card_mini";
@@ -13,3 +13,10 @@
 @import "../banner";
 @import "../banner_vf_cash";
 @import "../nudge";
+
+//[2] Static pages
+@import "../breadcrumb";
+@import "../hello";
+@import "../accordion";
+@import "../card_accordion";
+@import "../card_plan";
