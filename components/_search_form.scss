@@ -54,6 +54,7 @@
     position: absolute;
     top: 50%;
     transform: translate(0, -50%);
+    line-height: 1;
     #{$ltr} & {
       left: 1rem;
     }
