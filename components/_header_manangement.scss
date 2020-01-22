@@ -12,6 +12,7 @@
     line-height: 1;
   }
   &-arrow-icon {
+    display: none;
     > * {
       #{$rtl} & {
         transform: rotate(180deg);
@@ -24,6 +25,7 @@
       margin-left: 1rem;
     }
     @include media-breakpoint-up(lg) {
+      display: inline-block;
       #{$ltr} & {
         margin-right: 4rem;
       }
