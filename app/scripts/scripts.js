@@ -329,7 +329,34 @@ $(document).ready(function() {
       $('.js-btn-accordion').attr('data-toggle', 'collapse');
     }
   };
+
+  let nudgeComponent = document.getElementsByClassName('nudge')[0];
+  if (nudgeComponent){
+    handleNudge(nudgeComponent);
+  }
 });
+
+// Handle Nudge
+function handleNudge(nudgeDome) {
+  console.log(nudgeDome.classList)
+  if (nudgeDome.classList.contains('nudge-top')){
+    nudgeDome.style.marginTop = '-' + nudgeDome.offsetHeight +'px';
+    setTimeout(function () {
+      nudgeOpen(nudgeDome);
+    },1500)
+  }
+}
+
+function nudgeOpen(nudgeDome){
+  nudgeDome.style.marginTop = '0'
+}
+function nudgeClose(){
+  let nudgeTop = document.getElementsByClassName('nudge')[0];
+  nudgeTop.style.marginTop = '-' + nudgeTop.offsetHeight +'px';
+  setTimeout(function () {
+    nudgeTop.remove();
+  },1000)
+}
 
 // Get page language
 function lang() {
@@ -492,26 +519,26 @@ $(function() {
 });
 
 // check if serviceWorker supported or not
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', function() {
-    // this line should be un commented on build
-    navigator.serviceWorker.register('../sw.js').then(
-      function(registration) {
-        // comment next line when build
-        // navigator.serviceWorker.register('../sw.js').then(function(registration) {
-        // Registration was successful
-        console.log(
-          'ServiceWorker registration successful with scope: ',
-          registration.scope
-        );
-      },
-      function(err) {
-        // registration failed :(
-        console.log('ServiceWorker registration failed: ', err);
-      }
-    );
-  });
-}
+// if ('serviceWorker' in navigator) {
+//   window.addEventListener('load', function() {
+//     // this line should be un commented on build
+//     navigator.serviceWorker.register('../sw.js').then(
+//       function(registration) {
+//         // comment next line when build
+//         // navigator.serviceWorker.register('../sw.js').then(function(registration) {
+//         // Registration was successful
+//         console.log(
+//           'ServiceWorker registration successful with scope: ',
+//           registration.scope
+//         );
+//       },
+//       function(err) {
+//         // registration failed :(
+//         console.log('ServiceWorker registration failed: ', err);
+//       }
+//     );
+//   });
+// }
 
 // Utag function
 (function(a, b, c, d) {
