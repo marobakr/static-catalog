@@ -9,12 +9,12 @@
   &-list {
     display: flex;
     list-style: none;
-    #{$ltr} & {
-      margin-left: -2.25rem;
-    }
-    #{$rtl} & {
-      margin-right: -2.25rem;
-    }
+    // #{$ltr} & {
+    //   margin-left: -2.25rem;
+    // }
+    // #{$rtl} & {
+    //   margin-right: -2.25rem;
+    // }
   }
   &-link {
     white-space: nowrap;
