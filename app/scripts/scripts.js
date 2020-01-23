@@ -343,50 +343,76 @@ function lang() {
 
 // Owl Carousel
 function OwlInit(lang) {
-  let homeCarousel = $('.owl-carousel');
-  let carouselThree = $('.owl-carousel-3');
+  let heroCarousel = $('.js-owl-carousel');
+  let carouselThree = $('.js-owl-carousel-3');
 
   if (lang === 'AR') {
-    homeCarousel.owlCarousel({
+    heroCarousel.owlCarousel({
       items: 1,
-      nav: false,
+      autoplay: true,
+      autoplayTimeout: 4000,
+      autoplayHoverPause: true,
+      smartSpeed: 1000,
+      animateOut: 'fadeOut',
+      nav: true,
       lazyLoad: true,
       loop: true,
       rtl: true
     });
 
     carouselThree.owlCarousel({
-      items: 3,
-      nav: false,
+      margin: 30,
+      nav: true,
+      dots: true,
       lazyLoad: true,
       loop: true,
-      rtl: true
+      rtl: true,
+      responsive:{
+        0:{
+          items:1
+        },
+        576:{
+          items:2
+        },
+        992:{
+          items:3
+        }
+      }
     });
+
+   
   } else {
-    homeCarousel.owlCarousel({
+    heroCarousel.owlCarousel({
       items: 1,
-      nav: false,
+      autoplay: true,
+      autoplayTimeout: 4000,
+      autoplayHoverPause: true,
+      smartSpeed: 1000,
+      animateOut: 'fadeOut',
+      nav: true,
       lazyLoad: true,
       loop: true
     });
 
     carouselThree.owlCarousel({
-      items: 3,
-      nav: false,
+      margin: 30,
+      nav: true,
+      dots: true,
       lazyLoad: true,
-      loop: true
+      loop: true,
+      responsive:{
+        0:{
+          items:1
+        },
+        576:{
+          items:2
+        },
+        992:{
+          items:3
+        }
+      }
     });
   }
-
-  $('.nav-next').click(function() {
-    homeCarousel.trigger('next.owl.carousel');
-  });
-  // Go to the previous item
-  $('.nav-prev').click(function() {
-    // With optional speed parameter
-    // Parameters has to be in square bracket '[]'
-    homeCarousel.trigger('prev.owl.carousel', [300]);
-  });
 }
 
 // HEADER
