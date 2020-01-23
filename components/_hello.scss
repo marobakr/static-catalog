@@ -8,11 +8,16 @@
   &-content {
     display: flex;
     align-items: center;
-    min-height: 140px;
+    min-height: 160px;
 
+    @include media-breakpoint-up(sm) {
+      // START: Tablet size
+      min-height: 200px;
+      // END: Tablet size
+    }
     @include media-breakpoint-up(lg) {
       // START: Desktop size
-      min-height: 310px;
+      min-height: 360px;
       // END: Desktop size
     }
   }
