@@ -362,17 +362,17 @@ function OwlInit(lang) {
 
     carouselThree.owlCarousel({
       margin: 30,
-      nav: true,
       dots: true,
       lazyLoad: true,
-      loop: true,
+      rewind: true,
       rtl: true,
       responsive:{
         0:{
           items:1
         },
         576:{
-          items:2
+          items:2,
+          nav: true,
         },
         992:{
           items:3
@@ -396,16 +396,16 @@ function OwlInit(lang) {
 
     carouselThree.owlCarousel({
       margin: 30,
-      nav: true,
       dots: true,
       lazyLoad: true,
-      loop: true,
+      rewind: true,
       responsive:{
         0:{
           items:1
         },
         576:{
-          items:2
+          items:2,
+          nav: true
         },
         992:{
           items:3
