@@ -99,6 +99,14 @@
       color: $color-monochrome-mid-grey;
     }
     &-icon {
+      &.flex-manage-bar-icon{
+        #{$ltr} & {
+          margin-right: 2rem;
+        }
+        #{$rtl} & {
+          margin-left: 2rem;
+        }
+      }
       #{$ltr} & {
         margin-right: 0.75rem;
       }
