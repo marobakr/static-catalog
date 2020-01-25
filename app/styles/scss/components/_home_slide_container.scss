@@ -36,10 +36,13 @@
 
     //Speech Space
     .speech{
+      position: relative;
+      margin-top: -25px;
       @include media-breakpoint-up(md){
         width: 33.3%;
         display: flex;
         justify-content: center;
+        margin-top: 0;
       }
 
 
@@ -87,7 +90,7 @@
       top: 0;
       right: 15px;
       padding: 11px;
-      width: 120px;
+      width: 100px;
       @include media-breakpoint-up(md){
         position: relative;
         width: 33.3%;
