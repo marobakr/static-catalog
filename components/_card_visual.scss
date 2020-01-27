@@ -1,0 +1,48 @@
+// Imports
+@import '../imports/functions';
+
+
+/******** START: Card Visual ********/
+.card{
+  &-visual{
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    
+    @include media-breakpoint-up(md) {
+      // START: Tablet size
+      flex-direction: row;
+      // END: Tablet size
+    }
+
+    &-content{
+      
+      @include media-breakpoint-up(md) {
+        // START: Tablet size
+        width: 30%;
+        // END: Tablet size
+      }
+
+      @include media-breakpoint-up(lg) {
+        // START: Desktop size
+        // END: Desktop size
+      }
+    }
+    
+    &-img{
+      @include media-breakpoint-up(md) {
+        // START: Tablet size
+        width: 70%;
+        // END: Tablet size
+      }
+
+      @include media-breakpoint-up(lg) {
+        // START: Desktop size
+        // END: Desktop size
+      }
+    }
+    
+
+  }
+}
+/******** END: Card Visual ********/
