@@ -101,7 +101,7 @@ function OwlInit(lang) {
     }
 
     // Init the carousel
-    $('.' + carouselName + '').owlCarousel({
+    $('.' + carouselName ).owlCarousel({
       items: items,
       autoplay: autoplay,
       autoplayTimeout: autoplayTimeout,
