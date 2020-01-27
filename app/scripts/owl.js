@@ -52,16 +52,24 @@ function OwlInit(lang) {
       nav = true;
     }
 
+    // Carousel margin
+    let margin = 0;
+    if (carouselContainer[i].hasAttribute('margin')) {
+      margin = parseInt(carouselContainer[i].getAttribute('margin'));
+      console.log(carouselContainer[i].getAttribute('margin'));
+      // margin = 20;
+    }
+
     // Carousel navSm
     let navSm = nav;
     if (carouselContainer[i].hasAttribute('navSm')) {
-      navSm = carouselContainer[i].getAttribute('navSm');
+      navSm = (carouselContainer[i].getAttribute('navSm') == "true");
     }
 
     // Carousel navMd
     let navMd = nav;
     if (carouselContainer[i].hasAttribute('navMd')) {
-      navMd = carouselContainer[i].getAttribute('navMd');
+      navMd = (carouselContainer[i].getAttribute('navMd') == "true");
     }
 
     // Carousel lazyLoad
@@ -101,7 +109,7 @@ function OwlInit(lang) {
     }
 
     // Init the carousel
-    $('.' + carouselName + '').owlCarousel({
+    $('.' + carouselName).owlCarousel({
       items: items,
       autoplay: autoplay,
       autoplayTimeout: autoplayTimeout,
@@ -109,6 +117,7 @@ function OwlInit(lang) {
       smartSpeed: smartSpeed,
       animateOut: animateOut,
       nav: nav,
+      margin: margin,
       lazyLoad: lazyLoad,
       loop: loop,
       dots: dots,
