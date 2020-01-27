@@ -11,8 +11,9 @@
     fill: $color-white;
     background-color: $main-color;
     border-color: $main-color;
-
+    
     &:hover {
+      color: $color-white;
       background-color: $color-digital-maroon;
       border-color: $color-digital-maroon;
     }
