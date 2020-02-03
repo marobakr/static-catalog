@@ -135,3 +135,12 @@ a {
   }
 }
 /******** END: Routing List ********/
+
+/******** START: remove all default Webkit search field styling ********/
+::-webkit-search-decoration,
+::-webkit-search-cancel-button,
+::-webkit-search-results-button,
+::-webkit-search-results-decoration {
+  -webkit-appearance: none;
+}
+/******** END: remove all default Webkit search field styling ********/
