@@ -144,3 +144,39 @@ a {
   -webkit-appearance: none;
 }
 /******** END: remove all default Webkit search field styling ********/
+
+/******** START: SVG App Loader ********/
+.app-loader {
+  stroke-dasharray: 119 121;
+  stroke-dashoffset: 120;
+  animation: dUtHewNr_draw_0 3000ms linear 0ms infinite,
+    dUtHewNr_fade 3000ms linear 0ms infinite;
+}
+@keyframes dUtHewNr_draw {
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes dUtHewNr_fade {
+  0% {
+    stroke-opacity: 1;
+  }
+  66.66666666666667% {
+    stroke-opacity: 1;
+  }
+  100% {
+    stroke-opacity: 0;
+  }
+}
+@keyframes dUtHewNr_draw_0 {
+  26.666666666666668% {
+    stroke-dashoffset: 120;
+  }
+  66.66666666666666% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+/******** END: SVG App Loader ********/
