@@ -7,6 +7,8 @@
   &-visual{
     display: flex;
     flex-direction: column;
+    justify-content: center;
+    align-items: center;
     overflow: hidden;
     
     @include media-breakpoint-up(md) {
