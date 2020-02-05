@@ -114,7 +114,7 @@
 }
 .btn-group {
   position: relative;
-  &.open.show {
+  &.show {
     display: block;
     .dropdown-toggle {
       border-color: $color-monochrome-anthracite;
