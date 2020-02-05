@@ -1,0 +1,44 @@
+// Imports
+@import "../imports/functions";
+@import "./dropdown";
+
+/******** START: Tab visual banner ********/
+.tab-visual-banner {
+  position: relative;
+  margin-top: -1rem;
+  margin-bottom: 1.25rem;
+  
+  @include media-breakpoint-up(md) {
+    // START: Tablet size
+    margin-bottom: 2rem;
+    margin-top: -1.4rem;
+    // END: Tablet size
+  }
+  
+  &-logo {
+    width: 60px;
+    position: absolute;
+    top: 64%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    
+    @include media-breakpoint-up(sm) {
+      // START: Mobile landscape size
+      width: 80px;
+      // END: Mobile landscape size
+    }
+    
+    @include media-breakpoint-up(md) {
+      // START: Tablet size
+      width: 100px;
+      // END: Tablet size
+    }
+    
+    @include media-breakpoint-up(lg) {
+      // START: Desktop size
+      width: 130px;
+      // END: Desktop size
+    }
+  }
+}
+/******** END: Tab visual banner ********/
