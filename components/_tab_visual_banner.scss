@@ -16,29 +16,10 @@
   }
   
   &-logo {
-    width: 60px;
     position: absolute;
-    top: 64%;
+    top: 67%;
     left: 50%;
     transform: translate(-50%, -50%);
-    
-    @include media-breakpoint-up(sm) {
-      // START: Mobile landscape size
-      width: 80px;
-      // END: Mobile landscape size
-    }
-    
-    @include media-breakpoint-up(md) {
-      // START: Tablet size
-      width: 100px;
-      // END: Tablet size
-    }
-    
-    @include media-breakpoint-up(lg) {
-      // START: Desktop size
-      width: 130px;
-      // END: Desktop size
-    }
   }
 }
 /******** END: Tab visual banner ********/
