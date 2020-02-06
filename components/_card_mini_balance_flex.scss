@@ -19,6 +19,9 @@
         background-repeat: no-repeat;
         // background-position: top right;
         background-size: cover;
+        .icon-cash-refresh{
+          background: $color-white;
+        }
       }
       @include media-breakpoint-down(md) {
         min-height: 155px;

@@ -186,6 +186,16 @@
         }
       }
     }
+    &-expire {
+      &-icon{
+        #{$ltr} & {
+          margin-right: 1rem;
+        }
+        #{$rtl} & {
+          margin-left: 1rem;
+        }
+      }
+    }
   }
 }
 /******** END: Card Bundle Flex ********/
