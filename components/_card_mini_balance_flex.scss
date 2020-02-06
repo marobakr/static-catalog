@@ -126,6 +126,9 @@
         }
       }
     }
+    &.card-warning {
+      border: 1px solid $color-secondary-fresh-orange;
+    }
   }
 }
 

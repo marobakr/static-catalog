@@ -167,16 +167,25 @@
 /******** END: Card Bundle ********/
 
 /******** START: Card Bundle Flex ********/
-
-.card-bundle-flex {
-  padding: 1rem;
-  .card-used-data {
-    color: $color-primary-red;
-    @include font-regular;
-  }
-  .card-body-subtitle {
-    color: $color-monochrome-dark-grey;
-    font-size: 14px;
+.card {
+  &-bundle {
+    &-flex {
+      padding: 1rem;
+      .card-used-data {
+        color: $color-primary-red;
+        @include font-regular;
+      }
+      .card-body-subtitle {
+        color: $color-monochrome-dark-grey;
+        font-size: 14px;
+      }
+      &.card-warning {
+        border: 0;
+        .card-body-subtitle strong {
+          color: $color-secondary-fresh-orange;
+        }
+      }
+    }
   }
 }
 /******** END: Card Bundle Flex ********/
