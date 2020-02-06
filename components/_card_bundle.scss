@@ -99,7 +99,7 @@
       color: $color-monochrome-mid-grey;
     }
     &-icon {
-      &.flex-manage-bar-icon{
+      &.flex-manage-bar-icon {
         #{$ltr} & {
           margin-right: 2rem;
         }
@@ -165,6 +165,21 @@
 }
 
 /******** END: Card Bundle ********/
+
+/******** START: Card Bundle Flex ********/
+
+.card-bundle-flex {
+  padding: 1rem;
+  .card-used-data {
+    color: $color-primary-red;
+    @include font-regular;
+  }
+  .card-body-subtitle {
+    color: $color-monochrome-dark-grey;
+    font-size: 14px;
+  }
+}
+/******** END: Card Bundle Flex ********/
 
 /******** START: Card Bundle - Shimmer ********/
 
