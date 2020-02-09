@@ -1,0 +1,42 @@
+// Imports
+@import "../imports/functions";
+
+/******** START: Tooltip ********/
+.tooltip {
+    background: $color-monochrome-aluminium;
+    display: flex;
+    justify-content: space-between;
+    padding: 0.5rem;
+    margin-bottom: 1rem;
+    position: relative;
+
+    &:before {
+        content: "";
+        width: 0;
+        height: 0;
+        border-left: 8px solid transparent;
+        border-right: 8px solid transparent;
+        border-top: 8px solid #ebebeb;
+        position: absolute;
+        bottom: -7px;
+        left: 20px;
+    }
+
+    &-link {
+        text-decoration: underline;
+        @include font-bold;
+    }
+
+    &-yellow{
+        background: $color-secondary-fresh-orange;
+        color: $color-white;
+
+        &:before{
+            border-bottom: 8px solid $color-secondary-fresh-orange;
+            border-top: 0;
+            top: -7px;
+            bottom: auto;
+        }
+    }
+}
+/******** END: Tooltip ********/
