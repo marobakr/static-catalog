@@ -8,7 +8,7 @@
   width: 100%;
   color: $black;
   display: flex;
-  padding: 1rem 0.75rem;
+  padding: 0.75rem;
   align-items: center;
   line-height: 1;
   box-shadow: none;
@@ -49,8 +49,8 @@
   }
 
   &-img {
-    width: 50px;
-    height: 50px;
+    width: 36px;
+    height: 36px;
     border-radius: 50%;
     overflow: hidden;
 
@@ -70,7 +70,7 @@
   }
 
   &-name {
-    margin-bottom: 0.3rem;
+    margin-bottom: 0;
   }
 
   &-number {
@@ -90,7 +90,7 @@
 
       #{$ltr} & {
         margin-left: 5px;
-        letter-spacing: 0.13rem;
+        // letter-spacing: 0.13rem;
       }
 
       #{$rtl} & {
@@ -100,8 +100,8 @@
   }
 
   &-list {
-    background-color: $color-monochrome-aluminium;
-    border: 1px solid $color-monochrome-mid-grey;
+    background-color: $color-monochrome-light-grey;
+    border: 1px solid $color-monochrome-silver;
     border-bottom-right-radius: $border-radius-default;
     border-bottom-left-radius: $border-radius-default;
 
@@ -163,8 +163,8 @@
 /******** START: Account Switch Shimmer ********/
 .shimmer {
   &-icon {
-    width: 50px;
-    height: 50px;
+    width: 36px;
+    height: 36px;
     #{$ltr} & {
       margin-right: 0.6rem;
     }
@@ -173,7 +173,7 @@
     }
   }
   &-arrow {
-    color: #e9e9ed;
+    color: $color-monochrome-silver;
     background: transparent;
   }
   &-title {
