@@ -172,167 +172,169 @@ header {
   }
 
   &-link {
-    height: 50px;
-    padding: 13px 7px;
+    .nav-header & {
+      height: 50px;
+      padding: 13px 7px;
 
-    &-svg {
-      // Project conditions
-      @if $project-path == $path-ng {
-        #{$ng-deep} & {
+      &-svg {
+        // Project conditions
+        @if $project-path == $path-ng {
+          #{$ng-deep} & {
+            @include _header_icons(24);
+          }
+        } @else if $project-path == $path-static {
           @include _header_icons(24);
         }
-      } @else if $project-path == $path-static {
-        @include _header_icons(24);
-      }
-    }
-
-    &.nav-logo {
-      #{$ltr} & {
-        padding: 11px 7px 11px 0;
-      }
-      #{$rtl} & {
-        padding: 11px 0 11px 7px;
       }
 
-      .nav-logo-item {
-        // Project conditions
-        @if $project-path == $path-ng {
-          #{$ng-deep} & {
+      &.nav-logo {
+        #{$ltr} & {
+          padding: 11px 7px 11px 0;
+        }
+        #{$rtl} & {
+          padding: 11px 0 11px 7px;
+        }
+
+        .nav-logo-item {
+          // Project conditions
+          @if $project-path == $path-ng {
+            #{$ng-deep} & {
+              @include _header_icons(28);
+            }
+          } @else if $project-path == $path-static {
             @include _header_icons(28);
           }
-        } @else if $project-path == $path-static {
-          @include _header_icons(28);
-        }
-      }
-    }
-
-    &.nav-big {
-      padding: 10px 4px;
-
-      .avatar-item {
-        width: 30px;
-        height: 30px;
-      }
-    }
-
-    li:first-child & {
-      #{$ltr} & {
-        padding-left: 0;
-      }
-      #{$rtl} & {
-        padding-right: 0;
-      }
-    }
-
-    li:last-child & {
-      #{$ltr} & {
-        padding-right: 0;
-      }
-      #{$rtl} & {
-        padding-left: 0;
-      }
-    }
-
-    @include media-breakpoint-up(md) {
-      // START: Tablet size
-      height: 56px;
-      padding: 13px 12px;
-
-      &-svg {
-        // Project conditions
-        @if $project-path == $path-ng {
-          #{$ng-deep} & {
-            @include _header_icons(30);
-          }
-        } @else if $project-path == $path-static {
-          @include _header_icons(30);
-        }
-      }
-
-      &.nav-logo {
-        #{$ltr} & {
-          padding: 10px 12px 10px 0;
-        }
-        #{$rtl} & {
-          padding: 10px 0 10px 12px;
-        }
-
-        .nav-logo-item {
-          @if $project-path == $path-ng {
-            #{$ng-deep} & {
-              @include _header_icons(36);
-            }
-          } @else if $project-path == $path-static {
-            @include _header_icons(36);
-          }
         }
       }
 
       &.nav-big {
-        padding: 11px 10px;
+        padding: 10px 4px;
 
         .avatar-item {
-          width: 34px;
-          height: 34px;
-        }
-      }
-    } // END: Tablet size
-
-    @include media-breakpoint-up(lg) {
-      // START: Desktop size
-      height: auto;
-      padding: 17px 16px;
-
-      &-svg {
-        @if $project-path == $path-ng {
-          #{$ng-deep} & {
-            @include _header_icons(34);
-          }
-        } @else if $project-path == $path-static {
-          @include _header_icons(34);
+          width: 30px;
+          height: 30px;
         }
       }
 
-      &.nav-logo {
-        float: left;
-
+      li:first-child & {
         #{$ltr} & {
-          padding: 13px 10px 13px 0;
+          padding-left: 0;
         }
         #{$rtl} & {
-          padding: 13px 0 13px 10px;
-        }
-
-        .nav-logo-item {
-          @if $project-path == $path-ng {
-            #{$ng-deep} & {
-              @include _header_icons(42);
-            }
-          } @else if $project-path == $path-static {
-            @include _header_icons(42);
-          }
+          padding-right: 0;
         }
       }
 
-      &.nav-big {
-        padding: 14px 13px;
-
-        .avatar-item {
-          width: 40px;
-          height: 40px;
-        }
-      }
-
-      li:nth-last-child(2) & {
+      li:last-child & {
         #{$ltr} & {
           padding-right: 0;
         }
-
         #{$rtl} & {
           padding-left: 0;
         }
       }
-    } // END: Desktop size
+
+      @include media-breakpoint-up(md) {
+        // START: Tablet size
+        height: 56px;
+        padding: 13px 12px;
+
+        &-svg {
+          // Project conditions
+          @if $project-path == $path-ng {
+            #{$ng-deep} & {
+              @include _header_icons(30);
+            }
+          } @else if $project-path == $path-static {
+            @include _header_icons(30);
+          }
+        }
+
+        &.nav-logo {
+          #{$ltr} & {
+            padding: 10px 12px 10px 0;
+          }
+          #{$rtl} & {
+            padding: 10px 0 10px 12px;
+          }
+
+          .nav-logo-item {
+            @if $project-path == $path-ng {
+              #{$ng-deep} & {
+                @include _header_icons(36);
+              }
+            } @else if $project-path == $path-static {
+              @include _header_icons(36);
+            }
+          }
+        }
+
+        &.nav-big {
+          padding: 11px 10px;
+
+          .avatar-item {
+            width: 34px;
+            height: 34px;
+          }
+        }
+      } // END: Tablet size
+
+      @include media-breakpoint-up(lg) {
+        // START: Desktop size
+        height: auto;
+        padding: 17px 16px;
+
+        &-svg {
+          @if $project-path == $path-ng {
+            #{$ng-deep} & {
+              @include _header_icons(34);
+            }
+          } @else if $project-path == $path-static {
+            @include _header_icons(34);
+          }
+        }
+
+        &.nav-logo {
+          float: left;
+
+          #{$ltr} & {
+            padding: 13px 10px 13px 0;
+          }
+          #{$rtl} & {
+            padding: 13px 0 13px 10px;
+          }
+
+          .nav-logo-item {
+            @if $project-path == $path-ng {
+              #{$ng-deep} & {
+                @include _header_icons(42);
+              }
+            } @else if $project-path == $path-static {
+              @include _header_icons(42);
+            }
+          }
+        }
+
+        &.nav-big {
+          padding: 14px 13px;
+
+          .avatar-item {
+            width: 40px;
+            height: 40px;
+          }
+        }
+
+        li:nth-last-child(2) & {
+          #{$ltr} & {
+            padding-right: 0;
+          }
+
+          #{$rtl} & {
+            padding-left: 0;
+          }
+        }
+      } // END: Desktop size
+    }
   }
 
   &-close {

@@ -2,7 +2,14 @@
 @import "../imports/functions";
 @import "../utils/utils_font";
 
-
+// Mixins
+@mixin card-subscription-custom-width {
+  @include media-breakpoint-down(md) {
+    // START: To Tablet size
+    width: 200px;
+    // END: To Tablet size
+  }
+}
 /******** START: Card Subscription ********/
 .card {
   &-subscription {
@@ -14,17 +21,20 @@
     @include media-breakpoint-up(lg) {
       // START: Desktop size
       margin-bottom: 1rem;
+      // END: Desktop size
     }
 
-    // END: Desktop size
 
-    .table-cell-md :host-context & {
-      @include media-breakpoint-down(md) {
-        // START: To Tablet size
-        width: 200px;
+    @if $project-path==$path-ng {
+      .table-cell-md :host-context & {
+        @include card-subscription-custom-width ;
       }
-
-      // END: To Tablet size
+    }
+    
+    @else if $project-path==$path-static {
+      .table-cell-md & {
+        @include card-subscription-custom-width ;
+      }
     }
 
     // Card Header
@@ -60,5 +70,4 @@
     }
   }
 }
-
 /******** END: Card Subscription ********/
