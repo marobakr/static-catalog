@@ -322,6 +322,11 @@
 $(document).ready(function () {
   // Check page lang
   const currentLang = lang();
+
+
+  // Set Footer year
+  setFooterYear();
+
   // init the home carousel
   OwlInit(currentLang);
   //Footer
@@ -612,3 +617,8 @@ $(function () {
 //   a = b.getElementsByTagName(c)[0];
 //   a.parentNode.insertBefore(d, a);
 // })();
+
+function setFooterYear() {
+  let myYear = new Date().getFullYear();
+  $('.js-year').text(myYear)
+}
