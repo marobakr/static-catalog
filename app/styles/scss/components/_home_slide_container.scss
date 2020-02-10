@@ -46,12 +46,20 @@
         justify-content: center;
       }
 
+<<<<<<< HEAD
 
       div{
         position: relative;
         width: 140px;
         margin: auto;
         @include media-breakpoint-up(md){
+=======
+      div {
+        position: relative;
+        width: 140px;
+        margin: auto;
+        @include media-breakpoint-up(md) {
+>>>>>>> 8b56fef77733a717f5b14bbd0548579de2597d08
           width: 300px;
         }
 
@@ -66,7 +74,11 @@
         }
 
         //Speech Text
+<<<<<<< HEAD
         .speech-text{
+=======
+        .speech-text {
+>>>>>>> 8b56fef77733a717f5b14bbd0548579de2597d08
           height: 75px;
           position: absolute;
           width: 114px;
@@ -76,6 +88,7 @@
           display: flex;
           align-items: center;
           line-height: initial;
+<<<<<<< HEAD
             #{$ltr} &{
               left: 50%;
               text-align: left;
@@ -85,6 +98,17 @@
               text-align: right;
             }
           @include media-breakpoint-up(md){
+=======
+          #{$ltr} & {
+            left: 50%;
+            text-align: left;
+          }
+          #{$rtl} & {
+            right: 50%;
+            text-align: right;
+          }
+          @include media-breakpoint-up(md) {
+>>>>>>> 8b56fef77733a717f5b14bbd0548579de2597d08
             width: 300px;
             height: 135px;
             font-size: $h4-size-3x;
