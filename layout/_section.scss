@@ -47,6 +47,19 @@
     
     &-wrapper {
       @extend %img-fit-wrapper;
+
+      .hello & {
+        &::after {
+          content: "";
+          position: absolute;
+          top: 0;
+          right: 0;
+          bottom: 0;
+          left: 0;
+          background-color: rgba($color-monochrome-dark-grey, 0.5);
+          transition: background 1s ease-in 1s;
+        }
+      }
     }
   }
   

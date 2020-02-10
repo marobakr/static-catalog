@@ -1,6 +1,7 @@
 %smooth-scroll {
   -webkit-overflow-scrolling: touch;
 }
+
 // Horizontal Scroll
 .horizontal-scroll {
   @extend %smooth-scroll;
