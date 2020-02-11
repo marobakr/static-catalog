@@ -28,6 +28,15 @@
     @include font-bold;
   }
 
+  &-icon {
+    #{$ltr} & {
+      margin-right: 0.5rem;
+    }
+    #{$rtl} & {
+      margin-left: 0.5rem;
+    }
+  }
+
   &-yellow {
     background: $color-secondary-yellow-warning;
     color: $color-white;
