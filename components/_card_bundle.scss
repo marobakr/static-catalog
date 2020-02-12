@@ -161,6 +161,14 @@
     p {
       margin-bottom: 0;
     }
+    &-icon {
+      #{$ltr} & {
+        margin-right: 0.5rem;
+      }
+      #{$rtl} & {
+        margin-left: 0.5rem;
+      }
+    }
   }
 }
 
@@ -187,7 +195,7 @@
       }
     }
     &-expire {
-      &-icon{
+      &-icon {
         #{$ltr} & {
           margin-right: 1rem;
         }
