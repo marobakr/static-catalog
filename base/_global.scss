@@ -36,12 +36,15 @@ li {
   padding: 0;
 }
 
+img {
+  display: inline-block;
+}
+
 a,
 span,
 small,
-strong,
-img {
-  display: inline-block;
+strong {
+  @extend img;
   vertical-align: baseline;
 }
 
@@ -51,6 +54,7 @@ img {
     display: inline;
   }
 }
+
 #hrefFm {
   & > span {
     display: inline;
