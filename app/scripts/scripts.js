@@ -622,3 +622,9 @@ function setFooterYear() {
   let myYear = new Date().getFullYear();
   $('.js-year').text(myYear)
 }
+
+// Accordion - Dynamic settings
+$('.js-collapser').click(function() {
+  $(this).toggleClass('collapsed');
+  $(this).closest('.js-accordion-item').find('.js-collapsing').collapse('toggle');
+});
