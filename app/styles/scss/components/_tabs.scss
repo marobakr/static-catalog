@@ -156,9 +156,9 @@
 .nav-pills {
   padding: 0 0 1.5rem 0 !important;
 
-  @include media-breakpoint-down(md) {
-    display: none !important;
-  }
+  // @include media-breakpoint-down(md) {
+  //   display: none !important;
+  // }
 
   .nav-link {
     color: lighten($color-primary-grey, 20%);
