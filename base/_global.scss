@@ -130,6 +130,16 @@ a {
   #{$rtl} & {
     margin-right: 1rem;
   }
+
+  li {
+    &:last-child {
+      p {
+        &:last-child {
+          margin-bottom: 0;
+        }
+      }
+    }
+  }
 }
 /******** END: Accordion List ********/
 
