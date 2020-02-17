@@ -120,6 +120,20 @@ a {
 }
 /******** END: Nav backdrop Header ********/
 
+
+/******** START: Accordion List ********/
+.accordion-list {
+  #{$ltr} & {
+    margin-left: 1rem;
+  }
+
+  #{$rtl} & {
+    margin-right: 1rem;
+  }
+}
+/******** END: Accordion List ********/
+
+
 /******** START: Routing List ********/
 .routing-list {
   display: flex;
