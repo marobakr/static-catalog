@@ -13,7 +13,7 @@
         .#{$abbrev}y#{$infix}-#{$size} {
           #{$prop}-top: $length !important;
         }
-        .#{$abbrev}r#{$infix}-#{$size},
+        // .#{$abbrev}r#{$infix}-#{$size},
         .#{$abbrev}x#{$infix}-#{$size} {
           #{$prop}-right: $length !important;
         }
@@ -21,7 +21,7 @@
         .#{$abbrev}y#{$infix}-#{$size} {
           #{$prop}-bottom: $length !important;
         }
-        .#{$abbrev}l#{$infix}-#{$size},
+        // .#{$abbrev}l#{$infix}-#{$size},
         .#{$abbrev}x#{$infix}-#{$size} {
           #{$prop}-left: $length !important;
         }
@@ -36,7 +36,7 @@
         .my#{$infix}-n#{$size} {
           margin-top: -$length !important;
         }
-        .mr#{$infix}-n#{$size},
+        // .mr#{$infix}-n#{$size},
         .mx#{$infix}-n#{$size} {
           margin-right: -$length !important;
         }
@@ -44,7 +44,7 @@
         .my#{$infix}-n#{$size} {
           margin-bottom: -$length !important;
         }
-        .ml#{$infix}-n#{$size},
+        // .ml#{$infix}-n#{$size},
         .mx#{$infix}-n#{$size} {
           margin-left: -$length !important;
         }
@@ -57,7 +57,7 @@
     .my#{$infix}-auto {
       margin-top: auto !important;
     }
-    .mr#{$infix}-auto,
+    // .mr#{$infix}-auto,
     .mx#{$infix}-auto {
       margin-right: auto !important;
     }
@@ -65,7 +65,7 @@
     .my#{$infix}-auto {
       margin-bottom: auto !important;
     }
-    .ml#{$infix}-auto,
+    // .ml#{$infix}-auto,
     .mx#{$infix}-auto {
       margin-left: auto !important;
     }

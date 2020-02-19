@@ -26,7 +26,7 @@
   }
 
   .nav-horizontal > & {
-    // @include media-breakpoint-down(md) {
+    @include media-breakpoint-down(md) {
       // START: To Tablet size
       display: table;
       margin: 0 10px;
@@ -34,13 +34,13 @@
       text-align: center;
       overflow-x: auto;
       // END: To Tablet size
-    // }
+    }
   }
 }
 
 .nav-item {
   .nav-horizontal > .nav > & {
-    // @include media-breakpoint-down(md) {
+    @include media-breakpoint-down(md) {
       // START: To Tablet size
       display: table-cell;
 
@@ -48,7 +48,7 @@
         white-space: nowrap;
       }
       // END: To Tablet size
-    // }
+    }
   }
 }
 
@@ -263,13 +263,13 @@
 /******** END: Tabs ********/
 
 .nav-horizontal {
-  // @include media-breakpoint-down(md) {
+  @include media-breakpoint-down(md) {
     // START: To Tablet size
     overflow-x: auto;
     overflow-y: hidden;
     -webkit-overflow-scrolling: touch;
     // END: To Tablet size
-  // }
+  }
 }
 
 /******** Dropdown in mobile ********/
