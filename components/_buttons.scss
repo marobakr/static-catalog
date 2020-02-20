@@ -115,6 +115,20 @@
         color: $color-secondary-aqua-blue;
         border-color: $color-secondary-aqua-blue;
       }
+
+      &-primary {
+        @extend .btn-outline;
+        color: $color-white;
+        border-color: $color-white;
+
+        &:hover {
+          background-color: $color-digital-maroon;
+          border-color: $color-digital-maroon;
+        }
+        &:focus {
+          background-color: $color-transparent;
+        }
+      }
     }
 
     // .btn-outline-red
@@ -134,19 +148,6 @@
         background-color: $color-primary-red;
       }
 
-      &-dark {
-        @extend .btn-outline;
-        color: $color-white;
-        border-color: $color-white;
-
-        &:hover {
-          background-color: $color-monochrome-dark-grey;
-          border-color: lighten($color-monochrome-dark-grey, 24%);
-        }
-        &:focus {
-          background-color: $color-transparent;
-        }
-      }
     }
   }
 
