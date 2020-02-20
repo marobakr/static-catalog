@@ -4,6 +4,7 @@
 /******** START: Hello ********/
 .hello {
   position: relative;
+  overflow: hidden;
 
   &-content {
     display: flex;
@@ -27,6 +28,14 @@
     font-size: $h3-size;
     margin: 55px 0;
     @extend .font-light;
+    opacity: 1;
+    transform: translateY(0);
+    transition: all 1.5s ease-in-out;
+    
+    &.animation-startup {
+      opacity: 0;
+      transform: translateY(-100%);
+    }
     
     @include media-breakpoint-up(lg) {
       // START: Desktop size
