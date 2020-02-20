@@ -75,6 +75,8 @@ $card-plan-border: 1px solid $color-monochrome-silver;
         }
 
         &-icon {
+          fill: $color-digital-green;
+          
           #{$ltr} & {
             margin-right: 0.5rem;
           }
@@ -107,11 +109,11 @@ $card-plan-border: 1px solid $color-monochrome-silver;
         transition: all 0.25s linear;
 
         #{$ltr} & {
-          margin-left: 0.5rem;  
+          margin-left: 0.5rem;
         }
 
         #{$rtl} & {
-          margin-right: 0.5rem;  
+          margin-right: 0.5rem;
         }
       }
     }
