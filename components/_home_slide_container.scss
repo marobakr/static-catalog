@@ -4,9 +4,11 @@
 
 /******** START: Slide Container ********/
 .slide-container {
+  width: 100%;
   height: 300px;
   overflow: hidden;
   position: relative;
+  display: block;
   @include media-breakpoint-up(md){
     height: 440px;
   }
