@@ -36,13 +36,16 @@ li {
   padding: 0;
 }
 
+img {
+  display: inline-block;
+}
+
 a,
 span,
 small,
-strong,
-img {
-  display: inline-block;
-  vertical-align: middle;
+strong {
+  @extend img;
+  vertical-align: baseline;
 }
 
 // this for Liferay to remove spaces between contents
@@ -51,6 +54,7 @@ img {
     display: inline;
   }
 }
+
 #hrefFm {
   & > span {
     display: inline;
@@ -115,6 +119,30 @@ a {
   }
 }
 /******** END: Nav backdrop Header ********/
+
+
+/******** START: Accordion List ********/
+.accordion-list {
+  #{$ltr} & {
+    margin-left: 1rem;
+  }
+
+  #{$rtl} & {
+    margin-right: 1rem;
+  }
+
+  li {
+    &:last-child {
+      p {
+        &:last-child {
+          margin-bottom: 0;
+        }
+      }
+    }
+  }
+}
+/******** END: Accordion List ********/
+
 
 /******** START: Routing List ********/
 .routing-list {
