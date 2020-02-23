@@ -13,6 +13,18 @@
 .breadcrumb {
   position: relative;
   padding: 1rem 0;
+  transition: all 1.5s ease-in-out;
+
+
+  .hello & {
+    opacity: 1;
+    transform: translateY(0);
+    
+    &.animation-startup {
+      opacity: 0;
+      transform: translateY(100%);
+    }
+  }
 
   &-list {
     list-style: none;
