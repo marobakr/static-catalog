@@ -27,8 +27,9 @@
     color: $color-white;
     background-color: $color-monochrome-anthracite;
     border-color: $color-monochrome-anthracite;
-
+    
     &:hover {
+      color: $color-white;
       background-color: $color-monochrome-dark-grey;
       border-color: $color-monochrome-dark-grey;
     }

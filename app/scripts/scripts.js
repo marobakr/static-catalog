@@ -319,6 +319,13 @@
     });
 })(window);
 
+// Animation startup
+$(window).on('load', function () {
+  setTimeout(function () {
+    $('.animation-startup').removeClass('animation-startup');
+  }, 800);
+});
+
 $(document).ready(function () {
   // Check page lang
   const currentLang = lang();
@@ -565,7 +572,7 @@ function fixedHeader() {
   const headerFixedHandling = document.getElementById('header-fixed-handling');
 
   // Get the offset position of the nav-header
-  const sticky = navHeader.offsetTop;
+  const sticky = headerFixedHandling.offsetTop;
 
   const navHeaderHeight = document.getElementById('nav-header').offsetHeight;
 
