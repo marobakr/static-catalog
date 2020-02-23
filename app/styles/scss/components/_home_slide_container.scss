@@ -96,7 +96,11 @@
     //Right Text
     .text{
       position: relative;
-      width: 100px;
+      width: 120px;
+      font-size: $font-size-lg;
+      @include media-breakpoint-down(md){
+        line-height: 19px;
+      }
       @include media-breakpoint-up(md){
         width: 33.3%;
         font-size: $h3-size;
