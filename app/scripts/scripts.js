@@ -572,7 +572,7 @@ function fixedHeader() {
   const headerFixedHandling = document.getElementById('header-fixed-handling');
 
   // Get the offset position of the nav-header
-  const sticky = navHeader.offsetTop;
+  const sticky = headerFixedHandling.offsetTop;
 
   const navHeaderHeight = document.getElementById('nav-header').offsetHeight;
 
