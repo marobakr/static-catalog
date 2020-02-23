@@ -19,7 +19,7 @@
         background-repeat: no-repeat;
         // background-position: top right;
         background-size: cover;
-        .icon-cash-refresh{
+        .icon-cash-refresh {
           background: $color-white;
         }
       }
@@ -49,6 +49,7 @@
     &-header {
       display: flex;
       align-items: center;
+      justify-content: space-between;
       margin-bottom: 0.5rem;
 
       .big-card & {

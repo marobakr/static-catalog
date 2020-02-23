@@ -319,9 +319,21 @@
     });
 })(window);
 
+// Animation startup
+$(window).on('load', function () {
+  setTimeout(function () {
+    $('.animation-startup').removeClass('animation-startup');
+  }, 800);
+});
+
 $(document).ready(function () {
   // Check page lang
   const currentLang = lang();
+
+
+  // Set Footer year
+  setFooterYear();
+
   // init the home carousel
   OwlInit(currentLang);
   //Footer
@@ -560,7 +572,7 @@ function fixedHeader() {
   const headerFixedHandling = document.getElementById('header-fixed-handling');
 
   // Get the offset position of the nav-header
-  const sticky = navHeader.offsetTop;
+  const sticky = headerFixedHandling.offsetTop;
 
   const navHeaderHeight = document.getElementById('nav-header').offsetHeight;
 
@@ -612,3 +624,20 @@ $(function () {
 //   a = b.getElementsByTagName(c)[0];
 //   a.parentNode.insertBefore(d, a);
 // })();
+
+function setFooterYear() {
+  let myYear = new Date().getFullYear();
+  $('.js-year').text(myYear)
+}
+
+// Accordion - Dynamic settings
+$('.js-accordion-item .js-collapser').on('click', function() {
+  $(this).toggleClass('collapsed');
+  $(this).closest('.js-accordion-item').find('.js-collapsing').collapse('toggle');
+});
+
+// Accordion - Dynamic settings
+$('.js-card-collapse .js-collapse-btn').on('click', function() {
+  $(this).toggleClass('collapsed');
+  $(this).closest('.js-card-collapse').find('.js-collapse-content').collapse('toggle');
+});

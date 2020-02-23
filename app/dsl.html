@@ -289,7 +289,7 @@
               <!-- Hidden page title -->
               <h1 class="d-none">Ana Vodafone</h1>
 
-              <p class="hello-title"></p>
+              <p class="hello-title animation-startup"></p>
             </div>
           </div>
         </div>
@@ -297,7 +297,7 @@
     </div>
 
     <!--- START: Breadcrumb --->
-    <nav class="breadcrumb breadcrumb-transparent shadow-sm">
+    <nav class="breadcrumb breadcrumb-transparent animation-startup shadow-sm">
       <div class="container">
         <div class="row">
           <div class="col-12">
@@ -325,24 +325,77 @@
   <section class="section-md bg-aluminium">
     <div class="container">
       <div class="row justify-content-center">
+
         <div class="col-12">
-          <div class="bg-white p-0 radius shadow-sm">
-            <ul class="nav nav-tabs" id="myTab" role="tablist">
+          <div class="nav-horizontal">
+            <ul class="nav nav-pills" role="tablist">
               <li class="nav-item">
-                <a class="nav-link active" id="speed-30" data-toggle="tab" href="#speed-30" role="tab" aria-controls="speed-30" aria-selected="true"> Internet speed: Up to 30 Mbps</a>
+                <a class="nav-link active" data-toggle="tab" href="#speed-30" role="tab" aria-controls="speed-30" aria-selected="true"> Internet speed: Up to 30 Mbps</a>
               </li>
               <li class="nav-item">
-                <a class="nav-link" id="speed-100" data-toggle="tab" href="#speed-100" role="tab" aria-controls="speed-30" aria-selected="false"> Internet speed: Up to 100 Mbps</a>
+                <a class="nav-link" data-toggle="tab" href="#speed-100" role="tab" aria-controls="speed-30" aria-selected="false"> Internet speed: Up to 100 Mbps</a>
               </li>
             </ul>
-  
-            <div class="tab-content" id="myTabContent">
-              <div class="tab-pane fade show active" id="speed-30" role="tabpanel" aria-labelledby="speed-30">
-                speed-30
+          </div>
+
+          <div class="tab-content mt-2 mt-md-5">
+            <div class="tab-pane fade show active" id="speed-30" role="tabpanel" aria-labelledby="speed-30">
+              <!--------- START: Carousel --------->
+              <div class="carousel-container card-carousel">
+                <div class="owl-carousel js-owl-carousel-3" itemsSm="1" itemsMd="2" items="3" dots nav navSm="false" margin="30">
+                  <div class="carousel-item">
+                    <!--------- START: Card Subscribtion --------->
+                    <div class="card-subscription radius">
+                      <!-- card-header -->
+                      <div class="card-subscription-header">
+                        <div class="card-subscription-header-icon">
+                          <svg aria-hidden="true" class="icon-3" focusable="false">
+                            <use xlink:href="#icon-vodafone-logo"></use>
+                          </svg>
+                        </div>
+                        <h5 class="card-subscription-header-title color-red">
+                          140 Gigabyte <strong>Quota</strong>
+                        </h5>
+                      </div>
+
+                      <!-- card-body -->
+                      <div class="card-subscription-body">
+                        <h5 class="card-subscription-body-amount">Up to 30 Mbps Speed</h5>
+                        <h5 class="card-subscription-body-amount"><del>120 EGP</del> 90 EGP</h5>
+                        <p class="mb-0">Validity : 3 Month</p>
+                      </div>
+
+                      <!-- card-footer -->
+                      <div class="card-subscription-footer">
+                        <!-- Default Button -->
+                        <button class="btn btn-primary card-subscription-footer-btn">
+                          Subscribe
+                        </button>
+
+                        <!-- Repurchase Button -->
+                        <!-- <button class="btn btn-outline-red card-footer-btn">Subscribe</button> -->
+                      </div>
+                    </div>
+                    <!--------- END: Card Subscribtion --------->
+                  </div>
+                  
+                  <div class="carousel-item">
+                    plan 2
+                  </div>
+                  
+                  <div class="carousel-item">
+                    plan 3
+                  </div>
+                  
+                  <div class="carousel-item">
+                    plan 4
+                  </div>
+                </div>
               </div>
-              <div class="tab-pane fade" id="speed-100" role="tabpanel" aria-labelledby="speed-100">
-                speed-100
-              </div>
+              <!--------- END: Carousel --------->
+            </div>
+            <div class="tab-pane fade" id="speed-100" role="tabpanel" aria-labelledby="speed-100">
+              speed-100
             </div>
           </div>
         </div>
@@ -352,67 +405,25 @@
   </section>
   <!--------- END: Section --------->
 
-  <!--------- START: Section image --------->
-  <section class="section-md color-white pb-sm-0">
-    <div class="section-img-wrapper">
-      <img src="images/ana-vodafone/article-1.jpg" alt="" class="section-img" />
-    </div>
-
-    <div class="container-fluid-end">
-        <div class="row align-items-center">
-          <div class="col-sm-6 text-center text-sm-start">
-           <h3>
-            Join  Our
-            <p class="h1-3x font-bold mb-0">+ 4,000,000</p>
-            Active users
-           </h3>
-
-           <div class="row text-center mt-4">
-             <div class="col-lg-9 col-xl-7">
-               <div class="row">
-                 <div class="col-sm-6">
-                   <a href="" class="btn btn-outline-red-dark btn-lg w-100">App Store</a>
-                 </div>
-                 <div class="col-sm-6">
-                   <a href="" class="btn btn-outline-red-dark btn-lg w-100">Google Play</a>
-                 </div>
-               </div>
-             </div>
-           </div>
-           
-           <!-- <ul class="list-inline mt-5">
-             <li class="list-inline-item">
-             </li>
-             <li class="list-inline-item">
-             </li>
-           </ul> -->
-          </div>
-
-          <div class="col-sm-6 text-end d-none d-sm-block">
-           <img src="images/ana-vodafone/article-2.png" class="img-fluid" alt="">
-          </div>
-        </div>
-      </div>
-  </section>
-  <!--------- END: Section image --------->
-
-
   <!--------- START: Section --------->
-  <section class="section-md bg-aluminium">
+  <section class="section-md bg-light-grey">
     <div class="container">
       <div class="row justify-content-center">
         <div class="col-12">
-          <h2 class="section-title h3 text-center">Got a question ?</h2>
+          <div class="section-title text-center">
+            <h2 class="h3-2x">Devices</h2>
+              <h4 class="section-subtitle">Learn more about your DSL router and all other DSL related devices offered by Vodafone</h4>
+          </div>
         </div>
         <div class="col-12">
           <!--------- START: Accordion --------->
           <div class="accordion" id="accordionExample">
-            <div class="card accordion-item radius shadow-sm">
-              <div class="card-header" id="heading-1">
+            <div class="card accordion-item js-accordion-item radius shadow-sm">
+              <div class="card-header">
                 <h5 class="mb-0">
-                  <h4 class="accordion-title font-light h5-3x collapsed" data-toggle="collapse" data-target="#collapse-1"
-                    aria-expanded="false" aria-controls="collapse-1">
-                    <span class="accordion-title-heading flex-lg-fill">Accordion title</span>
+                  <h4 class="accordion-title font-light h5-3x collapsed js-collapser" data-toggle="collapse"
+                    aria-expanded="false" aria-controls="">
+                    <span class="accordion-title-heading flex-lg-fill">Vodafone DSL Terms and Conditions</span>
 
                     <span class="accordion-title-chevron">
                       <svg focusable="false" aria-hidden="true" class="icon icon-3">
@@ -423,98 +434,96 @@
                 </h5>
               </div>
 
-              <div id="collapse-1" class="collapsing" aria-labelledby="heading-1">
+              <div class="collapsing js-collapsing">
                 <div class="card-body">
-                  Anim pariatur cliche reprehenderit, enim eiusmod high life accusamus terry richardson ad squid. 3 wolf moon
-                  officia aute, non cupidatat skateboard dolor brunch. Food truck quinoa nesciunt laborum eiusmod. Brunch 3
-                  wolf moon tempor, sunt aliqua put a bird on it squid single-origin coffee nulla assumenda shoreditch et.
-                  Nihil anim keffiyeh helvetica, craft beer labore wes anderson cred nesciunt sapiente ea proident. Ad vegan
-                  excepteur butcher vice lomo. Leggings occaecat craft beer farm-to-table, raw denim aesthetic synth nesciunt
-                  you probably haven't heard of them accusamus labore sustainable VHS.
-                </div>
-              </div>
-            </div>
+                  <ul>
+                    <li>For a limited time, new Subscribers can enjoy 25% discount on all tariffs. The duration of the discount is 6 months.</li>
 
-            <div class="card accordion-item radius shadow-sm">
-              <div class="card-header" id="heading-2">
-                <h5 class="mb-0">
-                  <h4 class="accordion-title font-light h5-3x collapsed" data-toggle="collapse" data-target="#collapse-2"
-                    aria-expanded="false" aria-controls="collapse-2">
-                    <span class="accordion-title-heading flex-lg-fill">Accordion title</span>
+                    <li>Active landline that has no due bills or services registered to like (ISDN, DOD or DID). You can check with your concerned site on 111</li>
 
-                    <span class="accordion-title-chevron">
-                      <svg focusable="false" aria-hidden="true" class="icon icon-3">
-                        <use xlink:href="#icon-chevron-down"></use>
-                      </svg>
-                    </span>
-                  </h4>
-                </h5>
-              </div>
+                    <li>Active Vodafone Mobile number to register with.</li>
 
-              <div id="collapse-2" class="collapsing" aria-labelledby="heading-2">
-                <div class="card-body">
-                  Anim pariatur cliche reprehenderit, enim eiusmod high life accusamus terry richardson ad squid. 3 wolf moon
-                  officia aute, non cupidatat skateboard dolor brunch. Food truck quinoa nesciunt laborum eiusmod. Brunch 3
-                  wolf moon tempor, sunt aliqua put a bird on it squid single-origin coffee nulla assumenda shoreditch et.
-                  Nihil anim keffiyeh helvetica, craft beer labore wes anderson cred nesciunt sapiente ea proident. Ad vegan
-                  excepteur butcher vice lomo. Leggings occaecat craft beer farm-to-table, raw denim aesthetic synth nesciunt
-                  you probably haven't heard of them accusamus labore sustainable VHS.
-                </div>
-              </div>
-            </div>
+                    <li>Cancellation code (in case you’re subscribed to DSL with another internet service provider and you can get it from them upon cancellation).</li>
 
-            <div class="card accordion-item radius shadow-sm">
-              <div class="card-header" id="heading-3">
-                <h5 class="mb-0">
-                  <h4 class="accordion-title font-light h5-3x collapsed" data-toggle="collapse" data-target="#collapse-3"
-                    aria-expanded="false" aria-controls="collapse-3">
-                    <span class="accordion-title-heading flex-lg-fill">Accordion title</span>
+                    <li>Maximum attainable speed depends on the quality of the landline and the router type.&nbsp;</li>
+                    <li>VDSL Routers are available for 5 EGP/M to rent + VAT.</li>
 
-                    <span class="accordion-title-chevron">
-                      <svg focusable="false" aria-hidden="true" class="icon icon-3">
-                        <use xlink:href="#icon-chevron-down"></use>
-                      </svg>
-                    </span>
-                  </h4>
-                </h5>
-              </div>
+                    <li>
+                      If you choose to deactivate your service, you’ll have to pay the following:
+                      <div class="mt-3 mb-3">
+                        <table class="table table-bordered mb-0 text-center">
+                          <thead class="color-red">
+                            <tr>
+                              <th class="w-50" scope="col"><strong>Service</strong></th>
+                              <th class="w-50" scope="col"><strong>Number</strong></th>
+                            </tr>
+                          </thead>
+          
+                          <tbody>
+                            <tr>
+                              <td>
+                                <span>1-12 months (Year 1)</span>
+                              </td>
+                              <td>
+                                <span>400 EGP</span>
+                              </td>
+                            </tr>
+          
+                            <tr>
+                              <td>
+                                <span>13-24 months (Year 2)</span>
+                              </td>
+                              <td>
+                                <span>300 EGP</span>
+                              </td>
+                            </tr>
+          
+                            <tr>
+                              <td>
+                                <span>25-36 months (Year 3)</span>
+                              </td>
+                              <td>
+                                <span>200 EGP</span>
+                              </td>
+                            </tr>
+          
+                            <tr>
+                                <td>
+                                <span>37-48 months (Year 4)</span>
+                                </td>
+                                <td>
+                                  <span>100 EGP</span>
+                                </td>
+                            </tr>
+          
+                            <tr>
+                              <td>
+                                <span>49-60 months (Year 5)</span>
+                              </td>
+                              <td>
+                                <span>50 EGP</span>
+                              </td>
+                            </tr>
+          
+                            <tr>
+                                <td>
+                                  <span>61+</span>
+                                </td>
+                                <td>
+                                  <span>Free</span>
+                                </td>
+                            </tr>
+                          </tbody>
+                       </table>
+                      </div>
+                    </li>
 
-              <div id="collapse-3" class="collapsing" aria-labelledby="heading-3">
-                <div class="card-body">
-                  Anim pariatur cliche reprehenderit, enim eiusmod high life accusamus terry richardson ad squid. 3 wolf moon
-                  officia aute, non cupidatat skateboard dolor brunch. Food truck quinoa nesciunt laborum eiusmod. Brunch 3
-                  wolf moon tempor, sunt aliqua put a bird on it squid single-origin coffee nulla assumenda shoreditch et.
-                  Nihil anim keffiyeh helvetica, craft beer labore wes anderson cred nesciunt sapiente ea proident. Ad vegan
-                  excepteur butcher vice lomo. Leggings occaecat craft beer farm-to-table, raw denim aesthetic synth nesciunt
-                  you probably haven't heard of them accusamus labore sustainable VHS.
-                </div>
-              </div>
-            </div>
+                    <li>The Internet does not disconnect after main quota is consumed. After you consume your bundle, your speed will throttle to 256 Kbps.</li>
 
-            <div class="card accordion-item radius shadow-sm">
-              <div class="card-header" id="heading-4">
-                <h5 class="mb-0">
-                  <h4 class="accordion-title font-light h5-3x collapsed" data-toggle="collapse" data-target="#collapse-4"
-                    aria-expanded="false" aria-controls="collapse-4">
-                    <span class="accordion-title-heading flex-lg-fill">Accordion title</span>
+                    <li>14% VAT will be added on all tariffs.</li>
+                  </ul>
 
-                    <span class="accordion-title-chevron">
-                      <svg focusable="false" aria-hidden="true" class="icon icon-3">
-                        <use xlink:href="#icon-chevron-down"></use>
-                      </svg>
-                    </span>
-                  </h4>
-                </h5>
-              </div>
-
-              <div id="collapse-4" class="collapsing" aria-labelledby="heading-4">
-                <div class="card-body">
-                  Anim pariatur cliche reprehenderit, enim eiusmod high life accusamus terry richardson ad squid. 3 wolf moon
-                  officia aute, non cupidatat skateboard dolor brunch. Food truck quinoa nesciunt laborum eiusmod. Brunch 3
-                  wolf moon tempor, sunt aliqua put a bird on it squid single-origin coffee nulla assumenda shoreditch et.
-                  Nihil anim keffiyeh helvetica, craft beer labore wes anderson cred nesciunt sapiente ea proident. Ad vegan
-                  excepteur butcher vice lomo. Leggings occaecat craft beer farm-to-table, raw denim aesthetic synth nesciunt
-                  you probably haven't heard of them accusamus labore sustainable VHS.
+                  <small class="small-2x bold mt-4">Terms and conditions apply</small>
                 </div>
               </div>
             </div>
@@ -526,6 +535,34 @@
   </section>
   <!--------- END: Section --------->
 
+  <!--------- START: Section image --------->
+  <section class="section-lg section-skew bg-dark-grey color-white">
+    <div class="section-img-wrapper">
+      <img src="images/dsl/article.jpg" alt="" class="section-img" />
+    </div>
+
+    <div class="container section-skew-content">
+        <div class="row align-items-center">
+          <div class="col-md-6">
+            <div class="section-title mb-2">
+              <h2 class="h3">Vodafone DSL Subscription Tracking</h2>
+              <h4 class="lead">Now you can keep track of your DSL subscription request</h4>
+            </div>
+
+           <div class="row text-center mt-4">
+             <div class="col-lg-9 col-xl-7">
+               <div class="row">
+                 <div class="col-sm-6">
+                   <a href="" class="btn btn-primary-dark w-100">Search</a>
+                 </div>
+               </div>
+             </div>
+           </div>
+          </div>
+        </div>
+      </div>
+  </section>
+  <!--------- END: Section image --------->
 
   <!--------- START: Section image --------->
   <section class="section-md color-white text-center">
@@ -543,10 +580,10 @@
               <use xlink:href="#icon-pin-create"></use>
             </svg>
 
-            <div class="mt-4 font-light mb-5 mb-md-0">
-              <h5 class="h4-2x mb-3">Manage Your DSL</h5>
+            <div class="font-light mt-3 mb-5 mb-md-0">
+              <h5 class="h4-2x mb-2">Manage Your DSL</h5>
               <p class="text-2x mb-0">Check offers and change your speed now</p>
-              <a href="" class="btn btn-outline-dark btn-lg mt-4 mb-0">Sign in</a>
+              <a href="" class="btn btn-outline-dark mt-4 mb-0">Sign in</a>
             </div>
           </div>
 
@@ -556,10 +593,10 @@
               <use xlink:href="#icon-paper"></use>
             </svg>
 
-            <div class="mt-4 font-light mb-5 mb-md-0">
-              <h5 class="h4-2x mb-3">Vodafone DSL Benefits</h5>
+            <div class="font-light mt-3 mb-5 mb-md-0">
+              <h5 class="h4-2x mb-2">Vodafone DSL Benefits</h5>
               <p class="text-2x mb-0">Get free Installation 24/7 customer support</p>
-              <a href="" class="btn btn-outline-dark btn-lg mt-4 mb-0">More Benefits</a>
+              <a href="" class="btn btn-outline-dark mt-4 mb-0">More Benefits</a>
             </div>
           </div>
         </div>
@@ -1159,13 +1196,6 @@
       </g>
     </symbol>
 
-    <symbol id="icon-check" viewBox="0 0 50 50" xmlns="http://www.w3.org/2000/svg">
-      <path class="aa" fill="none" d="M0 0h50v50H0z" />
-      <path class="ab"
-        d="M26.454 35.753l14.088-21.544a2.394 2.394 0 0 0 .544-1.375 2.016 2.016 0 0 0-2.023-2.016 2.271 2.271 0 0 0-1.87 1.266l-13.8 17.5-3.495 4.429-8.505-7.4h0a2.561 2.561 0 0 0-1.807-.878 2.3 2.3 0 0 0-2.292 2.307 2.422 2.422 0 0 0 .49 1.562l.211.26 10.414 11.519a2.968 2.968 0 0 0 2.159 1.341 2.962 2.962 0 0 0 2.273-1.609l3.622-5.346"
-        fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" />
-    </symbol>
-
     <symbol id="icon-adsl" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
       <g class="ab" clip-path="url(#a)">
         <path class="ac" fill="transparent" d="M0 0h24v24H0z" />
@@ -1193,7 +1223,5 @@
   <!-- Custom scripts -->
   <script src="scripts/scripts.js"></script>
   <!-- endbuild -->
-
 </body>
-
 </html>

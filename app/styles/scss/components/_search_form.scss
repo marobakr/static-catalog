@@ -48,6 +48,16 @@
         }
       }
     }
+    @include media-breakpoint-up(lg) {
+      #{$ltr} & {
+        border-top-right-radius: 0;
+        border-bottom-right-radius: 0;
+      }
+      #{$rtl} & {
+        border-top-left-radius: 0;
+        border-bottom-left-radius: 0;
+      }
+    }
   }
   //icons
   &-icon {
@@ -84,19 +94,23 @@
   //button
   .btn {
     display: none;
+
+    &:focus {
+      border-color: $color-primary-red;
+    }
     @include media-breakpoint-up(lg) {
       // START: Desktop size
       display: inline-block;
-      position: absolute;
-      top: 0;
-      height: 100%;
+      // position: absolute;
+      // top: 0;
+      // height: 100%;
       #{$ltr} & {
-        right: 0;
+        // right: 0;
         border-top-left-radius: 0;
         border-bottom-left-radius: 0;
       }
       #{$rtl} & {
-        left: 0;
+        // left: 0;
         border-top-right-radius: 0;
         border-bottom-right-radius: 0;
       }

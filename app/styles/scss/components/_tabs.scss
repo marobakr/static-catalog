@@ -17,7 +17,6 @@
   list-style: none;
   font-size: 1.25rem;
   text-transform: capitalize;
-  // display: none;
 
   #{$ltr-global} & {
     padding-left: 0;
@@ -34,8 +33,8 @@
       width: 100%;
       text-align: center;
       overflow-x: auto;
-      // justify-content: flex-start;
-    } // END: To Tablet size
+      // END: To Tablet size
+    }
   }
 }
 
@@ -44,13 +43,12 @@
     @include media-breakpoint-down(md) {
       // START: To Tablet size
       display: table-cell;
-      // width: auto;
 
       .nav-link {
-        // min-width: 130px;
         white-space: nowrap;
       }
-    } // END: To Tablet size
+      // END: To Tablet size
+    }
   }
 }
 
@@ -68,6 +66,7 @@
     pointer-events: none;
     cursor: default;
   }
+
   &-icon {
     width: 50px;
     height: 50px;
@@ -157,9 +156,9 @@
 .nav-pills {
   padding: 0 0 1.5rem 0 !important;
 
-  @include media-breakpoint-down(md) {
-    display: none !important;
-  }
+  // @include media-breakpoint-down(md) {
+  //   display: none !important;
+  // }
 
   .nav-link {
     color: lighten($color-primary-grey, 20%);
@@ -261,8 +260,6 @@
     } // END: Tablet size
   }
 }
-
-// }
 /******** END: Tabs ********/
 
 .nav-horizontal {
@@ -271,7 +268,8 @@
     overflow-x: auto;
     overflow-y: hidden;
     -webkit-overflow-scrolling: touch;
-  } // END: To Tablet size
+    // END: To Tablet size
+  }
 }
 
 /******** Dropdown in mobile ********/
