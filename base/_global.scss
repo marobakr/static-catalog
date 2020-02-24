@@ -49,7 +49,7 @@ strong {
 }
 
 // this for Liferay to remove spaces between contents
-.portlet-boundary {
+.portlet-boundary, body {
   & > span {
     display: inline;
   }
