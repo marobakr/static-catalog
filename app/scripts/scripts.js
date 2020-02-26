@@ -498,15 +498,29 @@ $('#bodyContainer').on('click', function () {
 $('#user-options').on('change', function () {
   let navOpened = $('#nav-header').hasClass('nav-opened');
   if (navOpened) {
-    console.log('Has');
   } else {
-    console.log(' Not Has');
   }
 });
 $('#nav-header').hasClass('nav-opened');
 
 //  Navigation toggling
-function navToggling() {
+function navToggling(){
+
+  let headerPosition = document.getElementById('header-fixed-handling').offsetTop;
+  let nudge = $('.nudge.nudge-top');
+  
+  if ( nudge.length > 0) {
+    if (window.pageYOffset < headerPosition) {
+      $('html, body').animate({
+        scrollTop: $("#header-fixed-handling").offset().top
+      }, 850);  
+    }
+  }
+
+  navActions();
+}
+
+function navActions() {
   navIsOpened = true;
   let userListOptions = $('#user-options');
 
@@ -572,7 +586,7 @@ function fixedHeader() {
   const headerFixedHandling = document.getElementById('header-fixed-handling');
 
   // Get the offset position of the nav-header
-  const sticky = headerFixedHandling.offsetTop;
+  let sticky = headerFixedHandling.offsetTop;
 
   const navHeaderHeight = document.getElementById('nav-header').offsetHeight;
 
