@@ -36,21 +36,25 @@ li {
   padding: 0;
 }
 
+img {
+  display: inline-block;
+}
+
 a,
 span,
 small,
-strong,
-img {
-  display: inline-block;
-  vertical-align: middle;
+strong {
+  @extend img;
+  vertical-align: baseline;
 }
 
 // this for Liferay to remove spaces between contents
-.portlet-boundary {
+.portlet-boundary, body {
   & > span {
     display: inline;
   }
 }
+
 #hrefFm {
   & > span {
     display: inline;
@@ -116,6 +120,30 @@ a {
 }
 /******** END: Nav backdrop Header ********/
 
+
+/******** START: Accordion List ********/
+.accordion-list {
+  #{$ltr} & {
+    margin-left: 1rem;
+  }
+
+  #{$rtl} & {
+    margin-right: 1rem;
+  }
+
+  li {
+    &:last-child {
+      p {
+        &:last-child {
+          margin-bottom: 0;
+        }
+      }
+    }
+  }
+}
+/******** END: Accordion List ********/
+
+
 /******** START: Routing List ********/
 .routing-list {
   display: flex;
@@ -135,3 +163,48 @@ a {
   }
 }
 /******** END: Routing List ********/
+
+/******** START: remove all default Webkit search field styling ********/
+::-webkit-search-decoration,
+::-webkit-search-cancel-button,
+::-webkit-search-results-button,
+::-webkit-search-results-decoration {
+  -webkit-appearance: none;
+}
+/******** END: remove all default Webkit search field styling ********/
+
+/******** START: SVG App Loader ********/
+.app-loader {
+  stroke-dasharray: 119 121;
+  stroke-dashoffset: 120;
+  animation: dUtHewNr_draw_0 3000ms linear 0ms infinite,
+    dUtHewNr_fade 3000ms linear 0ms infinite;
+}
+@keyframes dUtHewNr_draw {
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes dUtHewNr_fade {
+  0% {
+    stroke-opacity: 1;
+  }
+  66.66666666666667% {
+    stroke-opacity: 1;
+  }
+  100% {
+    stroke-opacity: 0;
+  }
+}
+@keyframes dUtHewNr_draw_0 {
+  26.666666666666668% {
+    stroke-dashoffset: 120;
+  }
+  66.66666666666666% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+/******** END: SVG App Loader ********/

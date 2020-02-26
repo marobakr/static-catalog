@@ -5,7 +5,7 @@
   <meta charset="utf-8" />
   <meta name="description" content="" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>internet Bundles</title>
+  <title>Internet Bundles</title>
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <!-- Place favicon.ico in the root directory -->
   <!-- build:css styles/style.css -->
@@ -289,7 +289,7 @@
               <!-- Hidden page title -->
               <h1 class="d-none">Internet Bundles</h1>
 
-              <p class="hello-title">Internet Bundles</p>
+              <p class="hello-title animation-startup">Internet Bundles</p>
             </div>
           </div>
         </div>
@@ -297,7 +297,7 @@
     </div>
 
     <!--- START: Breadcrumb --->
-    <nav class="breadcrumb breadcrumb-transparent shadow-sm">
+    <nav class="breadcrumb breadcrumb-transparent animation-startup shadow-sm">
       <div class="container">
         <div class="row">
           <div class="col-12">
@@ -328,41 +328,361 @@
       
         <div class="col-12">
           <div class="bg-white p-0 radius shadow-sm">
-            <ul class="nav nav-tabs" id="myTab" role="tablist">
-              <li class="nav-item">
-                <a class="nav-link active" id="home-tab" data-toggle="tab" href="#super-pass" role="tab" aria-controls="home" aria-selected="true">Super pass</a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link" id="profile-tab" data-toggle="tab" href="#extreme-bundles" role="tab" aria-controls="profile" aria-selected="false">Extreme bundles</a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link" id="contact-tab" data-toggle="tab" href="#weekly-bundles" role="tab" aria-controls="contact" aria-selected="false">Weekly bundles</a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link" id="home-tab" data-toggle="tab" href="#content-bundles" role="tab" aria-controls="home" aria-selected="true">Content bundles</a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link" id="profile-tab" data-toggle="tab" href="#time-bassed-add-ons" role="tab" aria-controls="profile" aria-selected="false">Time-bassed Add-ons</a>
-              </li>
-            </ul>
+
+            <!-- Tabs buttons -->
+            <div class="nav-horizontal">
+              <ul class="nav nav-tabs" role="tablist">
+                <li class="nav-item">
+                  <a class="nav-link active" data-toggle="tab" href="#super-pass" role="tab" aria-controls="super-pass" aria-selected="true">Super pass</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" data-toggle="tab" href="#extreme-bundles" role="tab" aria-controls="extreme-bundles" aria-selected="false">Extreme bundles</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" data-toggle="tab" href="#weekly-bundles" role="tab" aria-controls="weekly-bundles" aria-selected="false">Weekly bundles</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" data-toggle="tab" href="#content-bundles" role="tab" aria-controls="content-bundles" aria-selected="true">Content bundles</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" data-toggle="tab" href="#time-bassed-add-ons" role="tab" aria-controls="time-bassed-add-ons" aria-selected="false">Time-bassed Add-ons</a>
+                </li>
+              </ul>
+            </div>
   
-            <div class="tab-content" id="myTabContent">
-              <div class="tab-pane fade show active" id="super-pass" role="tabpanel" aria-labelledby="super-pass">
-                super-pass
-              </div>
-              <div class="tab-pane fade" id="extreme-bundles" role="tabpanel" aria-labelledby="extreme-bundles">
-                extreme-bundles
+            <div class="tab-content">
+
+              <!-- Tab content | Super pass -->
+              <div class="tab-pane p-4 fade show active" id="super-pass" role="tabpanel" aria-labelledby="super-pass">
+
+                <!-- Sub tab | Super pass -->
+                <ul class="nav nav-pills" role="tablist">
+                  <li class="nav-item">
+                    <a class="nav-link active" data-toggle="tab" href="#super-pass-social" role="tab" aria-controls="super-pass-social" aria-selected="true">Social bundles</a>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link" data-toggle="tab" href="#super-pass-streaming" role="tab" aria-controls="super-pass-streaming" aria-selected="false">Streaming bundles</a>
+                  </li>
+                </ul>
+
+                <!-- Only for Mobile version -->
+                <div class="btn-group mt-2 d-block d-lg-none" role="group">
+                <!-- <div class="btn-group mt-2" role="group"> -->
+                  <button id="btnGroupDrop1" type="button" class="dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                    <span class="js-dropdown-item-selected">...</span>
+                    <span class="icon-down-arrow">
+                      <svg>
+                        <use xlink:href="#icon-next" xmlns:xlink="http://www.w3.org/1999/xlink"></use>
+                      </svg>
+                    </span>
+                  </button>
+                  <div class="dropdown-menu" aria-labelledby="btnGroupDrop1">
+                    <a class="dropdown-item" data-toggle="tab" href="#super-pass-social" role="tab" aria-controls="super-pass-social" aria-selected="true">Social bundles</a>
+                    <a class="dropdown-item" data-toggle="tab" href="#super-pass-streaming" role="tab" aria-controls="super-pass-streaming" aria-selected="false">Streaming bundles</a>
+                  </div>
+                </div>
+      
+                <div class="tab-content">
+                  <div class="tab-pane fade show active" id="super-pass-social" role="tabpanel" aria-labelledby="super-pass-social">
+
+                    <!-- START: Top visual banner -->
+                    <div class="tab-visual-banner">
+                      <img src="images/pubg-assets/pubg-bg.png" class=" section-img" alt="Vodafone Plus background">
+                      <!-- <img src="assets/images/pubg-assets/pubg-logo.png" class="tab-visual-banner-logo" alt="Vodafone Plus sub category"> -->
+
+                      <svg class="tab-visual-banner-logo icon-5 icon-sm-7 icon-md-9">
+                        <use xlink:href="#icon-vodafone-logo" xmlns:xlink="http://www.w3.org/1999/xlink"></use>
+                      </svg>
+                      
+                    </div>
+                    <!-- END: Top visual banner -->
+                    
+                    
+                    <!-- START: Inner cards -->
+                    <div class="horizontal-scroll">
+                      <div class="row table-md">
+                        <div class="col-12 col-md-4 table-cell-md">
+                          <!--------- START: Card Subscribtion --------->
+                          <div class="card-subscription radius">
+                            <!-- card-header -->
+                            <div class="card-subscription-header">
+                              <div class="card-subscription-header-icon">
+                                <svg aria-hidden="true" class="icon-3" focusable="false">
+                                  <use xlink:href="#icon-vodafone-logo"></use>
+                                </svg>
+                              </div>
+                              <h5 class="card-subscription-header-title color-red">
+                                1800 MB Renewable
+                              </h5>
+                            </div>
+
+                            <!-- card-body -->
+                            <div class="card-subscription-body">
+                              <h5 class="card-subscription-body-amount">EGP 19</h5>
+                              <p class="mb-0">Validity : 3 Month</p>
+                            </div>
+
+                            <!-- card-footer -->
+                            <div class="card-subscription-footer">
+                              <!-- Default Button -->
+                              <button class="btn btn-primary card-subscription-footer-btn">
+                                Subscribe
+                              </button>
+
+                              <!-- Repurchase Button -->
+                              <!-- <button class="btn btn-outline-red card-footer-btn">Subscribe</button> -->
+                            </div>
+                          </div>
+                          <!--------- END: Card Subscribtion --------->
+                        </div>
+                        
+                        <div class="col-12 col-md-4 table-cell-md">
+                          <!--------- START: Card Subscribtion --------->
+                          <div class="card-subscription radius">
+                            <!-- card-header -->
+                            <div class="card-subscription-header">
+                              <div class="card-subscription-header-icon">
+                                <svg aria-hidden="true" class="icon-3" focusable="false">
+                                  <use xlink:href="#icon-vodafone-logo"></use>
+                                </svg>
+                              </div>
+                              <h5 class="card-subscription-header-title color-red">
+                                1800 MB Renewable
+                              </h5>
+                            </div>
+
+                            <!-- card-body -->
+                            <div class="card-subscription-body">
+                              <h5 class="card-subscription-body-amount">EGP 19</h5>
+                              <p class="mb-0">Validity : 3 Month</p>
+                            </div>
+
+                            <!-- card-footer -->
+                            <div class="card-subscription-footer">
+                              <!-- Default Button -->
+                              <button class="btn btn-primary card-subscription-footer-btn">
+                                Subscribe
+                              </button>
+
+                              <!-- Repurchase Button -->
+                              <!-- <button class="btn btn-outline-red card-footer-btn">Subscribe</button> -->
+                            </div>
+                          </div>
+                          <!--------- END: Card Subscribtion --------->
+                        </div>
+                        
+                        <div class="col-12 col-md-4 table-cell-md">
+                          <!--------- START: Card Subscribtion --------->
+                          <div class="card-subscription radius">
+                            <!-- card-header -->
+                            <div class="card-subscription-header">
+                              <div class="card-subscription-header-icon">
+                                <svg aria-hidden="true" class="icon-3" focusable="false">
+                                  <use xlink:href="#icon-vodafone-logo"></use>
+                                </svg>
+                              </div>
+                              <h5 class="card-subscription-header-title color-red">
+                                1800 MB Renewable
+                              </h5>
+                            </div>
+
+                            <!-- card-body -->
+                            <div class="card-subscription-body">
+                              <h5 class="card-subscription-body-amount">EGP 19</h5>
+                              <p class="mb-0">Validity : 3 Month</p>
+                            </div>
+
+                            <!-- card-footer -->
+                            <div class="card-subscription-footer">
+                              <!-- Default Button -->
+                              <button class="btn btn-primary card-subscription-footer-btn">
+                                Subscribe
+                              </button>
+
+                              <!-- Repurchase Button -->
+                              <!-- <button class="btn btn-outline-red card-footer-btn">Subscribe</button> -->
+                            </div>
+                          </div>
+                          <!--------- END: Card Subscribtion --------->
+                        </div>
+                        
+                        <div class="col-12 col-md-4 table-cell-md">
+                          <!--------- START: Card Subscribtion --------->
+                          <div class="card-subscription radius">
+                            <!-- card-header -->
+                            <div class="card-subscription-header">
+                              <div class="card-subscription-header-icon">
+                                <svg aria-hidden="true" class="icon-3" focusable="false">
+                                  <use xlink:href="#icon-vodafone-logo"></use>
+                                </svg>
+                              </div>
+                              <h5 class="card-subscription-header-title color-red">
+                                1800 MB Renewable
+                              </h5>
+                            </div>
+
+                            <!-- card-body -->
+                            <div class="card-subscription-body">
+                              <h5 class="card-subscription-body-amount">EGP 19</h5>
+                              <p class="mb-0">Validity : 3 Month</p>
+                            </div>
+
+                            <!-- card-footer -->
+                            <div class="card-subscription-footer">
+                              <!-- Default Button -->
+                              <button class="btn btn-primary card-subscription-footer-btn">
+                                Subscribe
+                              </button>
+
+                              <!-- Repurchase Button -->
+                              <!-- <button class="btn btn-outline-red card-footer-btn">Subscribe</button> -->
+                            </div>
+                          </div>
+                          <!--------- END: Card Subscribtion --------->
+                        </div>
+                        
+                        <div class="col-12 col-md-4 table-cell-md">
+                          <!--------- START: Card Subscribtion --------->
+                          <div class="card-subscription radius">
+                            <!-- card-header -->
+                            <div class="card-subscription-header">
+                              <div class="card-subscription-header-icon">
+                                <svg aria-hidden="true" class="icon-3" focusable="false">
+                                  <use xlink:href="#icon-vodafone-logo"></use>
+                                </svg>
+                              </div>
+                              <h5 class="card-subscription-header-title color-red">
+                                1800 MB Renewable
+                              </h5>
+                            </div>
+
+                            <!-- card-body -->
+                            <div class="card-subscription-body">
+                              <h5 class="card-subscription-body-amount">EGP 19</h5>
+                              <p class="mb-0">Validity : 3 Month</p>
+                            </div>
+
+                            <!-- card-footer -->
+                            <div class="card-subscription-footer">
+                              <!-- Default Button -->
+                              <button class="btn btn-primary card-subscription-footer-btn">
+                                Subscribe
+                              </button>
+
+                              <!-- Repurchase Button -->
+                              <!-- <button class="btn btn-outline-red card-footer-btn">Subscribe</button> -->
+                            </div>
+                          </div>
+                          <!--------- END: Card Subscribtion --------->
+                        </div>
+
+                        <div class="col-12 col-md-4 table-cell-md">
+                          <!--------- START: Card Subscribtion --------->
+                          <div class="card-subscription radius">
+                            <!-- card-header -->
+                            <div class="card-subscription-header">
+                              <div class="card-subscription-header-icon">
+                                <svg aria-hidden="true" class="icon-3" focusable="false">
+                                  <use xlink:href="#icon-vodafone-logo"></use>
+                                </svg>
+                              </div>
+                              <h5 class="card-subscription-header-title color-red">
+                                1800 MB Renewable
+                              </h5>
+                            </div>
+
+                            <!-- card-body -->
+                            <div class="card-subscription-body">
+                              <h5 class="card-subscription-body-amount">EGP 19</h5>
+                              <p class="mb-0">Validity : 3 Month</p>
+                            </div>
+
+                            <!-- card-footer -->
+                            <div class="card-subscription-footer">
+                              <!-- Default Button -->
+                              <button class="btn btn-primary card-subscription-footer-btn">
+                                Subscribe
+                              </button>
+
+                              <!-- Repurchase Button -->
+                              <!-- <button class="btn btn-outline-red card-footer-btn">Subscribe</button> -->
+                            </div>
+                          </div>
+                          <!--------- END: Card Subscribtion --------->
+                        </div>
+                      </div>
+                    </div>
+                    <!-- END: Inner cards -->
+                  </div>
+                  <div class="tab-pane fade" id="super-pass-streaming" role="tabpanel" aria-labelledby="super-pass-streaming">
+                    222222
+                  </div>
+    
+                </div>
               </div>
 
-              <div class="tab-pane fade" id="weekly-bundles" role="tabpanel" aria-labelledby="weekly-bundles">
+
+              <!-- Tab content | Extreme bundles -->
+              <div class="tab-pane p-4 fade" id="extreme-bundles" role="tabpanel" aria-labelledby="extreme-bundles">
+                
+                <!-- Sub tab | Extreme bundles -->
+                <ul class="nav nav-pills" role="tablist">
+                  <li class="nav-item">
+                    <a class="nav-link active" data-toggle="tab" href="#extreme-bundles-main" role="tab" aria-controls="extreme-bundles-main" aria-selected="true">Main bundles</a>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link" data-toggle="tab" href="#extreme-bundles-addons" role="tab" aria-controls="extreme-bundles-addons" aria-selected="false">Add-ons</a>
+                  </li>
+                </ul>
+      
+                <div class="tab-content">
+                  <div class="tab-pane fade show active" id="extreme-bundles-main" role="tabpanel" aria-labelledby="extreme-bundles-main">
+                    extreme-bundles-main
+                  </div>
+                  <div class="tab-pane fade" id="extreme-bundles-addons" role="tabpanel" aria-labelledby="extreme-bundles-addons">
+                    extreme-bundles-addons
+                  </div>
+    
+                </div>
+              </div>
+
+              <!-- Tab content | Weekly bundles -->
+              <div class="tab-pane p-4 fade" id="weekly-bundles" role="tabpanel" aria-labelledby="weekly-bundles">
                 weekly-bundles
               </div>
 
-              <div class="tab-pane fade" id="content-bundles" role="tabpanel" aria-labelledby="content-bundles">
-                content-bundles
+              <!-- Tab content | Content bundles -->
+              <div class="tab-pane p-4 fade" id="content-bundles" role="tabpanel" aria-labelledby="content-bundles">
+                
+                <!-- Sub tab | Content bundles -->
+                <ul class="nav nav-pills" role="tablist">
+                  <li class="nav-item">
+                    <a class="nav-link active" data-toggle="tab" href="#content-bundles-social" role="tab" aria-controls="content-bundles-social" aria-selected="true">Social</a>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link" data-toggle="tab" href="#content-bundles-video" role="tab" aria-controls="content-bundles-video" aria-selected="false">Video</a>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link" data-toggle="tab" href="#content-bundles-music" role="tab" aria-controls="content-bundles-music" aria-selected="false">Music</a>
+                  </li>
+                </ul>
+      
+                <div class="tab-content">
+                  <div class="tab-pane fade show active" id="content-bundles-social" role="tabpanel" aria-labelledby="content-bundles-social">
+                    content-bundles-social
+                  </div>
+                  <div class="tab-pane fade" id="content-bundles-video" role="tabpanel" aria-labelledby="content-bundles-video">
+                    content-bundles-video
+                  </div>
+                  <div class="tab-pane fade" id="content-bundles-music" role="tabpanel" aria-labelledby="content-bundles-music">
+                    content-bundles-music
+                  </div>
+    
+                </div>
               </div>
 
-              <div class="tab-pane fade" id="time-bassed-add-ons" role="tabpanel" aria-labelledby="time-bassed-add-ons">
+              <!-- Tab content | Time-bassed add-ons -->
+              <div class="tab-pane p-4 fade" id="time-bassed-add-ons" role="tabpanel" aria-labelledby="time-bassed-add-ons">
                 time-bassed-add-ons
               </div>
             </div>
@@ -386,7 +706,7 @@
             <strong>Check out our latest Internet Offers</strong>
           </p>
 
-          <a href="#" class="btn btn-primary mb-0">Know more</a>
+          <a href="#" class="btn btn-primary-dark mb-0">Know more</a>
         </div>
       </div>
     </div>
@@ -555,9 +875,9 @@
       <div class="row justify-content-center">
         <div class="col-12">
           <div class="card p-5 mb-0 radius shadow-sm">
-            <h3 class="text-center h4-3x font-bold">Configure My Mobile Internet:</h3>
+            <h3 class="text-center h4-3x font-bold mb-4 mb-md-5">Configure My Mobile Internet:</h3>
             
-            <ul class="list-unstyled mt-3">
+            <ul class="list-unstyled">
               <li class="border-bottom pb-3 pt-3">
                 <p class="lead"><strong>Step 1</strong></p>
                 <p class="mb-0">Choose the mobile internet setting tab from the Facebook eCare app.</p>
@@ -1188,13 +1508,6 @@
       </g>
     </symbol>
 
-    <symbol id="icon-check" viewBox="0 0 50 50" xmlns="http://www.w3.org/2000/svg">
-      <path class="aa" fill="none" d="M0 0h50v50H0z" />
-      <path class="ab"
-        d="M26.454 35.753l14.088-21.544a2.394 2.394 0 0 0 .544-1.375 2.016 2.016 0 0 0-2.023-2.016 2.271 2.271 0 0 0-1.87 1.266l-13.8 17.5-3.495 4.429-8.505-7.4h0a2.561 2.561 0 0 0-1.807-.878 2.3 2.3 0 0 0-2.292 2.307 2.422 2.422 0 0 0 .49 1.562l.211.26 10.414 11.519a2.968 2.968 0 0 0 2.159 1.341 2.962 2.962 0 0 0 2.273-1.609l3.622-5.346"
-        fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" />
-    </symbol>
-
     <symbol id="icon-adsl" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
       <g class="ab" clip-path="url(#a)">
         <path class="ac" fill="transparent" d="M0 0h24v24H0z" />
@@ -1218,6 +1531,7 @@
   <script src="scripts/bootstrap/bootstrap.bundle.min.js"></script>
   <script src="scripts/owl_carousel/owl.carousel.min.js"></script>
   <script src="scripts/owl.js"></script>
+  <script src="scripts/dropdown-settings.js"></script>
 
   <!-- Custom scripts -->
   <script src="scripts/scripts.js"></script>

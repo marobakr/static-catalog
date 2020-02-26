@@ -15,4 +15,23 @@
   &-light {
     @include font-light;
   }
+  
+  // Customize with screen sizes
+  @each $item in map-keys($container-max-widths) {
+    &-#{$item} {
+      @include media-breakpoint-up(#{$item}) {
+        &-light {
+          @include font-light;
+        }
+        
+        &-regular {
+          @include font-regular;
+        }
+      
+        &-bold {
+          @include font-bold;
+        }
+      }
+    }
+  }
 }

@@ -6,7 +6,8 @@
 .card{
   &-visual{
     display: flex;
-    flex-direction: column;
+    //flex-direction: column;
+    justify-content: center;
     overflow: hidden;
     
     @include media-breakpoint-up(md) {

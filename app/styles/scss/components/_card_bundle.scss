@@ -99,7 +99,7 @@
       color: $color-monochrome-mid-grey;
     }
     &-icon {
-      &.flex-manage-bar-icon{
+      &.flex-manage-bar-icon {
         #{$ltr} & {
           margin-right: 2rem;
         }
@@ -161,10 +161,52 @@
     p {
       margin-bottom: 0;
     }
+    &-icon {
+      #{$ltr} & {
+        margin-right: 0.5rem;
+      }
+      #{$rtl} & {
+        margin-left: 0.5rem;
+      }
+    }
   }
 }
 
 /******** END: Card Bundle ********/
+
+/******** START: Card Bundle Flex ********/
+.card {
+  &-bundle {
+    &-flex {
+      padding: 1rem;
+      .card-used-data {
+        color: $color-primary-red;
+        @include font-regular;
+      }
+      .card-body-subtitle {
+        color: $color-monochrome-dark-grey;
+        font-size: 14px;
+      }
+      &.card-warning {
+        border: 0;
+        .card-body-subtitle strong {
+          color: $color-secondary-fresh-orange;
+        }
+      }
+    }
+    &-expire {
+      &-icon {
+        #{$ltr} & {
+          margin-right: 1rem;
+        }
+        #{$rtl} & {
+          margin-left: 1rem;
+        }
+      }
+    }
+  }
+}
+/******** END: Card Bundle Flex ********/
 
 /******** START: Card Bundle - Shimmer ********/
 
