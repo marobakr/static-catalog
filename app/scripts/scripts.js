@@ -512,7 +512,7 @@ function navToggling(){
   if ( nudge.length > 0) {
     if (window.pageYOffset < headerPosition) {
       $('html, body').animate({
-        scrollTop: $("#header-fixed-handling").offset().top
+        scrollTop: $('#header-fixed-handling').offset().top
       }, 850);  
     }
   }
