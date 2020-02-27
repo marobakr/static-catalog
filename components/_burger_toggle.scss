@@ -1,6 +1,5 @@
 // Imports
 @import "../imports/functions";
-@import "./dropdown";
 
 $burgertoggle-color: lighten($color-monochrome-dark-grey, 15%);
 $burgertoggle-width: calc( 100% + 7px);
@@ -15,7 +14,7 @@ $burgertoggle-transition: all 0.3s ease-in-out;
   display: inline-block;
   vertical-align: middle;
   position: relative;
-  // background-color: red;
+  
 
   .checker {
     width: 100%;
@@ -31,11 +30,11 @@ $burgertoggle-transition: all 0.3s ease-in-out;
         width: 100%;
         height: 0;
         background-color: $color-transparent;
-        #{$ltr} & {
+        #{$ltr-global} & {
           transform: rotate(-90deg);
         }
         
-        #{$rtl} & {
+        #{$rtl-global} & {
           transform: rotate(90deg);
         }
 
@@ -45,21 +44,21 @@ $burgertoggle-transition: all 0.3s ease-in-out;
         }
 
         &:after {
-          #{$ltr} & {
+          #{$ltr-global} & {
             transform: rotate(45deg);
           }
           
-          #{$rtl} & {
+          #{$rtl-global} & {
             transform: rotate(-45deg);
           }
         }
 
         &:before {
-          #{$ltr} & {
+          #{$ltr-global} & {
             transform: rotate(-45deg);
           }
           
-          #{$rtl} & {
+          #{$rtl-global} & {
             transform: rotate(45deg);
           }
         }
@@ -77,11 +76,11 @@ $burgertoggle-transition: all 0.3s ease-in-out;
     transform: translateY(-50%);
     transition: $burgertoggle-transition;
     
-    #{$ltr} & {
+    #{$ltr-global} & {
       right: 0;
     }
     
-    #{$rtl} & {
+    #{$rtl-global} & {
       left: 0;
     }
     
@@ -94,11 +93,11 @@ $burgertoggle-transition: all 0.3s ease-in-out;
       position: absolute;
       transition: $burgertoggle-transition;
 
-      #{$ltr} & {
+      #{$ltr-global} & {
         right: 0;
       }
       
-      #{$rtl} & {
+      #{$rtl-global} & {
         left: 0;
       }
     }
@@ -141,8 +140,8 @@ $burgertoggle-transition: all 0.3s ease-in-out;
 }
 /******** END: Burger toggle ********/
 
-#{$ltr} & {
+#{$ltr-global} & {
 }
 
-#{$rtl} & {
+#{$rtl-global} & {
 }
