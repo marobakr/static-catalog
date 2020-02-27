@@ -176,6 +176,10 @@ header {
       height: 50px;
       padding: 13px 7px;
 
+      &:hover {
+        cursor: pointer;
+      }
+
       &-svg {
         // Project conditions
         @if $project-path == $path-ng {
@@ -382,12 +386,25 @@ header {
   &-list {
     & > li {
       display: inline-block;
+      
+      &:last-child {
+        .nav-link {
+          #{$ltr} & {
+            padding-right: 0;
+          }
+          
+          #{$rtl} & {
+            padding-left: 0;
+          }
+        }
+      }
 
       .nav-link {
         &:after {
           @include nav--active-border;
         }
       }
+
       &.active {
         .nav-link {
           &:after {
@@ -435,6 +452,7 @@ header {
           }
           .nav-close {
             display: inline-block;
+            vertical-align: middle;
           }
         }
       }

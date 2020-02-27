@@ -505,6 +505,8 @@ $('#nav-header').hasClass('nav-opened');
 
 //  Navigation toggling
 function navToggling(){
+  let burgerCheck = $('.js-burger-toggle [type="checkbox"]');
+  burgerCheck.prop("checked", !burgerCheck.prop("checked"));
 
   let headerPosition = document.getElementById('header-fixed-handling').offsetTop;
   let nudge = $('.nudge.nudge-top');
@@ -561,9 +563,12 @@ function hideNav() {
 // Handling navigation on page resize
 function navResize() {
   windowWidth = document.body.offsetWidth;
-
+  
   if (windowWidth > 991) {
     // Desktop Size
+    let burgerCheck = $('.js-burger-toggle [type="checkbox"]');
+    burgerCheck.prop("checked", false);
+    
     navFlagFunc(true, false);
 
     $('body').removeClass('overflow-hidden');
