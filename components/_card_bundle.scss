@@ -189,7 +189,8 @@
       }
       &.card-warning {
         border: 0;
-        .card-body-subtitle strong {
+        .card-body-subtitle strong,
+        .qouta {
           color: $color-secondary-fresh-orange;
         }
       }
