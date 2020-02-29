@@ -6,7 +6,7 @@ $(document).ready(()=>{
 });
 
 
-function coco() {
+function dropdownFunc() {
   let dropdownItem = $('.dropdown-item');
   
 }

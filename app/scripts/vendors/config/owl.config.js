@@ -1,5 +1,5 @@
 // Dinamic OWL Carousel
-function OwlInit(lang) {
+function owlInit(lang) {
   let carouselContainer = document.getElementsByClassName('owl-carousel');
   for (let i = 0; i < carouselContainer.length; i++) {
 
@@ -56,8 +56,6 @@ function OwlInit(lang) {
     let margin = 0;
     if (carouselContainer[i].hasAttribute('margin')) {
       margin = parseInt(carouselContainer[i].getAttribute('margin'));
-      console.log(carouselContainer[i].getAttribute('margin'));
-      // margin = 20;
     }
 
     // Carousel navSm
