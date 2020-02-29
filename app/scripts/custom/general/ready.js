@@ -30,8 +30,9 @@ $(document).ready(function () {
     }
   };
 
-  let nudgeComponent = document.getElementsByClassName('nudge')[0];
-  if (nudgeComponent) {
-    handleNudge(nudgeComponent);
-  }
+  // // let nudgeComponent = document.getElementsByClassName('nudge')[0];
+  // let nudgeComponent = $('.nudge.nudge-top');
+  // if (nudgeComponent) {
+  //   handleNudge(nudgeComponent);
+  // }
 });

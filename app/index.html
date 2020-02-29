@@ -20,8 +20,8 @@
 <!--------- START: Header --------->
 <header>
   <!-- START: Top nudge -------->
-  <div class="nudge nudge-top">
-    <div class="nudge-top-close-icon" onclick="nudgeClose()">
+  <div class="nudge nudge-top nudge-temp">
+    <div class="nudge-top-close-icon" onclick="nudgeClose(this)">
       <svg focusable="false" aria-hidden="true" class="icon icon-2">
         <use xlink:href="#icon-close"></use>
       </svg>
@@ -29,11 +29,11 @@
     <div class="container">
       <div class="row justify-content-between">
   
-        <div class="nudge-content">
+        <div class="col-auto nudge-content">
           <p> Enjoy 400 MBs for free when you download Ana Vodafone app </p>
           <a class="btn btn-outline-dark" href="#"> Download now </a>
         </div>
-        <div class="nudge-image">
+        <div class="col-auto nudge-image">
           <img src="./images/home/nudge.png" title="" alt=""/>
         </div>
       </div>
