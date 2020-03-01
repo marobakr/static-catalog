@@ -50,45 +50,46 @@
       // END: To Tablet size
     }
   }
-}
-
-.nav-link {
-  display: block;
-  padding: $nav-link-padding-y $nav-link-padding-x * 1.25;
-
-  @include hover-focus {
-    text-decoration: none;
-  }
-
-  // Disabled state lightens text
-  &.disabled {
-    color: $nav-link-disabled-color;
-    pointer-events: none;
-    cursor: default;
-  }
-
-  &-icon {
-    width: 50px;
-    height: 50px;
+  
+  .nav-link {
     display: block;
-    margin: auto;
-    background-color: $color-monochrome-light-grey;
-    padding: 10px;
-    border-radius: 50%;
-    position: relative;
-    transition: all 0.2s;
-  }
-
-  //&-txt {
-  // display: inline-block;
-  //}
-
-  .nav-circle & {
-    [ng-reflect-ng-transclude] {
-      display: inline;
+    padding: $nav-link-padding-y $nav-link-padding-x * 1.25;
+  
+    @include hover-focus {
+      text-decoration: none;
+    }
+  
+    // Disabled state lightens text
+    &.disabled {
+      color: $nav-link-disabled-color;
+      pointer-events: none;
+      cursor: default;
+    }
+  
+    &-icon {
+      width: 50px;
+      height: 50px;
+      display: block;
+      margin: auto;
+      background-color: $color-monochrome-light-grey;
+      padding: 10px;
+      border-radius: 50%;
+      position: relative;
+      transition: all 0.2s;
+    }
+  
+    //&-txt {
+    // display: inline-block;
+    //}
+  
+    .nav-circle & {
+      [ng-reflect-ng-transclude] {
+        display: inline;
+      }
     }
   }
 }
+
 
 .active .nav-link-icon {
   background-color: $color-primary-red;

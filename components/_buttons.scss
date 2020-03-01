@@ -159,7 +159,7 @@
     box-shadow: none;
     position: relative;
 
-    &--arrow {
+    &-arrow {
       #{$ltr-global} & {
         padding-right: 0.9rem;
       }
