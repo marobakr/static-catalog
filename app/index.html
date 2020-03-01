@@ -17,29 +17,29 @@
 
 <div id="bodyContainer"></div>
 
-<!-- START: Top nudge -------->
-<div class="nudge nudge-top">
-  <div class="nudge-top-close-icon" onclick="nudgeClose()">
-    <svg focusable="false" aria-hidden="true" class="icon icon-2">
-      <use xlink:href="#icon-close"></use>
-    </svg>
-  </div>
-  <div class="container">
-    <div class="row justify-content-between">
-
-      <div class="nudge-content">
-        <p> Enjoy 400 MBs for free when you download Ana Vodafone app </p>
-        <a class="btn btn-outline-dark" href="#"> Download now </a>
-      </div>
-      <div class="nudge-image">
-        <img src="./images/home/nudge.png" title="" alt=""/>
+<!--------- START: Header --------->
+<header>
+  <!-- START: Top nudge -------->
+  <div class="nudge nudge-top nudge-temp">
+    <div class="nudge-top-close-icon" onclick="nudgeClose(this)">
+      <svg focusable="false" aria-hidden="true" class="icon icon-2">
+        <use xlink:href="#icon-close"></use>
+      </svg>
+    </div>
+    <div class="container">
+      <div class="row justify-content-between">
+  
+        <div class="col-auto nudge-content">
+          <p> Enjoy 400 MBs for free when you download Ana Vodafone app </p>
+          <a class="btn btn-outline-dark" href="#"> Download now </a>
+        </div>
+        <div class="col-auto nudge-image">
+          <img src="./images/home/nudge.png" title="" alt=""/>
+        </div>
       </div>
     </div>
   </div>
-</div>
-<!-- END: Top nudge -------->
-<!--------- START: Header --------->
-<header>
+  <!-- END: Top nudge -------->
   <nav class="nav-switcher font-light d-none d-lg-block" aria-label="nav-switcher">
     <div class="container">
       <div class="d-flex justify-content-between">
@@ -57,7 +57,7 @@
   </nav>
   <!-- /.nav-switcher -->
 
-  <div id="header-fixed-handling" class="d-none d-lg-block"></div>
+  <div id="header-fixed-handling" class="d-block"></div>
 
   <nav id="nav-header" class="nav-header shadow-sm" aria-label="nav-header">
     <div class="container">
@@ -193,6 +193,21 @@
                   </svg>
                 </label>
               </li>
+
+              <li class="d-lg-none">
+                <div class="mt-3">
+                  <a href="" class="btn btn-secondary btn-icon btn-lg mb-4 w-100">
+                    <span>
+                      <span>Business</span>
+                      <span>
+                        <svg class="icon">
+                          <use xlink:href="#icon-chevron-right" xmlns:xlink="http://www.w3.org/1999/xlink"></use>
+                        </svg>
+                      </span>
+                    </span>
+                  </a>
+                </div>
+              </li>
             </ul>
           </div>
         </div>
@@ -268,13 +283,14 @@
             </div>
           </li>
           <!-- END: This it if account is logged in -->
-
+          
           <li class="d-lg-none">
-              <span class="nav-link" onclick="navToggling()" id="nav-toggle">
-                <svg focusable="false" aria-hidden="true" class="nav-link-svg">
-                  <use xlink:href="#icon-burger-toggle"></use>
-                </svg>
-              </span>
+            <span class="nav-link" onclick="navToggling()" id="nav-toggle">
+              <div class="burger-toggle js-burger-toggle nav-link-svg">
+                <input type="checkbox" class="checker">
+                <span></span>
+              </div>
+            </span>
           </li>
         </ul>
       </div>
@@ -1119,14 +1135,6 @@
           d="M24.081 24.081l11.752 11.752"/>
   </symbol>
 
-  <symbol id="icon-burger-toggle" viewBox="0 0 24 47.925" xmlns="http://www.w3.org/2000/svg">
-    <g fill="none" data-name="Mask Group 1" clip-path="url(#a)">
-      <path data-name="&lt;Pfad>" stroke="#333" stroke-linecap="round" stroke-miterlimit="10"
-            d="M21.5 30.462h-19M21.5 23.962h-19M21.5 17.462h-19"/>
-      <path data-name="Rectangle 44" d="M0 11.962h24v24H0z"/>
-    </g>
-  </symbol>
-
   <symbol id="icon-avatar-user" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
     <circle class="aa" cx="20" cy="20" r="20" fill="#ccc"/>
     <path class="ac" d="M8.986 8.86h21.6v22.5h-21.6z" fill="transparent"/>
@@ -1269,17 +1277,29 @@
     visitor_login_status: 'Logged Out'
   }
 </script>
-<!-- build:js scripts/scripts.js -->
-<script src="./node_modules/jquery/dist/jquery.min.js"></script>
-<script src="./scripts/bootstrap/bootstrap.bundle.min.js"></script>
-<script src="./scripts/owl_carousel/owl.carousel.min.js"></script>
-<script src="./scripts/owl.js"></script>
-<!--<script src="./scripts/keycloak.js"></script>-->
-<!--<script src="./scripts/vf-initKC.js"></script>-->
-<!-- <script src="./scripts/jquery.lazy.min.js"></script> -->
-<script src="./scripts/scripts.js"></script>
-<!-- endbuild -->
+
+  <!-- build:js scripts/scripts.js -->
+  <!-- Vendors -->
+  <script src="scripts/vendors/dist/jquery.min.js"></script>
+  <script src="scripts/vendors/dist/bootstrap.bundle.min.js"></script>
+  <script src="scripts/vendors/dist/jquery.lazy.min.js"></script>
+  <script src="scripts/vendors/dist/owl.carousel.min.js"></script>
+  <script src="scripts/vendors/config/owl.config.js"></script>
+  
+  <!-- Theme -->
+  <script src="scripts/custom/general/ready.js"></script>
+  <script src="scripts/custom/general/load.js"></script>
+  <script src="scripts/custom/general/header.js"></script>
+  <script src="scripts/custom/general/footer.js"></script>
+  <script src="scripts/custom/components/nudge.js"></script>
+  <script src="scripts/global-scripts.js"></script>
+  
+  
+  <!-- Caching & Integration -->
+  <script src="scripts/custom/general/service-workers.js"></script>
+  <!--<script src="scripts/keycloak.js"></script>-->
+  <!--<script src="scripts/vf-initKC.js"></script>-->
+  <!-- endbuild -->
 
 </body>
-
 </html>
