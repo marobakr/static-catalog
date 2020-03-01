@@ -54,13 +54,11 @@ $card-plan-border: 1px solid $color-monochrome-silver;
 
     // Card Footer
     &-footer {
-
       &-btn {
         width: 100%;
         margin: 0;
       }
     }
-
 
     &-list {
       &-item {
@@ -76,7 +74,7 @@ $card-plan-border: 1px solid $color-monochrome-silver;
 
         &-icon {
           fill: $color-digital-green;
-          
+
           #{$ltr} & {
             margin-right: 0.5rem;
           }
@@ -85,10 +83,8 @@ $card-plan-border: 1px solid $color-monochrome-silver;
             margin-left: 0.5rem;
           }
         }
-
       }
     }
-
 
     &-collapse {
       .collapse-btn {
@@ -117,10 +113,41 @@ $card-plan-border: 1px solid $color-monochrome-silver;
         }
       }
     }
+    //card-plan-current in flex management
+    &-current {
+      &-info {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: $font-bold;
+        list-style: none;
+        padding: 1rem;
+        background: $color-monochrome-light-grey;
+        border-radius: $border-radius-default;
+        border: 1px solid $color-monochrome-silver;
+
+        &-item {
+          padding: 0 1rem;
+          #{$ltr} & {
+            border-right: 1px solid $color-monochrome-silver;
+          }
+          #{$rtl} & {
+            border-left: 1px solid $color-monochrome-silver;
+          }
+          &:last-child {
+            border: 0 !important;
+          }
+        }
+      }
+      .card-plan-footer {
+        padding: 1rem;
+        border-top: 1px solid $color-monochrome-silver;
+      }
+    }
   }
 }
 
-.more{
+.more {
   display: none;
 }
 
@@ -128,7 +155,7 @@ $card-plan-border: 1px solid $color-monochrome-silver;
   .more {
     display: inline-block;
   }
- 
+
   .less {
     display: none;
   }
