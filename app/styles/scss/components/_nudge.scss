@@ -10,10 +10,11 @@
     height: auto;
 
     &-close-icon{
-      position: absolute;
-      top: 0;
       cursor: pointer;
       padding: 25px;
+      position: absolute;
+      top: 0;
+      z-index: 2;
 
       #{$ltr} &{
         right: 0;
