@@ -6,7 +6,7 @@ $(window).on('load', function () {
   }
   
   // Animation startup
-  setTimeout(function () {
-    $('.animation-startup').removeClass('animation-startup');
-  }, 800);
+  // setTimeout(function () {
+  //   $('.animation-startup').removeClass('animation-startup');
+  // }, 800);
 });

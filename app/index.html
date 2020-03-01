@@ -20,24 +20,7 @@
 <!--------- START: Header --------->
 <header>
   <!-- START: Top nudge -------->
-  <div class="nudge nudge-top nudge-temp">
-    <div class="nudge-top-close-icon" onclick="nudgeClose(this)">
-      <svg focusable="false" aria-hidden="true" class="icon icon-2">
-        <use xlink:href="#icon-close"></use>
-      </svg>
-    </div>
-    <div class="container">
-      <div class="row justify-content-between">
-  
-        <div class="col-auto nudge-content">
-          <p> Enjoy 400 MBs for free when you download Ana Vodafone app </p>
-          <a class="btn btn-outline-dark" href="#"> Download now </a>
-        </div>
-        <div class="col-auto nudge-image">
-          <img src="./images/home/nudge.png" title="" alt=""/>
-        </div>
-      </div>
-    </div>
+  <div class="nudge nudge-top nudge-temp" id="js-nudge-top-header">
   </div>
   <!-- END: Top nudge -------->
   <nav class="nav-switcher font-light d-none d-lg-block" aria-label="nav-switcher">
@@ -249,7 +232,7 @@
           <!-- START: This it if account is logged in -->
           <li>
             <input type="checkbox" name="" id="user-options" class="nav-flag d-lg-none"/>
-            <label for="user-options" class="__nav-item-link" onClick="navUserToggling(event)">
+            <label for="user-options" class="__nav-item-link" onclick="navUserToggling(event)">
                 <span class="nav-link nav-big">
                   <svg focusable="false" aria-hidden="true" class="avatar-item">
                     <use xlink:href="#icon-avatar-user"></use>
@@ -300,7 +283,27 @@
 </header>
 <!--------- END: Header --------->
 
+ <!-- START: Top nudge -------->
+ <div class="nudge nudge-top nudge-temp" id="js-nudge-top">
+  <div class="nudge-top-close-icon" onclick="nudgeClose(this)">
+    <svg focusable="false" aria-hidden="true" class="icon icon-2">
+      <use xlink:href="#icon-close"></use>
+    </svg>
+  </div>
+  <div class="container">
+    <div class="row justify-content-between">
 
+      <div class="col-auto nudge-content">
+        <p> Enjoy 400 MBs for free when you download Ana Vodafone app </p>
+        <a class="btn btn-outline-dark" href="#"> Download now </a>
+      </div>
+      <div class="col-auto nudge-image">
+        <img src="./images/home/nudge.png" title="" alt=""/>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- END: Top nudge -------->
 <!--------- START: Carousel --------->
 <div class="carousel-container full-width-carousel">
   <div class="owl-carousel js-owl-carousel" items="1" dots nav navSm="false" navMd="false">
