@@ -1,4 +1,9 @@
 $(document).ready(function () {
+
+  // Nudge top replacement
+  nudgeTopReplacement();
+
+
   // Page lang
   const currentLang = lang();
 
@@ -36,3 +41,11 @@ $(document).ready(function () {
   //   handleNudge(nudgeComponent);
   // }
 });
+
+
+function nudgeTopReplacement(){
+  let nudgeTop = document.getElementById("js-nudge-top");
+
+  document.getElementById("js-nudge-top-header").innerHTML = nudgeTop.innerHTML;
+  nudgeTop.remove();
+}

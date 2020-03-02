@@ -60,7 +60,7 @@ function navActions() {
   $('#bodyContainer').toggleClass('nav-backdrop');
 
   // To Close navMenu when UserListOption is opened
-  userListOptions.checked = false;
+  userListOptions.prop('checked', false)
 }
 
 // To Close UserListOption when navMenu is opened
