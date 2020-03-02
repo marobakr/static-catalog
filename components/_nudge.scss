@@ -55,13 +55,7 @@
          padding: 15px;
          
          @include media-breakpoint-up(md){
-           #{$ltr} &{
-             padding: 40px 0 0 40px;
-           }
-
-           #{$rtl} &{
-             padding: 40px 40px 0 0;
-           }
+           padding-top: 40px;
          }
 
          @include media-breakpoint-down(md){
