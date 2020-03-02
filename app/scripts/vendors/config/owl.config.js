@@ -61,13 +61,13 @@ function owlInit(lang) {
     // Carousel navSm
     let navSm = nav;
     if (carouselContainer[i].hasAttribute('nav-sm')) {
-      navSm = (carouselContainer[i].getAttribute('nav-sm') == "true");
+      navSm = (carouselContainer[i].getAttribute('nav-sm') == 'true');
     }
 
     // Carousel navMd
     let navMd = nav;
     if (carouselContainer[i].hasAttribute('nav-md')) {
-      navMd = (carouselContainer[i].getAttribute('nav-md') == "true");
+      navMd = (carouselContainer[i].getAttribute('nav-md') == 'true');
     }
 
     // Carousel lazyLoad

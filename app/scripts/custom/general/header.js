@@ -33,7 +33,7 @@ $('#nav-header').hasClass('nav-opened');
 //  Navigation toggling
 function navToggling(){
   let burgerCheck = $('.js-burger-toggle [type="checkbox"]');
-  burgerCheck.prop("checked", !burgerCheck.prop("checked"));
+  burgerCheck.prop('checked', !burgerCheck.prop('checked'));
 
   let headerPosition = document.getElementById('header-fixed-handling').offsetTop;
   let nudge = $('.nudge.nudge-top');
@@ -94,7 +94,7 @@ function navResize() {
   if (windowWidth > 991) {
     // Desktop Size
     let burgerCheck = $('.js-burger-toggle [type="checkbox"]');
-    burgerCheck.prop("checked", false);
+    burgerCheck.prop('checked', false);
     
     navFlagFunc(true, false);
 

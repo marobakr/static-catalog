@@ -44,8 +44,8 @@ $(document).ready(function () {
 
 
 function nudgeTopReplacement(){
-  let nudgeTop = document.getElementById("js-nudge-top");
+  let nudgeTop = document.getElementById('js-nudge-top');
 
-  document.getElementById("js-nudge-top-header").innerHTML = nudgeTop.innerHTML;
+  document.getElementById('js-nudge-top-header').innerHTML = nudgeTop.innerHTML;
   nudgeTop.remove();
 }
