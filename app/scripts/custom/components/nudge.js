@@ -29,23 +29,11 @@ function nudgeClose(myElement) {
   }, 1000)
 }
 
-// function handleNudge(nudgeElement) {
-//   if (nudgeElement.classList.contains('nudge-top')) {
-//     nudgeElement.style.marginTop = '-' + nudgeElement.offsetHeight + 'px';
-//     setTimeout(function () {
-//       nudgeOpen(nudgeElement);
-//     }, 1500)
-//   }
-// }
 
-// function nudgeOpen(nudgeElement) {
-//   nudgeElement.style.marginTop = '0'
-// }
+function nudgeTopReplacement(){
+  let nudgeTop = $('#js-nudge-top');
+  let nudgeTopFinal = $('#js-nudge-top-header');
 
-// function nudgeClose() {
-//   let nudgeTop = document.getElementsByClassName('nudge')[0];
-//   nudgeTop.style.marginTop = '-' + nudgeTop.offsetHeight + 'px';
-//   setTimeout(function () {
-//     nudgeTop.remove();
-//   }, 1000)
-// }
+  nudgeTopFinal.append(nudgeTop.html());
+  nudgeTop.remove();
+}

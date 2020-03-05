@@ -34,18 +34,4 @@ $(document).ready(function () {
       $('.js-btn-accordion').attr('data-toggle', 'collapse');
     }
   };
-
-  // // let nudgeComponent = document.getElementsByClassName('nudge')[0];
-  // let nudgeComponent = $('.nudge.nudge-top');
-  // if (nudgeComponent) {
-  //   handleNudge(nudgeComponent);
-  // }
 });
-
-
-function nudgeTopReplacement(){
-  let nudgeTop = document.getElementById('js-nudge-top');
-
-  document.getElementById('js-nudge-top-header').innerHTML = nudgeTop.innerHTML;
-  nudgeTop.remove();
-}
