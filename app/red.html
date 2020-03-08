@@ -1041,7 +1041,7 @@
     <div class="container">
       <div class="row justify-content-center">
 
-        <div class="col-lg-4 col-mb">
+        <div class="col-md-4 col-mb">
           <!--------- START: Tiles --------->
           <div class="tiles shadow-sm radius-2x">
             <a class="tiles-link">
@@ -1074,7 +1074,7 @@
           <!--------- END: Tiles --------->
         </div>
 
-        <div class="col-lg-4 col-mb">
+        <div class="col-md-4 col-mb">
           <!--------- START: Tiles --------->
           <div class="tiles shadow-sm radius-2x">
             <a class="tiles-link">
@@ -1107,7 +1107,7 @@
           <!--------- END: Tiles --------->
         </div>
 
-        <div class="col-lg-4 col-mb">
+        <div class="col-md-4 col-mb">
           <!--------- START: Tiles --------->
           <div class="tiles shadow-sm radius-2x">
             <a class="tiles-link">
@@ -1180,7 +1180,7 @@
         <div class="col-12">
           <!--------- START: Carousel --------->
           <div class="carousel-container card-carousel">
-            <div class="owl-carousel js-owl-carousel-3" itemsSm="2" itemsMd="4" items="6" dots nav navSm="false" margin="30">
+            <div class="owl-carousel js-owl-carousel-4" items-sm="2" items-md="4" items="6" dots nav nav-sm="false" margin="30">
               <div class="carousel-item">
                 <!--START: Card plan-->
                 <div class="brand-item bg-white radius shadow-sm">
@@ -1190,7 +1190,7 @@
                 </div>
                 <!--END: Card plan-->
               </div>
-              
+
               <div class="carousel-item">
                 <!--START: Card plan-->
                 <div class="brand-item bg-white radius shadow-sm">
@@ -1929,15 +1929,26 @@
   <!--------- END: SVG Symbols --------->
 
   <!-- build:js scripts/scripts.js -->
-  <script src="./node_modules/jquery/dist/jquery.min.js"></script>
-  <script src="./scripts/bootstrap/bootstrap.bundle.min.js"></script>
-  <script src="./scripts/owl_carousel/owl.carousel.min.js"></script>
-  <script src="./scripts/owl.js"></script>
-  <script src="./scripts/keycloak.js"></script>
-  <script src="./scripts/vf-initKC.js"></script>
-  <script src="./scripts/vf-initKC.js"></script>
-  <!-- <script src="./scripts/jquery.lazy.min.js"></script> -->
-  <script src="./scripts/scripts.js"></script>
+  <!-- Vendors -->
+  <script src="scripts/vendors/dist/jquery.min.js"></script>
+  <script src="scripts/vendors/dist/bootstrap.bundle.min.js"></script>
+  <script src="scripts/vendors/dist/jquery.lazy.min.js"></script>
+  <script src="scripts/vendors/dist/owl.carousel.min.js"></script>
+  <script src="scripts/vendors/config/owl.config.js"></script>
+  
+  <!-- Theme -->
+  <script src="scripts/custom/general/ready.js"></script>
+  <script src="scripts/custom/general/load.js"></script>
+  <script src="scripts/custom/general/header.js"></script>
+  <script src="scripts/custom/general/footer.js"></script>
+  <script src="scripts/custom/components/nudge.js"></script>
+  <script src="scripts/global-scripts.js"></script>
+  
+  
+  <!-- Caching & Integration -->
+  <script src="scripts/custom/general/service-workers.js"></script>
+  <!--<script src="scripts/keycloak.js"></script>-->
+  <!--<script src="scripts/vf-initKC.js"></script>-->
   <!-- endbuild -->
 
 </body>

@@ -1,5 +1,5 @@
 // Dinamic OWL Carousel
-function OwlInit(lang) {
+function owlInit(lang) {
   let carouselContainer = document.getElementsByClassName('owl-carousel');
   for (let i = 0; i < carouselContainer.length; i++) {
 
@@ -9,11 +9,11 @@ function OwlInit(lang) {
     let items = carouselContainer[i].getAttribute('items');
     let itemsMd = items;
     let itemsSm = items;
-    if (carouselContainer[i].hasAttribute('itemsMd')) {
-      itemsMd = carouselContainer[i].getAttribute('itemsMd')
+    if (carouselContainer[i].hasAttribute('items-md')) {
+      itemsMd = carouselContainer[i].getAttribute('items-md')
     }
-    if (carouselContainer[i].hasAttribute('itemsSm')) {
-      itemsSm = carouselContainer[i].getAttribute('itemsSm')
+    if (carouselContainer[i].hasAttribute('items-sm')) {
+      itemsSm = carouselContainer[i].getAttribute('items-sm')
     }
 
     // Carousel autoplay Timeout
@@ -56,20 +56,18 @@ function OwlInit(lang) {
     let margin = 0;
     if (carouselContainer[i].hasAttribute('margin')) {
       margin = parseInt(carouselContainer[i].getAttribute('margin'));
-      console.log(carouselContainer[i].getAttribute('margin'));
-      // margin = 20;
     }
 
     // Carousel navSm
     let navSm = nav;
-    if (carouselContainer[i].hasAttribute('navSm')) {
-      navSm = (carouselContainer[i].getAttribute('navSm') == 'true');
+    if (carouselContainer[i].hasAttribute('nav-sm')) {
+      navSm = (carouselContainer[i].getAttribute('nav-sm') == 'true');
     }
 
     // Carousel navMd
     let navMd = nav;
-    if (carouselContainer[i].hasAttribute('navMd')) {
-      navMd = (carouselContainer[i].getAttribute('navMd') == 'true');
+    if (carouselContainer[i].hasAttribute('nav-md')) {
+      navMd = (carouselContainer[i].getAttribute('nav-md') == 'true');
     }
 
     // Carousel lazyLoad
@@ -92,14 +90,14 @@ function OwlInit(lang) {
 
     // Carousel dotsSm
     let dotsSm = dots;
-    if (carouselContainer[i].hasAttribute('dotsSm')) {
-      dotsSm = carouselContainer[i].getAttribute('dotsSm');
+    if (carouselContainer[i].hasAttribute('dots-sm')) {
+      dotsSm = carouselContainer[i].getAttribute('dots-sm');
     }
 
     // Carousel dotsMd
     let dotsMd = dots;
-    if (carouselContainer[i].hasAttribute('dotsMd')) {
-      dotsMd = carouselContainer[i].getAttribute('dotsMd');
+    if (carouselContainer[i].hasAttribute('dots-md')) {
+      dotsMd = carouselContainer[i].getAttribute('dots-md');
     }
 
     // Carousel direction

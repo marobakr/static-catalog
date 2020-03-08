@@ -34,5 +34,32 @@
       }
     }
   }
+  &-back-home-mobile {
+    display: flex;
+    padding: 1rem 0;
+
+    &-link {
+      display: flex;
+      align-items: center;
+      line-height: 1;
+    }
+
+    &-text {
+      text-decoration: underline;
+    }
+
+    &-icon {
+      #{$ltr} & {
+        margin-right: 1rem;
+      }
+      #{$rtl} & {
+        margin-left: 1rem;
+      }
+    }
+
+    @include media-breakpoint-up(lg) {
+      display: none;
+    }
+  }
 }
 /******** END: Header Manangement ********/

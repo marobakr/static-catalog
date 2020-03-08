@@ -581,8 +581,8 @@
             </svg>
 
             <div class="font-light mt-3 mb-5 mb-md-0">
-              <h5 class="h4-2x mb-2">Manage Your DSL</h5>
-              <p class="text-2x mb-0">Check offers and change your speed now</p>
+              <h5 class="h4-2x mb-0">Manage Your DSL</h5>
+              <p class="text-2x mt-2 mb-0">Check offers and change your speed now</p>
               <a href="" class="btn btn-outline-dark mt-4 mb-0">Sign in</a>
             </div>
           </div>
@@ -594,8 +594,8 @@
             </svg>
 
             <div class="font-light mt-3 mb-5 mb-md-0">
-              <h5 class="h4-2x mb-2">Vodafone DSL Benefits</h5>
-              <p class="text-2x mb-0">Get free Installation 24/7 customer support</p>
+              <h5 class="h4-2x mb-0">Vodafone DSL Benefits</h5>
+              <p class="text-2x mt-2 mb-0">Get free Installation 24/7 customer support</p>
               <a href="" class="btn btn-outline-dark mt-4 mb-0">More Benefits</a>
             </div>
           </div>
@@ -1214,14 +1214,30 @@
   </svg>
   <!--------- END: SVG Symbols --------->
 
-  <!-- build:js scripts/scripts.js -->
-  <script src="/node_modules/jquery/dist/jquery.min.js"></script>
-  <script src="scripts/bootstrap/bootstrap.bundle.min.js"></script>
-  <script src="scripts/owl_carousel/owl.carousel.min.js"></script>
-  <script src="scripts/owl.js"></script>
 
-  <!-- Custom scripts -->
-  <script src="scripts/scripts.js"></script>
+  <!-- build:js scripts/scripts.js -->
+  <!-- Login -->
+  <script src="scripts/login/keycloak.js"></script>
+  <script src="scripts/login/vf-initKC.js"></script>
+  <!-- Login -->
+  <!-- Vendors -->
+  <script src="scripts/vendors/dist/jquery.min.js"></script>
+  <script src="scripts/vendors/dist/bootstrap.bundle.min.js"></script>
+  <script src="scripts/vendors/dist/jquery.lazy.min.js"></script>
+  <script src="scripts/vendors/dist/owl.carousel.min.js"></script>
+  <script src="scripts/vendors/config/owl.config.js"></script>
+
+  <!-- Theme -->
+  <script src="scripts/custom/general/ready.js"></script>
+  <script src="scripts/custom/general/load.js"></script>
+  <script src="scripts/custom/general/header.js"></script>
+  <script src="scripts/custom/general/footer.js"></script>
+  <script src="scripts/custom/components/nudge.js"></script>
+  <script src="scripts/global-scripts.js"></script>
+
+
+  <!-- Caching & Integration -->
+  <script src="scripts/custom/general/service-workers.js"></script>
   <!-- endbuild -->
 </body>
 </html>

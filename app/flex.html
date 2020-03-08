@@ -1713,15 +1713,26 @@
   <!--------- END: SVG Symbols --------->
 
   <!-- build:js scripts/scripts.js -->
-  <script src="./node_modules/jquery/dist/jquery.min.js"></script>
-  <script src="./scripts/bootstrap/bootstrap.bundle.min.js"></script>
-  <script src="./scripts/owl_carousel/owl.carousel.min.js"></script>
-  <script src="./scripts/owl.js"></script>
-<!--  <script src="./scripts/keycloak.js"></script>-->
-<!--  <script src="./scripts/vf-initKC.js"></script>-->
-<!--  <script src="./scripts/vf-initKC.js"></script>-->
-  <!-- <script src="./scripts/jquery.lazy.min.js"></script> -->
-  <script src="./scripts/scripts.js"></script>
+  <!-- Vendors -->
+  <script src="scripts/vendors/dist/jquery.min.js"></script>
+  <script src="scripts/vendors/dist/bootstrap.bundle.min.js"></script>
+  <script src="scripts/vendors/dist/jquery.lazy.min.js"></script>
+  <script src="scripts/vendors/dist/owl.carousel.min.js"></script>
+  <script src="scripts/vendors/config/owl.config.js"></script>
+  
+  <!-- Theme -->
+  <script src="scripts/custom/general/ready.js"></script>
+  <script src="scripts/custom/general/load.js"></script>
+  <script src="scripts/custom/general/header.js"></script>
+  <script src="scripts/custom/general/footer.js"></script>
+  <script src="scripts/custom/components/nudge.js"></script>
+  <script src="scripts/global-scripts.js"></script>
+  
+  
+  <!-- Caching & Integration -->
+  <script src="scripts/custom/general/service-workers.js"></script>
+  <!--<script src="scripts/keycloak.js"></script>-->
+  <!--<script src="scripts/vf-initKC.js"></script>-->
   <!-- endbuild -->
 
 </body>
