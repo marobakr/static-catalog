@@ -37,7 +37,8 @@
       line-height: 1;
       vertical-align: baseline;
     }
-    &.card-warning {
+    &.card-warning,
+    .card-warning {
       border-color: $color-secondary-fresh-orange;
       .card-used-data {
         color: $color-secondary-fresh-orange;
@@ -187,7 +188,8 @@
         color: $color-monochrome-dark-grey;
         font-size: 14px;
       }
-      &.card-warning {
+      &.card-warning,
+      .card-warning {
         border: 0;
         .card-body-subtitle strong,
         .qouta {
