@@ -582,6 +582,13 @@
                         }
                     }
                 };
+				///////////////////////////////////
+				var lang =  location.pathname.split('/')[1];
+				if(lang == 'ar'){
+					params = params.replace('%2Fen%2F', '%2Far%2F');
+				} else if(lang == 'en') {
+					params = params.replace('%2Far%2F', '%2Fen%2F');
+				}
 
                 req.send(params);
             }

@@ -1,5 +1,8 @@
 window.localStorage.setItem('language',  location.pathname.split('/')[1] == 'en' ? 'en_US' : 'ar_SA');
 
+if(window.localStorage.getItem('loggedUser')){
+	window.isSignedIn = true;
+}
 
 
 var keycloak = new Keycloak({
@@ -31,6 +34,10 @@ function keycloakInitializer(deepLink) {
 }
 // to get token from keycloak
 (function () {
+	
+	var lang =  location.pathname.split('/')[1];
+	lang = lang =='en' || lang =='ar' ? lang : '';
+		   
     if (window.location.href.indexOf('code') !== -1) {
         keycloak = new Keycloak({
             url: 'https://web.vodafone.com.eg/auth',
@@ -42,6 +49,7 @@ function keycloakInitializer(deepLink) {
         keycloak.init({
             onLoad: 'login-required',
             checkLoginIframe: false,
+			kcLocale: lang,
             responseMode: 'query'
         }).then(function (authenticated) {
             console.log('test' + authenticated);
@@ -72,12 +80,12 @@ function keycloakInitializer(deepLink) {
 	window.localStorage.setItem('rateplanName',  keycloak.tokenParsed.userInfo.tariffModelName);
 	window.localStorage.setItem('contractType',      keycloak.tokenParsed.userInfo.contractType);
 	
-	    isVPN = isVPN || (['Employee VPN', 'Employee VPN with Desk phone', 'VPN Partners', 'V2V'].indexOf(data.tariffModelName) >= 0);
-    isBusinessUse = isBusinessUse || (['Business Use VPN'].indexOf(data.tariffModelName) >= 0);
-    data['isVPN'] = isVPN;
-    data['isBusinessUse'] = isBusinessUse;
-    window.localStorage.setItem('isVPN', data['isVPN']);
-    window.localStorage.setItem('isBusinessUse', data['isBusinessUse']);
+	    isVPN = isVPN || (['Employee VPN', 'Employee VPN with Desk phone', 'VPN Partners', 'V2V'].indexOf(loggedUser.tariffModelName) >= 0);
+    isBusinessUse = isBusinessUse || (['Business Use VPN'].indexOf(loggedUser.tariffModelName) >= 0);
+    loggedUser['isVPN'] = isVPN;
+    loggedUser['isBusinessUse'] = isBusinessUse;
+    window.localStorage.setItem('isVPN', loggedUser['isVPN']);
+    window.localStorage.setItem('isBusinessUse', loggedUser['isBusinessUse']);
 	
 
 
@@ -166,7 +174,7 @@ function routingFunction(){
     // callback();
 }
 function logoutKeyCloak() {
-    logoutLink =  'https://web.vodafone.com.eg/auth/realms/vf-realm/protocol/openid-connect/logout?redirect_uri=https%3A%2F%2Fweb.vodafone.com.eg%2Fc%2Fportal%2Flogout'
+    var logoutLink =  'https://web.vodafone.com.eg/auth/realms/vf-realm/protocol/openid-connect/logout?redirect_uri=https%3A%2F%2Fweb.vodafone.com.eg%2Fc%2Fportal%2Flogout'
     window.location.href =logoutLink;            
     // keycloak.logout(logoutLink);
     localStorage.clear(); 
