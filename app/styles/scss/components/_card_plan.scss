@@ -127,7 +127,7 @@ $card-plan-border: 1px solid $color-monochrome-silver;
         border: 1px solid $color-monochrome-silver;
 
         &-item {
-          padding: 0 1rem;
+          padding: 0 1.5rem;
           #{$ltr} & {
             border-right: 1px solid $color-monochrome-silver;
           }

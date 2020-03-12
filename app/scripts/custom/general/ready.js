@@ -41,12 +41,3 @@ $(document).ready(function () {
   //   handleNudge(nudgeComponent);
   // }
 });
-
-
-function nudgeTopReplacement(){
-  if (document.getElementById('js-nudge-top')){
-    let nudgeTop = document.getElementById('js-nudge-top');
-    document.getElementById('js-nudge-top-header').innerHTML = nudgeTop.innerHTML;
-    nudgeTop.remove();
-  }
-}

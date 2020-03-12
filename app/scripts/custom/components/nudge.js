@@ -38,10 +38,21 @@ function nudgeClose(myElement) {
 //   }
 // }
 
-// function nudgeOpen(nudgeElement) {
-//   nudgeElement.style.marginTop = '0'
-// }
 
+function nudgeTopReplacement(){
+  if (document.getElementById('js-nudge-top')){
+    let nudgeTop = document.getElementById('js-nudge-top');
+    document.getElementById('js-nudge-top-header').innerHTML = nudgeTop.innerHTML;
+    nudgeTop.remove();
+  }
+}
+
+// function nudgeTopReplacement(){
+//   let nudgeTop = $('#js-nudge-top');
+//   let nudgeTopFinal = $('#js-nudge-top-header');
+//   nudgeTopFinal.append(nudgeTop.html());
+//   nudgeTop.remove();
+// }
 // function nudgeClose() {
 //   let nudgeTop = document.getElementsByClassName('nudge')[0];
 //   nudgeTop.style.marginTop = '-' + nudgeTop.offsetHeight + 'px';
