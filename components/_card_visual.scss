@@ -21,6 +21,10 @@
       @include media-breakpoint-up(lg) {
         // START: Desktop size
         width: 30%;
+
+        .visual-video &{
+          width: 40%;
+        }
         // END: Desktop size
       }
 
@@ -34,11 +38,14 @@
       @include media-breakpoint-up(lg) {
         // START: Desktop size
         width: 70%;
-        // END: Desktop size
-      }
+        
+        .visual-video &{
+          width: 60%;
 
-      @include media-breakpoint-up(lg) {
-        // START: Desktop size
+          .visual-video-item {
+            min-height: 400px;
+          }
+        }
         // END: Desktop size
       }
     }
