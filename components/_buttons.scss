@@ -292,4 +292,15 @@
       height: $font-size-base;
     }
   }
+
+
+  &-sm-fit {
+    
+    @include media-breakpoint-down(md) {
+      // START: Desktop size
+      width: 100%;
+      display: block;
+      // END: Desktop size
+    }
+  }
 }
