@@ -29,11 +29,10 @@ function nudgeClose(myElement) {
   }, 1000)
 }
 
-
 function nudgeTopReplacement(){
-  let nudgeTop = $('#js-nudge-top');
-  let nudgeTopFinal = $('#js-nudge-top-header');
-
-  nudgeTopFinal.append(nudgeTop.html());
-  nudgeTop.remove();
+  if (document.getElementById('js-nudge-top')){
+    let nudgeTop = document.getElementById('js-nudge-top');
+    document.getElementById('js-nudge-top-header').innerHTML = nudgeTop.innerHTML;
+    nudgeTop.remove();
+  }
 }
