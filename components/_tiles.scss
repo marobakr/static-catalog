@@ -126,6 +126,16 @@
 
   &-text {
     line-height: 1.4rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  
+    @include media-breakpoint-up(md) {
+      // START: Tablet size
+      -webkit-line-clamp: 2;
+      // END: Tablet size
+    }
   }
 
   &-link {
@@ -145,6 +155,25 @@
       .tiles-img {
         transform: scale(1.04);
       }
+    }
+  }
+
+  &-label {
+    background: $color-monochrome-dark-grey;
+    color: $color-white;
+    position: absolute;
+    bottom: 0;
+    
+    #{$ltr} & {
+      padding: 6px 12px 6px 16px;
+      border-top-left-radius: 24px;
+      right: 0;
+    }
+
+    #{$rtl} & {
+      padding: 6px 16px 6px 12px;
+      border-top-right-radius: 24px;
+      left: 0;
     }
   }
 
@@ -190,17 +219,4 @@
     }
   }
 }
-
 /******** END: Tiles ********/
-.tiles-text {
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-
-  @include media-breakpoint-up(md) {
-    // START: Tablet size
-    -webkit-line-clamp: 2;
-    // END: Tablet size
-  }
-}
