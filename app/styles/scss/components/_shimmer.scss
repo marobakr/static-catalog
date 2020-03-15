@@ -7,8 +7,12 @@ $shimmer-radius: 6px;
     animation-name: shimmer;
     animation-timing-function: linear;
     // background: #F0F0F5;
-    background: linear-gradient(125deg, #F0F0F5 4%, #E9E9ED 25%, #F0F0F5 36%);
+    background: linear-gradient(125deg, #f0f0f5 4%, #e9e9ed 25%, #f0f0f5 36%);
     background-size: 1200px 100%;
+    &-red {
+      background: linear-gradient(125deg, #e60000 4%, #ff0000 25%, #e60000 36%);
+      background-size: 1200px 100%;
+    }
   }
 
   &-title {
@@ -35,8 +39,6 @@ $shimmer-radius: 6px;
     width: 40%;
   }
 }
-
-
 
 @-webkit-keyframes shimmer {
   0% {
