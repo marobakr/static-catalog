@@ -10,18 +10,22 @@
     justify-content: center;
     overflow: hidden;
     
-    @include media-breakpoint-up(md) {
-      // START: Tablet size
+    @include media-breakpoint-up(lg) {
+      // START: Desktop size
       flex-direction: row;
-      // END: Tablet size
+      // END: Desktop size
     }
 
     &-content{
       
-      @include media-breakpoint-up(md) {
-        // START: Tablet size
+      @include media-breakpoint-up(lg) {
+        // START: Desktop size
         width: 30%;
-        // END: Tablet size
+
+        .visual-video &{
+          width: 40%;
+        }
+        // END: Desktop size
       }
 
       @include media-breakpoint-up(lg) {
@@ -31,14 +35,17 @@
     }
     
     &-img{
-      @include media-breakpoint-up(md) {
-        // START: Tablet size
-        width: 70%;
-        // END: Tablet size
-      }
-
       @include media-breakpoint-up(lg) {
         // START: Desktop size
+        width: 70%;
+        
+        .visual-video &{
+          width: 60%;
+
+          .visual-video-item {
+            min-height: 400px;
+          }
+        }
         // END: Desktop size
       }
     }
