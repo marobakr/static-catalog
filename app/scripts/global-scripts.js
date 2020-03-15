@@ -10,7 +10,8 @@ function lang() {
 
 // Image lazy loading - Initialize 
 $(function () {
-  $('.lazy').lazy();
+  // $('.lazy').lazy();
+  $('.lazy').loadScroll(500);
 });
 
 // Accordion - Dynamic settings
