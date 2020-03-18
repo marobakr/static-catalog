@@ -37,7 +37,8 @@
       line-height: 1;
       vertical-align: baseline;
     }
-    &.card-warning {
+    &.card-warning,
+    .card-warning {
       border-color: $color-secondary-fresh-orange;
       .card-used-data {
         color: $color-secondary-fresh-orange;
@@ -159,7 +160,7 @@
   }
   &-usage {
     p {
-      margin-bottom: 0;
+      margin: 0;
     }
     &-icon {
       #{$ltr} & {
@@ -187,12 +188,16 @@
         color: $color-monochrome-dark-grey;
         font-size: 14px;
       }
-      &.card-warning {
+      &.card-warning,
+      .card-warning {
         border: 0;
         .card-body-subtitle strong,
         .qouta {
           color: $color-secondary-fresh-orange;
         }
+      }
+      .qouta {
+        white-space: pre-wrap;
       }
     }
     &-expire {
