@@ -1,0 +1,12 @@
+.consumption-list{
+    &-item {
+        display: flex;
+        align-items: center;
+        padding: 1rem 0;
+        border-bottom: 1px solid $color-monochrome-silver;
+        &:last-child {
+            padding-bottom: 0;
+            border-bottom: 0;
+        }
+    }
+}
