@@ -6,7 +6,9 @@
 %card-plan-padding {
   margin: 1rem;
 }
-$card-plan-border: 1px solid $color-monochrome-silver;
+
+$card-plan-border-color: $color-monochrome-silver;
+$card-plan-border: 1px solid $card-plan-border-color;
 
 /******** START: Card plan ********/
 .card {
@@ -52,67 +54,6 @@ $card-plan-border: 1px solid $color-monochrome-silver;
       border-top: $card-plan-border;
     }
 
-    // Card Footer
-    &-footer {
-      &-btn {
-        width: 100%;
-        margin: 0;
-      }
-    }
-
-    &-list {
-      &-item {
-        display: flex;
-
-        &:not(:last-child) {
-          margin-bottom: 1rem;
-
-          .list-small & {
-            margin-bottom: 0.5rem;
-          }
-        }
-
-        &-icon {
-          fill: $color-digital-green;
-
-          #{$ltr} & {
-            margin-right: 0.5rem;
-          }
-
-          #{$rtl} & {
-            margin-left: 0.5rem;
-          }
-        }
-      }
-    }
-
-    &-collapse {
-      .collapse-btn {
-        background-color: $color-white;
-        box-shadow: none;
-        border-top: $card-plan-border !important;
-        border-radius: 0;
-        font-size: $body-size-2x;
-
-        &:focus {
-          border-color: transparent;
-        }
-      }
-      .icon-chevron {
-        color: $main-color;
-        transform: scaleY(-1);
-        filter: fliph;
-        transition: all 0.25s linear;
-
-        #{$ltr} & {
-          margin-left: 0.5rem;
-        }
-
-        #{$rtl} & {
-          margin-right: 0.5rem;
-        }
-      }
-    }
     //card-plan-current in flex management
     &-current {
       &-info {
@@ -143,6 +84,10 @@ $card-plan-border: 1px solid $color-monochrome-silver;
         padding: 1rem;
         border-top: 1px solid $color-monochrome-silver;
       }
+    }
+    
+    .collapse-btn {
+      border-top-color: $card-plan-border-color !important;
     }
   }
 }
