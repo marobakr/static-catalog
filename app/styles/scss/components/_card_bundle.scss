@@ -8,6 +8,11 @@
     background-color: $color-secondary-fresh-orange;
   }
 }
+@mixin _card_bundle_progress-bar-roaming {
+  .progress-bar {
+    background-color: $color-secondary-lemon-yellow;
+  }
+}
 
 @mixin _card_bundle_card-header-icon {
   #{$ltr} & {
@@ -50,6 +55,16 @@
         }
       } @else if $project-path==$path-static {
         @include _card_bundle_progress-bar;
+      }
+    }
+    .card-roaming-bar{
+      // Project conditions
+      @if $project-path==$path-ng {
+        #{$ng-deep} {
+          @include _card_bundle_progress-bar-roaming;
+        }
+      } @else if $project-path==$path-static {
+        @include _card_bundle_progress-bar-roaming;
       }
     }
     &.card-bundle-master {
