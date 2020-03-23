@@ -205,6 +205,9 @@
     p {
       margin: 0;
     }
+    span{
+      white-space: pre-wrap;
+    }
     &-icon {
       #{$ltr} & {
         margin-right: 0.5rem;
@@ -222,7 +225,7 @@
 .card {
   &-bundle {
     &-flex {
-      padding: 1rem;
+      padding: 0 1rem 1rem;
       .card-used-data {
         color: $color-primary-red;
         @include font-regular;
@@ -238,9 +241,6 @@
         .qouta {
           color: $color-secondary-fresh-orange;
         }
-      }
-      .qouta {
-        white-space: pre-wrap;
       }
     }
     &-expire {
