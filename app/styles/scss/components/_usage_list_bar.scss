@@ -1,0 +1,21 @@
+.usage-list-bar {
+    &-item{
+        .card-usage {
+            margin-top: 1.5rem;
+        }
+
+        &:first-child{
+            .card-usage{
+                margin-top: 0;
+            }
+        }
+        &:nth-child(2) {
+            .card-usage {
+                @include media-breakpoint-up(md) {
+                    margin-top: 0;
+                }
+            }
+        }
+    }
+
+}
