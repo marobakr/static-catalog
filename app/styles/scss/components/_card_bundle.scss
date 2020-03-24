@@ -85,6 +85,30 @@
         }
       }
     }
+
+    &-btn-summary {
+      height: 32px;
+      background-color: lighten($color-black, 70%);
+      margin: 0 0 0.75rem;
+      transition: all 0.2s ease;
+      border-radius: 6px;
+      cursor: pointer;
+      overflow: hidden;
+      
+      &:hover {
+        background-color: $color-transparent;
+      }
+      
+      @include media-breakpoint-up(md) {
+        // START: Tablet size
+        height: 36px;
+        // END: Tablet size
+      }
+      
+      & > img {
+        opacity: 0.9;
+      }
+    }
   }
   // Card Header
   &-header {
@@ -104,6 +128,7 @@
       }
     }
   }
+
   // Card Body
   &-body {
     &-title {
@@ -134,6 +159,7 @@
       width: 100%;
       margin-top: 0.75rem;
       margin-bottom: 0;
+      
       @include media-breakpoint-up(md) {
         // START: Tablet size
         margin-top: 0;
@@ -147,6 +173,7 @@
       // END: Tablet size
     }
   }
+
   // Card Footer
   &-footer {
     margin-top: 1rem;
@@ -173,6 +200,7 @@
       // END: Tablet size
     }
   }
+
   &-usage {
     p {
       margin: 0;
