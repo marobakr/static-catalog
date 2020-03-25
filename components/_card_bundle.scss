@@ -8,6 +8,11 @@
     background-color: $color-secondary-fresh-orange;
   }
 }
+@mixin _card_bundle_progress-bar-roaming {
+  .progress-bar {
+    background-color: $color-secondary-lemon-yellow;
+  }
+}
 
 @mixin _card_bundle_card-header-icon {
   #{$ltr} & {
@@ -52,6 +57,16 @@
         @include _card_bundle_progress-bar;
       }
     }
+    .card-roaming-bar{
+      // Project conditions
+      @if $project-path==$path-ng {
+        #{$ng-deep} {
+          @include _card_bundle_progress-bar-roaming;
+        }
+      } @else if $project-path==$path-static {
+        @include _card_bundle_progress-bar-roaming;
+      }
+    }
     &.card-bundle-master {
       &.card-disabled {
         &::after {
@@ -68,6 +83,30 @@
             }
           }
         }
+      }
+    }
+
+    &-btn-summary {
+      height: 32px;
+      background-color: lighten($color-black, 70%);
+      margin: 0 0 0.75rem;
+      transition: all 0.2s ease;
+      border-radius: 6px;
+      cursor: pointer;
+      overflow: hidden;
+      
+      &:hover {
+        background-color: $color-transparent;
+      }
+      
+      @include media-breakpoint-up(md) {
+        // START: Tablet size
+        height: 36px;
+        // END: Tablet size
+      }
+      
+      & > img {
+        opacity: 0.9;
       }
     }
   }
@@ -89,6 +128,7 @@
       }
     }
   }
+
   // Card Body
   &-body {
     &-title {
@@ -119,6 +159,7 @@
       width: 100%;
       margin-top: 0.75rem;
       margin-bottom: 0;
+      
       @include media-breakpoint-up(md) {
         // START: Tablet size
         margin-top: 0;
@@ -132,6 +173,7 @@
       // END: Tablet size
     }
   }
+
   // Card Footer
   &-footer {
     margin-top: 1rem;
@@ -158,9 +200,13 @@
       // END: Tablet size
     }
   }
+
   &-usage {
     p {
       margin: 0;
+    }
+    span{
+      white-space: pre-wrap;
     }
     &-icon {
       #{$ltr} & {
@@ -179,7 +225,7 @@
 .card {
   &-bundle {
     &-flex {
-      padding: 1rem;
+      padding: 0 1rem 1rem;
       .card-used-data {
         color: $color-primary-red;
         @include font-regular;
@@ -195,9 +241,6 @@
         .qouta {
           color: $color-secondary-fresh-orange;
         }
-      }
-      .qouta {
-        white-space: pre-wrap;
       }
     }
     &-expire {
