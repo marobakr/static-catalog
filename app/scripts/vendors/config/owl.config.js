@@ -126,6 +126,7 @@ function owlInit(lang) {
       loop: loop,
       dots: dots,
       center: center,
+      mouseDrag: false,
       rtl: rtl,
 
       responsive: {
