@@ -100,6 +100,12 @@ function owlInit(lang) {
       dotsMd = carouselContainer[i].getAttribute('dots-md');
     }
 
+    // Carousel center
+    let center = false;
+    if (carouselContainer[i].hasAttribute('center')) {
+      center = true;
+    }
+
     // Carousel direction
     let rtl = false;
     if (lang === 'AR') {
@@ -119,7 +125,9 @@ function owlInit(lang) {
       lazyLoad: lazyLoad,
       loop: loop,
       dots: dots,
+      center: center,
       rtl: rtl,
+
       responsive: {
         0: {
           items: itemsSm,

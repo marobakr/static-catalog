@@ -5,13 +5,13 @@
 /******** START: Tab visual banner ********/
 .tab-visual-banner {
   position: relative;
-  margin-top: -1rem;
+  // margin-top: -1rem;
   margin-bottom: 1.25rem;
   
   @include media-breakpoint-up(md) {
     // START: Tablet size
     margin-bottom: 2rem;
-    margin-top: -1.4rem;
+    // margin-top: -1.4rem;
     // END: Tablet size
   }
   
