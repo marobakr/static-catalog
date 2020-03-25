@@ -122,6 +122,21 @@
         }
 
       }
+      
+      .card-carousel & {
+        button.disabled {
+          opacity: 0.7;
+          
+          span {
+            cursor: default;
+            background-color: $color-monochrome-aluminium;
+            
+            &::before {
+              border-color: $color-monochrome-silver !important;
+            }
+          }
+        }
+      }
     }
 
     &-prev {
