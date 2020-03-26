@@ -9,4 +9,7 @@ $(window).on('load', function () {
   setTimeout(function () {
     $('.animation-startup').removeClass('animation-startup');
   }, 800);
+
+  // Dropdown startup settings
+  dropdownSetting();
 });

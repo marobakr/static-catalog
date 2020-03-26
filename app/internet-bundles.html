@@ -356,29 +356,32 @@
               <div class="tab-pane p-4 fade show active" id="super-pass" role="tabpanel" aria-labelledby="super-pass">
 
                 <!-- Sub tab | Super pass -->
-                <ul class="nav nav-pills" role="tablist">
-                  <li class="nav-item">
-                    <a class="nav-link active" data-toggle="tab" href="#super-pass-social" role="tab" aria-controls="super-pass-social" aria-selected="true">Social bundles</a>
-                  </li>
-                  <li class="nav-item">
-                    <a class="nav-link" data-toggle="tab" href="#super-pass-streaming" role="tab" aria-controls="super-pass-streaming" aria-selected="false">Streaming bundles</a>
-                  </li>
-                </ul>
 
-                <!-- Only for Mobile version -->
-                <div class="btn-group mt-2 d-block d-lg-none" role="group">
-                <!-- <div class="btn-group mt-2" role="group"> -->
-                  <button id="btnGroupDrop1" type="button" class="dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                    <span class="js-dropdown-item-selected">...</span>
-                    <span class="icon-down-arrow">
-                      <svg>
-                        <use xlink:href="#icon-next" xmlns:xlink="http://www.w3.org/1999/xlink"></use>
-                      </svg>
-                    </span>
-                  </button>
-                  <div class="dropdown-menu" aria-labelledby="btnGroupDrop1">
-                    <a class="dropdown-item" data-toggle="tab" href="#super-pass-social" role="tab" aria-controls="super-pass-social" aria-selected="true">Social bundles</a>
-                    <a class="dropdown-item" data-toggle="tab" href="#super-pass-streaming" role="tab" aria-controls="super-pass-streaming" aria-selected="false">Streaming bundles</a>
+                <!-- Sub tabs controllers -->
+                <div class="js-sub-tabs-controllers">
+                  <ul class="nav nav-pills d-none d-lg-flex" role="tablist">
+                    <li class="nav-item">
+                      <a class="nav-link active" data-toggle="tab" href="#super-pass-social" role="tab" aria-controls="super-pass-social" aria-selected="true">Social bundles</a>
+                    </li>
+                    <li class="nav-item">
+                      <a class="nav-link" data-toggle="tab" href="#super-pass-streaming" role="tab" aria-controls="super-pass-streaming" aria-selected="false">Streaming bundles</a>
+                    </li>
+                  </ul>
+  
+                  <!-- Only for Mobile version -->
+                  <div class="btn-group mt-2 d-block d-lg-none" role="group">
+                    <button id="btnGroupDrop1" type="button" class="dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                      <span class="js-dropdown-item-selected">...</span>
+                      <span class="icon-down-arrow">
+                        <svg>
+                          <use xlink:href="#icon-next" xmlns:xlink="http://www.w3.org/1999/xlink"></use>
+                        </svg>
+                      </span>
+                    </button>
+                    <div class="dropdown-menu" aria-labelledby="btnGroupDrop1">
+                      <a class="dropdown-item" data-toggle="tab" href="#super-pass-social" role="tab" aria-controls="super-pass-social" aria-selected="true">Social bundles</a>
+                      <a class="dropdown-item" data-toggle="tab" href="#super-pass-streaming" role="tab" aria-controls="super-pass-streaming" aria-selected="false">Streaming bundles</a>
+                    </div>
                   </div>
                 </div>
       
@@ -1761,6 +1764,7 @@
   <script src="scripts/custom/general/header.js"></script>
   <script src="scripts/custom/general/footer.js"></script>
   <script src="scripts/custom/components/nudge.js"></script>
+  <script src="scripts/custom/components/dropdown-settings.js"></script>
   <script src="scripts/global-scripts.js"></script>
 
 
