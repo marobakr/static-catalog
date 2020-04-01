@@ -10,7 +10,7 @@
   font-family: $font-family-regular, sans-serif unquote($important);
 
   // For Safari Support
-  @supports (-webkit-marquee-repetition: infinite) and (object-fit: fill) {
+  @supports ((-webkit-marquee-repetition: infinite) and (object-fit: fill)) or (-webkit-appearance:caret) {
     font-family: $font-regular unquote($important);
   }
 
@@ -35,7 +35,7 @@
   font-family: $font-family-bold, sans-serif unquote($important);
 
   // For Safari Support
-  @supports (-webkit-marquee-repetition: infinite) and (object-fit: fill) {
+  @supports ((-webkit-marquee-repetition: infinite) and (object-fit: fill)) or (-webkit-appearance:caret) {
     font-family: $font-bold unquote($important);
   }
 
@@ -60,7 +60,7 @@
   font-family: $font-family-light, sans-serif unquote($important);
 
   // For Safari Support
-  @supports (-webkit-marquee-repetition: infinite) and (object-fit: fill) {
+  @supports ((-webkit-marquee-repetition: infinite) and (object-fit: fill)) or (-webkit-appearance:caret) {
     font-family: $font-light unquote($important);
   }
 

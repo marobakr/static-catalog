@@ -277,8 +277,10 @@
 .btn-group {
   margin: 30px 0;
   .dropdown-toggle {
-    border-color: #9d9d9d;
     height: 45px;
+    border-color: lighten($color-monochrome-anthracite, 15%);
+    line-height: 1;
+    
     #{$ltr} & {
       padding: 0.75rem 0 0.75rem 1rem;
     }
@@ -290,13 +292,14 @@
     #{$rtl-global} & {
       border-top-left-radius: 6px;
       border-bottom-left-radius: 6px;
-      border-right: 1px solid #999999;
+      border-right: 1px solid $color-monochrome-mid-grey;
       left: 0;
     }
+
     #{$ltr-global} & {
       border-top-right-radius: 6px;
       border-bottom-right-radius: 6px;
-      border-left: 1px solid #999999;
+      border-left: 1px solid $color-monochrome-mid-grey;
       right: 0;
     }
   }
