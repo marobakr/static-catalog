@@ -265,6 +265,14 @@
       background: $color-white;
       width: 100%;
       padding: 0.5rem 0;
+
+      &-icon{
+        transition: all 0.3s ease;
+
+        .panel-open & {
+          transform: scaleY(-1);
+        }
+      }
     }
   }
 }
