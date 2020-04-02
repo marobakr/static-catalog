@@ -25,13 +25,3 @@ $('.js-card-collapse .js-collapse-btn').on('click', function() {
   $(this).toggleClass('collapsed');
   $(this).closest('.js-card-collapse').find('.js-collapse-content').collapse('toggle');
 });
-
-// Handle countdown in donations page
-
-var incressDonationsnum = document.getElementById('counter');
-var totalnum = parseInt(incressDonationsnum.innerHTML);
-setInterval(incressDonations, 5000);
-function incressDonations() {
-    ++totalnum;
-    incressDonationsnum.innerHTML = parseInt(totalnum);
-}

@@ -412,7 +412,7 @@
             transform: translateY(-100%);
         }
 
-        .odometer.odometer-auto-theme.odometer-animating-down .odometer-ribbon-inner{
+        .odometer.odometer-auto-theme.odometer-animating-down .odometer-ribbon-inner {
             -webkit-transform: translateY(-100%);
             -moz-transform: translateY(-100%);
             -ms-transform: translateY(-100%);
@@ -988,13 +988,13 @@
     <!--Countdown-->
     <script src="http://github.hubspot.com/odometer/odometer.js"></script>
     <script>
-        window.odometerOptions = {
-            auto: false,
-            selector: '#counter',
-            format: '(,ddd).dd',
-            duration: 10000000,
-            animation: 'count'
-        };
+        var incressDonationsnum = document.getElementById('counter');
+        var totalnum = parseInt(incressDonationsnum.innerHTML);
+        setInterval(incressDonations, 5000);
+        function incressDonations() {
+            ++totalnum;
+            incressDonationsnum.innerHTML = parseInt(totalnum);
+        }
     </script>
 
     <!-- Caching -->
