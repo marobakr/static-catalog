@@ -28,8 +28,8 @@ $('.js-card-collapse .js-collapse-btn').on('click', function() {
 
 // Handle countdown in donations page
 
-var incressDonationsnum = document.getElementById("counter");
-var totalnum = 4000;
+var incressDonationsnum = document.getElementById('counter');
+var totalnum = parseInt(incressDonationsnum.innerHTML);
 setInterval(incressDonations, 5000);
 function incressDonations() {
     ++totalnum;
