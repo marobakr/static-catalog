@@ -342,11 +342,138 @@
     <!--------- END: Hello --------->
 
     <!--------- START: Section --------->
+    <style>
+        .odometer.odometer-auto-theme .odometer-digit,
+        .odometer.odometer-theme-train-station .odometer-digit {
+            display: inline-block;
+            vertical-align: middle;
+            *vertical-align: auto;
+            *zoom: 1;
+            *display: inline;
+            position: relative;
+        }
+
+        .odometer.odometer-auto-theme .odometer-digit .odometer-digit-spacer,
+        .odometer.odometer-theme-train-station .odometer-digit .odometer-digit-spacer {
+            display: inline-block;
+            vertical-align: middle;
+            *vertical-align: auto;
+            *zoom: 1;
+            *display: inline;
+            visibility: hidden;
+        }
+
+        .odometer.odometer-auto-theme .odometer-digit .odometer-digit-inner,
+        .odometer.odometer-theme-train-station .odometer-digit .odometer-digit-inner {
+            text-align: left;
+            display: block;
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            overflow: hidden;
+        }
+
+        .odometer.odometer-auto-theme .odometer-digit .odometer-ribbon,
+        .odometer.odometer-theme-train-station .odometer-digit .odometer-ribbon {
+            display: block;
+        }
+
+        .odometer.odometer-auto-theme .odometer-digit .odometer-ribbon-inner,
+        .odometer.odometer-theme-train-station .odometer-digit .odometer-ribbon-inner {
+            display: block;
+            -webkit-backface-visibility: hidden;
+        }
+
+        /* .odometer.odometer-auto-theme .odometer-digit .odometer-value,
+        .odometer.odometer-theme-train-station .odometer-digit .odometer-value {
+            display: block;
+            -webkit-transform: translateZ(0);
+        } */
+
+        .odometer.odometer-auto-theme .odometer-digit .odometer-value.odometer-last-value,
+        .odometer.odometer-theme-train-station .odometer-digit .odometer-value.odometer-last-value {
+            position: absolute;
+        }
+
+        .odometer.odometer-auto-theme.odometer-animating-up .odometer-ribbon-inner,
+        .odometer.odometer-theme-train-station.odometer-animating-up .odometer-ribbon-inner {
+            -webkit-transition: -webkit-transform 2s;
+            -moz-transition: -moz-transform 2s;
+            -ms-transition: -ms-transform 2s;
+            -o-transition: -o-transform 2s;
+            transition: transform 2s;
+        }
+
+        .odometer.odometer-auto-theme.odometer-animating-up.odometer-animating .odometer-ribbon-inner,
+        .odometer.odometer-theme-train-station.odometer-animating-up.odometer-animating .odometer-ribbon-inner {
+            -webkit-transform: translateY(-100%);
+            -moz-transform: translateY(-100%);
+            -ms-transform: translateY(-100%);
+            -o-transform: translateY(-100%);
+            transform: translateY(-100%);
+        }
+
+        .odometer.odometer-auto-theme.odometer-animating-down .odometer-ribbon-inner,
+        .odometer.odometer-theme-train-station.odometer-animating-down .odometer-ribbon-inner {
+            -webkit-transform: translateY(-100%);
+            -moz-transform: translateY(-100%);
+            -ms-transform: translateY(-100%);
+            -o-transform: translateY(-100%);
+            transform: translateY(-100%);
+        }
+
+        .odometer.odometer-auto-theme.odometer-animating-down.odometer-animating .odometer-ribbon-inner,
+        .odometer.odometer-theme-train-station.odometer-animating-down.odometer-animating .odometer-ribbon-inner {
+            -webkit-transition: -webkit-transform 2s;
+            -moz-transition: -moz-transform 2s;
+            -ms-transition: -ms-transform 2s;
+            -o-transition: -o-transform 2s;
+            transition: transform 2s;
+            -webkit-transform: translateY(0);
+            -moz-transform: translateY(0);
+            -ms-transform: translateY(0);
+            -o-transform: translateY(0);
+            transform: translateY(0);
+        }
+
+        .odometer.odometer-auto-theme .odometer-digit,
+        .odometer.odometer-theme-train-station .odometer-digit {
+            display: inline-block;
+            vertical-align: middle;
+            *vertical-align: auto;
+            *zoom: 1;
+            *display: inline;
+            border-radius: 6px;
+            padding: 0 0.15em;
+            background: white;
+            border: 1px solid #dee2e6;
+            color: #333333;
+            font-size: 3rem;
+        }
+
+        .odometer-formatting-mark {
+            font-size: 2rem;
+            padding: 0 5px;
+        }
+
+        .odometer.odometer-auto-theme .odometer-digit+.odometer-digit,
+        .odometer.odometer-theme-train-station .odometer-digit+.odometer-digit {
+            margin-left: 0.1em;
+        }
+
+        .odometer.odometer-auto-theme .odometer-digit .odometer-digit-inner,
+        .odometer.odometer-theme-train-station .odometer-digit .odometer-digit-inner {
+            left: 0.15em;
+        }
+    </style>
     <section class="section-md bg-red">
         <div class="container">
             <div class="row justify-content-center">
-                <div class="col-8">
-                    <p class="color-white h4 mb-5 text-center">We began our awareness campaign by donating EGP 10 Million to support the efforts of the Ministry of Health</p>
+                <div class="col-md-8">
+                    <p class="color-white h4 mb-5 text-center">We began our awareness campaign by donating EGP 10
+                        Million to support the efforts of the Ministry of Health</p>
                 </div>
             </div>
             <div class="row justify-content-center">
@@ -367,10 +494,11 @@
                     </div>
                 </div>
                 <div class="col-md-6">
-                    <div class="card p-3 radius shadow-sm text-center mt-3 mt-lg-0 h-100">
+                    <div class="card p-3 radius shadow-sm text-center mt-3 mt-md-0 h-100">
                         <h4 class="mb-3">We reached</h4>
-                        <div class="counter"><p id="counter" class="border radius p-2 color-red font-bold h3-2x dir-ltr count">9999800</p></div>
-                        <h4 class="">Customers untill</h4>
+                        <div id="counter" class="odometer mb-3">9999800</div>
+                        <h4 class="mb-0">Customers untill</h4>
+                        <p class="mb-0"><strong>Today 3:00AM</strong></p>
                     </div>
                 </div>
             </div>
@@ -884,10 +1012,21 @@
     <script src="scripts/custom/components/dropdown-settings.js"></script>
     <script src="scripts/custom/general/global-scripts.js"></script>
 
+    <!--Countdown-->
+    <script src="http://github.hubspot.com/odometer/odometer.js"></script>
+    <script>
+        window.odometerOptions = {
+            auto: false,
+            selector: '#counter',
+            format: '(,ddd).dd',
+            duration: 10000000,
+            animation: 'count'
+        };
+    </script>
+
     <!-- Caching -->
     <script src="scripts/custom/general/service-workers.js"></script>
     <!-- endbuild -->
-
 </body>
 
 </html>
