@@ -450,8 +450,16 @@
                 </div>
             </div>
             <div class="row justify-content-center">
-                <div class="col-md-6">
-                    <div class="card p-3 mb-0 radius shadow-sm text-center">
+                <div class="col-md-6 order-md-1">
+                    <div class="card p-3 radius shadow-sm text-center h-100">
+                        <h4 class="mb-3">We reached</h4>
+                        <div id="counter" class="odometer mb-3">9999800</div>
+                        <h4 class="mb-0">Customers untill</h4>
+                        <p class="mb-0"><strong>Today 3:00AM</strong></p>
+                    </div>
+                </div>
+                <div class="col-md-6 order-md-0">
+                    <div class="card p-3 mb-0 radius shadow-sm text-center mt-3 mt-md-0">
                         <div class="mb-3">
                             <span>
                                 <svg class="icon-7">
@@ -463,15 +471,7 @@
                             We need your help in spreading awareness by dialing *1# free of charge, and for every
                             customer who receives the awareness message, Vodafone will donate 1 Egyptian pound
                         </p>
-                        <a href="#" class="btn btn-outline-red w-50 dir-ltr">Dial *1#</a>
-                    </div>
-                </div>
-                <div class="col-md-6">
-                    <div class="card p-3 radius shadow-sm text-center mt-3 mt-md-0 h-100">
-                        <h4 class="mb-3">We reached</h4>
-                        <div id="counter" class="odometer mb-3">9999800</div>
-                        <h4 class="mb-0">Customers untill</h4>
-                        <p class="mb-0"><strong>Today 3:00AM</strong></p>
+                        <a href="tel:*1#" class="btn btn-outline-red w-50 dir-ltr">Dial *1#</a>
                     </div>
                 </div>
             </div>
@@ -986,15 +986,10 @@
     <script src="scripts/custom/general/global-scripts.js"></script>
 
     <!--Countdown-->
-    <script src="http://github.hubspot.com/odometer/odometer.js"></script>
+    <script src="https://github.hubspot.com/odometer/odometer.js"></script>
     <script>
         var incressDonationsnum = document.getElementById('counter');
-        var totalnum = parseInt(incressDonationsnum.innerHTML);
-        setInterval(incressDonations, 5000);
-        function incressDonations() {
-            ++totalnum;
-            incressDonationsnum.innerHTML = parseInt(totalnum);
-        }
+        incressDonationsnum.innerHTML = parseInt(incressDonationsnum.innerHTML);
     </script>
 
     <!-- Caching -->
