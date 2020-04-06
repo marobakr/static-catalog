@@ -13,21 +13,21 @@
         .#{$abbrev}#{$infix}-#{$size} { #{$prop}: $length !important; }
         
         .#{$abbrev}-end#{$infix}-#{$size} {
-          #{$ltr} & {
+          #{$ltr-global} & {
             #{$prop}-right: $length !important;
           }
           
-          #{$rtl} & {
+          #{$rtl-global} & {
             #{$prop}-left: $length !important;
           }
         }
         
         .#{$abbrev}-start#{$infix}-#{$size} {
-          #{$ltr} & {
+          #{$ltr-global} & {
             #{$prop}-left: $length !important;
           }
           
-          #{$rtl} & {
+          #{$rtl-global} & {
             #{$prop}-right: $length !important;
           }
         }
@@ -40,21 +40,21 @@
         .m#{$infix}-n#{$size} { margin: -$length !important; }
         
         .mr#{$infix}-n#{$size} {
-          #{$ltr} & {
+          #{$ltr-global} & {
             margin-right: -$length !important;
           }
           
-          #{$rtl} & {
+          #{$rtl-global} & {
             margin-left: -$length !important;
           }
         }
         
         .ml#{$infix}-n#{$size} {
-          #{$ltr} & {
+          #{$ltr-global} & {
             margin-left: -$length !important;
           }
           
-          #{$rtl} & {
+          #{$rtl-global} & {
             margin-right: -$length !important;
           }
         }
@@ -63,21 +63,21 @@
 
     // Some special margin utils
     .m-end#{$infix}-auto {
-      #{$ltr} & {
+      #{$ltr-global} & {
         margin-right: auto !important;
       }
       
-      #{$rtl} & {
+      #{$rtl-global} & {
         margin-left: auto !important;
       }
     }
    
     .m-start#{$infix}-auto {
-      #{$ltr} & {
+      #{$ltr-global} & {
         margin-left: auto !important;
       }
       
-      #{$rtl} & {
+      #{$rtl-global} & {
         margin-right: auto !important;
       }
     }
