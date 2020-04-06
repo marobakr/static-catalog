@@ -1,0 +1,54 @@
+// Imports
+@import "../imports/functions";
+
+/******** START: Rank list ********/
+.rank-list {
+  list-style: none;
+  
+  &-item {
+    display: flex;
+    justify-content: space-between;
+    height: 70px;
+    background-color: $color-white;
+    overflow: hidden;
+
+    &:not(:last-child){
+      margin-bottom: 1rem;
+    }
+    
+    &.user-rank {
+      border: 1px solid $color-monochrome-mid-grey;
+    }
+  }
+
+  &-content {
+    padding: 24px 20px;
+    min-width: 70px;
+    position: relative;
+
+    &-wrapper {
+      display: flex;
+      align-items: center;
+      height: 100%;
+    }
+
+    &.content-rank {
+      background-color: lighten($color-monochrome-light-grey, 1%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+
+      .user-rank & {
+        color: $color-white;
+        background-color: $color-monochrome-mid-grey;
+      }
+    }
+  }
+
+  &-img {
+    width: 30px;
+    height: 30px;
+    transform: scale(1.3);
+  }
+}
+/******** END: Rank list ********/
