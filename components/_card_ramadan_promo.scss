@@ -1,0 +1,137 @@
+// Imports
+@import "../imports/functions";
+
+/***** START: Card Ramadan Promo *****/
+.card-ramadan-promo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 100%;
+  background-color: $color-white;
+  padding: 1rem;
+  
+  @include media-breakpoint-up(md) {
+    // START: Tablet size
+    // END: Tablet size
+  }
+  
+  @include media-breakpoint-up(lg) {
+    // START: Desktop size
+    flex-direction: column;
+    padding: 2rem;
+    // END: Desktop size
+  }
+  
+  &.card-is-shared {
+    color: $color-white;
+    background-color: $color-primary-red;
+  }
+
+  &.card-not-eligible {
+    background-color: $color-monochrome-aluminium;
+  }
+
+  // Card Header
+  &-header {
+    #{$ltr} & {
+      margin-right: 1rem;
+    }
+
+    #{$rtl} & {
+      margin-left: 1rem;
+    }
+
+    @include media-breakpoint-up(lg) {
+      // START: Desktop size
+      #{$ltr} & {
+        margin-right: 0;
+      }
+  
+      #{$rtl} & {
+        margin-left: 0;
+      }
+      // END: Desktop size
+    }
+
+    &-img {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 62px;
+      height: 62px;
+      background-color: $color-monochrome-light-grey;
+      border-radius: 50%;
+      
+      @include media-breakpoint-up(md) {
+        // START: Tablet size
+        width: 70px;
+        height: 70px;
+        // END: Tablet size
+      }
+      
+      @include media-breakpoint-up(lg) {
+        // START: Desktop size
+        width: 86px;
+        height: 86px;
+        // END: Desktop size
+      }
+
+      .card-is-shared & {
+        background-color: rgba( $color-black, 0.25);
+      }
+
+      img {
+        width: 100%;
+        transform: scale(1.1);
+      }
+      
+    }
+  }
+  
+  // Card Body
+  &-body {
+    display: flex;
+    justify-content: space-between;
+    flex: 1 1 auto;
+    
+    @include media-breakpoint-up(lg) {
+      // START: Desktop size
+      text-align: center;
+      flex-direction: column;
+      // END: Desktop size
+    }
+
+    &-text {
+      @include media-breakpoint-up(lg) {
+        // START: Desktop size
+        margin: 0.75rem 0;
+        // END: Desktop size
+      }
+    }
+
+    &-action {
+      display: flex;
+      align-items: center;
+
+      // for iPhone4
+      // .btn {
+      //   padding: 0.5rem 1rem;
+      // }
+
+      @include media-breakpoint-up(lg) {
+        // START: Desktop size
+        display: block;
+        // END: Desktop size
+      }
+    }
+  }
+}
+
+.col-mb-0 {
+  @include media-breakpoint-down(lg) {
+    // START: Desktop size
+    margin-bottom: 0;
+    // END: Desktop size
+  }
+}
+/***** END: Card Ramadan Promo *****/
