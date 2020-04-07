@@ -342,136 +342,28 @@
     <!--------- END: Hello --------->
 
     <!--------- START: Section --------->
-    <style>
-        .odometer-digit {
-            display: inline-block;
-            vertical-align: middle;
-            *vertical-align: auto;
-            *zoom: 1;
-            *display: inline;
-            position: relative;
-            border-radius: 6px;
-            padding: 0 0.15em;
-            background: white;
-            border: 1px solid #dee2e6;
-            color: #333333;
-            font-size: 3rem;
-        }
-
-        .odometer-formatting-mark {
-            font-size: 2rem;
-            padding: 0 5px;
-        }
-
-        .odometer-digit-spacer {
-            display: inline-block;
-            vertical-align: middle;
-            *vertical-align: auto;
-            *zoom: 1;
-            *display: inline;
-            visibility: hidden;
-        }
-
-        .odometer-digit-inner {
-            text-align: left;
-            display: block;
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            overflow: hidden;
-        }
-
-        .odometer-ribbon {
-            display: block;
-        }
-
-        .odometer-ribbon-inner {
-            display: block;
-            -webkit-backface-visibility: hidden;
-        }
-
-        .odometer-value.odometer-last-value {
-            position: absolute;
-        }
-
-        .odometer.odometer-auto-theme.odometer-animating-up .odometer-ribbon-inner {
-            -webkit-transition: -webkit-transform 2s;
-            -moz-transition: -moz-transform 2s;
-            -ms-transition: -ms-transform 2s;
-            -o-transition: -o-transform 2s;
-            transition: transform 2s;
-        }
-
-        .odometer.odometer-auto-theme.odometer-animating-up.odometer-animating .odometer-ribbon-inner {
-            -webkit-transform: translateY(-100%);
-            -moz-transform: translateY(-100%);
-            -ms-transform: translateY(-100%);
-            -o-transform: translateY(-100%);
-            transform: translateY(-100%);
-        }
-
-        .odometer.odometer-auto-theme.odometer-animating-down .odometer-ribbon-inner {
-            -webkit-transform: translateY(-100%);
-            -moz-transform: translateY(-100%);
-            -ms-transform: translateY(-100%);
-            -o-transform: translateY(-100%);
-            transform: translateY(-100%);
-        }
-
-        .odometer.odometer-auto-theme.odometer-animating-down.odometer-animating .odometer-ribbon-inner {
-            -webkit-transition: -webkit-transform 2s;
-            -moz-transition: -moz-transform 2s;
-            -ms-transition: -ms-transform 2s;
-            -o-transition: -o-transform 2s;
-            transition: transform 2s;
-            -webkit-transform: translateY(0);
-            -moz-transform: translateY(0);
-            -ms-transform: translateY(0);
-            -o-transform: translateY(0);
-            transform: translateY(0);
-        }
-
-        .odometer.odometer-auto-theme .odometer-digit+.odometer-digit {
-            margin-left: 0.1em;
-        }
-
-        .odometer.odometer-auto-theme .odometer-digit .odometer-digit-inner {
-            left: 0.15em;
-        }
-    </style>
     <section class="section-md bg-red">
         <div class="container">
             <div class="row justify-content-center">
                 <div class="col-md-8">
-                    <p class="color-white h4 mb-5 text-center">We began our awareness campaign by donating EGP 10
-                        Million to support the efforts of the Ministry of Health</p>
+                    <p class="color-white h4 mb-5 text-center">Dial *1# free of charge to send an awareness message to
+                        your loved ones. For every customer who receives the message, Vodafone will donate 1 Egyptian
+                        pound</p>
                 </div>
             </div>
             <div class="row justify-content-center">
-                <div class="col-md-6 order-md-1">
-                    <div class="card p-3 radius shadow-sm text-center h-100">
-                        <h4 class="mb-3">We reached</h4>
-                        <div id="counter" class="odometer mb-3">9999800</div>
-                        <h4 class="mb-0">Customers untill</h4>
-                        <p class="mb-0"><strong>Today 3:00AM</strong></p>
-                    </div>
-                </div>
-                <div class="col-md-6 order-md-0">
-                    <div class="card p-3 mb-0 radius shadow-sm text-center mt-3 mt-md-0">
-                        <div class="mb-3">
+                <div class="col-md-6">
+                    <div class="card p-3 radius shadow-sm text-center">
+                        <div class="mb-2">
                             <span>
                                 <svg class="icon-7">
                                     <use xlink:href="#icon-donations" xmlns:xlink="http://www.w3.org/1999/xlink"></use>
                                 </svg>
                             </span>
                         </div>
-                        <p class="color-red text-2x">
-                            We need your help in spreading awareness by dialing *1# free of charge, and for every
-                            customer who receives the awareness message, Vodafone will donate 1 Egyptian pound
-                        </p>
-                        <a href="tel:*1#" class="btn btn-outline-red w-50 dir-ltr">Dial *1#</a>
+                        <h4 class="mb-0">We reached</h4>
+                        <h1 id=donation-number class="color-red h1-3x mb-0">10,000,000</h1>
+                        <h4 class="mb-0">customers until yesterday</h4>
                     </div>
                 </div>
             </div>
@@ -986,11 +878,14 @@
     <script src="scripts/custom/general/global-scripts.js"></script>
 
     <!--Countdown-->
-    <script src="https://github.hubspot.com/odometer/odometer.js"></script>
-    <script>
-        var incressDonationsnum = document.getElementById('counter');
-        incressDonationsnum.innerHTML = parseInt(incressDonationsnum.innerHTML);
-    </script>
+    <!-- <script>
+        $.fn.digits = function () {
+            return this.each(function () {
+                $(this).text($(this).text().replace(/(\d)(?=(\d\d\d)+(?!\d))/g, "$1,"));
+            })
+        }
+        $("#donation-number").digits();
+    </script> -->
 
     <!-- Caching -->
     <script src="scripts/custom/general/service-workers.js"></script>

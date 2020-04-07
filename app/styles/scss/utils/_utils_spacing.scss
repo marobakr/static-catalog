@@ -10,24 +10,22 @@
     // Margin & Padding
     @each $prop, $abbrev in (margin: m, padding: p) {
       @each $size, $length in $spacers {
-        .#{$abbrev}#{$infix}-#{$size} { #{$prop}: $length !important; }
-        
         .#{$abbrev}-end#{$infix}-#{$size} {
-          #{$ltr} & {
+          #{$ltr-global} & {
             #{$prop}-right: $length !important;
           }
           
-          #{$rtl} & {
+          #{$rtl-global} & {
             #{$prop}-left: $length !important;
           }
         }
         
         .#{$abbrev}-start#{$infix}-#{$size} {
-          #{$ltr} & {
+          #{$ltr-global} & {
             #{$prop}-left: $length !important;
           }
           
-          #{$rtl} & {
+          #{$rtl-global} & {
             #{$prop}-right: $length !important;
           }
         }
@@ -36,25 +34,23 @@
 
     // Negative margins (e.g., where `.mb-n1` is negative version of `.mb-1`)
      @each $size, $length in $spacers {
-      @if $size != 0 {
-        .m#{$infix}-n#{$size} { margin: -$length !important; }
-        
-        .mr#{$infix}-n#{$size} {
-          #{$ltr} & {
+      @if $size != 0 {        
+        .m-end#{$infix}-n#{$size} {
+          #{$ltr-global} & {
             margin-right: -$length !important;
           }
           
-          #{$rtl} & {
+          #{$rtl-global} & {
             margin-left: -$length !important;
           }
         }
         
-        .ml#{$infix}-n#{$size} {
-          #{$ltr} & {
+        .m-start#{$infix}-n#{$size} {
+          #{$ltr-global} & {
             margin-left: -$length !important;
           }
           
-          #{$rtl} & {
+          #{$rtl-global} & {
             margin-right: -$length !important;
           }
         }
@@ -63,21 +59,21 @@
 
     // Some special margin utils
     .m-end#{$infix}-auto {
-      #{$ltr} & {
+      #{$ltr-global} & {
         margin-right: auto !important;
       }
       
-      #{$rtl} & {
+      #{$rtl-global} & {
         margin-left: auto !important;
       }
     }
    
     .m-start#{$infix}-auto {
-      #{$ltr} & {
+      #{$ltr-global} & {
         margin-left: auto !important;
       }
       
-      #{$rtl} & {
+      #{$rtl-global} & {
         margin-right: auto !important;
       }
     }
