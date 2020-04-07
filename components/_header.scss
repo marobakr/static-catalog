@@ -162,14 +162,16 @@ header {
     @include media-breakpoint-up(md) {
       // START: Tablet size
       font-size: 1.25rem;
-    } // END: Tablet size
+      // END: Tablet size
+    }
 
     @include media-breakpoint-up(lg) {
       // START: Desktop size
       @include font-light;
       font-size: 1.34rem;
       overflow: visible;
-    } // END: Desktop size
+      // END: Desktop size
+    }
   }
 
   &-link {
