@@ -47,7 +47,6 @@
       left: 0;
 
       @include border-radius(0 0 $card-border-radius $card-border-radius);
-
       // special handling for some screens due to common screens
       @include screen-device(iphone4, portrait) {
         top: 0;
