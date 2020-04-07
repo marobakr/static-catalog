@@ -107,6 +107,19 @@
         margin: 0.75rem 0;
         // END: Desktop size
       }
+
+      .shimmer & {
+        width: 100%;
+
+        & > * {
+          @include media-breakpoint-up(lg) {
+            // START: Desktop size
+            margin-left: auto;
+            margin-right: auto;
+            // END: Desktop size
+          }
+        }
+      }
     }
 
     &-action {
@@ -121,6 +134,31 @@
       @include media-breakpoint-up(lg) {
         // START: Desktop size
         display: block;
+        // END: Desktop size
+      }
+
+      .shimmer & {
+        width: 55%;
+        
+        @include media-breakpoint-up(sm) {
+          // START: Desktop size
+          width: 30%;
+          // END: Desktop size
+        }
+        @include media-breakpoint-up(lg) {
+          // START: Desktop size
+          width: 100%;
+          // END: Desktop size
+        }
+      }
+    }
+    
+    .shimmer & {
+      width: 100%;
+      
+      @include media-breakpoint-up(lg) {
+        // START: Desktop size
+        width: 75%;
         // END: Desktop size
       }
     }
