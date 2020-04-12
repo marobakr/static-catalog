@@ -1,0 +1,264 @@
+// Imports
+@import "../imports/functions";
+@import "../utils/utils_radius";
+
+$alert-arrow-size: 22px;
+$alert-arrow-radius: 4px;
+
+/******** START: Alert ********/
+.alert {
+  color: $color-white;
+  // overflow: hidden;
+  position: relative;  
+
+  // Alert content
+  &-content {
+    display: flex;
+    // text-align: center;
+    @extend .radius;
+    overflow: hidden;
+
+    .alert-outline & {
+      border: 1px solid $color-transparent;
+    }
+    .alert-icon & {
+      // #{$ltr} & {
+      //   text-align: left;
+      // }
+      // #{$rtl} & {
+      //   text-align: right;
+      // }
+    }
+  }
+
+  &-visual {
+    display: none;
+
+    .alert-icon & {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    & > * {
+      width: 24px;
+      height: 24px;
+      margin: 0 10px;
+
+      @include media-breakpoint-up(lg) {
+        // START: Desktop size
+        width: 28px;
+        height: 28px;
+        // END: Desktop size
+      }
+    }
+  }
+
+  &-text {
+    padding: 0.5rem;
+    // font-size: 0.75rem;
+    flex: 1 1 auto;
+  }
+
+
+  // Alert arrows
+  &::after {
+    // content: "";
+    width: $alert-arrow-size;
+    height: $alert-arrow-size;
+    position: absolute;
+    z-index: -1;
+  }
+
+  /* ----- Options ----- */
+
+  // .alert-primary
+  &.alert-primary {
+    .alert-content {
+      background-color: $color-primary-red;
+      // border-color: $color-primary-red;
+    }
+
+    &::after {
+      background-color: $color-primary-red;
+    }
+    
+    &.alert-outline {
+      .alert-content {
+        border-color: $color-primary-red;
+      }
+      .alert-visual {
+        background-color: $color-primary-red;
+      }
+
+      &::after {
+        border-color: $color-primary-red;
+      }
+    }
+  }
+  
+  // .alert-secondary
+  &.alert-secondary {
+    .alert-content {
+      background-color: $color-monochrome-anthracite;
+      // border-color: $color-monochrome-anthracite;
+    }
+
+    &::after {
+      background-color: $color-monochrome-anthracite;
+    }
+
+    &.alert-outline {
+      .alert-content {
+        border-color: $color-monochrome-anthracite;
+      }
+      .alert-visual {
+        background-color: $color-monochrome-anthracite;
+      }
+      &::after {
+        border-color: $color-monochrome-anthracite;
+      }
+    }
+  }
+
+  // .alert-success
+  &.alert-success {
+    .alert-content {
+      background-color: $color-digital-green;
+      // border-color: $color-digital-green;
+    }
+    
+    &::after {
+      background-color: $color-digital-green;
+    }
+    
+    &.alert-outline {
+      .alert-content {
+        border-color: $color-digital-green;
+      }
+      .alert-visual {
+        background-color: $color-digital-green;
+      }
+      &::after {
+        border-color: $color-digital-green;
+      }
+    }
+  }
+  
+  // .alert-warning
+  &.alert-warning {
+    .alert-content {
+      background-color: $color-secondary-fresh-orange;
+      // border-color: $color-secondary-fresh-orange;
+    }
+
+    &::after {
+      background-color: $color-secondary-fresh-orange;
+    }
+
+    &.alert-outline {
+      .alert-content {
+        border-color: $color-secondary-fresh-orange;
+      }
+      .alert-visual {
+        background-color: $color-secondary-fresh-orange;
+      }
+      &::after {
+        border-color: $color-secondary-fresh-orange;
+      }
+    }
+  }
+
+  // General settings for outline style
+  &.alert-outline {
+    .alert-content {
+      background-color: $color-monochrome-light-grey;
+    }
+    color: $color-body;
+
+    &::after {
+      background-color: $color-monochrome-light-grey;
+      z-index: 1;
+    }
+  }
+
+
+  &.alert-arrow-start {
+    &::after {
+      border-left: 1px solid $color-transparent;
+      border-bottom: 1px solid $color-transparent;
+      border-bottom-left-radius: $alert-arrow-radius;
+      left: 0;
+      top: 50%;
+      transform: translate(-50%, -50%) rotate(45deg);
+    }
+  }
+  
+  &.alert-arrow-end {
+    &::after {
+      border-right: 1px solid $color-transparent;
+      border-top: 1px solid $color-transparent;
+      border-top-right-radius: $alert-arrow-radius;
+      right: 0;
+      top: 50%;
+      transform: translate(50%, -50%) rotate(45deg);
+    }
+  }
+  
+  &.alert-arrow-top {
+    &::after {
+      border-left: 1px solid $color-transparent;
+      border-top: 1px solid $color-transparent;
+      border-top-left-radius: $alert-arrow-radius;
+      left: 50%;
+      top: 0;
+      transform: translateY(-70%) rotate(45deg);
+      transform-origin: top left;
+    }
+    &-start {
+      &::after {
+        @extend .alert-arrow-top::after;
+        left: 30px;
+      }
+    }
+    &-end {
+      &::after {
+        @extend .alert-arrow-top::after;
+        left: auto;
+        right: 30px;
+      }
+    }
+  }
+  
+  &.alert-arrow-bottom {
+    &::after {
+      border-right: 1px solid $color-transparent;
+      border-bottom: 1px solid $color-transparent;
+      border-bottom-right-radius: $alert-arrow-radius;
+      left: 50%;
+      bottom: 0;
+      transform: translateY(30%) rotate(45deg);
+      transform-origin: top left;
+    }
+    &-start {
+      &::after {
+        @extend .alert-arrow-bottom::after;
+        left: 30px;
+      }
+    }
+    &-end {
+      &::after {
+        @extend .alert-arrow-bottom::after;
+        left: auto;
+        right: 30px;
+      }
+    }
+  }
+}
+
+[class*="alert-arrow-"] {
+  &::after {
+    content: "";
+  }
+}
+/******** END: Alert ********/
