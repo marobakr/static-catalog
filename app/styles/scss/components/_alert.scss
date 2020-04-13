@@ -2,32 +2,25 @@
 @import "../imports/functions";
 @import "../utils/utils_radius";
 
-$alert-arrow-size: 22px;
+// Local Variables
+$alert-arrow-size: 18px;
 $alert-arrow-radius: 4px;
+$alert-arrow-space: ($alert-arrow-size / 2) + 2;
+$alert-arrow-corner-space: 30px;
 
 /******** START: Alert ********/
 .alert {
   color: $color-white;
-  // overflow: hidden;
   position: relative;  
 
   // Alert content
   &-content {
     display: flex;
-    // text-align: center;
     @extend .radius;
     overflow: hidden;
 
     .alert-outline & {
       border: 1px solid $color-transparent;
-    }
-    .alert-icon & {
-      // #{$ltr} & {
-      //   text-align: left;
-      // }
-      // #{$rtl} & {
-      //   text-align: right;
-      // }
     }
   }
 
@@ -38,6 +31,7 @@ $alert-arrow-radius: 4px;
       display: flex;
       justify-content: center;
       align-items: center;
+      z-index: 2;
     }
 
     & > * {
@@ -56,33 +50,22 @@ $alert-arrow-radius: 4px;
 
   &-text {
     padding: 0.5rem;
-    // font-size: 0.75rem;
     flex: 1 1 auto;
-  }
-
-
-  // Alert arrows
-  &::after {
-    // content: "";
-    width: $alert-arrow-size;
-    height: $alert-arrow-size;
-    position: absolute;
-    z-index: -1;
   }
 
   /* ----- Options ----- */
 
-  // .alert-primary
+  // Alert primary
   &.alert-primary {
     .alert-content {
       background-color: $color-primary-red;
-      // border-color: $color-primary-red;
     }
-
+    
     &::after {
       background-color: $color-primary-red;
     }
     
+    // Alert primary outline
     &.alert-outline {
       .alert-content {
         border-color: $color-primary-red;
@@ -92,22 +75,22 @@ $alert-arrow-radius: 4px;
       }
 
       &::after {
-        border-color: $color-primary-red;
+        border-color: $color-primary-red !important;
       }
     }
   }
   
-  // .alert-secondary
+  // Alert secondary
   &.alert-secondary {
     .alert-content {
       background-color: $color-monochrome-anthracite;
-      // border-color: $color-monochrome-anthracite;
     }
-
+    
     &::after {
       background-color: $color-monochrome-anthracite;
     }
-
+    
+    // Alert secondary outline
     &.alert-outline {
       .alert-content {
         border-color: $color-monochrome-anthracite;
@@ -116,22 +99,22 @@ $alert-arrow-radius: 4px;
         background-color: $color-monochrome-anthracite;
       }
       &::after {
-        border-color: $color-monochrome-anthracite;
+        border-color: $color-monochrome-anthracite !important;
       }
     }
   }
 
-  // .alert-success
+  // Alert success
   &.alert-success {
     .alert-content {
       background-color: $color-digital-green;
-      // border-color: $color-digital-green;
     }
     
     &::after {
       background-color: $color-digital-green;
     }
     
+    // Alert success outline
     &.alert-outline {
       .alert-content {
         border-color: $color-digital-green;
@@ -140,22 +123,22 @@ $alert-arrow-radius: 4px;
         background-color: $color-digital-green;
       }
       &::after {
-        border-color: $color-digital-green;
+        border-color: $color-digital-green !important;
       }
     }
   }
   
-  // .alert-warning
+  // Alert warning
   &.alert-warning {
     .alert-content {
       background-color: $color-secondary-fresh-orange;
-      // border-color: $color-secondary-fresh-orange;
     }
-
+    
     &::after {
       background-color: $color-secondary-fresh-orange;
     }
-
+    
+    // Alert warning outline
     &.alert-outline {
       .alert-content {
         border-color: $color-secondary-fresh-orange;
@@ -164,7 +147,7 @@ $alert-arrow-radius: 4px;
         background-color: $color-secondary-fresh-orange;
       }
       &::after {
-        border-color: $color-secondary-fresh-orange;
+        border-color: $color-secondary-fresh-orange !important;
       }
     }
   }
@@ -182,75 +165,150 @@ $alert-arrow-radius: 4px;
     }
   }
 
+  // Alert arrows
+  &::after {
+    width: $alert-arrow-size;
+    height: $alert-arrow-size;
+    position: absolute;
+    z-index: -1;
+  }
 
   &.alert-arrow-start {
+    #{$ltr} & {
+      margin-left: $alert-arrow-space;
+    }
+    #{$rtl} & {
+      margin-right: $alert-arrow-space;
+    }
+
     &::after {
-      border-left: 1px solid $color-transparent;
-      border-bottom: 1px solid $color-transparent;
-      border-bottom-left-radius: $alert-arrow-radius;
-      left: 0;
       top: 50%;
-      transform: translate(-50%, -50%) rotate(45deg);
+      #{$ltr} & {
+        border-left: 1px solid $color-transparent;
+        border-bottom: 1px solid $color-transparent;
+        border-bottom-left-radius: $alert-arrow-radius;
+        left: 0;
+        transform: translate(-50%, -50%) rotate(45deg);
+      }
+      #{$rtl} & {
+        border-right: 1px solid $color-transparent;
+        border-top: 1px solid $color-transparent;
+        border-top-right-radius: $alert-arrow-radius;
+        right: 0;
+        transform: translate(50%, -50%) rotate(45deg);
+      }
     }
   }
   
   &.alert-arrow-end {
+    #{$ltr} & {
+      margin-right: $alert-arrow-space;
+    }
+    #{$rtl} & {
+      margin-left: $alert-arrow-space;
+    }
+
     &::after {
-      border-right: 1px solid $color-transparent;
-      border-top: 1px solid $color-transparent;
-      border-top-right-radius: $alert-arrow-radius;
-      right: 0;
       top: 50%;
-      transform: translate(50%, -50%) rotate(45deg);
+      
+      #{$ltr} & {
+        border-right: 1px solid $color-transparent;
+        border-top: 1px solid $color-transparent;
+        border-top-right-radius: $alert-arrow-radius;
+        right: 0;
+        transform: translate(50%, -50%) rotate(45deg);
+      }
+      #{$rtl} & {
+        border-left: 1px solid $color-transparent;
+        border-bottom: 1px solid $color-transparent;
+        border-bottom-left-radius: $alert-arrow-radius;
+        left: 0;
+        transform: translate(-50%, -50%) rotate(45deg);
+      }
     }
   }
   
   &.alert-arrow-top {
+    margin-top: $alert-arrow-space;
+
     &::after {
       border-left: 1px solid $color-transparent;
       border-top: 1px solid $color-transparent;
       border-top-left-radius: $alert-arrow-radius;
       left: 50%;
       top: 0;
-      transform: translateY(-70%) rotate(45deg);
-      transform-origin: top left;
+      transform: translateY(-50%) rotate(45deg);
     }
+
     &-start {
+      @extend .alert-arrow-top;
       &::after {
         @extend .alert-arrow-top::after;
-        left: 30px;
+        #{$ltr} & {
+          left: $alert-arrow-corner-space;
+        }
+        #{$rtl} & {
+          right: $alert-arrow-corner-space;
+        }
       }
     }
     &-end {
+      @extend .alert-arrow-top;
       &::after {
         @extend .alert-arrow-top::after;
-        left: auto;
-        right: 30px;
+        #{$ltr} & {
+          left: auto;
+          right: $alert-arrow-corner-space;
+        }
+        #{$rtl} & {
+          right: auto;
+          left: $alert-arrow-corner-space;
+        }
       }
     }
   }
   
   &.alert-arrow-bottom {
+    margin-bottom: $alert-arrow-space;
+
     &::after {
       border-right: 1px solid $color-transparent;
       border-bottom: 1px solid $color-transparent;
       border-bottom-right-radius: $alert-arrow-radius;
-      left: 50%;
       bottom: 0;
-      transform: translateY(30%) rotate(45deg);
-      transform-origin: top left;
+      transform: translateY(50%) rotate(45deg);
+      
+      #{$ltr} & {
+        left: 50%;
+      }
+      #{$rtl} & {
+        right: 50%;
+      }
     }
     &-start {
+      @extend .alert-arrow-bottom;
       &::after {
         @extend .alert-arrow-bottom::after;
-        left: 30px;
+        #{$ltr} & {
+          left: $alert-arrow-corner-space;
+        }
+        #{$rtl} & {
+          right: $alert-arrow-corner-space;
+        }
       }
     }
     &-end {
+      @extend .alert-arrow-bottom;
       &::after {
         @extend .alert-arrow-bottom::after;
-        left: auto;
-        right: 30px;
+        #{$ltr} & {
+          left: auto;
+          right: $alert-arrow-corner-space;
+        }
+        #{$rtl} & {
+          right: auto;
+          left: $alert-arrow-corner-space;
+        }
       }
     }
   }
