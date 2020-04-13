@@ -6,12 +6,13 @@
 $alert-arrow-size: 18px;
 $alert-arrow-radius: 4px;
 $alert-arrow-space: ($alert-arrow-size / 2) + 2;
-$alert-arrow-corner-space: 30px;
+$alert-arrow-corner-space: 40px;
 
 /******** START: Alert ********/
 .alert {
+  margin-bottom: 1rem;
   color: $color-white;
-  position: relative;  
+  position: relative;
 
   // Alert content
   &-content {
@@ -41,8 +42,8 @@ $alert-arrow-corner-space: 30px;
 
       @include media-breakpoint-up(lg) {
         // START: Desktop size
-        width: 28px;
-        height: 28px;
+        width: 26px;
+        height: 26px;
         // END: Desktop size
       }
     }
@@ -131,23 +132,23 @@ $alert-arrow-corner-space: 30px;
   // Alert warning
   &.alert-warning {
     .alert-content {
-      background-color: $color-secondary-fresh-orange;
+      background-color: $color-secondary-yellow-warning;
     }
     
     &::after {
-      background-color: $color-secondary-fresh-orange;
+      background-color: $color-secondary-yellow-warning;
     }
     
     // Alert warning outline
     &.alert-outline {
       .alert-content {
-        border-color: $color-secondary-fresh-orange;
+        border-color: $color-secondary-yellow-warning;
       }
       .alert-visual {
-        background-color: $color-secondary-fresh-orange;
+        background-color: $color-secondary-yellow-warning;
       }
       &::after {
-        border-color: $color-secondary-fresh-orange !important;
+        border-color: $color-secondary-yellow-warning !important;
       }
     }
   }
@@ -237,7 +238,7 @@ $alert-arrow-corner-space: 30px;
       border-top-left-radius: $alert-arrow-radius;
       left: 50%;
       top: 0;
-      transform: translateY(-50%) rotate(45deg);
+      transform: translate(-50%, -50%) rotate(45deg);
     }
 
     &-start {
@@ -257,34 +258,32 @@ $alert-arrow-corner-space: 30px;
       &::after {
         @extend .alert-arrow-top::after;
         #{$ltr} & {
-          left: auto;
-          right: $alert-arrow-corner-space;
+          left: calc(100% - #{$alert-arrow-corner-space});
         }
         #{$rtl} & {
-          right: auto;
-          left: $alert-arrow-corner-space;
+          right: calc(100% - #{$alert-arrow-corner-space});
         }
       }
     }
   }
   
   &.alert-arrow-bottom {
-    margin-bottom: $alert-arrow-space;
-
     &::after {
       border-right: 1px solid $color-transparent;
       border-bottom: 1px solid $color-transparent;
       border-bottom-right-radius: $alert-arrow-radius;
       bottom: 0;
-      transform: translateY(50%) rotate(45deg);
       
       #{$ltr} & {
         left: 50%;
+        transform: translate(-50%, 50%) rotate(45deg);
       }
       #{$rtl} & {
         right: 50%;
+        transform: translate(50%, 50%) rotate(45deg);
       }
     }
+    
     &-start {
       @extend .alert-arrow-bottom;
       &::after {
@@ -302,12 +301,10 @@ $alert-arrow-corner-space: 30px;
       &::after {
         @extend .alert-arrow-bottom::after;
         #{$ltr} & {
-          left: auto;
-          right: $alert-arrow-corner-space;
+          left: calc(100% - #{$alert-arrow-corner-space});
         }
         #{$rtl} & {
-          right: auto;
-          left: $alert-arrow-corner-space;
+          right: calc(100% - #{$alert-arrow-corner-space});
         }
       }
     }
