@@ -9,11 +9,7 @@
   height: 100%;
   background-color: $color-white;
   padding: 1rem;
-  
-  @include media-breakpoint-up(md) {
-    // START: Tablet size
-    // END: Tablet size
-  }
+  line-height: 1.25;
   
   @include media-breakpoint-up(lg) {
     // START: Desktop size
@@ -33,26 +29,6 @@
 
   // Card Header
   &-header {
-    #{$ltr} & {
-      margin-right: 1rem;
-    }
-
-    #{$rtl} & {
-      margin-left: 1rem;
-    }
-
-    @include media-breakpoint-up(lg) {
-      // START: Desktop size
-      #{$ltr} & {
-        margin-right: 0;
-      }
-  
-      #{$rtl} & {
-        margin-left: 0;
-      }
-      // END: Desktop size
-    }
-
     &-img {
       display: flex;
       justify-content: center;
@@ -62,6 +38,12 @@
       background-color: $color-monochrome-light-grey;
       border-radius: 50%;
       
+      // for iPhone4
+      @include screen-device(iphone4, portrait) {
+        width: 54px;
+        height: 54px;
+      }
+
       @include media-breakpoint-up(md) {
         // START: Tablet size
         width: 70px;
@@ -84,7 +66,6 @@
         width: 100%;
         transform: scale(1.1);
       }
-      
     }
   }
   
@@ -102,6 +83,17 @@
     }
 
     &-text {
+      margin: 0 1rem;
+      
+      &:last-child {
+        #{$ltr} & {
+          margin-right: 0;
+        }
+        #{$rtl} & {
+          margin-left: 0;
+        }
+      }
+      
       @include media-breakpoint-up(lg) {
         // START: Desktop size
         margin: 0.75rem 0;
@@ -126,7 +118,6 @@
       display: flex;
       align-items: center;
 
-      // special handling for some screens due to common screens
       // for iPhone4
       @include screen-device(iphone4, portrait) {
         .btn {
@@ -137,6 +128,7 @@
       @include media-breakpoint-up(lg) {
         // START: Desktop size
         display: block;
+        margin-top: 0.25rem;
         // END: Desktop size
       }
 
