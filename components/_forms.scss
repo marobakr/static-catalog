@@ -75,6 +75,7 @@ label {
   background-clip: padding-box;
   border: 1px solid $color-monochrome-silver;
   border-radius: 6px;
+  appearance: none;
   // Hover
   &:hover {
     border-color: $color-secondary-aqua-blue;

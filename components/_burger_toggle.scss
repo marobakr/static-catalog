@@ -23,7 +23,7 @@ $burgertoggle-transition: all 0.3s ease-in-out;
     top: 0;
     left: 0;
     z-index: -1;
-    
+
     &:checked {
       + span {
         width: 100%;
@@ -32,7 +32,7 @@ $burgertoggle-transition: all 0.3s ease-in-out;
         #{$ltr-global} & {
           transform: rotate(-90deg);
         }
-        
+
         #{$rtl-global} & {
           transform: rotate(90deg);
         }
@@ -46,7 +46,7 @@ $burgertoggle-transition: all 0.3s ease-in-out;
           #{$ltr-global} & {
             transform: rotate(45deg);
           }
-          
+
           #{$rtl-global} & {
             transform: rotate(-45deg);
           }
@@ -56,7 +56,7 @@ $burgertoggle-transition: all 0.3s ease-in-out;
           #{$ltr-global} & {
             transform: rotate(-45deg);
           }
-          
+
           #{$rtl-global} & {
             transform: rotate(45deg);
           }
@@ -74,15 +74,15 @@ $burgertoggle-transition: all 0.3s ease-in-out;
     top: 50%;
     transform: translateY(-50%);
     transition: $burgertoggle-transition;
-    
+
     #{$ltr-global} & {
       right: 0;
     }
-    
+
     #{$rtl-global} & {
       left: 0;
     }
-    
+
     &:before, &:after {
       content: "";
       width: $burgertoggle-width;
@@ -95,7 +95,7 @@ $burgertoggle-transition: all 0.3s ease-in-out;
       #{$ltr-global} & {
         right: 0;
       }
-      
+
       #{$rtl-global} & {
         left: 0;
       }
@@ -109,38 +109,5 @@ $burgertoggle-transition: all 0.3s ease-in-out;
       top: -$burgertoggle-line-space;
     }
   }
-  
-  // &:hover {
-  //   .checker {
-  //     + span {
-  //       &:after {
-  //         top: $burgertoggle-line-space;
-  //       }
-  //       &:before {
-  //         top: -$burgertoggle-line-space;
-  //       }
-  //     }
-  //   }
-
-  //   .checker:checked {
-  //     & + span {
-  //       width: 100%;
-
-  //       &:after {
-  //         top: 0;
-  //       }
-
-  //       &:before {
-  //         top: 0;
-  //       }
-  //     }
-  //   }
-  // }
 }
 /******** END: Burger toggle ********/
-
-#{$ltr-global} & {
-}
-
-#{$rtl-global} & {
-}
