@@ -228,7 +228,7 @@
       padding: 0 1rem 1rem;
       .card-used-data {
         color: $color-primary-red;
-        @include font-regular;
+        // @include font-regular;
       }
       .card-body-subtitle {
         color: $color-monochrome-dark-grey;

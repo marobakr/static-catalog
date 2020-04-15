@@ -8,12 +8,12 @@
     display: flex;
     align-items: flex-start;
     flex-direction: column;
-    // height: 100%;
+    height: 100%;
 
     &.big-card {
-      height: 100%;
+      // height: 100%;
       background: $color-white;
-      min-height: 185px;
+      // min-height: 185px;
       &.red-card {
         background: url(~src/assets/images/flex-mini-card-bg.png);
         background-repeat: no-repeat;
@@ -24,7 +24,7 @@
         }
       }
       @include media-breakpoint-down(md) {
-        min-height: 155px;
+        // min-height: 155px;
       }
     }
 
@@ -32,6 +32,8 @@
       padding: 1rem;
       background: rgba($color-white, 0.8);
       width: 100%;
+      height: 100%;
+      // min-height: 150px;
 
       .red-card & {
         background: rgba($color-digital-dark-red, 0.85);
@@ -39,9 +41,13 @@
       }
 
       .big-card & {
-        height: 100%;
+        // height: 100%;
         display: flex;
         flex-direction: column;
+      }
+
+      @include media-breakpoint-up(lg) {
+        // min-height: 185px;
       }
     }
 
@@ -75,7 +81,7 @@
     // Card Body
     &-body {
       // margin-bottom: auto;
-      margin: auto 0;
+      margin: 1.5rem 0 0 0;
     }
 
     &-amount {
@@ -104,9 +110,13 @@
     }
 
     // Card Footer
+    &-footer{
+      margin-top: auto;
+    }
     &-action {
       color: $color-primary-red;
       padding: 0;
+      margin: 1.5rem 0 0;
       @extend .font-regular;
       font-size: 1rem;
       display: none;
