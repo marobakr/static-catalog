@@ -64,7 +64,15 @@
 
       img {
         width: 100%;
+        border-radius: 4px;
         transform: scale(1.1);
+        
+        #{$ltr} & {
+          box-shadow: -2px 2px rgba($color-monochrome-dark-grey, 0.25);
+        }
+        #{$rtl} & {
+          box-shadow: 2px 2px rgba($color-monochrome-dark-grey, 0.25);
+        }
       }
     }
   }
