@@ -111,6 +111,14 @@
 .nav-tabs {
   align-items: flex-end;
   border-bottom: $toast-border-width solid $gray-300;
+
+  &-flex-tabs{
+    font-size: 1rem;
+    justify-content: space-around;
+    background: $color-white;
+    border: 0;
+  }
+  
   .nav-item {
     &:not(:first-child):not(:last-child) {
       padding: 0 $nav-link-padding-x;
