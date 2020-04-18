@@ -1,5 +1,6 @@
 // Imports
 @import "../imports/functions";
+@import "../utils/utils_font";
 
 /***** START: Card Ramadan Promo *****/
 .card-ramadan-promo {
@@ -82,6 +83,10 @@
     display: flex;
     justify-content: space-between;
     flex: 1 1 auto;
+
+    #{$rtl} & {
+      @extend .font-light;
+    }
     
     @include media-breakpoint-up(lg) {
       // START: Desktop size
