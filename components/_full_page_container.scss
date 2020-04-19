@@ -35,4 +35,13 @@
   & > p {
     margin-bottom: 30px;
   }
+
+  .voucher-code{
+    background: darken($color-monochrome-dark-grey, 9%);
+    padding: 2rem;
+    font-size: $h2-font-size;
+    font-weight: $font-weight-bold;
+    border-radius: $border-radius-lg;
+  }
+
 }

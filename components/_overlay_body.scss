@@ -47,6 +47,9 @@
   .overlay-body-complete & {
     background: $color-digital-green;
   }
+  .overlay-body-warning & {
+    background: $color-secondary-fresh-orange;
+  }
   .overlay-body-out & {
     background: $color-monochrome-light-grey;
   }
