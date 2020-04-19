@@ -52,7 +52,7 @@
 
   .form-control {
     .was-validated &:#{$state},
-    &.is-#{$state} {
+    &.is-#{$state},&.ng-#{$state} {
       border-color: $color;
 
       @if $enable-validation-icons {
@@ -78,7 +78,7 @@
   // stylelint-disable-next-line selector-no-qualifying-type
   textarea.form-control {
     .was-validated &:#{$state},
-    &.is-#{$state} {
+    &.is-#{$state},&.ng-#{$state} {
       @if $enable-validation-icons {
         padding-right: $input-height-inner;
         background-position: top $input-height-inner-quarter right $input-height-inner-quarter;
@@ -88,7 +88,7 @@
 
   .custom-select {
     .was-validated &:#{$state},
-    &.is-#{$state} {
+    &.is-#{$state},&.ng-#{$state} {
       border-color: $color;
 
       @if $enable-validation-icons {
