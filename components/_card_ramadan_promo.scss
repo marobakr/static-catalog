@@ -1,5 +1,6 @@
 // Imports
 @import "../imports/functions";
+@import "../utils/utils_font";
 
 /***** START: Card Ramadan Promo *****/
 .card-ramadan-promo {
@@ -64,7 +65,15 @@
 
       img {
         width: 100%;
+        border-radius: 4px;
         transform: scale(1.1);
+        
+        #{$ltr} & {
+          box-shadow: -2px 2px rgba($color-monochrome-dark-grey, 0.25);
+        }
+        #{$rtl} & {
+          box-shadow: 2px 2px rgba($color-monochrome-dark-grey, 0.25);
+        }
       }
     }
   }
@@ -74,6 +83,10 @@
     display: flex;
     justify-content: space-between;
     flex: 1 1 auto;
+
+    #{$rtl} & {
+      @extend .font-light;
+    }
     
     @include media-breakpoint-up(lg) {
       // START: Desktop size

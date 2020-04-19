@@ -109,38 +109,5 @@ $burgertoggle-transition: all 0.3s ease-in-out;
       top: -$burgertoggle-line-space;
     }
   }
-
-  // &:hover {
-  //   .checker {
-  //     + span {
-  //       &:after {
-  //         top: $burgertoggle-line-space;
-  //       }
-  //       &:before {
-  //         top: -$burgertoggle-line-space;
-  //       }
-  //     }
-  //   }
-
-  //   .checker:checked {
-  //     & + span {
-  //       width: 100%;
-
-  //       &:after {
-  //         top: 0;
-  //       }
-
-  //       &:before {
-  //         top: 0;
-  //       }
-  //     }
-  //   }
-  // }
 }
 /******** END: Burger toggle ********/
-
-//#{$ltr-global} & {
-//}
-//
-//#{$rtl-global} & {
-//}
