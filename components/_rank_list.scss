@@ -30,6 +30,10 @@
       display: flex;
       align-items: center;
       height: 100%;
+
+      .lead {
+        min-width: 62px;
+      }
     }
 
     &.content-rank {
