@@ -1,6 +1,7 @@
 // Imports
 @import "../imports/functions";
 @import "../utils/utils_font";
+@import "shimmer";
 // Variables
 $card-bg-color: darken($color-monochrome-dark-grey, 11%);
 /******** START: Card ticket container ********/
@@ -82,6 +83,12 @@ $card-bg-color: darken($color-monochrome-dark-grey, 11%);
         color: $white;
       }
     }
+  }
+
+  // Image shimmer
+  .shimmer-img{
+    height: 90px;
+    border-radius: $shimmer-radius;
   }
 }
 /******** END: Card ticket container ********/

@@ -62,11 +62,11 @@ $alert-arrow-corner-space: 40px;
     .alert-content {
       background-color: $color-primary-red;
     }
-    
+
     &::after {
       background-color: $color-primary-red;
     }
-    
+
     // Alert primary outline
     &.alert-outline {
       .alert-content {
@@ -81,17 +81,17 @@ $alert-arrow-corner-space: 40px;
       }
     }
   }
-  
+
   // Alert secondary
   &.alert-secondary {
     .alert-content {
       background-color: $color-monochrome-anthracite;
     }
-    
+
     &::after {
       background-color: $color-monochrome-anthracite;
     }
-    
+
     // Alert secondary outline
     &.alert-outline {
       .alert-content {
@@ -111,11 +111,11 @@ $alert-arrow-corner-space: 40px;
     .alert-content {
       background-color: $color-digital-green;
     }
-    
+
     &::after {
       background-color: $color-digital-green;
     }
-    
+
     // Alert success outline
     &.alert-outline {
       .alert-content {
@@ -129,17 +129,17 @@ $alert-arrow-corner-space: 40px;
       }
     }
   }
-  
+
   // Alert warning
   &.alert-warning {
     .alert-content {
       background-color: $color-secondary-yellow-warning;
     }
-    
+
     &::after {
       background-color: $color-secondary-yellow-warning;
     }
-    
+
     // Alert warning outline
     &.alert-outline {
       .alert-content {
@@ -201,7 +201,7 @@ $alert-arrow-corner-space: 40px;
       }
     }
   }
-  
+
   &.alert-arrow-end {
     #{$ltr} & {
       margin-right: $alert-arrow-space;
@@ -212,7 +212,7 @@ $alert-arrow-corner-space: 40px;
 
     &::after {
       top: 50%;
-      
+
       #{$ltr} & {
         border-right: 1px solid $color-transparent;
         border-top: 1px solid $color-transparent;
@@ -229,7 +229,7 @@ $alert-arrow-corner-space: 40px;
       }
     }
   }
-  
+
   &.alert-arrow-top {
     margin-top: $alert-arrow-space;
 
@@ -267,14 +267,14 @@ $alert-arrow-corner-space: 40px;
       }
     }
   }
-  
+
   &.alert-arrow-bottom {
     &::after {
       border-right: 1px solid $color-transparent;
       border-bottom: 1px solid $color-transparent;
       border-bottom-right-radius: $alert-arrow-radius;
       bottom: 0;
-      
+
       #{$ltr} & {
         left: 50%;
         transform: translate(-50%, 50%) rotate(45deg);
@@ -284,7 +284,7 @@ $alert-arrow-corner-space: 40px;
         transform: translate(50%, 50%) rotate(45deg);
       }
     }
-    
+
     &-start {
       @extend .alert-arrow-bottom;
       &::after {
