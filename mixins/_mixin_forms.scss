@@ -37,24 +37,30 @@
   #{$ltr} & {
     padding-right: calc(1.5em + 0.75rem);
     padding-left: 1rem;
+
     &:valid,
     &.is-valid,
     &.ng-valid,
     &:invalid,
-    &.is-invalid,
-    &.ng-invalid{
+    //&.is-invalid,
+    &.is-invalid.ng-touched,
+    //&.ng-invalid,
+    &.ng-invalid.ng-touched {
       background-position: center right calc(0.375em + 0.1875rem);
     }
   }
   #{$rtl} & {
     padding-left: calc(1.5em + 0.75rem);
     padding-right: 1rem;
+
     &:valid,
     &.is-valid,
     &.ng-valid,
     &:invalid,
-    &.is-invalid,
-    &.ng-invalid{
+    //&.is-invalid,
+    &.is-invalid.ng-touched,
+    //&.ng-invalid,
+    &.ng-invalid.ng-touched {
       background-position: center left calc(0.375em + 0.1875rem);
     }
   }
