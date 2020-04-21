@@ -31,9 +31,11 @@ $color-monochrome-light-grey: #f4f4f4;
 $color-monochrome-transparent: transparent;
 
 // Shortcut colours
+$color-body: $color-monochrome-dark-grey;
 $color-white: $color-primary-white;
 $color-black: $color-monochrome-black;
 $color-transparent: $color-monochrome-transparent;
+
 
 // Dynamic vars for colors
 $main-color: $color-primary-red;

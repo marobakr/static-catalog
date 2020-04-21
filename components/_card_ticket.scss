@@ -1,0 +1,94 @@
+// Imports
+@import "../imports/functions";
+@import "../utils/utils_font";
+@import "shimmer";
+// Variables
+$card-bg-color: darken($color-monochrome-dark-grey, 11%);
+/******** START: Card ticket container ********/
+.card-ticket {
+  display: flex;
+  position: relative;
+  width: 100%;
+  padding: 20px;
+  color: $white;
+  margin-bottom: 15px;
+  align-items: center;
+  @include border-radius($border-radius-lg);
+  background: $card-bg-color;
+  // Shared Styles Between After And Before
+  &:after,&:before {
+    content: "";
+    width: 15px;
+    height: 15px;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    margin: auto;
+    position: absolute;
+    background: lighten($color-digital-dark-red,2%);
+    transform: rotate(45deg);
+  }
+  // After custom styles
+  &:after{
+    right: -8px;
+  }
+  // Before custom styles
+  &:before{
+    left: -8px;
+  }
+
+  // Text container
+  .text-container{
+    // Set content logo container styles
+    .content-logos-container{
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 1rem ;
+    }
+    // Set paragraph styles
+    p{
+      &:last-child{
+        margin: 0;
+      }
+
+      // Set SVGs style to be aligned with text
+      svg {
+        #{$ltr} &{
+          margin-right: 0.5rem;
+        }
+        #{$rtl} &{
+          margin-left: 0.5rem;
+        }
+      }
+    }
+    // Set styles to the button to contain SVG icon
+    .btn {
+      position: relative;
+      // Button svg style
+      svg {
+        position: absolute;
+        margin: auto;
+        top: 0;
+        bottom: 0;
+        #{$ltr} &{
+          left: 1.25rem;
+        }
+        #{$rtl} &{
+          right : 1.25rem;
+        }
+      }
+      // If out of stock
+      &.btn-out-of-stock{
+        background: $color-secondary-fresh-orange;
+        color: $white;
+      }
+    }
+  }
+
+  // Image shimmer
+  .shimmer-img{
+    height: 90px;
+    border-radius: $shimmer-radius;
+  }
+}
+/******** END: Card ticket container ********/

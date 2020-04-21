@@ -5,6 +5,7 @@ body {
 
 body {
   // padding-top: 50px;
+  color: $color-body;
   background-color: $color-monochrome-light-grey;
   &:before {
     content: "";
@@ -64,7 +65,7 @@ strong {
 a {
   color: inherit;
   &:hover {
-    color: inherit;
+    // color: inherit;
     text-decoration: none;
   }
 }
@@ -209,3 +210,10 @@ a {
   }
 }
 /******** END: SVG App Loader ********/
+
+
+.lazy {
+  &.lazy-card {
+    @extend .shimmer-bg;
+  }
+}

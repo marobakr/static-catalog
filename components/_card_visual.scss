@@ -3,8 +3,8 @@
 
 
 /******** START: Card Visual ********/
-.card{
-  &-visual{
+.card {
+  &-visual {
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -16,13 +16,13 @@
       // END: Desktop size
     }
 
-    &-content{
+    &-content {
       
       @include media-breakpoint-up(lg) {
         // START: Desktop size
         width: 30%;
 
-        .visual-video &{
+        .visual-video & {
           width: 40%;
         }
         // END: Desktop size
@@ -34,13 +34,18 @@
       }
     }
     
-    &-img{
+    &-img {
+      .visual-video & {
+        height: 240px;
+      }
+      
       @include media-breakpoint-up(lg) {
         // START: Desktop size
         width: 70%;
         
-        .visual-video &{
+        .visual-video & {
           width: 60%;
+          height: auto;
 
           .visual-video-item {
             min-height: 400px;
@@ -49,8 +54,6 @@
         // END: Desktop size
       }
     }
-    
-
   }
 }
 /******** END: Card Visual ********/

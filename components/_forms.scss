@@ -31,8 +31,10 @@
       padding-left: 1rem;
       &:valid,
       &.is-valid,
+      &.ng-valid,
       &:invalid,
-      &.is-invalid {
+      &.is-invalid,
+      &.ng-invalid{
         background-position: center right calc(0.375em + 0.1875rem);
       }
     }
@@ -41,8 +43,10 @@
       padding-right: 1rem;
       &:valid,
       &.is-valid,
+      &.ng-valid,
       &:invalid,
-      &.is-invalid {
+      &.is-invalid,
+      &.ng-invalid{
         background-position: center left calc(0.375em + 0.1875rem);
       }
     }
@@ -75,6 +79,7 @@ label {
   background-clip: padding-box;
   border: 1px solid $color-monochrome-silver;
   border-radius: 6px;
+  appearance: none;
   // Hover
   &:hover {
     border-color: $color-secondary-aqua-blue;

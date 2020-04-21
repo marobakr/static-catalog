@@ -1,0 +1,43 @@
+// Imports
+@import "../imports/functions";
+@import "../utils/utils_font";
+
+/******** START: Form container ********/
+.full-page-form{
+  width: 100%;
+  height: calc(100% - 107px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  // Set controllers container stiles
+  .controllers-container{
+    .controles-row{
+      display: flex;
+      margin-bottom: 15px;
+      // Set spaces classes
+      .p-start{
+        padding: 0;
+        #{$ltr} &{
+          padding-left: (15px/2);
+        }
+        #{$rtl} &{
+          padding-right: (15px/2);
+        }
+      }
+      .p-end{
+        padding: 0;
+        #{$ltr} &{
+          padding-right: (15px/2);
+        }
+        #{$rtl} &{
+          padding-left: (15px/2);
+        }
+      }
+    }
+  }
+  // Set disabled button
+  .btn-secondary-dark{
+    pointer-events: none;
+  }
+}
+/******** END: Form container ********/

@@ -97,6 +97,7 @@ header {
     // Switcher button
     color: $color-monochrome-silver;
     padding: 4px 20px;
+    cursor: pointer;
     transition: all 0.15s ease;
 
     &:hover {
@@ -161,14 +162,16 @@ header {
     @include media-breakpoint-up(md) {
       // START: Tablet size
       font-size: 1.25rem;
-    } // END: Tablet size
+      // END: Tablet size
+    }
 
     @include media-breakpoint-up(lg) {
       // START: Desktop size
       @include font-light;
       font-size: 1.34rem;
       overflow: visible;
-    } // END: Desktop size
+      // END: Desktop size
+    }
   }
 
   &-link {
@@ -757,12 +760,13 @@ header {
   &-startup {
     $startup-space: 0.75rem;
 
-    width: 75%;
+    width: 50%;
     background-color: $nav-nested-color;
     text-align: center;
     padding: $startup-space;
     position: absolute;
     @extend .nav-radius-down;
+    
 
     opacity: 0;
     display: none;
@@ -773,6 +777,17 @@ header {
     #{$rtl} & {
       left: 0;
     }
+
+    @include media-breakpoint-down(sm) {
+      // START: Mobile (Landscape) size
+      #{$ltr} & {
+        border-bottom-left-radius: $card-border-radius * 2;
+      }
+      #{$rtl} & {
+        border-bottom-right-radius: $card-border-radius * 2;
+      }
+      // END: Mobile (Landscape) size
+    } 
 
     @include media-breakpoint-up(sm) {
       // START: Mobile (Landscape) size
