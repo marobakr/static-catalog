@@ -33,6 +33,16 @@
           padding-left: (15px/2);
         }
       }
+
+      // set style for valid and invalid inputs and selects
+      .ng-invalid.ng-touched,.ng-valid.ng-touched{
+        #{$ltr} & {
+          padding-right: 1rem;
+        }
+        #{$rtl} & {
+          padding-left: 1rem;
+        }
+      }
     }
   }
   // Set disabled button
