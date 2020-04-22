@@ -33,8 +33,10 @@
       &.is-valid,
       &.ng-valid,
       &:invalid,
-      &.is-invalid,
-      &.ng-invalid{
+      //&.is-invalid,
+      &.is-invalid.ng-touched,
+      //&.ng-invalid,
+      &.ng-invalid.ng-touched{
         background-position: center right calc(0.375em + 0.1875rem);
       }
     }
@@ -45,8 +47,10 @@
       &.is-valid,
       &.ng-valid,
       &:invalid,
-      &.is-invalid,
-      &.ng-invalid{
+      //&.is-invalid,
+      &.is-invalid.ng-touched,
+      //&.ng-invalid
+      &.ng-invalid.ng-touched{
         background-position: center left calc(0.375em + 0.1875rem);
       }
     }
