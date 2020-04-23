@@ -30,7 +30,7 @@
   }
   // This to use font bold not font weight bolder
   h3 {
-    font-family: $font-family-bold, sans-serif;
+    @include font-bold;
     margin-bottom: 0;
   }
   // Set spaces between paragraphs
