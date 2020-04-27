@@ -15,13 +15,22 @@
       display: flex;
       margin-bottom: 15px;
       // Set spaces classes
-      .p-start{
+      .m-start{
         padding: 0;
         #{$ltr} &{
-          padding-left: (15px/2);
+          margin-left: (15px/2);
         }
         #{$rtl} &{
-          padding-right: (15px/2);
+          margin-right: (15px/2);
+        }
+      }
+      .m-end{
+        padding: 0;
+        #{$ltr} &{
+          margin-right: (15px/2);
+        }
+        #{$rtl} &{
+          margin-left: (15px/2);
         }
       }
       .p-end{
@@ -34,8 +43,28 @@
         }
       }
 
+      // Set styles for select arrows
+      .form-select{
+        position: relative;
+        svg{
+          position: absolute;
+          top: 0;
+          bottom: 0;
+          margin: auto;
+
+          #{$ltr} & {
+            right: 1rem;
+          }
+
+          #{$rtl} & {
+            left: 1rem;
+          }
+        }
+      }
+
       // set style for valid and invalid inputs and selects
       .ng-invalid.ng-touched,.ng-valid.ng-touched{
+        background-image: none;
         #{$ltr} & {
           padding-right: 1rem;
         }
