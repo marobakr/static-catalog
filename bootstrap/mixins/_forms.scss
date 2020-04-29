@@ -52,9 +52,7 @@
 
   .form-control {
     .was-validated &:#{$state},
-    &.is-#{$state},
-    //&.ng-#{$state},
-    &.ng-#{$state}.ng-touched {
+    &.is-#{$state},z{
       border-color: $color;
 
       @if $enable-validation-icons {
