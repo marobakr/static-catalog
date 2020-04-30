@@ -3,80 +3,97 @@
 @import "../utils/utils_font";
 
 /******** START: Form container ********/
-.full-page-form{
+.full-page-form {
   width: 100%;
   height: calc(100% - 107px);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   // Set controllers container stiles
-  .controllers-container{
-    .controles-row{
+  .controllers-container {
+    .controles-row {
       display: flex;
       margin-bottom: 15px;
       // Set spaces classes
-      .m-start{
+      .m-start {
         padding: 0;
-        #{$ltr} &{
+
+        #{$ltr} & {
           margin-left: (15px/2);
         }
-        #{$rtl} &{
+
+        #{$rtl} & {
           margin-right: (15px/2);
         }
       }
-      .m-end{
+
+      .m-end {
         padding: 0;
-        #{$ltr} &{
+
+        #{$ltr} & {
           margin-right: (15px/2);
         }
-        #{$rtl} &{
+
+        #{$rtl} & {
           margin-left: (15px/2);
         }
       }
-      .p-end{
+
+      .p-end {
         padding: 0;
-        #{$ltr} &{
+
+        #{$ltr} & {
           padding-right: (15px/2);
         }
-        #{$rtl} &{
+
+        #{$rtl} & {
           padding-left: (15px/2);
         }
       }
 
       // Set styles for select arrows
-      .form-select{
+      .form-select {
         position: relative;
-        svg{
+
+        svg {
           position: absolute;
           top: 0;
           bottom: 0;
           margin: auto;
+          background: $white;
 
           #{$ltr} & {
-            right: 1rem;
+            padding-right: 1rem;
+            right: 1px;
           }
 
           #{$rtl} & {
-            left: 1rem;
+            padding-left: 1rem;
+            left: 1px;
           }
         }
       }
 
       // set style for valid and invalid inputs and selects
-      .ng-invalid.ng-touched,.ng-valid.ng-touched{
+      .ng-touched {
         background-image: none;
-        #{$ltr} & {
-          padding-right: 1rem;
+        padding-right: 1rem;
+
+        &.ng-invalid {
+          border-color: $color-primary-red;
         }
-        #{$rtl} & {
-          padding-left: 1rem;
+
+        &.ng-valid {
+          border-color: $color-digital-green;
         }
       }
     }
   }
+
   // Set disabled button
-  .btn-secondary-dark{
+  .btn-secondary-dark {
     pointer-events: none;
   }
 }
+
 /******** END: Form container ********/
