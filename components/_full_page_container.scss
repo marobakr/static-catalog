@@ -11,6 +11,7 @@
   color: $white;
   background: darken($color-monochrome-dark-grey, 11%);
   background-size: cover;
+  overflow-y: auto;
   // If container have background
   &.with-bg-image {
     padding-top: calc(calc(106px / 2) + 30px);
