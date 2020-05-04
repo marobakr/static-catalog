@@ -104,6 +104,7 @@
     border: 1px solid $color-monochrome-silver;
     border-bottom-right-radius: $border-radius-default;
     border-bottom-left-radius: $border-radius-default;
+    z-index: 2;
 
     li:first-child .account-switch-btn {
       border-top: 0;

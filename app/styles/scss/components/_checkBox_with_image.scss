@@ -2,12 +2,15 @@
 @import "../imports/functions";
 @import "../utils/utils_font";
 
-
+/******** START: Checkbox with image ********/
 .check-image {
   flex: 0 0 50%;
   max-width: 50%;
   flex-grow: 1;
   padding-bottom: 15px;
+
+
+  // Set Spaces between 2 boxes
 
   &:nth-child(2n+1) {
     #{$ltr} & {
@@ -29,10 +32,11 @@
     }
   }
 
+  // Input style to be invisible
   input {
     position: absolute;
     opacity: 0;
-
+    // Set label styles
     & + label {
       position: relative;
       height: 230px;
@@ -60,10 +64,11 @@
         }
       }
 
-      &>.check-mark{
+      & > .check-mark {
         display: none;
       }
 
+      // Logo container
       .checkBox-logo-container {
         display: flex;
         justify-content: center;
@@ -74,34 +79,39 @@
         top: 0;
         left: 0;
         right: 0;
+        padding: 15px;
 
         img {
-          width: auto;
+          max-width: 100%;
           max-height: 70px;
         }
       }
     }
 
+    // If radio is checked
     &:checked {
       & + label {
-        border:1px solid $color-primary-red;
-        background: darken($color-primary-red,50%);
+        border: 1px solid $color-primary-red;
+        background: darken($color-primary-red, 50%);
+
         &:before {
           background: $color-primary-red;
         }
-        &>.check-mark{
+
+        & > .check-mark {
           display: block;
           width: 13px;
           height: 13px;
           position: absolute;
           z-index: 2;
           top: 20px;
+
           #{$ltr} & {
             right: 20px;
           }
 
           #{$rtl} & {
-            right: 20px;
+            left: 20px;
           }
         }
       }
@@ -109,3 +119,5 @@
   }
 
 }
+
+/******** END: Checkbox with image ********/

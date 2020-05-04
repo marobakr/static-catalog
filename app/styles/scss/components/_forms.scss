@@ -4,9 +4,9 @@
 /******** START: Form Validation ********/
 @each $state, $data in $form-validation-states {
   @include form-validation-state(
-    $state,
-    map-get($data, color),
-    map-get($data, icon)
+      $state,
+      map-get($data, color),
+      map-get($data, icon)
   );
 }
 .was-validated {
@@ -31,12 +31,8 @@
       padding-left: 1rem;
       &:valid,
       &.is-valid,
-      &.ng-valid,
       &:invalid,
-      //&.is-invalid,
-      &.is-invalid.ng-touched,
-      //&.ng-invalid,
-      &.ng-invalid.ng-touched{
+      &.is-invalid {
         background-position: center right calc(0.375em + 0.1875rem);
       }
     }
@@ -45,12 +41,8 @@
       padding-right: 1rem;
       &:valid,
       &.is-valid,
-      &.ng-valid,
       &:invalid,
-      //&.is-invalid,
-      &.is-invalid.ng-touched,
-      //&.ng-invalid
-      &.ng-invalid.ng-touched{
+      &.is-invalid {
         background-position: center left calc(0.375em + 0.1875rem);
       }
     }
@@ -83,7 +75,6 @@ label {
   background-clip: padding-box;
   border: 1px solid $color-monochrome-silver;
   border-radius: 6px;
-  appearance: none;
   // Hover
   &:hover {
     border-color: $color-secondary-aqua-blue;
@@ -120,13 +111,13 @@ label {
   }
 }
 .form-control.form-control-dark {
-    &:disabled {
-      background: rgba(255, 255, 255, 0.25);
-      border-color: rgba(204, 204, 204, 0.25);
-      &::placeholder {
-        color: $color-monochrome-platinum;
-        opacity: 0.5;
-      }
+  &:disabled {
+    background: rgba(255, 255, 255, 0.25);
+    border-color: rgba(204, 204, 204, 0.25);
+    &::placeholder {
+      color: $color-monochrome-platinum;
+      opacity: 0.5;
     }
   }
+}
 /******** End: Dark Form ********/
