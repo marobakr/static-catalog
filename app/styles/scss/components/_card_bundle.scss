@@ -57,7 +57,7 @@
         @include _card_bundle_progress-bar;
       }
     }
-    .card-roaming-bar{
+    .card-roaming-bar {
       // Project conditions
       @if $project-path==$path-ng {
         #{$ng-deep} {
@@ -94,17 +94,17 @@
       border-radius: 6px;
       cursor: pointer;
       overflow: hidden;
-      
+
       &:hover {
         background-color: $color-transparent;
       }
-      
+
       @include media-breakpoint-up(md) {
         // START: Tablet size
         height: 36px;
         // END: Tablet size
       }
-      
+
       & > img {
         opacity: 0.9;
       }
@@ -159,7 +159,7 @@
       width: 100%;
       margin-top: 0.75rem;
       margin-bottom: 0;
-      
+
       @include media-breakpoint-up(md) {
         // START: Tablet size
         margin-top: 0;
@@ -205,7 +205,7 @@
     p {
       margin: 0;
     }
-    span{
+    span {
       white-space: pre-wrap;
     }
     &-icon {
@@ -237,7 +237,6 @@
       &.card-warning,
       .card-warning {
         border: 0;
-        .card-body-subtitle strong,
         .qouta {
           color: $color-secondary-fresh-orange;
         }
@@ -266,7 +265,7 @@
       width: 100%;
       padding: 0.5rem 0;
 
-      &-icon{
+      &-icon {
         transition: all 0.3s ease;
 
         .panel-open & {
