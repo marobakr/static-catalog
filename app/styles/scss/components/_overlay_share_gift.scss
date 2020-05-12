@@ -1,0 +1,72 @@
+// Imports
+@import "../imports/functions";
+
+
+.my-cards-wrapper {
+  height: 365px;
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  background: /* Shadow covers */
+  linear-gradient($color-white 30%, rgba($color-white, 0)), linear-gradient(rgba($color-white, 0), $color-white 70%) 0 100%, /* Shadows */
+  radial-gradient(50% 0 at 0 0, farthest-side, rgba($color-black, .2), rgba($color-black, 0)), radial-gradient(50% 100% at 0 0, farthest-side, rgba($color-black, .2), rgba($color-black, 0)) 0 100%;
+  background: /* Shadow covers */
+  linear-gradient($color-white 30%, rgba($color-white, 0)), linear-gradient(rgba($color-white, 0), $color-white 70%) 0 100%, /* Shadows */
+  radial-gradient(farthest-side at 50% 0, rgba($color-black, .2), rgba($color-black, 0)), radial-gradient(farthest-side at 50% 100%, rgba($color-black, .2), rgba($color-black, 0)) 0 100%;
+  background-repeat: no-repeat;
+  background-color: $color-white;
+  background-size: 100% 40px, 100% 40px, 100% 14px, 100% 14px;
+  /* Opera doesn't support this in the shorthand */
+  background-attachment: local, local, scroll, scroll;
+
+  
+
+  // for iPhone4
+  @include screen-device(iphone4, portrait) {
+    height: 175px;
+  }
+
+  // for iPhone5
+  @include screen-device(iphone5, portrait) {
+    height: 265px;
+  }
+
+  // for iphone6plus
+  @include screen-device(iphone6plus, portrait) {
+    height: 425px;
+  }
+
+  // for iPhone11
+  @include screen-device(iphoneXR, portrait) {
+    height: 510px;
+  }
+
+  @include media-breakpoint-up(lg) {
+    // START: Desktop size
+    height: 345px;
+    // END: Desktop size
+  }
+}
+
+.ramadan-share-card {
+  margin-bottom: 0.5rem;
+  padding: 0.5rem;
+  border: 2px solid $color-transparent;
+  user-select: none;
+
+  &:hover {
+    cursor: pointer;
+  }
+  
+  & > div {
+    background-color: $color-monochrome-aluminium;
+  }
+  
+  &.active-share {
+    border-color: $color-digital-green;
+    & > div {
+      background-color: $color-white;
+      box-shadow: 0 0.5rem 1rem rgba($color-black, 0.15);
+    }
+  }
+}
