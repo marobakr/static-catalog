@@ -41,6 +41,18 @@
     &-header {
       &-icon {
         margin-bottom: 0.5rem;
+
+        svg {
+          &:not(:last-child) {
+            #{$ltr} & {
+              margin-right: 1rem;
+            }
+
+            #{$rtl} & {
+              margin-left: 1rem;
+            }
+          }
+        }
       }
 
       &-title {
