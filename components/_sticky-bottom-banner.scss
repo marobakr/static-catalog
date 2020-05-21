@@ -1,5 +1,6 @@
 @import "../imports/functions";
 
+/******** START: Sticky Bottom Banner ********/
 .sticky-bottom-banner {
   width: 100%;
   position: fixed;
@@ -98,6 +99,7 @@
   height: 100%;
   position: fixed;
   top: 0;
-  background: rgba(0, 0, 0, 0.5);
+  background: rgba($color-black, 0.5);
   z-index: 7;
 }
+/******** END: Sticky Bottom Banner ********/
