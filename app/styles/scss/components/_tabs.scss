@@ -50,22 +50,22 @@
       // END: To Tablet size
     }
   }
-  
+
   .nav-link {
     display: block;
     padding: $nav-link-padding-y $nav-link-padding-x * 1.25;
-  
+
     @include hover-focus {
       text-decoration: none;
     }
-  
+
     // Disabled state lightens text
     &.disabled {
       color: $nav-link-disabled-color;
       pointer-events: none;
       cursor: default;
     }
-  
+
     &-icon {
       width: 50px;
       height: 50px;
@@ -77,11 +77,11 @@
       position: relative;
       transition: all 0.2s;
     }
-  
+
     //&-txt {
     // display: inline-block;
     //}
-  
+
     .nav-circle & {
       [ng-reflect-ng-transclude] {
         display: inline;
@@ -89,7 +89,6 @@
     }
   }
 }
-
 
 .active .nav-link-icon {
   background-color: $color-primary-red;
@@ -111,6 +110,14 @@
 .nav-tabs {
   align-items: flex-end;
   border-bottom: $toast-border-width solid $gray-300;
+
+  &-management {
+    font-size: 1rem;
+    justify-content: space-around;
+    background: $color-white;
+    border: 0;
+  }
+
   .nav-item {
     &:not(:first-child):not(:last-child) {
       padding: 0 $nav-link-padding-x;
@@ -280,7 +287,7 @@
     height: 45px;
     border-color: lighten($color-monochrome-anthracite, 15%);
     line-height: 1;
-    
+
     #{$ltr} & {
       padding: 0.75rem 0 0.75rem 1rem;
     }

@@ -1,5 +1,6 @@
 // Imports
 @import "../imports/functions";
+@import "../utils/utils_font";
 
 /***** START: Card Ramadan Promo *****/
 .card-ramadan-promo {
@@ -9,11 +10,7 @@
   height: 100%;
   background-color: $color-white;
   padding: 1rem;
-  
-  @include media-breakpoint-up(md) {
-    // START: Tablet size
-    // END: Tablet size
-  }
+  line-height: 1.25;
   
   @include media-breakpoint-up(lg) {
     // START: Desktop size
@@ -33,26 +30,6 @@
 
   // Card Header
   &-header {
-    #{$ltr} & {
-      margin-right: 1rem;
-    }
-
-    #{$rtl} & {
-      margin-left: 1rem;
-    }
-
-    @include media-breakpoint-up(lg) {
-      // START: Desktop size
-      #{$ltr} & {
-        margin-right: 0;
-      }
-  
-      #{$rtl} & {
-        margin-left: 0;
-      }
-      // END: Desktop size
-    }
-
     &-img {
       display: flex;
       justify-content: center;
@@ -62,6 +39,12 @@
       background-color: $color-monochrome-light-grey;
       border-radius: 50%;
       
+      // for iPhone4
+      @include screen-device(iphone4, portrait) {
+        width: 54px;
+        height: 54px;
+      }
+
       @include media-breakpoint-up(md) {
         // START: Tablet size
         width: 70px;
@@ -82,9 +65,16 @@
 
       img {
         width: 100%;
+        border-radius: 4px;
         transform: scale(1.1);
+        
+        #{$ltr} & {
+          box-shadow: -2px 2px rgba($color-monochrome-dark-grey, 0.25);
+        }
+        #{$rtl} & {
+          box-shadow: 2px 2px rgba($color-monochrome-dark-grey, 0.25);
+        }
       }
-      
     }
   }
   
@@ -93,6 +83,10 @@
     display: flex;
     justify-content: space-between;
     flex: 1 1 auto;
+
+    #{$rtl} & {
+      @extend .font-light;
+    }
     
     @include media-breakpoint-up(lg) {
       // START: Desktop size
@@ -102,10 +96,34 @@
     }
 
     &-text {
+      margin: 0 1rem;
+      
+      &:last-child {
+        #{$ltr} & {
+          margin-right: 0;
+        }
+        #{$rtl} & {
+          margin-left: 0;
+        }
+      }
+      
       @include media-breakpoint-up(lg) {
         // START: Desktop size
         margin: 0.75rem 0;
         // END: Desktop size
+      }
+
+      .shimmer & {
+        width: 100%;
+
+        & > * {
+          @include media-breakpoint-up(lg) {
+            // START: Desktop size
+            margin-left: auto;
+            margin-right: auto;
+            // END: Desktop size
+          }
+        }
       }
     }
 
@@ -114,13 +132,41 @@
       align-items: center;
 
       // for iPhone4
-      // .btn {
-      //   padding: 0.5rem 1rem;
-      // }
+      @include screen-device(iphone4, portrait) {
+        .btn {
+          padding: 0.5rem 1rem;
+        }
+      }
 
       @include media-breakpoint-up(lg) {
         // START: Desktop size
         display: block;
+        margin-top: 0.25rem;
+        // END: Desktop size
+      }
+
+      .shimmer & {
+        width: 55%;
+        
+        @include media-breakpoint-up(sm) {
+          // START: Desktop size
+          width: 30%;
+          // END: Desktop size
+        }
+        @include media-breakpoint-up(lg) {
+          // START: Desktop size
+          width: 100%;
+          // END: Desktop size
+        }
+      }
+    }
+    
+    .shimmer & {
+      width: 100%;
+      
+      @include media-breakpoint-up(lg) {
+        // START: Desktop size
+        width: 75%;
         // END: Desktop size
       }
     }

@@ -85,7 +85,22 @@ $card-plan-border: 1px solid $card-plan-border-color;
         border-top: 1px solid $color-monochrome-silver;
       }
     }
-    
+
+    //List
+    &-list {
+      &-item {
+        display: flex;
+
+        &:not(:last-child) {
+          margin-bottom: 1rem;
+
+          .list-small & {
+            margin-bottom: 0.5rem;
+          }
+        }
+      }
+    }
+
     .collapse-btn {
       border-top-color: $card-plan-border-color !important;
     }

@@ -3,138 +3,148 @@
 
 /******** START: Slide Container ********/
 .slide-container {
+  display: block;
   width: 100%;
   height: 300px;
   overflow: hidden;
   position: relative;
-  display: block;
   @include media-breakpoint-up(md) {
+    // START: Tablet size
     height: 440px;
+    // END: Tablet size
   }
 
-  //Background Image
+  // Background Image
   .slide-bg-image {
     width: 100%;
     height: 100%;
     object-fit: cover;
   }
 
-  //Content
+  // Content
   .slide-content {
-    position: absolute;
     width: 100%;
     height: 100%;
-    z-index: 1;
-    top: 0;
-    bottom: 0;
-    right: 0;
-    left: 0;
     margin: auto;
     padding: 15px;
-    @include media-breakpoint-up(md) {
-      padding: 50px 15px 0 15px;
-    }
-    @if $project-path == ".." {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 1;
+    @if $project-path == $path-static {
       @extend .container;
     }
 
-    //Speech Space
+    @include media-breakpoint-up(md) {
+      // START: Tablet size
+      padding: 50px 15px 0 15px;
+      // END: Tablet size
+    }
+
+    // Speech Space
     .speech {
-      position: relative;
       margin-top: -25px;
+      position: relative;
       @include media-breakpoint-up(md) {
-        width: 33.3%;
+        // START: Tablet size
         display: flex;
         justify-content: center;
+        width: 33.3%;
+        // END: Tablet size
       }
 
       div {
-        position: relative;
         width: 140px;
         margin: auto;
+        position: relative;
         @include media-breakpoint-up(md) {
+          // START: Tablet size
           width: 300px;
+          // END: Tablet size
         }
 
-        //Speech mark
+        // Speech mark
         .speech-mark {
-          height: 190px;
           width: 100%;
+          height: 190px;
           @include media-breakpoint-up(md) {
+            // START: Tablet size
             height: 350px;
             margin-top: -15px;
+            // END: Tablet size
           }
         }
 
-        //Speech Text
+        // Speech Text
         .speech-text {
-          height: 75px;
-          position: absolute;
-          width: 114px;
-          top: 35px;
-          bottom: 0;
-          margin: auto;
           display: flex;
           align-items: center;
+          width: 114px;
+          height: 75px;
+          margin: auto;
           line-height: initial;
+          position: absolute;
+          top: 35px;
+          bottom: 0;
 
           #{$ltr} & {
-            left: 50%;
             text-align: left;
+            left: 50%;
           }
 
           #{$rtl} & {
-            right: 50%;
             text-align: right;
+            right: 50%;
           }
 
           @include media-breakpoint-up(md) {
+            // START: Tablet size
             width: 300px;
             height: 135px;
             font-size: $h4-size-3x;
+            // END: Tablet size
           }
         }
       }
     }
 
-    //Right Text
+    // Right Text
     .text {
-      position: relative;
       width: 120px;
       font-size: $font-size-lg;
+      position: relative;
       @include media-breakpoint-down(md) {
         #{$ltr} & {
           line-height: 19px;
         }
       }
       @include media-breakpoint-up(md) {
+        // START: Tablet size
         width: 33.3%;
         font-size: $h3-size;
+        // END: Tablet size
       }
     }
   }
 
-  //Slogan
+  // Slogan
   .slogan {
+    margin: auto;
+    padding: 15px;
     position: absolute;
     bottom: 0;
-    padding: 15px;
-    margin: auto;
-    right: 0;
     left: 0;
-    @if $project-path == ".." {
-       @extend .container;
+    right: 0;
+    @if $project-path == $path-static {
+      @extend .container;
     }
+
     @include media-breakpoint-up(md) {
-      margin: auto;
-      #{$ltr} & {
-        right: 0px;
-      }
-      #{$rtl} & {
-        left: 0px;
-      }
-      left: 0;
-      padding: 0px 15px 50px 15px;
+      // START: Tablet size
+      padding: 0 15px 50px 15px;
+      // END: Tablet size
     }
   }
 }

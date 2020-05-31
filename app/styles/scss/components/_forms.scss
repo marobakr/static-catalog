@@ -4,9 +4,9 @@
 /******** START: Form Validation ********/
 @each $state, $data in $form-validation-states {
   @include form-validation-state(
-    $state,
-    map-get($data, color),
-    map-get($data, icon)
+      $state,
+      map-get($data, color),
+      map-get($data, icon)
   );
 }
 .was-validated {
@@ -111,13 +111,13 @@ label {
   }
 }
 .form-control.form-control-dark {
-    &:disabled {
-      background: rgba(255, 255, 255, 0.25);
-      border-color: rgba(204, 204, 204, 0.25);
-      &::placeholder {
-        color: $color-monochrome-platinum;
-        opacity: 0.5;
-      }
+  &:disabled {
+    background: rgba(255, 255, 255, 0.25);
+    border-color: rgba(204, 204, 204, 0.25);
+    &::placeholder {
+      color: $color-monochrome-platinum;
+      opacity: 0.5;
     }
   }
+}
 /******** End: Dark Form ********/
