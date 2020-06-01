@@ -14,6 +14,7 @@ var keycloak = new Keycloak({
 var deepLink;
 
 function keycloakInitializer(deepLink) {
+    var urlParams = new URLSearchParams(window.location.search);
 	var lang =  location.pathname.split('/')[1];
 		   lang = lang =='en' || lang =='ar' ? lang : '';
     if(!deepLink){
