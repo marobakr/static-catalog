@@ -9,10 +9,18 @@
     flex-direction: column;
     justify-content: center;
     overflow: hidden;
+
+    &.card-reverse {
+      flex-direction: column-reverse;
+    }
     
     @include media-breakpoint-up(lg) {
       // START: Desktop size
       flex-direction: row;
+
+      &.card-reverse {
+        flex-direction: row-reverse;
+      }
       // END: Desktop size
     }
 
