@@ -1,0 +1,33 @@
+// Imports
+@import "../../imports/functions";
+$chat-icon-WH: 85px;
+
+/******** START: Chat icon container ********/
+.chat-icon{
+  width: $chat-icon-WH;
+  height: $chat-icon-WH;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 15px;
+  background: $white;
+  border-radius: 50%;
+  box-shadow: 0  5px 10px rgba($black, .4);
+  cursor: pointer;
+
+  //Chat icon
+  .chat-icon-svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  .icon{
+    color: $white;
+    stroke-width: 1rem;
+  }
+
+  &.chat-open {
+    background: $color-monochrome-anthracite;
+  }
+}
+/******** END: Chat icon container ********/
