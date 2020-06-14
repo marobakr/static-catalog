@@ -71,6 +71,11 @@
           // END: Desktop size
         }
       }
+      &.card-full-width {
+        .card-action-img img {
+          width: 100%;
+        }
+      }
     }
     &.card-xl {
       .card-action-body {
