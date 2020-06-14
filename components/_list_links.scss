@@ -33,6 +33,7 @@
 
   &-text {
     text-transform: capitalize;
+    display: flex;
     .search-list-link & {
       font-size: 1rem;
       display: flex;
