@@ -161,4 +161,21 @@
       }
     }
   }
+
+  // Banner with search
+  &-search {
+    height: auto;
+    img{
+      position: absolute;
+    }
+    .caption{
+      position: relative;
+      padding: 40px 15px;
+      h2{
+        @include media-breakpoint-down(md){
+          font-size: $h3-font-size;
+        }
+      }
+    }
+  }
 }
