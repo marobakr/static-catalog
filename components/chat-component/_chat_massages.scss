@@ -42,6 +42,7 @@ $sender-icon-width: 55px;
       #{$ltr} & {
         margin-right: 15px;
       }
+
       #{$rtl} & {
         margin-left: 15px;
       }
@@ -50,7 +51,7 @@ $sender-icon-width: 55px;
         width: 20px;
         height: 20px;
 
-        @include media-breakpoint-up(md){
+        @include media-breakpoint-up(md) {
           #{$ltr} & {
             margin-right: -4px;
           }
@@ -75,6 +76,7 @@ $sender-icon-width: 55px;
   margin-top: 15px;
   display: flex;
   position: relative;
+  width: 100%;
 
   &:last-child {
     margin-bottom: 15px;
@@ -94,6 +96,7 @@ $sender-icon-width: 55px;
     padding: 15px;
     border-radius: $border-radius;
     box-shadow: $box-shadow;
+    width: 100%;
 
     #{$ltr} & {
       margin-left: $sender-icon-width/2;
@@ -110,6 +113,10 @@ $sender-icon-width: 55px;
         margin: 0;
       }
     }
+
+    .btn {
+      white-space: break-spaces;
+    }
   }
 
   &.chat-message-with-icon {
@@ -125,7 +132,8 @@ $sender-icon-width: 55px;
   }
 
   &.clint-message {
-    .message-text{
+    justify-content: flex-end;
+    .message-text {
       background: $color-primary-red;
       color: $white;
 
