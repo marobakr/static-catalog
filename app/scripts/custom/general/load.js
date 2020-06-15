@@ -12,4 +12,11 @@ $(window).on('load', function () {
 
   // Dropdown startup settings
   dropdownSetting();
+
+  // Image lazy loading - Initialize  
+  var myLazy = new LazyLoad({
+    elements_selector: '.lazy'
+  })
+  // $('.lazy').lazy();
+  // $('.lazy').loadScroll(500);
 });

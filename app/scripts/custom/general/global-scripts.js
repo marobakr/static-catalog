@@ -8,12 +8,6 @@ function lang() {
   }
 }
 
-// Image lazy loading - Initialize 
-$(function () {
-  // $('.lazy').lazy();
-  $('.lazy').loadScroll(500);
-});
-
 // Accordion - Dynamic settings
 $('.js-accordion-item .js-collapser').on('click', function() {
   $(this).toggleClass('collapsed');

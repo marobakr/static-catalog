@@ -4,6 +4,18 @@ if(window.localStorage.getItem('loggedUser')){
 	window.isSignedIn = true;
 }
 
+//---------------------------header----------------------------------------
+var isLogedIn = localStorage.getItem('isLogedIn');
+var parentUl = document.getElementById('parentUl');
+var SignedItem = document.getElementById('SignedItem');
+var notSignedItem = document.getElementById('notSignedItem');
+
+if(isLogedIn){
+    $(notSignedItem).remove();    
+}else{
+     $(SignedItem).remove();
+}
+//---------------------------------------------------------------------
 
 var keycloak = new Keycloak({
     url: 'https://web.vodafone.com.eg/auth',
@@ -81,7 +93,9 @@ function keycloakInitializer(deepLink) {
 	window.localStorage.setItem('accountNumber',  keycloak.tokenParsed.userInfo.accountNumber);
 	window.localStorage.setItem('serviceClassName',  keycloak.tokenParsed.userInfo.serviceClassName);
 	window.localStorage.setItem('rateplanName',  keycloak.tokenParsed.userInfo.tariffModelName);
-	window.localStorage.setItem('contractType',      keycloak.tokenParsed.userInfo.contractType);
+    window.localStorage.setItem('contractType',      keycloak.tokenParsed.userInfo.contractType);
+    window.localStorage.setItem('isLogedIn' , 'true' );
+    
 	
 	    isVPN = isVPN || (['Employee VPN', 'Employee VPN with Desk phone', 'VPN Partners', 'V2V'].indexOf(loggedUser.tariffModelName) >= 0);
     isBusinessUse = isBusinessUse || (['Business Use VPN'].indexOf(loggedUser.tariffModelName) >= 0);
@@ -103,9 +117,9 @@ function keycloakInitializer(deepLink) {
                 //setTimeout(() => {
                    // window.document.cookie = "vf-eg-NG-http=" + btoa(encodeURIComponent(data)) + ";domain=" + window.location.host + ";path=/";
                     //window.document.cookie = "vf-eg-NG-https=" + btoa(encodeURIComponent(data)) + ";domain=" + window.location.host + ";path=/";
-                    this.authenticateWithServer(keycloak.tokenParsed.userInfo.authorities);
+                   // this.authenticateWithServer(keycloak.tokenParsed.userInfo.authorities);
                // }, 300);
-
+               avatarIconSwitch();
             }
 
         }).catch(function (e) {
@@ -180,6 +194,7 @@ function logoutKeyCloak() {
     var logoutLink =  'https://web.vodafone.com.eg/auth/realms/vf-realm/protocol/openid-connect/logout?redirect_uri=https%3A%2F%2Fweb.vodafone.com.eg%2Fc%2Fportal%2Flogout'
     window.location.href =logoutLink;            
     // keycloak.logout(logoutLink);
+    window.localStorage.setItem('isLogedIn' , 'false' );    
     localStorage.clear(); 
 }
 
@@ -194,3 +209,39 @@ if(document.getElementById('loginIcon') || document.getElementById('InnerloginBt
 //         keycloakInitializer();
 //     });
 // }
+
+function avatarIconSwitch(){
+    if(!isLogedIn){$(SignedItem).hide();    
+    }else{$(notSignedItem).hide();}
+
+
+function addItem(itemId){
+    parentUl.appendChild(itemId);
+}
+
+function removeItem(itemId){
+    parentUl.removeChild(itemId);
+}
+
+    if(isLogedIn){
+        // console.log('isLogedI---fromHeader',isLogedIn);
+        if(typeof(SignedItem) != 'undefined' && SignedItem != null){
+            removeItem(notSignedItem);
+        }else{
+            addItem(SignedItem);
+            removeItem(notSignedItem);            
+        }
+
+
+	}else {
+        if(typeof(notSignedItem) != 'undefined' && notSignedItem != null){
+            removeItem (SignedItem);
+            
+        } else{
+            addItem(notSignedItem);
+            removeItem (SignedItem);
+         
+        }           
+
+   }
+}
