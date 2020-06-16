@@ -29,13 +29,13 @@ accordion-group,
 
     @include media-breakpoint-up(md) {
       // START: Tablet size
-      padding: 1.75rem 1.8rem;
+      padding: 0.75rem 0.8rem;
     } // END: Tablet size
 
-    //@include media-breakpoint-up(lg) {
-    //  // START: Desktop size
-    //  padding: 0.75rem 1rem;
-    //} // END: Desktop size
+    @include media-breakpoint-up(lg) {
+     // START: Desktop size
+     padding: 0.75rem 1rem;
+    } // END: Desktop size
 
     &-sub {
       display: none;
