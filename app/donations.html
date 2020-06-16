@@ -842,42 +842,51 @@
         </symbol>
     </svg>
     <!--------- END: SVG Symbols --------->
-    <script>
-        var utag_data = {
-            'page_views_event': 'view',
-            'page_name': 'Website:Home-light-static',
-            'page_server': 'web.vodafone.com.eg',
-            'page_type': 'Content',
-            'page_url': location.href,
-            'page_language': 'en',
-            'page_market': 'EG',
-            page_time_code: Date(),
-            visitor_login_status: 'Logged Out'
-        }
-    </script>
-
-    <!-- build:js scripts/scripts.js -->
-    <!-- Login & Integration -->
-    <!-- <script src="scripts/login/keycloak.js"></script>
-  <script src="scripts/login/vf-initKC.js"></script> -->
 
 
-    <script src="scripts/vendors/dist/jquery.min.js"></script>
-    <script src="scripts/vendors/dist/bootstrap.bundle.min.js"></script>
-    <script src="scripts/vendors/dist/jquery.loadScroll.js"></script>
-    <script src="scripts/vendors/dist/owl.carousel.min.js"></script>
-    <script src="scripts/vendors/config/owl.config.js"></script>
 
-    <!-- Theme -->
-    <script src="scripts/custom/general/ready.js"></script>
-    <script src="scripts/custom/general/load.js"></script>
-    <script src="scripts/custom/general/header.js"></script>
-    <script src="scripts/custom/general/footer.js"></script>
-    <script src="scripts/custom/components/nudge.js"></script>
-    <script src="scripts/custom/components/dropdown-settings.js"></script>
-    <script src="scripts/custom/general/global-scripts.js"></script>
+<script>
+      var utag_data = {
+          'page_views_event': 'view',
+          'page_name': 'Website:Home-light-static',
+          'page_server': 'web.vodafone.com.eg',
+          'page_type': 'Content',
+          'page_url': location.href,
+          'page_language': 'en',
+          'page_market': 'EG',
+          page_time_code: Date(),
+          visitor_login_status: 'Logged Out'
+      }
+  </script>
 
-    <!--Countdown-->
+  <!-- build:js scripts/scripts.js -->
+
+  <!-- Login & Integration -->
+  <!-- <script src="scripts/login/keycloak.js"></script> -->
+  <script src="scripts/vendors/dist/jquery.min.js"></script>
+  <!-- <script src="scripts/login/vf-initKC.js"></script> -->
+  
+  <!-- Vendors -->
+  <script src="scripts/vendors/dist/bootstrap.bundle.min.js"></script>
+  <script src="scripts/vendors/dist/lazyLoad.js"></script>
+  <script src="scripts/vendors/dist/owl.carousel.min.js"></script>
+  <script src="scripts/vendors/config/owl.config.js"></script>
+
+  <!-- Theme -->
+  <script src="scripts/custom/general/ready.js"></script>
+  <script src="scripts/custom/general/load.js"></script>
+  <script src="scripts/custom/general/header.js"></script>
+  <script src="scripts/custom/general/footer.js"></script>
+  <script src="scripts/custom/components/nudge.js"></script>
+  <script src="scripts/custom/components/dropdown-settings.js"></script>
+  <script src="scripts/custom/general/global-scripts.js"></script>
+  
+  <!-- Caching -->
+  <!-- <script src="scripts/custom/general/service-workers.js"></script> -->
+
+  <!-- endbuild -->
+
+  <!--Countdown-->
     <!-- <script>
         $.fn.digits = function () {
             return this.each(function () {
@@ -887,9 +896,5 @@
         $("#donation-number").digits();
     </script> -->
 
-    <!-- Caching -->
-    <script src="scripts/custom/general/service-workers.js"></script>
-    <!-- endbuild -->
 </body>
-
 </html>
