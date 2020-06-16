@@ -63,6 +63,7 @@
       // START: To Tablet size
       display: table-cell;
       width: auto;
+      vertical-align: top;
     } // END: To Tablet size
   }
 }
@@ -95,16 +96,14 @@
       //  LTR
       #{$ltr-global} & {
         padding-left: calc(
-          ((100% - #{map-get($container-max-widths, #{$container})}) / 2) +
-            10px
+          ((100% - #{map-get($container-max-widths, #{$container})}) / 2) + 10px
         );
       }
 
       //  RTL
       #{$rtl-global} & {
         padding-right: calc(
-          ((100% - #{map-get($container-max-widths, #{$container})}) / 2) +
-            10px
+          ((100% - #{map-get($container-max-widths, #{$container})}) / 2) + 10px
         );
       }
     }
