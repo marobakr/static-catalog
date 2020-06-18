@@ -1,0 +1,153 @@
+// Imports
+@import "../../imports/functions";
+
+$sender-icon-width: 55px;
+
+/******** START: Chat Messages And Input Container ********/
+.chat-messages-and-input {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+
+  .chat-messages-space {
+    margin: 0 -15px;
+    padding: 0 15px;
+    flex: 1;
+    overflow-y: auto;
+  }
+
+  .chat-input-space {
+    margin: 0 -15px;
+    display: flex;
+    align-items: center;
+    background: $white;
+
+    .chat-input {
+      height: 52px;
+      flex: 1;
+      resize: none;
+      border: none;
+      padding: 0.75rem 1rem;
+      font-size: 1rem;
+    }
+
+    .chat-send-btn {
+      width: 35px;
+      height: 35px;
+      border: 0;
+      background: $color-monochrome-silver;
+      border-radius: 50%;
+
+      #{$ltr} & {
+        margin-right: 15px;
+      }
+
+      #{$rtl} & {
+        margin-left: 15px;
+      }
+
+      .btn-icon {
+        width: 20px;
+        height: 20px;
+
+        @include media-breakpoint-up(md) {
+          #{$ltr} & {
+            margin-right: -4px;
+          }
+
+          #{$rtl} & {
+            margin-left: -4px;
+          }
+        }
+      }
+
+      &.btn-send-active {
+        background: $color-primary-red;
+      }
+    }
+  }
+}
+
+/******** END: Chat Messages And Input Container ********/
+
+/******** START: Chat Messages ********/
+.chat-message {
+  margin-top: 15px;
+  display: flex;
+  position: relative;
+  width: 100%;
+
+  &:last-child {
+    margin-bottom: 15px;
+  }
+
+  .sender-icon {
+    width: $sender-icon-width;
+    height: $sender-icon-width;
+    display: none;
+    position: absolute;
+    background: $white;
+    border-radius: 50%;
+  }
+
+  .message-text {
+    background: $white;
+    padding: 15px;
+    border-radius: $border-radius;
+    box-shadow: $box-shadow;
+    width: 100%;
+
+    #{$ltr} & {
+      margin-left: $sender-icon-width/2;
+      margin-right: $sender-icon-width/2;
+    }
+
+    #{$rtl} & {
+      margin-right: $sender-icon-width/2;
+      margin-left: $sender-icon-width/2;
+    }
+
+    p {
+      &:last-child {
+        margin: 0;
+      }
+    }
+
+    .btn {
+      white-space: break-spaces;
+    }
+  }
+
+  &.chat-message-with-icon {
+    .sender-icon {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .message-text {
+      margin-top: $sender-icon-width/2;
+    }
+  }
+
+  &.clint-message {
+    justify-content: flex-end;
+    .message-text {
+      background: $color-primary-red;
+      color: $white;
+
+      #{$ltr} & {
+        margin-left: $sender-icon-width;
+        margin-right: 0;
+      }
+
+      #{$rtl} & {
+        margin-right: $sender-icon-width;
+        margin-left: 0;
+      }
+    }
+  }
+}
+
+/******** START: Chat Messages ********/
