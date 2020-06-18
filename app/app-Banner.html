@@ -1,0 +1,95 @@
+
+
+
+<!------------ START: APP BANNER --------------->
+<div class="sticky-bottom-banner">
+  <div id="app-overlay" class="overlay-container d-none">
+    <div class="close-icon" onclick="closeAppOverlay()">
+      <svg class="icon-4">
+        <use xlink:href="#icon-close-app" xmlns:xlink="http://www.w3.org/1999/xlink"></use>
+      </svg>
+    </div>
+    <div class="body">
+      <div class="image-container">
+        <img src="images/app-overlay/shutterstock_1704536716@2x.png" alt=""/>
+      </div>
+      <h4 class="bold color-red">Download ana Vodafone App</h4>
+      <p class="text-2x font-light">Recharge your balance now from Ana Vodafone app Download it now and enjoy</p>
+    </div>
+  </div>
+  <div class="app-banner">
+    <div class="logo-container">
+      <svg class="icon-7">
+        <use xlink:href="#vodafone-app-logo" xmlns:xlink="http://www.w3.org/1999/xlink"></use>
+      </svg>
+    </div>
+    <div class="text-container">
+      <p class="small-2x">Continue using</p>
+      <p class="bold">Ana Vodafone App</p>
+      <p class="small-2x">Or download it from your store</p>
+    </div>
+    <button class="banner-btn-action text-2x">Download now</button>
+  </div>
+</div>
+
+<div id="app-overlay-block-layer" class="block-layer d-none"></div>
+
+<!-- START: SVGs space-->
+<div class="d-none">
+  <svg display="none" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="vodafone-app-logo" viewBox="0 0 50 50" xmlns="http://www.w3.org/2000/svg">
+      <g transform="translate(-52 -743)">
+        <rect class="aa" width="50" height="50" rx="10" transform="translate(52 743)" fill="#fff"/>
+        <path class="ab" d="M94 768a17 17 0 1 1-17-17 17 17 0 0 1 17 17" fill="#e60000"/>
+        <path class="aa"
+              d="M77.135 778.538c-4.671.021-9.531-4.129-9.552-10.787a15.233 15.233 0 0 1 5.189-11.154 16.6 16.6 0 0 1 10.287-4.038 4.124 4.124 0 0 1 1.224.14 7.278 7.278 0 0 0-5.546 7.06 1.9 1.9 0 0 0 .021.288c5.176 1.311 7.526 4.559 7.541 9.054a9.291 9.291 0 0 1-9.164 9.439"
+              fill="#fff"/>
+      </g>
+    </symbol>
+  </svg>
+  <svg display="none" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="icon-close-app" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+      <path class="aa" fill="none" stroke="#333" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5.85 18.151L18.142 6.243M18.142 18.151L5.85 6.243"/>
+      <path class="ab" fill="none" d="M0 0h24v24H0z"/>
+      <path class="ab" fill="none" d="M0 0h24v24H0z"/>
+    </symbol>
+  </svg>
+</div>
+<!-- END: SVGs space-->
+
+
+
+<!-- START: APP OVERLAY SCRIPTS -->
+<script>
+  let appOverlay = document.getElementById('app-overlay');
+  let blockLayer = document.getElementById('app-overlay-block-layer');
+  let htmlTag = document.getElementsByTagName('html')[0];
+  if (document.readyState !== 'complete'){
+    setTimeout(function() {
+      appOverlay.classList.remove('d-none');
+      blockLayer.classList.remove('d-none');
+      htmlTag.classList.add('overflow-hidden');
+    }, 5000);
+  }
+  function closeAppOverlay() {
+    appOverlay.remove();
+    blockLayer.remove();
+    htmlTag.classList.remove('overflow-hidden');
+  }
+  window.onscroll = function(ev) {
+    if ((window.innerHeight + window.scrollY) >= document.body.offsetHeight - 100) {
+      // you're at the bottom of the page
+      document.getElementsByClassName('app-banner')[0].classList.add('hide');
+    }
+    else {
+      if (document.getElementsByClassName('app-banner')[0].classList.contains('hide')){
+        document.getElementsByClassName('app-banner')[0].classList.remove('hide');
+      }
+      else return;
+    }
+  };
+</script>
+<!-- END: APP OVERLAY SCRIPTS -->
+
+
+<!------------ END: APP BANNER --------------->
