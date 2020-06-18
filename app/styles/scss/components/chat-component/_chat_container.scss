@@ -1,0 +1,21 @@
+// Imports
+@import "../../imports/functions";
+
+/******** START: Chat container ********/
+.chat-container{
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  position: fixed;
+  bottom: 20px;
+  z-index: 4;
+
+  #{$ltr} & {
+    right: 20px;
+  }
+
+  #{$rtl} & {
+    left: 20px;
+  }
+}
+/******** END: Chat container ********/

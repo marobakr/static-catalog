@@ -1,0 +1,121 @@
+// Imports
+@import "../../imports/functions";
+
+$chat-icon-WH: 60px;
+
+/******** START: Chat icon and hint container ********/
+.chat {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+
+  &-icon {
+    width: $chat-icon-WH;
+    height: $chat-icon-WH;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
+    background: $white;
+    border-radius: 50%;
+    box-shadow: 0 5px 10px rgba($black, .4);
+    cursor: pointer;
+
+    //Chat icon
+    .chat-icon-svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .icon {
+      color: $white;
+      stroke-width: 1rem;
+    }
+
+    &.chat-open {
+      padding: 22px;
+      background: $color-monochrome-anthracite;
+    }
+  }
+
+  &-hint {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+
+    &-clear {
+      width: 87px;
+      padding: 5px 10px;
+      text-align: center;
+      border-radius: 25px;
+      background: $color-monochrome-dark-grey;
+      color: $white;
+      cursor: pointer;
+      box-shadow: $box-shadow;
+
+      #{$ltr} & {
+        margin: 0 20px 10px 0;
+      }
+
+      #{$rtl} & {
+        margin: 0 0 10px 20px;
+      }
+
+      .icon {
+        width: 0.6rem;
+        height: 0.6rem;
+
+        #{$ltr} & {
+          margin-left: 7px;
+        }
+
+        #{$rtl} & {
+          margin-right: 7px;
+        }
+      }
+    }
+
+    &-body {
+      width: 240px;
+      background: $white;
+      padding: 15px;
+      margin: 0 20px 10px 0;
+      border-radius: $border-radius;
+      position: relative;
+      box-shadow: $box-shadow;
+
+      #{$ltr} & {
+        margin: 0 20px 10px 0;
+      }
+
+      #{$rtl} & {
+        margin: 0 0 10px 20px;
+      }
+
+      &:after {
+        content: '';
+        width: 0;
+        height: 0;
+        position: absolute;
+        bottom: 0;
+        border-top: 20px solid transparent;
+
+        #{$ltr} & {
+          border-left: 15px solid $white;
+          right: -10px;
+        }
+
+        #{$rtl} & {
+          border-right: 15px solid $white;
+          left: -10px;
+        }
+      }
+
+      p {
+        margin: 0;
+      }
+    }
+  }
+}
+
+/******** START: Chat icon and hint container ********/
