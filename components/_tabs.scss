@@ -25,6 +25,10 @@
     padding-right: 0;
   }
 
+  &-start {
+    justify-content: flex-start;
+  }
+
   .nav-horizontal > & {
     @include media-breakpoint-down(md) {
       // START: To Tablet size

@@ -1,0 +1,103 @@
+// Imports
+@import "../imports/functions";
+@import "../utils/utils_font";
+
+/******** START: Card Spoc Bill ********/
+.card {
+  &-spoc-bill {
+    padding: 1.5rem;
+
+    // Card Body
+    .card-body {
+      display: flex;
+      justify-content: space-between;
+      @include media-breakpoint-up(lg) {
+        flex-direction: row-reverse;
+      }
+    }
+
+    //Card Date
+    .card-date {
+      @extend .font-bold;
+      margin-bottom: 0;
+
+      span {
+        font-size: 28px;
+        display: block;
+        @extend .font-regular;
+        color: $color-monochrome-anthracite;
+        @include media-breakpoint-up(lg) {
+          display: inline-block;
+          font-size: inherit;
+          font-family: inherit;
+          color: inherit;
+        }
+      }
+    }
+
+    //Card Info
+    .card-info {
+      margin-bottom: 0;
+      color: $color-monochrome-anthracite;
+      span {
+        font-size: 28px;
+        display: block;
+        color: $color-monochrome-dark-grey;
+      }
+    }
+
+    //Card Actions
+    &-list {
+      padding: 0;
+      margin-top: 1.5rem;
+      list-style: none;
+
+      @include media-breakpoint-up(lg) {
+        display: flex;
+        flex-direction: row-reverse;
+        align-items: center;
+        margin-top: -2rem;
+      }
+
+      &-item {
+        &:not(:first-child) {
+          @include media-breakpoint-up(lg) {
+            #{$ltr} & {
+              margin-right: 1rem;
+            }
+
+            #{$rtl} & {
+              margin-left: 1rem;
+            }
+          }
+
+          .card-spoc-bill-list-action {
+            padding: 1rem 0;
+            display: flex;
+            justify-content: space-between;
+            @include media-breakpoint-up(lg) {
+              padding: 0;
+              text-decoration: underline;
+            }
+          }
+          &:not(:last-child) {
+            border-bottom: 1px dashed $color-monochrome-silver;
+            @include media-breakpoint-up(lg) {
+              border: 0;
+            }
+          }
+        }
+        &:last-child {
+          .card-spoc-bill-list-action {
+            padding-bottom: 0;
+          }
+        }
+      }
+      &-action {
+        width: 100%;
+        margin-bottom: 0;
+      }
+    }
+  }
+}
+/******** END: Card Spoc Bill ********/
