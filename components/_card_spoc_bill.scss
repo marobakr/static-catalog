@@ -7,6 +7,15 @@
   &-spoc-bill {
     padding: 1.5rem;
 
+    // Card Body
+    .card-body {
+      display: flex;
+      justify-content: space-between;
+      @include media-breakpoint-up(lg) {
+        flex-direction: row-reverse;
+      }
+    }
+
     //Card Date
     .card-date {
       @extend .font-bold;
