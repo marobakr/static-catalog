@@ -29,6 +29,10 @@ $alert-arrow-corner-space: 40px;
   &-visual {
     display: none;
 
+    .alert-icon-bg & {
+      background: $color-secondary-lemon-yellow;
+    }
+
     .alert-icon & {
       display: flex;
       justify-content: center;
