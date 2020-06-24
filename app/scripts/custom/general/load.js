@@ -17,6 +17,4 @@ $(window).on('load', function () {
   var myLazy = new LazyLoad({
     elements_selector: '.lazy'
   })
-  // $('.lazy').lazy();
-  // $('.lazy').loadScroll(500);
 });
