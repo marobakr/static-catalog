@@ -37,6 +37,7 @@
       padding: 0 15px 25px 15px;
       position: relative;
       z-index: 2;
+      pointer-events: none;
 
       .close-icon {
         display: flex;
@@ -146,9 +147,9 @@
   
     // .sticky-banner-bar-btn
     &-btn {
-      padding: 10px;
       background: $color-white;
       color: $color-primary-red;
+      padding: 10px;
       border: none;
       border-radius: $border-radius;
       text-align: center;
