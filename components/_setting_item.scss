@@ -1,0 +1,37 @@
+// Imports
+@import "../imports/functions";
+@import "../components/checkbox_radio";
+
+/******** START: Setting Item ********/
+.card {
+  &-setting-item {
+    padding: 1rem 0;
+    border-top: 1px dashed $color-monochrome-silver;
+    // @include media-breakpoint-up(lg) {
+    //   display: flex;
+    //   align-items: center;
+    //   justify-content: space-between;
+    // }
+  }
+  &-alert-toggle {
+    // background: #fef6d3;
+    background-color: rgba($color-secondary-fresh-orange, 0.17);
+    margin-top: 1rem;
+    padding: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    @include media-breakpoint-up(lg) {
+      margin-top: 0;
+    }
+
+    .form-inline {
+      height: 30px;
+    }
+
+    &-on {
+      background: transparent;
+    }
+  }
+}
+/******** END: Setting Item ********/
