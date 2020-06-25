@@ -33,23 +33,16 @@ function stickyBannerOverlayAvailability() {
 }
 
 
-
-
+// Show Sticky Banner Overlay - Function
 function showStickyBannerOverlay() {
   var stickyOverlay = $('.js-sticky-bottom-banner-overlay, .js-sticky-bottom-banner-backdrop');
 
   stickyOverlay.removeClass('d-none');
-
   stickyBannerOverlayAvailability();
 }
 
 
-
-
-
-
-
-resetFooterheight();
+// Sticky bottom banner footer - settings
 function resetFooterheight() {
   var stickyBarHeight = $('.sticky-banner-bar').outerHeight();
   var footer = $('.footer');

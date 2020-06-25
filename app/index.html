@@ -1108,7 +1108,7 @@
   <!-- Sticky Banner Overlay -->
   <div class="overlay-container js-sticky-bottom-banner-overlay d-none">
     <div class="close-icon js-close-sticky-banner">
-      <svg class="icon icon-2">
+      <svg class="icon icon-2 color-dark-grey">
         <use xlink:href="#icon-close" xmlns:xlink="http://www.w3.org/1999/xlink"></use>
       </svg>
     </div>
@@ -1334,8 +1334,9 @@
 <!-- Sticky bottom banner - init -->
 <!-- <script>
   setTimeout(function(){
-    showStickyBannerOverlay();
-  },20000)
+    if ( isMobile() ) {
+      showStickyBannerOverlay();
+  }},20000)
 </script> -->
 
   <!-- build:js scripts/scripts.js -->
