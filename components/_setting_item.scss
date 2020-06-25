@@ -12,6 +12,13 @@
     //   align-items: center;
     //   justify-content: space-between;
     // }
+    &-last {
+      padding-bottom: 0;
+      @include media-breakpoint-up(lg) {
+        border-bottom: 1px dashed $color-monochrome-silver;
+        padding-bottom: 1rem;
+      }
+    }
   }
   &-alert-toggle {
     // background: #fef6d3;
