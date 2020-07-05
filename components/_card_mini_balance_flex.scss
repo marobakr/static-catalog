@@ -20,12 +20,15 @@
       background: $color-white;
       // min-height: 185px;
       &.red-card {
-        background: url(~src/assets/images/flex-mini-card-bg.png);
+        background-image: url(~src/assets/images/flex-mini-card-bg.png);
         background-repeat: no-repeat;
         // background-position: top right;
         background-size: cover;
         .icon-cash-refresh {
           background: $color-white;
+        }
+        &.other-card {
+          background-image: url(~src/assets/images/other.png);
         }
       }
       @include media-breakpoint-down(md) {
@@ -42,6 +45,11 @@
 
       .red-card & {
         background: rgba($color-digital-dark-red, 0.85);
+        color: $color-white;
+      }
+
+      .other-card & {
+        background: rgba($color-monochrome-black, 0.7);
         color: $color-white;
       }
 
