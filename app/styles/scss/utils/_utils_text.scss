@@ -60,4 +60,9 @@
       text-transform: none;
     }
   }
+
+  // Text-strike
+  &-strike {
+    text-decoration: line-through;
+  }
 }
