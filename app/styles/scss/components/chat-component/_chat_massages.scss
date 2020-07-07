@@ -10,11 +10,50 @@ $sender-icon-width: 55px;
   display: flex;
   flex-direction: column;
 
+  .new-message {
+    width: fit-content;
+    padding: 5px 10px;
+    margin: auto;
+    position: absolute;
+    top: 10px;
+    left: 0;
+    right: 0;
+    background: #fff;
+    z-index: 1;
+    border-radius: $border-radius;
+    box-shadow: $box-shadow;
+    cursor: pointer;
+  }
+
   .chat-messages-space {
     margin: 0 -15px;
     padding: 0 15px;
     flex: 1;
     overflow-y: auto;
+    scroll-behavior: smooth;
+
+
+    &::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    /* Track */
+    &::-webkit-scrollbar-track {
+      -webkit-box-shadow: inset 0 0 6px $color-monochrome-silver;
+      -webkit-border-radius: 10px;
+      border-radius: 10px;
+    }
+
+    /* Handle */
+    &::-webkit-scrollbar-thumb {
+      -webkit-border-radius: 10px;
+      background: $color-monochrome-mid-grey;
+      -webkit-box-shadow: inset 0 0 6px $color-monochrome-silver;
+    }
+
+    &::-webkit-scrollbar-thumb:window-inactive {
+      background: $color-monochrome-mid-grey;
+    }
   }
 
   .chat-input-space {
@@ -99,13 +138,13 @@ $sender-icon-width: 55px;
     width: 100%;
 
     #{$ltr} & {
-      margin-left: $sender-icon-width/2;
-      margin-right: $sender-icon-width/2;
+      margin-left: $sender-icon-width/2 +1;
+      margin-right: $sender-icon-width/2 +1;
     }
 
     #{$rtl} & {
-      margin-right: $sender-icon-width/2;
-      margin-left: $sender-icon-width/2;
+      margin-right: $sender-icon-width/2 +1;
+      margin-left: $sender-icon-width/2 +1;
     }
 
     p {
@@ -114,8 +153,19 @@ $sender-icon-width: 55px;
       }
     }
 
+    a{
+      color: $color-primary-red;
+      word-break: break-all;
+      &:hover{
+        color: $color-digital-dark-red;
+      }
+    }
     .btn {
       white-space: break-spaces;
+
+      &:last-child {
+        margin-bottom: 0px;
+      }
     }
   }
 
@@ -133,6 +183,7 @@ $sender-icon-width: 55px;
 
   &.clint-message {
     justify-content: flex-end;
+
     .message-text {
       background: $color-primary-red;
       color: $white;

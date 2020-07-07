@@ -818,7 +818,7 @@
         <!--------- START: Card Mini --------->
         <div class="card-mini text-center">
           <div class="card-visual">
-            <svg focusable="false" aria-hidden="true" class="icon-11">
+            <svg focusable="false" aria-hidden="true" class="icon-11 mx-auto">
               <use xlink:href="#icon-vodafone-logo"></use>
             </svg>
           </div>
@@ -832,7 +832,7 @@
         <!--------- START: Card Mini --------->
         <div class="card-mini text-center">
           <div class="card-visual">
-            <svg focusable="false" aria-hidden="true" class="icon-11">
+            <svg focusable="false" aria-hidden="true" class="icon-11 mx-auto">
               <use xlink:href="#icon-vodafone-logo"></use>
             </svg>
           </div>
@@ -846,7 +846,7 @@
         <!--------- START: Card Mini --------->
         <div class="card-mini text-center">
           <div class="card-visual">
-            <svg focusable="false" aria-hidden="true" class="icon-11">
+            <svg focusable="false" aria-hidden="true" class="icon-11 mx-auto">
               <use xlink:href="#icon-vodafone-logo"></use>
             </svg>
           </div>
@@ -1102,6 +1102,51 @@
 <!--------- END: Footer --------->
 
 
+<!--------- START: Sticky Bottom Banner --------->
+<div class="sticky-bottom-banner">
+
+  <!-- Sticky Banner Overlay -->
+  <div class="overlay-container js-sticky-bottom-banner-overlay d-none">
+    <div class="close-icon js-close-sticky-banner">
+      <svg class="icon icon-2 color-dark-grey">
+        <use xlink:href="#icon-close" xmlns:xlink="http://www.w3.org/1999/xlink"></use>
+      </svg>
+    </div>
+    <div class="sticky-banner-overlay-body">
+      <div class="sticky-banner-overlay-img radius-2x">
+        <img src="assets/images/ramadan-2020/cards/hub_card_15.png" alt=""/>
+      </div>
+      <h4 class="bold color-red">Download ana Vodafone App</h4>
+      <p class="text-2x font-light mb-0">Recharge your balance now from Ana Vodafone app Download it now and enjoy</p>
+    </div>
+  </div>
+
+  <!-- Sticky Banner Bar -->
+  <div class="sticky-banner-bar">
+
+    <div class="sticky-banner-bar-logo">
+      <svg focusable="false" aria-hidden="true" class="icon-6">
+        <use xlink:href="#icon-vodafone-logo"></use>
+      </svg>
+    </div>
+
+    <div class="sticky-banner-bar-text">
+      <p class="mb-0 small-2x">Continue using</p>
+      <p class="mb-0 bold">Ana Vodafone App</p>
+      <p class="mb-0 small-2x">Or download it from your store</p>
+    </div>
+
+    <button class="sticky-banner-bar-btn text-2x">Download now</button>
+  </div>
+
+  <div class="sticky-bottom-banner-backdrop js-sticky-bottom-banner-backdrop d-none"></div>
+</div>
+<!--------- END: Sticky Bottom Banner --------->
+
+
+
+
+
 <!--------- START: SVG Symbols --------->
 <svg class="d-none">
   <symbol id="icon-next" viewBox="0 0 477.175 477.175" xmlns="http://www.w3.org/2000/svg" n>
@@ -1266,9 +1311,13 @@
       <path d="M167.706 221.898h1.028v2.623h.621v-2.623h1.025v-.527h-2.674zM172.609 223.623l-.793-2.252h-.894v3.15h.575v-2.535l.876 2.535h.505l.862-2.535v2.535h.574v-3.15h-.894z"/>
     </g>
   </symbol>
-</svg>
+  </svg>
 <!--------- END: SVG Symbols --------->
-<script>
+
+
+
+
+<!-- <script>
   var utag_data = {
     'page_views_event': 'view',
     'page_name': 'Website:Home-light-static',
@@ -1280,7 +1329,15 @@
     page_time_code: Date(),
     visitor_login_status: 'Logged Out'
   }
-</script>
+</script> -->
+
+<!-- Sticky bottom banner - init -->
+<!-- <script>
+  setTimeout(function(){
+    if ( isMobile() ) {
+      showStickyBannerOverlay();
+  }},20000)
+</script> -->
 
   <!-- build:js scripts/scripts.js -->
   <!-- Login & Integration -->
@@ -1297,8 +1354,10 @@
   <!-- Theme -->
   <script src="scripts/custom/general/ready.js"></script>
   <script src="scripts/custom/general/load.js"></script>
+  <script src="scripts/custom/general/resize.js"></script>
   <script src="scripts/custom/general/header.js"></script>
   <script src="scripts/custom/general/footer.js"></script>
+  <script src="scripts/custom/general/sticky-bottom-banner.js"></script>
   <script src="scripts/custom/components/nudge.js"></script>
   <script src="scripts/custom/components/dropdown-settings.js"></script>
   <script src="scripts/custom/general/global-scripts.js"></script>
@@ -1306,6 +1365,5 @@
   <!-- Caching -->
   <script src="scripts/custom/general/service-workers.js"></script>
   <!-- endbuild -->
-
 </body>
 </html>

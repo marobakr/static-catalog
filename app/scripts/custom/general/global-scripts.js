@@ -25,3 +25,9 @@ $('.js-card-collapse .js-collapse-btn').on('click', function() {
   $(this).toggleClass('collapsed');
   $(this).closest('.js-card-collapse').find('.js-collapse-content').collapse('toggle');
 });
+
+
+// If Smart mobile 
+function isMobile() {
+  return /Android|webOS|iPhone|iPad|iPod|BlackBerry/i.test(navigator.userAgent) ? true : false;
+}

@@ -69,6 +69,14 @@
         @extend .font-bold;
         margin-bottom: 0.25rem;
       }
+
+      &-highlight {
+        display: flex;
+        align-items: center;
+        background-color: $color-monochrome-light-grey;
+        border-radius: 0.25rem;
+        padding: 0.5rem;
+      }
     }
 
     // Card Footer
@@ -78,6 +86,21 @@
       &-btn {
         width: 100%;
         margin: 0;
+      }
+    }
+
+    // Card Label
+    &-label {
+      display: inline-flex;
+      align-items: center;
+      color: $color-primary-red;
+      border: 1px solid $color-primary-red;
+      margin-bottom: 0.5rem;
+      font-size: 12px;
+
+      svg {
+        width: 1.75rem;
+        height: 1rem;
       }
     }
   }

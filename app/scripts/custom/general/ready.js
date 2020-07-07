@@ -34,4 +34,13 @@ $(document).ready(function () {
       $('.js-btn-accordion').attr('data-toggle', 'collapse');
     }
   };
+
+  // Sticky bottom banner footer settings
+  if($('.sticky-banner-bar').length > 0) {
+    resetFooterheight();
+  }
+
+  // Sticky bottom banner overlay settings
+  stickyBannerOverlayAvailability();
+  // showStickyBannerOverlay();
 });

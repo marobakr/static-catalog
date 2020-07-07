@@ -23,6 +23,10 @@ $sender-icon-width: 55px;
     margin-right: $sender-icon-width/2;
   }
 
+  &:last-child {
+    margin-bottom: 15px;
+  }
+
   p {
     margin: 0;
   }
@@ -30,7 +34,6 @@ $sender-icon-width: 55px;
   .icon {
     color: $color-primary-red;
   }
-
 }
 
 /******** START: Chat Options ********/
