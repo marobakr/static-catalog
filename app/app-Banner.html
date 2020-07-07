@@ -1,6 +1,154 @@
 
 
+<!DOCTYPE html>
+<html lang="">
 
+<head>
+  <meta charset="utf-8" />
+  <meta name="description" content="" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ana Vodafone</title>
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+</head>
+
+<body dir="ltr">
+<style>
+  html.overflow-hidden{
+    overflow: hidden;
+  }
+  .sticky-bottom-banner {
+    width: 100%;
+    position: fixed;
+    bottom: 0;
+    z-index: 9999999;
+  }
+  @media (min-width: 768px) {
+    .sticky-bottom-banner {
+      display: none;
+    }
+  }
+  .sticky-bottom-banner .app-banner {
+    width: 100%;
+    display: flex;
+    padding: 15px;
+    box-sizing: border-box;
+    justify-content: space-between;
+    align-items: center;
+    background: #e60000;
+    transition: all 700ms;
+  }
+  .sticky-bottom-banner .app-banner .logo-container svg {
+    width: 56px;
+    height: 56px;
+    box-sizing: content-box;
+  }
+  .sticky-bottom-banner .app-banner .text-container {
+    color: #fff;
+    padding: 0 15px;
+  }
+  .sticky-bottom-banner .app-banner .text-container p {
+    margin: 0;
+  }
+  .sticky-bottom-banner .app-banner .text-container p:first-child, .sticky-bottom-banner .app-banner .text-container p:last-child {
+    font-size: 12px;
+  }
+  .sticky-bottom-banner .app-banner .text-container p:nth-child(2) {
+    font-family: "vf-bold", VodafoneRegularBold, sans-serif;
+  }
+  .sticky-bottom-banner .app-banner .banner-btn-action {
+    padding: 10px;
+    color: #e60000;
+    background: #fff;
+    border: none;
+    border-radius: 0.25rem;
+    font-size: 14px;
+  }
+  .sticky-bottom-banner .app-banner.hide {
+    margin-bottom: -1000px;
+    opacity: 0;
+  }
+  .sticky-bottom-banner .overlay-container {
+    padding: 0 15px 25px 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 100%;
+  }
+  .sticky-bottom-banner .overlay-container .close-icon {
+    width: 50px;
+    height: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #fff;
+    border-radius: 100%;
+    margin-bottom: 10px;
+  }
+  .sticky-bottom-banner .overlay-container .close-icon .icon-svg {
+    width: 2rem;
+    height: 2rem;
+    -webkit-box-sizing: content-box;
+    box-sizing: content-box;
+  }
+  .sticky-bottom-banner .overlay-container .body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 15px;
+    text-align: center;
+    background: #fff;
+    border-radius: 0.3rem;
+  }
+  .sticky-bottom-banner .overlay-container .body:after {
+    content: '';
+    width: 30px;
+    height: 30px;
+    background: #fff;
+    position: relative;
+    bottom: -27px;
+    right: 0;
+    left: 0;
+    margin: auto;
+    transform: rotate(45deg);
+    border-radius: 0.3rem;
+  }
+  .sticky-bottom-banner .overlay-container .body .image-container {
+    width: 100%;
+    max-height: 140px;
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+  .sticky-bottom-banner .overlay-container .body .image-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .sticky-bottom-banner .overlay-container .body h4 {
+    color: #e60000;
+    font-family: "vf-bold", VodafoneRegularBold, sans-serif;
+    font-size: 1.55rem;
+    line-height: 1.2;
+    margin-top: 0;
+    margin-bottom: 0.5rem;
+  }
+  .block-layer {
+    width: 100%;
+    height: 100%;
+    position: fixed;
+    top: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 9999;
+  }
+  @media (min-width: 768px) {
+    .block-layer {
+      display: none;
+    }
+  }
+  .overlay-container.d-none, .block-layer.d-none{
+    display: none;
+  }
+
+</style>
 <!------------ START: APP BANNER --------------->
 <div class="sticky-bottom-banner">
   <div id="app-overlay" class="overlay-container d-none">
@@ -32,7 +180,7 @@
   </div>
 </div>
 
-<div id="app-overlay-block-layer" class="block-layer d-none"></div>
+<div id="app-overlay-block-layer" class="block-layer d-none" onclick="closeAppOverlay()"></div>
 
 <!-- START: SVGs space-->
 <div class="d-none">
@@ -93,3 +241,31 @@
 
 
 <!------------ END: APP BANNER --------------->
+
+<!-- build:js scripts/scripts.js -->
+<!-- Login & Integration -->
+<!-- <script src="scripts/login/keycloak.js"></script>
+<script src="scripts/login/vf-initKC.js"></script> -->
+
+
+<script src="scripts/vendors/dist/jquery.min.js"></script>
+<script src="scripts/vendors/dist/bootstrap.bundle.min.js"></script>
+<script src="scripts/vendors/dist/jquery.loadScroll.js"></script>
+<script src="scripts/vendors/dist/owl.carousel.min.js"></script>
+<script src="scripts/vendors/config/owl.config.js"></script>
+
+<!-- Theme -->
+<script src="scripts/custom/general/ready.js"></script>
+<script src="scripts/custom/general/load.js"></script>
+<script src="scripts/custom/general/header.js"></script>
+<script src="scripts/custom/general/footer.js"></script>
+<script src="scripts/custom/components/nudge.js"></script>
+<script src="scripts/custom/components/dropdown-settings.js"></script>
+<script src="scripts/custom/general/global-scripts.js"></script>
+
+<!-- Caching -->
+<script src="scripts/custom/general/service-workers.js"></script>
+<!-- endbuild -->
+
+</body>
+</html>
