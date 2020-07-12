@@ -23,6 +23,12 @@
   }
 }
 
+@mixin _accordion_height($deep: "") {
+  #{$deep} .panel-collapse.collapse.in.show{
+    animation: none !important;
+  }
+}
+
 /******** START: Card Bundle ********/
 
 .card {
@@ -283,6 +289,12 @@
         }
       }
     }
+    // Project condition
+@if $project-path == $path-ng {
+  @include _accordion_height($ng-deep);
+} @else if $project-path == $path-static {
+  @include _accordion_height();
+}
   }
 }
 
