@@ -10,45 +10,48 @@
     flex-direction: column;
     height: 100%;
     min-height: 140px;
+    position: relative;
+    background: $color-white;
 
     @include media-breakpoint-up(lg) {
       // min-height: 190px;
     }
 
-    &.big-card {
-      // height: 100%;
-      background: $color-white;
-      // min-height: 185px;
-      &.red-card {
-        background: url(~src/assets/images/flex-mini-card-bg.png);
-        background-repeat: no-repeat;
-        // background-position: top right;
-        background-size: cover;
-        .icon-cash-refresh {
-          background: $color-white;
-        }
-      }
-      @include media-breakpoint-down(md) {
-        // min-height: 155px;
+    &.bg-card {
+      .icon-cash-refresh {
+        background: $color-white;
       }
     }
 
+    &-img-bg {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+    }
+
     &-link {
+      display: flex;
+      flex-direction: column;
       padding: 1rem;
       background: rgba($color-white, 0.8);
       width: 100%;
       height: 100%;
+      z-index: 1;
       // min-height: 150px;
 
-      .red-card & {
+      .bg-card & {
         background: rgba($color-digital-dark-red, 0.85);
         color: $color-white;
       }
 
-      .big-card & {
-        // height: 100%;
-        display: flex;
-        flex-direction: column;
+      .other-card & {
+        background: rgba($color-monochrome-black, 0.7);
+        color: $color-white;
       }
 
       @include media-breakpoint-up(lg) {
@@ -65,11 +68,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 0.5rem;
-
-      .big-card & {
-        margin-bottom: 0;
-      }
+      margin-bottom: 0;
     }
 
     &-icon {
@@ -97,23 +96,19 @@
       font-size: 1.5rem;
       @extend .font-bold;
       margin: 0;
-      display: none;
+      display: block;
 
       small {
         font-size: 1rem;
         // @extend .font-regular;
       }
-      .red-card & {
-        display: block;
-      }
-
-      .big-card & {
+      .bg-card & {
         display: block;
       }
     }
 
     &-disc {
-      // .red-card & {
+      // .bg-card & {
       //   display: none;
       // }
     }
@@ -128,7 +123,7 @@
       margin: 1rem 0 0;
       @extend .font-regular;
       font-size: 1rem;
-      display: none;
+      display: block;
 
       #{$rtl} & {
         padding-left: 1rem;
@@ -138,11 +133,7 @@
         padding-right: 1rem;
       }
 
-      .big-card & {
-        display: block;
-      }
-
-      .red-card & {
+      .bg-card & {
         color: $color-white;
         &:after {
           border-color: $color-white;
