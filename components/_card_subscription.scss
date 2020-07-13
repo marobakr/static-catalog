@@ -13,9 +13,14 @@
 /******** START: Card Subscription ********/
 .card {
   &-subscription {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
     background: $color-white;
+    // background: $color-secondary-yellow-warning;
     padding: 1rem;
-    margin-bottom: 1rem;
+    // margin-bottom: 1rem;
     border: 1px solid $color-monochrome-light-grey;
 
     @include media-breakpoint-up(lg) {
@@ -63,11 +68,37 @@
 
     // Card Body
     &-body {
-      margin-bottom: 1rem;
+      margin-bottom: 0.75rem;
+      
+      @include media-breakpoint-up(lg) {
+        // START: Desktop size
+        margin-bottom: 0.25rem;
+        // END: Desktop size
+      }
 
       &-amount {
         @extend .font-bold;
         margin-bottom: 0.25rem;
+      }
+
+      &-highlight {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 98px;
+        // background-color: $color-monochrome-light-grey;
+        border-radius: 0.25rem;
+        padding: 0.5rem;
+        
+        @include media-breakpoint-up(lg) {
+          // START: Desktop size
+          min-height: 64px;
+          // END: Desktop size
+        }
+      }
+
+      &-icon {
+        fill: $color-secondary-spring-green;
       }
     }
 
@@ -78,6 +109,21 @@
       &-btn {
         width: 100%;
         margin: 0;
+      }
+    }
+
+    // Card Label
+    &-label {
+      display: inline-flex;
+      align-items: center;
+      color: $color-primary-red;
+      border: 1px solid $color-primary-red;
+      margin-bottom: 0.5rem;
+      font-size: 12px;
+
+      svg {
+        width: 1.75rem;
+        height: 1rem;
       }
     }
   }
