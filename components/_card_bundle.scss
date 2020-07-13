@@ -289,12 +289,12 @@
         }
       }
     }
-    // Project condition
-@if $project-path == $path-ng {
-  @include _accordion_height($ng-deep);
-} @else if $project-path == $path-static {
-  @include _accordion_height();
-}
+    // Project condition for safari issue in accordion in more usage component
+    @if $project-path == $path-ng {
+      @include _accordion_height($ng-deep);
+    } @else if $project-path == $path-static {
+      @include _accordion_height();
+    }
   }
 }
 
