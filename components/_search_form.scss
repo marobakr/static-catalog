@@ -82,14 +82,6 @@
         left: 1rem;
         right: auto;
       }
-      @include media-breakpoint-up(lg) {
-        #{$ltr} & {
-          right: 10rem;
-        }
-        #{$rtl} & {
-          left: 10rem;
-        }
-      }
     }
   }
   //button
@@ -116,6 +108,62 @@
         border-bottom-right-radius: 0;
       }
       // END: Desktop size
+    }
+  }
+
+  &.search-form-with-out-button {
+
+    .form-control {
+      #{$ltr} & {
+        padding-left: 2.5rem;
+      }
+      #{$rtl} & {
+        padding-right: 2.5rem;
+      }
+      & ~ .btn {
+        // display: none;
+      }
+      & ~ .search-form-icon-clear {
+        display: none;
+      }
+      &:focus {
+        #{$ltr} & {
+          padding-left: 1rem;
+        }
+        #{$rtl} & {
+          padding-right: 1rem;
+        }
+        & ~ .search-form-icon {
+          display: none;
+        }
+        & ~ .search-form-icon-clear {
+          display: flex;
+        }
+        @include media-breakpoint-up(lg) {
+          & ~ .btn {
+            display: flex;
+          }
+          #{$ltr} & {
+            padding-left: 2.5rem;
+          }
+          #{$rtl} & {
+            padding-right: 2.5rem;
+          }
+          & ~ .search-form-icon {
+            display: flex;
+          }
+        }
+      }
+      @include media-breakpoint-up(lg) {
+        #{$ltr} & {
+          border-top-right-radius: $input-border-radius;
+          border-bottom-right-radius: $input-border-radius;
+        }
+        #{$rtl} & {
+          border-top-left-radius: $input-border-radius;
+          border-bottom-left-radius: $input-border-radius;
+        }
+      }
     }
   }
 }
