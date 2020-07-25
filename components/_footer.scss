@@ -81,6 +81,7 @@
       }
       .footer-list-link {
         font-size: 1rem;
+        cursor: pointer;
       }
     }
     @include media-breakpoint-up(lg) {
@@ -292,6 +293,7 @@ footer {
     }
     .footer-list-link {
       font-size: 1rem;
+      cursor: pointer;
     }
     #{$ltr} & {
       padding-right: 0.3rem;
