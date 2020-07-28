@@ -4,13 +4,13 @@
     "node": ">=4"
   },
   "dependencies": {
-    "jquery": "^3.4.1"
+    "jquery": "^3.5.1"
   },
   "devDependencies": {
     "@babel/core": "^7.4.5",
     "@babel/preset-env": "^7.4.5",
     "autoprefixer": "^9.5.1",
-    "browser-sync": "^2.26.5",
+    "browser-sync": "^2.26.12",
     "chai": "^4.2.0",
     "cross-env": "^5.2.0",
     "cssnano": "^4.1.10",
@@ -45,12 +45,12 @@
     "tasks": "gulp --tasks",
     "svg:output": "svg2sprite ./app/svgs/svg_src ./app/svgs/svg_output/all.svg id",
     "generate:svg-multicolor-sprite": "svg2sprite ./app/svgs/svg_multi_src ./app/svgs/svg_multi_output/all-multi.svg id",
-    "pull-hanan": "git pull &&  git subtree pull --prefix=app/styles/scss/ http://v19hwahab@10.230.86.158/Website/frontend/UI/SCSS.git develop",
-    "push-hanan": "git push && git subtree push --prefix=app/styles/scss/ http://v19hwahab@10.230.86.158/Website/frontend/UI/SCSS.git develop",
-    "pull-badr": "git pull &&  git subtree pull --prefix=app/styles/scss/ http://badrm5@10.230.86.158/Website/frontend/UI/SCSS.git develop",
-    "push-badr": "git push && git subtree push --prefix=app/styles/scss/ http://badrm5@10.230.86.158/Website/frontend/UI/SCSS.git develop",
-    "pull-mohab": "git pull &&  git subtree pull --prefix=app/styles/scss/ http://elhamzawym1@10.230.86.158/Website/frontend/UI/SCSS.git develop",
-    "push-mohab": "git push && git subtree push --prefix=app/styles/scss/ http://elhamzawym1@10.230.86.158/Website/frontend/UI/SCSS.git develop"
+    "pull-hanan": "git pull &&  git subtree pull --prefix=app/styles/scss/ https://git.vf-eg.internal.vodafone.com/WEB/UI/SCSS.git develop",
+    "push-hanan": "git push && git subtree push --prefix=app/styles/scss/ https://git.vf-eg.internal.vodafone.com/WEB/UI/SCSS.git develop",
+    "pull-badr": "git pull &&  git subtree pull --prefix=app/styles/scss/ https://git.vf-eg.internal.vodafone.com/WEB/UI/SCSS.git develop",
+    "push-badr": "git push && git subtree push --prefix=app/styles/scss/ https://git.vf-eg.internal.vodafone.com/WEB/UI/SCSS.git develop",
+    "pull-mohab": "git pull &&  git subtree pull --prefix=app/styles/scss/ https://git.vf-eg.internal.vodafone.com/WEB/UI/SCSS.git develop",
+    "push-mohab": "git push && git subtree push --prefix=app/styles/scss/ https://git.vf-eg.internal.vodafone.com/WEB/UI/SCSS.git develop"
   },
   "browserslist": [
     "> 1%",

@@ -19,8 +19,9 @@
 
   @include media-breakpoint-up(md) {
     position: relative;
-    width: 370px;
-    height: 60vh;
+    width: 400px;
+    height: 75vh;
+    max-height: 764px;
     margin-bottom: 15px;
     border-radius: $border-radius;
   }

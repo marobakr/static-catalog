@@ -27,11 +27,11 @@ $(document).ready(function () {
   window.onresize = () => {
     const windowResize = document.body.offsetWidth;
     if (windowResize > 991) {
-      $('footer.footer .collapse').addClass('show');
-      $('footer.footer .js-btn-accordion').attr('data-toggle', '');
+      $('.collapse').addClass('show');
+      $('.js-btn-accordion').attr('data-toggle', '');
     } else {
-      $('footer.footer .collapse').removeClass('show');
-      $('footer.footer .js-btn-accordion').attr('data-toggle', 'collapse');
+      $('.collapse').removeClass('show');
+      $('.js-btn-accordion').attr('data-toggle', 'collapse');
     }
   };
 
