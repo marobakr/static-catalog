@@ -124,74 +124,37 @@ function keycloakInitializer(deepLink) {
     }
 }());
 
-function routingFunction(){
-    document.addEventListener('DOMContentLoaded', function () {
-        if(window.isSignedin){
-        var roleList = localStorage.getItem('userRoles').replace(/,/g, '-');
-            var myform = document.createElement('form');
-            myform.method = 'POST';
-            myform.action = window.location.href;
-            var inputoauth2 = document.createElement('input');
-            inputoauth2.value = roleList;
-            inputoauth2.name = 'Landing';
-            myform.appendChild(inputoauth2);
-            document.body.appendChild(myform);
-            myform.submit();
-        }else{
-            console.log('notSignedIn');
-        }
-        });
-  }
-   
-  function authenticateWithServer(roles){
-    var newRoles = '';
-    var j = 0;
-    for (i = 0; i < roles.length; i++) {
-        if (roles[i].split('_').length == 2) {
-            if (j > 0)
-                newRoles += ',';
-            newRoles += roles[i];
-            j++;
-        }
-    }
-    loginParams = {};
-    loginParams['oauth2'] = 'true';
-    loginParams['roles'] = newRoles.toString().replace(new RegExp(',', 'g'), '-').replace(new RegExp('ROLE_OWNER', 'g'), 'ROLE_VFOWNER');
-    // loginParams['targetPage'] = "https://web.vodafone.com.eg/ar/account";
-    //console.log("jwt Roles :", loginParams['roles'])
-
-    var myform = document.createElement('form');
-    myform.method = 'POST';
-    // if (!window['loginParams'])
-    //     window['loginParams'] = {};
-    var loginData = loginParams;// window['loginParams'];
-    var loginDataKeys = Object.keys(loginData);
-    for (var key of loginDataKeys) {
-        var inputElem = document.createElement('input');
-        inputElem.name = key;
-        inputElem.value = loginData[key];
-        myform.appendChild(inputElem);
-    }
-    if (loginData['targetPage']) {
-        var inputElem = document.createElement('input');
-        inputElem.name = 'noLanding';
-        inputElem.value = 'true';
-        myform.appendChild(inputElem);
-    }
-    myform.action = loginData['targetPage'] ? loginData['targetPage'] : window.location.href;
-    document.body.appendChild(myform);
-    //console.log('my form : ', myform);
-    myform.submit();
-    // location.href = this.redirect('ccr')
-    // callback();
-}
+//----------------------------------------------------------
 function logoutKeyCloak() {
     var logoutLink =  'https://web.vodafone.com.eg/auth/realms/vf-realm/protocol/openid-connect/logout?redirect_uri=https%3A%2F%2Fweb.vodafone.com.eg%2Fc%2Fportal%2Flogout'
     window.location.href =logoutLink;            
     // keycloak.logout(logoutLink);
     localStorage.clear(); 
 }
+//new Routing no liferay auth 
+var userRoles = window.localStorage.getItem('userRoles');   
 
+var userRolesObj = {
+    rolePostpaid: 'ROLE_POSTPAID',
+    roleRed: 'ROLE_RED',
+    roleFlex: 'ROLE_FLEX',
+    roleFlexCL: 'ROLE_FLEX_CL',
+    roleConverged: 'ROLE_CONVERGED',
+    roleseparator: 'ROLE_SEPARATOR',
+    roleFlexfamily:'FLEX_FAMILY'
+  };
+
+function routeToRatePlanPage(roles){
+   // var userRoles = window.localStorage.setItem('userRoles', keycloak.tokenParsed.userInfo.authorities.join(','))
+        if (roles.includes(userRolesObj.roleRed)) {
+            return  window.location.replace('redmanagement');
+          }else if (roles.includes(userRolesObj.roleFlex ||  userRolesObj.roleFlexCL || userRolesObj.roleFlexfamily)) {
+            return  window.location.replace('flexmanagement');
+        }else {
+            return  window.location.replace( 'mymanagement');
+          }
+}
+//----------------------------------------------------------
 
 if(document.getElementById('loginIcon') || document.getElementById('InnerloginBtn') ){
     document.getElementById('loginIcon').addEventListener('click', function () {keycloakInitializer();})

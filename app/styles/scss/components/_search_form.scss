@@ -118,6 +118,36 @@
       // END: Desktop size
     }
   }
+
+  &.search-form-with-out-button {
+
+    .form-control {
+      @include media-breakpoint-up(lg) {
+        #{$ltr} & {
+          border-top-right-radius: $input-border-radius;
+          border-bottom-right-radius: $input-border-radius;
+        }
+        #{$rtl} & {
+          border-top-left-radius: $input-border-radius;
+          border-bottom-left-radius: $input-border-radius;
+        }
+      }
+    }
+
+
+    .search-form-icon {
+      &-clear {
+        @include media-breakpoint-up(lg) {
+          #{$ltr} & {
+            right: 1rem;
+          }
+          #{$rtl} & {
+            left: 1rem;
+          }
+        }
+      }
+    }
+  }
 }
 
 /******** END: Search Form ********/
