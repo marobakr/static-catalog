@@ -138,18 +138,34 @@ $sender-icon-width: 55px;
     width: 100%;
 
     #{$ltr} & {
-      margin-left: $sender-icon-width/2 +1;
-      margin-right: $sender-icon-width/2 +1;
+      margin-left: $sender-icon-width/2;
+      margin-right: $sender-icon-width/2;
     }
 
     #{$rtl} & {
-      margin-right: $sender-icon-width/2 +1;
-      margin-left: $sender-icon-width/2 +1;
+      margin-right: $sender-icon-width/2;
+      margin-left: $sender-icon-width/2;
     }
 
     p {
       &:last-child {
         margin: 0;
+      }
+      #{$ng-deep} {
+        span{
+          direction: ltr;
+        }
+      }
+    }
+    #{$ng-deep} {
+
+      a{
+        color: $color-primary-red;
+        word-break: break-all;
+        text-decoration: underline;
+        &:hover{
+          color: $color-digital-dark-red;
+        }
       }
     }
 
@@ -167,6 +183,22 @@ $sender-icon-width: 55px;
         margin-bottom: 0px;
       }
     }
+
+    .typing-span {
+      height: 15px;
+      width: 15px;
+      float: left;
+      margin: 0 1px;
+      background-color: #9E9EA1;
+      display: block;
+      border-radius: 50%;
+      opacity: 0.4;
+      @for $i from 1 through 3 {
+        &:nth-of-type(#{$i}) {
+          animation: 1s blink infinite ($i * .3333s);
+        }
+      }
+    }
   }
 
   &.chat-message-with-icon {
@@ -177,7 +209,7 @@ $sender-icon-width: 55px;
     }
 
     .message-text {
-      margin-top: $sender-icon-width/2;
+      margin-top: $sender-icon-width/2 + 5;
     }
   }
 
@@ -200,5 +232,19 @@ $sender-icon-width: 55px;
     }
   }
 }
+
+
+@keyframes blink {
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes bulge {
+  50% {
+    transform: scale(1.05);
+  }
+}
+
 
 /******** START: Chat Messages ********/
