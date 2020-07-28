@@ -73,16 +73,6 @@
         @include _card_bundle_progress-bar-roaming;
       }
     }
-
-    &-adon {
-      display: flex;
-      align-items: center;
-      background: $color-monochrome-light-grey;
-      margin-top: 0.5rem;
-      padding: 0.5rem;
-      border-radius: $border-radius-default;
-    }
-
     &.card-bundle-master {
       &.card-disabled {
         &::after {
