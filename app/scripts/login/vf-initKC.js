@@ -73,17 +73,17 @@ function keycloakInitializer(deepLink) {
 	 var isVPN = false, isBusinessUse = false;
 	loggedUser['roles'] = keycloak.tokenParsed.userInfo.authorities.join(',');
 	window.localStorage.setItem('loggedUser', JSON.stringify(loggedUser));
-                window.localStorage.setItem('MSISDNX', keycloak.tokenParsed.userInfo.encryptedMsisdn);
-                window.localStorage.setItem('userRoles', keycloak.tokenParsed.userInfo.authorities.join(','))
-                window.localStorage.setItem('bearer', keycloak.token);
-                window.localStorage.setItem('authorities', keycloak.tokenParsed.userInfo.authorities.join(','));
-                window.localStorage.setItem('contractSubType', keycloak.tokenParsed.userInfo.contractSubType);
-                window.localStorage.setItem('customerType', keycloak.tokenParsed.userInfo.customerType);
-                window.localStorage.setItem('customerID', keycloak.tokenParsed.userInfo.customerID);
-                window.localStorage.setItem('userId', keycloak.tokenParsed.userInfo.msisdn);
-                window.localStorage.setItem('MSISDN', keycloak.tokenParsed.userInfo.msisdn);
+    window.localStorage.setItem('MSISDNX', keycloak.tokenParsed.userInfo.encryptedMsisdn);
+    window.localStorage.setItem('userRoles', keycloak.tokenParsed.userInfo.authorities.join(','))
+    window.localStorage.setItem('bearer', keycloak.token);
+    window.localStorage.setItem('authorities', keycloak.tokenParsed.userInfo.authorities.join(','));
+    window.localStorage.setItem('contractSubType', keycloak.tokenParsed.userInfo.contractSubType);
+    window.localStorage.setItem('customerType', keycloak.tokenParsed.userInfo.customerType);
+    window.localStorage.setItem('customerID', keycloak.tokenParsed.userInfo.customerID);
+    window.localStorage.setItem('userId', keycloak.tokenParsed.userInfo.msisdn);
+    window.localStorage.setItem('MSISDN', keycloak.tokenParsed.userInfo.msisdn);
 ///////////////////////////////////////////////////////////////
-     window.localStorage.setItem('key',  keycloak.tokenParsed.userInfo.key);
+    window.localStorage.setItem('key',  keycloak.tokenParsed.userInfo.key);
 	window.localStorage.setItem('userPrivilige', '4');
 	window.localStorage.setItem('BillStartDate',  keycloak.tokenParsed.userInfo.billCycleDate);
 	window.localStorage.setItem('billCycleDate',  keycloak.tokenParsed.userInfo.billCycleDate);
@@ -97,7 +97,7 @@ function keycloakInitializer(deepLink) {
     window.localStorage.setItem('isLogedIn' , 'true' );
     
 	
-	    isVPN = isVPN || (['Employee VPN', 'Employee VPN with Desk phone', 'VPN Partners', 'V2V'].indexOf(loggedUser.tariffModelName) >= 0);
+	isVPN = isVPN || (['Employee VPN', 'Employee VPN with Desk phone', 'VPN Partners', 'V2V'].indexOf(loggedUser.tariffModelName) >= 0);
     isBusinessUse = isBusinessUse || (['Business Use VPN'].indexOf(loggedUser.tariffModelName) >= 0);
     loggedUser['isVPN'] = isVPN;
     loggedUser['isBusinessUse'] = isBusinessUse;
@@ -151,15 +151,17 @@ var userRolesObj = {
   };
 
 function routeToRatePlanPage(roles){
-   // var userRoles = window.localStorage.setItem('userRoles', keycloak.tokenParsed.userInfo.authorities.join(','))
-        if (roles.includes(userRolesObj.roleRed)) {
+        if (roles.includes(userRolesObj.rolePostpaid )) {
             return  window.location.replace('redmanagement');
+          }else if (roles.includes(userRolesObj.roleConverged )) {
+            return  window.location.replace('https://web.vodafone.com.eg/spa/redHome');
           }else if (roles.includes(userRolesObj.roleFlex ||  userRolesObj.roleFlexCL || userRolesObj.roleFlexfamily)) {
-            return  window.location.replace('flexmanagement');
+            return  window.location.replace('https://web.vodafone.com.eg/spa/flexHome');
         }else {
             return  window.location.replace( 'mymanagement');
           }
 }
+
 //----------------------------------------------------------
 
 if(document.getElementById('loginIcon') || document.getElementById('InnerloginBtn') ){
@@ -176,16 +178,12 @@ if(document.getElementById('loginIcon') || document.getElementById('InnerloginBt
 function avatarIconSwitch(){
     if(!isLogedIn){$(SignedItem).hide();    
     }else{$(notSignedItem).hide();}
-
-
 function addItem(itemId){
     parentUl.appendChild(itemId);
 }
-
 function removeItem(itemId){
     parentUl.removeChild(itemId);
 }
-
     if(isLogedIn){
         // console.log('isLogedI---fromHeader',isLogedIn);
         if(typeof(SignedItem) != 'undefined' && SignedItem != null){
@@ -194,8 +192,6 @@ function removeItem(itemId){
             addItem(SignedItem);
             removeItem(notSignedItem);            
         }
-
-
 	}else {
         if(typeof(notSignedItem) != 'undefined' && notSignedItem != null){
             removeItem (SignedItem);
@@ -203,8 +199,6 @@ function removeItem(itemId){
         } else{
             addItem(notSignedItem);
             removeItem (SignedItem);
-         
         }           
-
    }
 }
