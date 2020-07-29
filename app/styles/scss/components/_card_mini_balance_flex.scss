@@ -25,6 +25,7 @@
 
     &-link{
       width: 100%;
+      height: 100%;
       display: flex;
     }
 
@@ -44,19 +45,21 @@
       display: flex;
       flex-direction: column;
       padding: 1rem;
-      background: rgba($color-white, 0.8);
+      background-color: rgba($color-white, 0.8);
       width: 100%;
       height: 100%;
       z-index: 1;
       // min-height: 150px;
 
       .bg-card & {
-        background: $color-monochrome-transparent;
+        // background: $color-monochrome-transparent;
+        background-color: rgba($color-digital-dark-red, 0.8);
         color: $color-white;
       }
-
+      
       .other-card & {
-        background: $color-monochrome-transparent;
+        // background: $color-monochrome-transparent;
+        background-color: rgba($color-digital-dark-red, 0.8);
         color: $color-white;
       }
 
