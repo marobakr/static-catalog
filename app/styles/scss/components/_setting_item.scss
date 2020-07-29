@@ -7,6 +7,7 @@
   &-setting-item {
     padding: 1rem 0;
     border-top: 1px dashed $color-monochrome-silver;
+    background: $color-white;
     // @include media-breakpoint-up(lg) {
     //   display: flex;
     //   align-items: center;
@@ -17,6 +18,16 @@
       @include media-breakpoint-up(lg) {
         border-bottom: 1px dashed $color-monochrome-silver;
         padding-bottom: 1rem;
+      }
+    }
+    &.mi{
+      padding: 1rem;
+      margin-bottom: 1rem;
+      border: 0;
+      border-radius: $border-radius-default;
+      .card-alert-toggle{
+        background: transparent;
+        justify-content: flex-end;
       }
     }
   }
