@@ -68,5 +68,9 @@
 
   &-underline {
     text-decoration: underline;
+    
+    &:hover{
+      @extend .text-underline;
+    }
   }
 }
