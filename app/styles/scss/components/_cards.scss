@@ -43,6 +43,8 @@
     &-list {
       &-item {
         display: flex;
+        align-items: baseline;
+        position: relative;
 
         &:not(:last-child) {
           margin-bottom: 1rem;
