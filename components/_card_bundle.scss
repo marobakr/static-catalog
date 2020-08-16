@@ -243,9 +243,11 @@
       &.card-warning,
       .card-warning {
         border: 0;
-        .qouta {
-          color: $color-secondary-fresh-orange;
-        }
+      }
+    }
+    .card-warning {
+      .qouta {
+        color: $color-secondary-fresh-orange;
       }
     }
     &-expire {
