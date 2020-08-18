@@ -99,6 +99,11 @@ $card-bg-color: darken($color-monochrome-dark-grey, 11%);
     padding-top: 0;
     margin-bottom: 1.5rem;
 
+    &:after,
+    &:before {
+      display: none;
+    }
+
     hr{
       margin-bottom: 2rem;
     margin-top: 3rem;
