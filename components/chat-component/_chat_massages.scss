@@ -12,6 +12,8 @@ $sender-icon-width: 55px;
 
   .new-message {
     width: fit-content;
+    min-width: 120px;
+    text-align: center;
     padding: 5px 10px;
     margin: auto;
     position: absolute;
