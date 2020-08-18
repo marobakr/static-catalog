@@ -92,7 +92,7 @@ $card-bg-color: darken($color-monochrome-dark-grey, 11%);
   }
 
   //Card Voucher
-  &-voucher{
+  &-anghami-voucher{
     background: $color-white;
     color: $color-monochrome-dark-grey;
     text-align: center;
@@ -101,7 +101,12 @@ $card-bg-color: darken($color-monochrome-dark-grey, 11%);
 
     &:after,
     &:before {
-      display: none;
+      background: $color-monochrome-light-grey;
+      border-radius: 50%;
+      height: 2rem;
+      width: 2rem;
+      top: 50%;
+      bottom: auto;
     }
 
     hr{
