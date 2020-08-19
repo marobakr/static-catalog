@@ -90,5 +90,30 @@ $card-bg-color: darken($color-monochrome-dark-grey, 11%);
     height: 90px;
     border-radius: $shimmer-radius;
   }
+
+  //Card Voucher
+  &-anghami-voucher{
+    background: $color-white;
+    color: $color-monochrome-dark-grey;
+    text-align: center;
+    padding-top: 0;
+    margin-bottom: 1.5rem;
+
+    &:after,
+    &:before {
+      background: $color-monochrome-light-grey;
+      border-radius: 50%;
+      height: 2rem;
+      width: 2rem;
+      top: 50%;
+      bottom: auto;
+    }
+
+    hr{
+      margin-bottom: 2rem;
+    margin-top: 3rem;
+    border-style: dashed;
+    }
+  }
 }
 /******** END: Card ticket container ********/
