@@ -162,9 +162,9 @@
 //
 // Pills
 //
-:root {
-  --color: red;
-}
+// :root {
+//   --color: red;
+// }
 .nav-pills {
   padding: 0 0 1.5rem 0 !important;
 
@@ -286,32 +286,61 @@
 
 .nav-icons {
   padding: 0 0 1.5rem 0 !important;
+  .tab-content .nav-horizontal & {
+    margin: 0;
+  }
+
+  .nav-item {
+    .nav-link {
+      margin: 0 6px;
+    }
+
+    &:first-child {
+      .nav-link {
+        #{$ltr-global} & {
+          margin-left: 2px;
+        }
+        #{$rtl-global} & {
+          margin-right: 2px;
+        }
+      }
+    }
+
+    &:last-child {
+      .nav-link {
+        #{$ltr-global} & {
+          margin-right: 2px;
+        }
+        #{$rtl-global} & {
+          margin-left: 2px;
+        }
+      }
+    }
+  }
 
   .nav-link {
-    color: $color-white;
-    background-color: $color-black;
+    min-width: 80px;
+    padding: 0.25rem 1.25rem;
+    border: 2px solid $color-transparent;
     border-radius: $btn-border-radius;
-    position: relative;
+    text-align: center;
+    box-shadow: 0 0 6px rgba($black, .175);
+    
+    @include media-breakpoint-up(md) {
+      // START: Tablet size
+      min-width: 130px;
+      // END: Tablet size
+    }
   }
+
+  .tab-link-icon {
+    max-height: 38px;
+  }
+
   
   .nav-link.active,
   .show > .nav-link {
-    // background-color: $color-primary-red;
-    // border-color: $color-primary-red;
-    
-    &::after {     
-      content: "";
-      display: block;
-      width: calc(100% + 10px);
-      height: calc(100% + 10px);
-      background-color: $color-transparent;
-      border: 2px solid $color-primary-red;
-      border-radius: $btn-border-radius;
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-    }
+    border-color: $color-primary-red;
   }
 
   .nav-item {
