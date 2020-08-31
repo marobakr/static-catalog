@@ -20,7 +20,12 @@
     border-top: 8px solid #ebebeb;
     position: absolute;
     bottom: -7px;
-    left: 20px;
+    #{$ltr} & {
+      left: 20px;
+    }
+    #{$rtl} & {
+      right: 20px;
+    }
   }
 
   &-link {
