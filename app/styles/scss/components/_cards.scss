@@ -68,5 +68,18 @@
       }
     }
   }
+
+  &-switch-spoc {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+
+    @include media-breakpoint-up(lg) {
+      // START: Desktop size
+      height: 100%;
+      margin-bottom: 0;
+      // END: Desktop size
+    }
+  }
 }
 /******** START: Card ********/
