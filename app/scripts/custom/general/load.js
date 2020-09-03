@@ -14,7 +14,7 @@ $(window).on('load', function () {
   dropdownSetting();
 
   // Image lazy loading - Initialize  
-  var myLazy = new LazyLoad({
+  var lazyLoader = new LazyLoad({
     elements_selector: '.lazy'
-  })
+  });
 });

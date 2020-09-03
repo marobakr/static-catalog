@@ -9,10 +9,10 @@ function lang() {
 }
 
 // Image lazy loading - Initialize 
-$(function () {
+// $(function () {
   // $('.lazy').lazy();
-  $('.lazy').loadScroll(500);
-});
+  // $('.lazy').loadScroll(500);
+// });
 
 // Accordion - Dynamic settings
 $('.js-accordion-item .js-collapser').on('click', function() {

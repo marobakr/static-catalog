@@ -1,3 +1,8 @@
+/*
+ * vanilla-lazyload
+ * Link: https://github.com/verlok/vanilla-lazyload
+ */
+
 (function (global, factory) {
   typeof exports === 'object' && typeof module !== 'undefined' ? module.exports = factory() :
   typeof define === 'function' && define.amd ? define(factory) :
