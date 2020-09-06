@@ -47,6 +47,16 @@
     //     linear-gradient(to left, rgba(0,0,0,.25), rgba(255,255,255,0));
     // }
   } // END: To Tablet size
+
+  &-flex {
+    text-align: center;
+    overflow-x: auto;
+  
+  
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
 }
 
 .table {

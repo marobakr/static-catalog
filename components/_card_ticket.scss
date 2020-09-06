@@ -101,18 +101,7 @@ $card-bg-color: darken($color-monochrome-dark-grey, 11%);
 
     &:after,
     &:before {
-      background: $color-monochrome-light-grey;
-      border-radius: 50%;
-      height: 2rem;
-      width: 2rem;
-      top: 50%;
-      bottom: auto;
-    }
-
-    hr{
-      margin-bottom: 2rem;
-    margin-top: 3rem;
-    border-style: dashed;
+      display: none;
     }
   }
 }
