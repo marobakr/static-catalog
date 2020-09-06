@@ -1,6 +1,55 @@
 // Imports
 @import "../../imports/functions";
 
-/******** START: SPOC Mi Nav ********/
 
+%scaleUp {
+  transform: scale(1);
+  transition: transform 0.2s ease-out;
+}
+/******** START: SPOC Mi Nav ********/
+.spoc-mi-nav {
+  &-head {
+    line-height: 1;
+    margin-bottom: 1rem;  
+  }
+
+  &-list {
+    list-style: none;
+
+    li {
+      padding: 1rem 0;
+      border-top: 1px dashed $color-monochrome-silver;
+      cursor: pointer;
+      user-select: none;
+
+      &:last-child {
+        padding-bottom: 0;
+      }
+
+      &:hover {
+        .spoc-mi-nav-list-icon {
+          transform: scale(1.1);
+        }
+
+        .spoc-mi-nav-list-arrow {
+          transform: scale(1.2);
+        }
+      }
+    }
+    
+    &-icon {
+      @extend %scaleUp;
+    }
+
+    &-text {
+      & > * {
+        line-height: 1;
+      }
+    }
+
+    &-arrow {
+      @extend %scaleUp;
+    }
+  }
+}
 /******** END: SPOC Mi Nav ********/
