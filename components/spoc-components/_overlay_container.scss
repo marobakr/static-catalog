@@ -1,0 +1,57 @@
+@import "../../imports/functions";
+
+// START: Overlay container styles
+.overlay {
+  // Overlay Container
+  &-container {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    position: fixed;
+    top: 0;
+    z-index: 99;
+    background: rgba(0, 0, 0, 0.5);
+
+    @include media-breakpoint-up(md){
+      align-items: center;
+    }
+  }
+
+  // Overlay Body
+  &-body {
+    width: 367px;
+    max-height: 80%;
+    position: relative;
+    background: $white;
+    padding: $grid-gutter-width / 2;
+    border-radius: $border-radius $border-radius 0 0;
+    box-shadow: $box-shadow;
+    overflow: auto;
+
+    @include media-breakpoint-up(md){
+      border-radius: $border-radius;
+    }
+  }
+
+  // Overlay close icon
+  &-close {
+    position: absolute;
+    top: $grid-gutter-width / 2;
+    cursor: pointer;
+
+    // EN style
+    #{$ltr} & {
+      right: $grid-gutter-width / 2;
+    }
+
+    // AR style
+    #{$rtl} & {
+      left: $grid-gutter-width / 2;
+    }
+
+  }
+}
+
+// END: Overlay container styles
