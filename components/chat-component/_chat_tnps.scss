@@ -73,4 +73,42 @@
       }
     }
   }
+
+  &-question-yes-no {
+    flex: 1;
+    text-align: center;
+
+    &-input{
+
+      display: none;
+
+      &:checked + .tnps-question-yes-no-label {
+        color: $color-white;
+        fill: $color-white;
+        background-color: $main-color;
+        border-color: $main-color;
+
+        &:hover {
+          // color: $color-white;
+          background-color: $color-digital-maroon;
+          border-color: $color-digital-maroon;
+        }
+      }
+    }
+    &-label {
+      @include button($font-size-base, $border-radius-default, $button-shadow);
+      color: $color-monochrome-dark-grey;
+      background-color: $color-transparent;
+      border-color: $color-monochrome-dark-grey;
+      box-shadow: none;
+
+      &:hover {
+        background-color: $color-monochrome-aluminium;
+        border-color: lighten($color-monochrome-dark-grey, 24%);
+      }
+      &:focus {
+        background-color: $color-transparent;
+      }
+    }
+  }
 }
