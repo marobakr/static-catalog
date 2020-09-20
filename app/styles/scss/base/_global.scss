@@ -92,6 +92,11 @@ a {
   overflow: hidden;
 }
 
+//For pages with mini content
+.page-mini {
+  min-height: calc(100vh - 180px ); // 100vh - Height header - Height footer spoc
+}
+
 /******** START: Nav backdrop Header ********/
 .nav {
   &-backdrop {
