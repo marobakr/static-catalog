@@ -249,7 +249,6 @@ $alert-arrow-corner-space: 40px;
     &-start {
       @extend .alert-arrow-top;
       &::after {
-        @extend .alert-arrow-top::after;
         #{$ltr} & {
           left: $alert-arrow-corner-space;
         }
@@ -261,7 +260,6 @@ $alert-arrow-corner-space: 40px;
     &-end {
       @extend .alert-arrow-top;
       &::after {
-        @extend .alert-arrow-top::after;
         #{$ltr} & {
           left: calc(100% - #{$alert-arrow-corner-space});
         }
@@ -292,7 +290,6 @@ $alert-arrow-corner-space: 40px;
     &-start {
       @extend .alert-arrow-bottom;
       &::after {
-        @extend .alert-arrow-bottom::after;
         #{$ltr} & {
           left: $alert-arrow-corner-space;
         }
@@ -304,7 +301,6 @@ $alert-arrow-corner-space: 40px;
     &-end {
       @extend .alert-arrow-bottom;
       &::after {
-        @extend .alert-arrow-bottom::after;
         #{$ltr} & {
           left: calc(100% - #{$alert-arrow-corner-space});
         }
