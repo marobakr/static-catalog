@@ -148,21 +148,28 @@ var userRolesObj = {
     roleConverged: 'ROLE_CONVERGED',
     roleseparator: 'ROLE_SEPARATOR',
     roleFlexfamily:'FLEX_FAMILY',
-	rolePrepaid:'ROLE_PREPAID'
+	rolePrepaid:'ROLE_PREPAID',
+	roleredfamily:'ROLE_RED_FAMILY_OWNER'
   };
 
 function routeToRatePlanPage(roles){
-        if (roles.includes(userRolesObj.rolePostpaid )) {
-            return  window.location.replace('redmanagement');
-          }else if (roles.includes(userRolesObj.roleConverged )) {
+          // var userRoles = window.localStorage.setItem('userRoles', keycloak.tokenParsed.userInfo.authorities.join(','))
+        if (roles.includes(userRolesObj.roleRed)) { // modified by waleed
+		if (roles.includes(userRolesObj.roleConverged || userRolesObj.roleredfamily )) {
             return  window.location.replace('https://web.vodafone.com.eg/spa/redHome');
-          }else if (roles.includes(userRolesObj.roleFlex ||  userRolesObj.roleFlexCL || userRolesObj.roleFlexfamily)) {
+          }else{
+		     if(window.ngMode == 'systemjs'){
+                AngularAppsLoader.loadingSemaphore++;        
+                 }
+            return  window.location.replace('redmanagement');
+		  }
+		}
+        else if (roles.includes(userRolesObj.roleFlex ||  userRolesObj.roleFlexCL || userRolesObj.roleFlexfamily)) {
             return  window.location.replace('https://web.vodafone.com.eg/spa/flexHome');
-        }else if (roles.includes(userRolesObj.rolePrepaid)) {
+        }
+		else{
             return  window.location.replace('https://web.vodafone.com.eg/spa/myHome');
-        }else {
-            return  window.location.replace( 'mymanagement');
-          }
+        }
 }
 
 //----------------------------------------------------------
