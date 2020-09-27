@@ -88,6 +88,10 @@
             margin: 17px;
           }
 
+          span {
+            white-space: nowrap;
+          }
+
           // Link active status
           &.active {
             position: relative;

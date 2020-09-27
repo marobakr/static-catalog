@@ -50,6 +50,7 @@ header {
     padding: 4px 20px;
     color: $color-monochrome-silver;
     transition: all 0.15s ease;
+    cursor: pointer;
 
     &:hover {
       color: $color-monochrome-dark-grey;
@@ -205,6 +206,7 @@ header {
   width: 100%;
   display: none !important;
   background: $color-primary-white;
+  overflow-x: scroll;
 
   @include media-breakpoint-up(md) {
     // START: Tablet size
@@ -214,6 +216,7 @@ header {
     width: 330px;
     border: 1px solid $color-monochrome-silver;
     box-shadow: 0 0 6px $color-monochrome-silver;
+    max-height: 400px;
     #{$ltr} & {
       left: auto;
     }
@@ -513,6 +516,7 @@ header {
 /* Height */
 ::-webkit-scrollbar {
   height: 5px;
+  width: 5px;
 }
 
 /* Track */
