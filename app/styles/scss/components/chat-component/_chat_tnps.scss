@@ -49,12 +49,12 @@
 
         #{$ltr} & {
           right: 0px;
-          background: linear-gradient(to right, $color-transparent, $color-monochrome-aluminium, $color-monochrome-aluminium);
+          background-image: linear-gradient(to right, rgba(235, 235, 235, 0), $color-monochrome-aluminium, $color-monochrome-aluminium);
         }
 
         #{$rtl} & {
           left: 0px;
-          background: linear-gradient(to right, $color-monochrome-aluminium, $color-monochrome-aluminium, $color-transparent);
+          background-image: linear-gradient(to right, $color-monochrome-aluminium, $color-monochrome-aluminium, rgba(235, 235, 235, 0));
         }
       }
       #{$ltr} & {
