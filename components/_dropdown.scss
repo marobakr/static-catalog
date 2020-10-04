@@ -4,63 +4,67 @@
 /******** START: Dropdown ********/
 /*Dropdown Toggl*/
 .dropdown-toggle {
-  white-space: nowrap;
-  background: $color-monochrome-light-grey;
-  border: 1px solid $color-monochrome-anthracite;
-  color: $black;
-  border-radius: 6px;
-  box-shadow: none !important;
-  outline: 0 !important;
-  position: relative;
-  width: 100%;
-  display: flex;
-  justify-content: space-between;
-  // align-items: center;
-  font-size: 1.1rem;
-  margin-bottom: 0;
-  .icon-down-arrow {
-    background: $white;
-    height: 100%;
-    width: 50px;
-    // line-height: 43px;
-    position: absolute;
-    top: 0;
-
+  
+  // For Liferay
+  &:not(.icon-monospaced) {
+    white-space: nowrap;
+    background: $color-monochrome-light-grey;
+    border: 1px solid $color-monochrome-anthracite;
+    color: $black;
+    border-radius: 6px;
+    box-shadow: none !important;
+    outline: 0 !important;
+    position: relative;
+    width: 100%;
     display: flex;
-    justify-content: center;
-    align-items: center;
-    svg {
-      width: 20px;
-      height: 20px;
-      transform: rotateZ(90deg);
-    }
-    #{$ltr} & {
-      border-top-right-radius: 6px;
-      border-bottom-right-radius: 6px;
-      border-left: 1px solid $color-monochrome-mid-grey;
-      right: 0;
-    }
-    #{$rtl} & {
-      border-top-left-radius: 6px;
-      border-bottom-left-radius: 6px;
-      border-right: 1px solid $color-monochrome-mid-grey;
-      left: 0;
-    }
-  }
-  &:disabled,
-  &:disabled:hover {
-    color: rgba($color: $black, $alpha: 0.2);
+    justify-content: space-between;
+    // align-items: center;
+    font-size: 1.1rem;
+    margin-bottom: 0;
     .icon-down-arrow {
+      background: $white;
+      height: 100%;
+      width: 50px;
+      // line-height: 43px;
+      position: absolute;
+      top: 0;
+  
+      display: flex;
+      justify-content: center;
+      align-items: center;
       svg {
-        opacity: 0.2;
+        width: 20px;
+        height: 20px;
+        transform: rotateZ(90deg);
+      }
+      #{$ltr} & {
+        border-top-right-radius: 6px;
+        border-bottom-right-radius: 6px;
+        border-left: 1px solid $color-monochrome-mid-grey;
+        right: 0;
+      }
+      #{$rtl} & {
+        border-top-left-radius: 6px;
+        border-bottom-left-radius: 6px;
+        border-right: 1px solid $color-monochrome-mid-grey;
+        left: 0;
       }
     }
-  }
-  #{$ltr} & {
-    padding: 0.75rem 0 0.75rem 2rem;
-  }
-  #{$rtl} & {
-    padding: 0.75rem 2rem 0.75rem 0;
+    &:disabled,
+    &:disabled:hover {
+      color: rgba($color: $black, $alpha: 0.2);
+      .icon-down-arrow {
+        svg {
+          opacity: 0.2;
+        }
+      }
+    }
+    #{$ltr} & {
+      padding: 0.75rem 0 0.75rem 2rem;
+    }
+    #{$rtl} & {
+      padding: 0.75rem 2rem 0.75rem 0;
+    }
   }
 }
 
