@@ -32,6 +32,7 @@
     }
     p {
       margin-bottom: 0;
+      text-align: center;
     }
 
   }
@@ -39,6 +40,7 @@
   // Overlay input container
   &-input {
     margin-bottom: $grid-gutter-width/2;
+    width: 100%;
   }
 
   .small {
