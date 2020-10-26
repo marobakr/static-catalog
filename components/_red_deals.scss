@@ -1,0 +1,128 @@
+// Imports
+@import "../imports/functions";
+
+.red-deals {
+  background: $color-primary-red;
+  // background: url("../images/red-deails-desktop-mobile.png"), $color-primary-red;
+  // background-repeat: no-repeat;
+  // background-size: contain;
+  // background-position-y: -100px;
+  color: $color-white;
+  height: 100vh;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  overflow-y: scroll;
+
+  @include media-breakpoint-up(md) {
+    // background: url("../images/red-deails-desktop.png"), $color-primary-red;
+    // background-repeat: no-repeat;
+    // background-size: contain;
+    // background-position-y: 0;
+  }
+
+  .close {
+    position: absolute;
+    top: 2rem;
+    z-index: 9;
+
+    #{$ltr} & {
+      right: 2rem;
+    }
+    #{$rtl} & {
+      left: 2rem;
+    }
+  }
+
+  &-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    height: 270px;
+    overflow: hidden;
+    img {
+      width: 100%;
+      height: 100%;
+      @include media-breakpoint-up(md) {
+        height: auto;
+      }
+    }
+
+    @include media-breakpoint-up(md) {
+      height: 100%;
+      right: auto;
+      left: -50%;
+      overflow: hidden;
+    }
+  }
+
+  .number {
+    height: 70px;
+    width: 70px;
+    background: rgba($color-primary-white, 0.125);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 1px 3px 0 rgba($color-monochrome-black, 0.1);
+    padding: 1rem;
+
+    @include media-breakpoint-up(lg) {
+      height: 100px;
+      width: 100px;
+    }
+  }
+
+  .list-inline-item:not(:last-child) {
+    #{$ltr} & {
+      margin-right: 1rem;
+    }
+    #{$rtl} & {
+      margin-left: 1rem;
+    }
+  }
+}
+
+.red-deals-number {
+  position: relative;
+  float: left;
+  background: rgba($color-primary-white, 0.125);
+  border-radius: 50%;
+  margin-bottom: 1rem;
+
+  &-text {
+    text-align: center;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    margin: 0;
+  }
+
+  &-dummy-circle {
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 1;
+  }
+
+  &-timer-circle {
+    z-index: 2;
+    position: relative;
+    -webkit-transform: rotate(-90deg);
+    transform: rotate(-90deg);
+  }
+  
+  &-circle-animation {
+    stroke-dasharray: 273; /* this value is the pixel circumference of the circle */
+    stroke-dashoffset: 273;
+    transition: all 1s linear;
+    stroke: $color-primary-white;
+  }
+}
+
