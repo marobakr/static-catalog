@@ -2,7 +2,7 @@ var countDownDate = new Date("Jan 5, 2021 00:00:00").getTime();
       //
       var seconds_minutes = 60;
       var hours_time = 24;
-      var initialOffset = 273;
+      var initialOffset = 328;
       var i;
       var timer_content;
       var rotation_class;
@@ -10,6 +10,10 @@ var countDownDate = new Date("Jan 5, 2021 00:00:00").getTime();
       var minutes_border;
       var hours_border;
       var days_border;
+      ///
+      if($(window).width() <= 768){
+        initialOffset = 246
+      }
       /////
       var x = setInterval(function () {
         var now = new Date().getTime();

@@ -3,12 +3,7 @@
 
 .red-deals {
   background: $color-primary-red;
-  // background: url("../images/red-deails-desktop-mobile.png"), $color-primary-red;
-  // background-repeat: no-repeat;
-  // background-size: contain;
-  // background-position-y: -100px;
   color: $color-white;
-  height: 100vh;
   position: fixed;
   top: 0;
   left: 0;
@@ -16,13 +11,7 @@
   bottom: 0;
   overflow-y: scroll;
 
-  @include media-breakpoint-up(md) {
-    // background: url("../images/red-deails-desktop.png"), $color-primary-red;
-    // background-repeat: no-repeat;
-    // background-size: contain;
-    // background-position-y: 0;
-  }
-
+  //close
   .close {
     position: absolute;
     top: 2rem;
@@ -35,7 +24,7 @@
       left: 2rem;
     }
   }
-
+  //Background img
   &-bg {
     position: absolute;
     top: 0;
@@ -50,44 +39,43 @@
       @include media-breakpoint-up(md) {
         height: auto;
       }
+      #{$rtl} & {
+        -webkit-transform: scaleX(-1);
+        transform: scaleX(-1);
+      }
     }
 
     @include media-breakpoint-up(md) {
       height: 100%;
-      right: auto;
-      left: -50%;
       overflow: hidden;
+      #{$ltr} & {
+        right: auto;
+        left: -50%;
+      }
+      #{$rtl} & {
+        left: auto;
+        right: -50%;
+      }
     }
   }
-
-  .number {
-    height: 70px;
-    width: 70px;
-    background: rgba($color-primary-white, 0.125);
-    border-radius: 50%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    margin-bottom: 1.5rem;
-    box-shadow: 0 1px 3px 0 rgba($color-monochrome-black, 0.1);
-    padding: 1rem;
-
-    @include media-breakpoint-up(lg) {
-      height: 100px;
-      width: 100px;
-    }
-  }
-
+  //List
   .list-inline-item:not(:last-child) {
     #{$ltr} & {
-      margin-right: 1rem;
+      margin-right: 1.5rem;
+      @include media-breakpoint-down(md) {
+        margin: 0;
+      }
     }
     #{$rtl} & {
-      margin-left: 1rem;
+      margin-left: 1.5rem;
+      @include media-breakpoint-down(md) {
+        margin: 0;
+      }
     }
   }
 }
 
+//Count Down
 .red-deals-number {
   position: relative;
   float: left;
@@ -104,6 +92,28 @@
     margin: 0;
   }
 
+  &-circle{
+    width: 120px;
+    height: 120px;
+    g{
+      circle {
+        r: 52px;
+        cy: 60;
+        cx: 60;
+        @include media-breakpoint-down(md) {
+          r: 39px;
+          cy: 45;
+          cx: 45;
+        }
+      }
+    }
+
+    @include media-breakpoint-down(md) {
+      width: 90px;
+      height: 90px;
+    }
+  }
+
   &-dummy-circle {
     position: absolute;
     left: 0;
@@ -117,12 +127,15 @@
     -webkit-transform: rotate(-90deg);
     transform: rotate(-90deg);
   }
-  
+
   &-circle-animation {
-    stroke-dasharray: 273; /* this value is the pixel circumference of the circle */
-    stroke-dashoffset: 273;
+    stroke-dasharray: 328; /* this value is the pixel circumference of the circle */
+    stroke-dashoffset: 328;
     transition: all 1s linear;
     stroke: $color-primary-white;
+    @include media-breakpoint-down(md) {
+      stroke-dasharray: 246; /* this value is the pixel circumference of the circle */
+      stroke-dashoffset: 246;
+    }
   }
 }
-
