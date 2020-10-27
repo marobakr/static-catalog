@@ -47,6 +47,10 @@
       & > * {
         line-height: 1;
       }
+
+      .active & {
+        color: $color-primary-red;
+      }
     }
 
     &-arrow {
