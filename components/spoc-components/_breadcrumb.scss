@@ -99,6 +99,7 @@
   &-link {
     vertical-align: middle;
     text-decoration: underline;
+    cursor: pointer;
 
     .breadcrumb-item:last-child & {
       color: lighten($color-monochrome-dark-grey, 25%);
