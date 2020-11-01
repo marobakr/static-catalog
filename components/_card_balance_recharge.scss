@@ -1,0 +1,74 @@
+@import "../imports/functions";
+
+/******** START: Card Balance Recharge ********/
+.card {
+  &-balance {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    background: $color-white;
+    color: $color-monochrome-dark-grey;
+    padding: $grid-gutter-width/2;
+
+    &.shimmer {
+      .icon-space{
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+
+        #{$ltr} &{
+          margin-right: $grid-gutter-width/2;
+        }
+
+        #{$rtl} &{
+          margin-right: $grid-gutter-width/2;
+        }
+      }
+
+      .shimmer-content{
+        width: 70px;
+      }
+
+      .shimmer-title{
+        width: 120px;
+        margin-bottom: 0;
+      }
+    }
+  }
+
+  &-icon-text {
+    display: flex;
+    align-items: center;
+  }
+
+  &-icon-container {
+    width: 60px;
+    height: 60px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    background: $color-monochrome-light-grey;
+
+    #{$ltr} &{
+      margin-right: $grid-gutter-width/2;
+    }
+
+    #{$rtl} &{
+      margin-right: $grid-gutter-width/2;
+    }
+  }
+
+  &-text {
+    p {
+      margin-bottom: $grid-gutter-width/6;
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+  }
+}
+
+/******** END: Card Balance Recharge ********/

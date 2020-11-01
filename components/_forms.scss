@@ -59,6 +59,29 @@
 /******** Start: Normal Form ********/
 .form-group {
   margin-bottom: 1.5rem;
+
+  .input-text {
+    display: flex;
+    align-items: center;
+    position: absolute;
+    margin: $grid-gutter-width/6 $grid-gutter-width/2;
+    top: 0;
+    bottom: 0;
+    background-color: $white;
+    cursor: pointer;
+
+    &:hover {
+      color: $color-primary-red;
+    }
+
+    #{$ltr-global} & {
+      right: 0;
+    }
+
+    #{$rtl-global} & {
+      left: 0;
+    }
+  }
 }
 label {
   color: $black;
@@ -140,3 +163,19 @@ label {
   }
 }
 /******** END: Customize Form ********/
+
+/******** START: Center icon container *******/
+.center-icon-container{
+  width: 40px;
+  height: 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: $grid-gutter-width/3;
+  margin: auto -20px;
+  background-color: $color-primary-red;
+  box-shadow: $box-shadow-sm;
+  border-radius: 50%;
+  z-index: 2;
+}
+/******** END: Center icon container *******/
