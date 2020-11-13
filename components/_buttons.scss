@@ -227,6 +227,16 @@
         }
       }
     }
+
+    &-active {
+      border-color: $color-primary-red;
+      background-color: $color-white;
+      &:focus {
+        border-color: $color-primary-red !important;
+        color: $color-monochrome-dark-grey;
+        background-color: $color-white;
+      }
+    }
   }
 
   // .btn-icon
