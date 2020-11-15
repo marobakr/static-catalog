@@ -59,6 +59,30 @@
 /******** Start: Normal Form ********/
 .form-group {
   margin-bottom: 1.5rem;
+
+  .input-text {
+    display: flex;
+    align-items: center;
+    position: absolute;
+    margin: 0 $grid-gutter-width/2;
+    top: 50%;
+    transform: translateY(-50%);
+    // bottom: 0;
+    background-color: $white;
+    cursor: pointer;
+
+    &:hover {
+      color: $color-primary-red;
+    }
+
+    #{$ltr-global} & {
+      right: 0;
+    }
+
+    #{$rtl-global} & {
+      left: 0;
+    }
+  }
 }
 label {
   color: $black;
@@ -140,3 +164,83 @@ label {
   }
 }
 /******** END: Customize Form ********/
+
+/******** START: Center icon container *******/
+.center-icon-container{
+  width: 40px;
+  height: 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: $grid-gutter-width/3;
+  margin: auto -20px;
+  background-color: $color-primary-red;
+  box-shadow: $box-shadow-sm;
+  border-radius: 50%;
+  z-index: 2;
+}
+/******** END: Center icon container *******/
+
+/******** START: Dropdown Select *******/
+.dropdown-select {
+  display: inline-block;
+  width: 100%;
+  height: calc(1.4em + 1rem + 2px);
+  padding: $custom-select-padding-y ($custom-select-padding-x + $custom-select-indicator-padding) $custom-select-padding-y $custom-select-padding-x;
+  line-height: $custom-select-line-height;
+  color: $color-monochrome-platinum;
+  vertical-align: middle;
+  background: $custom-select-bg $custom-select-indicator no-repeat right $custom-select-padding-x center;
+  background-size: $custom-select-bg-size;
+  border: $custom-select-border-width solid $custom-select-border-color;
+  @if $enable-rounded {
+    border-radius: $custom-select-border-radius;
+  } @else {
+    border-radius: 0;
+  }
+  appearance: none;
+
+  &:focus {
+    border-color: $custom-select-focus-border-color;
+    outline: 0;
+    box-shadow: $custom-select-focus-box-shadow;
+
+    &::-ms-value {
+      color: $input-color;
+      background-color: $input-bg;
+    }
+  }
+
+  &[multiple],
+  &[size]:not([size="1"]) {
+    height: auto;
+    padding-right: $custom-select-padding-x;
+    background-image: none;
+  }
+
+  &:disabled {
+    color: $custom-select-disabled-color;
+    background-color: $custom-select-disabled-bg;
+  }
+
+  // Hides the default caret in IE11
+  &::-ms-expand {
+    opacity: 0;
+  }
+}
+
+.dropdown-select-lg {
+  height: calc(1.6em + 1rem + 2px);
+  padding-top: $custom-select-padding-y;
+  padding-bottom: $custom-select-padding-y;
+  font-size: $font-size-base;
+
+  #{$rtl} & {
+    font-family: $font-family-regular-ar;
+  }
+
+  #{$ltr} & {
+    font-family: $font-family-regular-en;
+  }
+}
+/******** END: Dropdown Select *******/
