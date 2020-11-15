@@ -1,0 +1,33 @@
+@import "../imports/functions";
+
+//START: Recent recharge card styles
+.card-recent-recharge {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: $grid-gutter-width/2;
+  background-color: $white;
+  box-shadow: $box-shadow;
+
+  .top-space {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding-bottom: $grid-gutter-width/2;
+  }
+
+  .bottom-space {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding-top: $grid-gutter-width/2;
+    border-top: 1px solid $color-monochrome-silver;
+
+    @include media-breakpoint-down(sm) {
+      flex-direction: column;
+      align-items: stretch;
+    }
+  }
+}
+
+//END: Recent recharge card styles
