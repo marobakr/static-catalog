@@ -53,7 +53,9 @@
 }
 
 .modal {
-  display: none;
+  &:not([class*="yui3"]) {
+    display: none;
+  }
 }
 
 // Overlay
