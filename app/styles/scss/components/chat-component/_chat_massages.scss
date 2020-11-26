@@ -17,7 +17,7 @@ $sender-icon-width: 55px;
     padding: 5px 10px;
     margin: auto;
     position: absolute;
-    top: 10px;
+    bottom: 10px;
     left: 0;
     right: 0;
     background-color: $white;
@@ -25,6 +25,10 @@ $sender-icon-width: 55px;
     border-radius: $border-radius;
     box-shadow: $box-shadow;
     cursor: pointer;
+
+    &.with-input{
+      bottom: 60px;
+    }
   }
 
   .chat-messages-space {

@@ -310,6 +310,13 @@ $alert-arrow-corner-space: 40px;
       }
     }
   }
+
+  &.alert-dark {
+    .alert-content {
+      background-color: $color-monochrome-dark-grey;
+      color: $white;
+    }
+  }
 }
 
 [class*="alert-arrow-"] {
