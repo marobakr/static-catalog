@@ -8,6 +8,7 @@
   padding: $grid-gutter-width/2;
   background-color: $white;
   box-shadow: $box-shadow;
+  overflow: hidden;
 
   .top-space {
     display: flex;
@@ -27,6 +28,14 @@
       flex-direction: column;
       align-items: stretch;
     }
+  }
+
+  .gray-space {
+    display: flex;
+    justify-content: space-between;
+    background: $color-monochrome-aluminium;
+    padding: $grid-gutter-width/2;
+    margin: $grid-gutter-width/2 (-$grid-gutter-width/2) (-$grid-gutter-width/2);
   }
 }
 
