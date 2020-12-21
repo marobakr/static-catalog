@@ -387,6 +387,8 @@ header {
   }
 
   &-list {
+    min-width: 137px;
+    
     & > li {
       display: inline-block;
       
