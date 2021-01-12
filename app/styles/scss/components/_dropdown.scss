@@ -101,6 +101,22 @@
   }
 }
 
+.dropdown-menu-light {
+  width: auto;
+  background: $color-white;
+  border: 1px solid $color-monochrome-aluminium;
+  border-radius: $border-radius-default;
+  padding: 0.5rem 0;
+  #{$ltr} & {
+    right: 0 !important;
+    left: auto !important;
+  }
+  #{$rtl} & {
+    right: auto !important;
+    left: 0 !important;
+  }
+}
+
 .dropdown-item {
   display: block;
   width: 100%; // For `<button>`s
@@ -114,6 +130,14 @@
   &:focus {
     color: $black;
     background-color: transparent;
+  }
+  .dropdown-menu-light & {
+    padding: 0.5rem 1rem;
+    &:hover,
+    &:focus,
+    &.active {
+      color: $color-primary-red;
+    }
   }
 }
 .btn-group {
