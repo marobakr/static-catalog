@@ -86,6 +86,9 @@
   @extend %smooth-scroll;
   overflow-x: auto;
   overflow-y: hidden;
+  @include media-breakpoint-down(md) {
+    padding: 0 1rem;
+  }
 
   &:hover {
     @include scroll-bar(
