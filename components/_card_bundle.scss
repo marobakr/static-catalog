@@ -239,7 +239,7 @@
 .card {
   &-bundle {
     &-flex {
-      padding: 0 1rem 1rem;
+      padding: 1rem;
       .card-used-data {
         color: $color-primary-red;
         // @include font-regular;
