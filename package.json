@@ -49,8 +49,8 @@
     "push-hanan": "git push && git subtree push --prefix=app/styles/scss/ https://git.vf-eg.internal.vodafone.com/WEB/UI/SCSS.git develop",
     "pull-badr": "git pull &&  git subtree pull --prefix=app/styles/scss/ https://git.vf-eg.internal.vodafone.com/WEB/UI/SCSS.git develop",
     "push-badr": "git push && git subtree push --prefix=app/styles/scss/ https://git.vf-eg.internal.vodafone.com/WEB/UI/SCSS.git develop",
-    "pull-mohab": "git pull &&  git subtree pull --prefix=app/styles/scss/ https://git.vf-eg.internal.vodafone.com/WEB/UI/SCSS.git develop",
-    "push-mohab": "git push && git subtree push --prefix=app/styles/scss/ https://git.vf-eg.internal.vodafone.com/WEB/UI/SCSS.git develop"
+    "mohab-pull": "git pull &&  git subtree pull --prefix=app/styles/scss/ https://git.vf-eg.internal.vodafone.com/WEB/UI/SCSS.git develop",
+    "mohab-push": "git push && git subtree push --prefix=app/styles/scss/ https://git.vf-eg.internal.vodafone.com/WEB/UI/SCSS.git develop"
   },
   "browserslist": [
     "> 1%",
