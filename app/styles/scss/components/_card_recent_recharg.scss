@@ -15,6 +15,7 @@
     justify-content: space-between;
     align-items: flex-end;
     padding-bottom: $grid-gutter-width/2;
+    border-bottom: 1px solid $color-monochrome-silver;
   }
 
   .bottom-space {
@@ -22,7 +23,6 @@
     justify-content: space-between;
     align-items: flex-end;
     padding-top: $grid-gutter-width/2;
-    border-top: 1px solid $color-monochrome-silver;
 
     @include media-breakpoint-down(sm) {
       flex-direction: column;

@@ -360,6 +360,7 @@ header {
 .switch-account {
   position: relative;
   z-index: 1;
+  cursor: pointer;
 
   &:after {
     @include accordion-arrow;

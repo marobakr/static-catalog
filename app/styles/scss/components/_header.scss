@@ -387,6 +387,7 @@ header {
   }
 
   &-list {
+    
     & > li {
       display: inline-block;
       
@@ -499,6 +500,8 @@ header {
     } // END: Tablet size
 
     @include media-breakpoint-up(lg) {
+      min-width: 137px;
+      
       // START: Desktop size
       .nav-step-three {
         width: 260px;
