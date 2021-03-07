@@ -1,0 +1,409 @@
+// Imports
+@import "../imports/functions";
+@import "../utils/utils_font";
+
+// Footer Accordion Mixin
+@mixin _footer_accordion($deep: "") {
+  #{$deep} .footer-accordion {
+    width: 100%;
+    margin-bottom: 0;
+
+    .card-header {
+      border: 0;
+      background: $color-monochrome-transparent;
+      padding: 0;
+      @include media-breakpoint-up(lg) {
+        // START: Desktop size
+        cursor: default !important;
+        pointer-events: none;
+      }
+      // END: Desktop size
+    }
+
+    .accordion-heading-toggle {
+      @include media-breakpoint-up(lg) {
+        // START: Desktop size
+        cursor: default !important;
+        pointer-events: none;
+      }
+      // END: Desktop size
+    }
+
+    .btn-accordion {
+      background: $color-monochrome-transparent;
+      width: 100%;
+      color: $white;
+      box-shadow: none;
+      font-size: 1.3rem;
+      padding: 0.6rem 0 1rem 0.6rem;
+      border: 0;
+      border-top: 1px solid rgba($color: $color-white, $alpha: 0.5);
+      border-radius: 0;
+      margin-bottom: 0;
+      display: flex;
+      justify-content: space-between;
+      white-space: normal;
+      cursor: default !important;
+      pointer-events: none;
+
+      &.js-btn-accordion {
+        pointer-events: auto;
+      }
+
+      @include media-breakpoint-up(md) {
+        // START: Tablet size
+        font-weight: normal;
+        @include font-light;
+      }
+      // END: Tablet size
+      @include media-breakpoint-up(lg) {
+        // START: Desktop size
+        border-top: 0;
+        margin-bottom: 1.7rem;
+        padding: 0;
+        font-size: 1.5rem;
+        cursor: pointer !important;
+        pointer-events: auto;
+      }
+      // END: Desktop size
+    }
+
+    .card-body {
+      padding: 0 0.8rem 1.4rem;
+      @include media-breakpoint-up(lg) {
+        // START: Desktop size
+        padding: 0;
+      }
+      // END: Desktop size
+    }
+
+    .footerList {
+      background: $color-monochrome-transparent;
+      box-shadow: none;
+      border: 0;
+    }
+
+    .footer-list {
+      list-style: none;
+
+      .footer-list-item {
+        margin-bottom: 1rem;
+        @include media-breakpoint-up(lg) {
+          // START: Desktop size
+          margin-bottom: 0.9rem;
+        }
+        // END: Desktop size
+      }
+
+      .footer-list-link {
+        font-size: 1rem;
+        cursor: pointer;
+      }
+    }
+
+    @include media-breakpoint-up(lg) {
+      // START: Desktop size
+      margin-top: 4.3rem;
+      margin-bottom: 3.75rem;
+    }
+    // END: Desktop size
+  }
+}
+
+@mixin _accordion_arrow($deep: "") {
+  #{$deep} .accordion-arrow {
+    top: 8px;
+    position: absolute;
+    fill: $color-monochrome-light-grey;
+
+    svg {
+      width: 1.5rem;
+      height: 1.5rem;
+      color: $color-monochrome-light-grey;
+    }
+
+    &.accordion-arrow-down {
+      transition: all 0.25s linear;
+      fill: transparent;
+
+      .btn-accordion[aria-expanded="true"]:not(.collapsed) & {
+        transform: scaleY(-1);
+        filter: fliph;
+      }
+    }
+
+    #{$ltr} & {
+      right: 15px;
+    }
+
+    #{$rtl} & {
+      left: 15px;
+
+      &:not(.accordion-arrow-down) {
+        transform: scaleX(-1);
+      }
+    }
+
+    @include media-breakpoint-up(lg) {
+      // START: Desktop size
+      display: none;
+    }
+    // END: Desktop size
+  }
+
+  #{$deep} .panel.panel-open .btn-accordion .accordion-arrow-down {
+    transform: scaleY(-1);
+    filter: fliph;
+  }
+}
+
+/******** START: Main Footer ********/
+footer {
+  background: $color-monochrome-dark-grey;
+  color: $white;
+  padding: 2rem 0;
+
+  :focus {
+    outline: none !important;
+  }
+
+  @include media-breakpoint-up(lg) {
+    // START: Desktop size
+    padding: 3rem 0;
+  }
+  // END: Desktop size
+}
+
+/******** END: Main Footer ********/
+
+/*Start Footer Social*/
+.footer-social {
+  margin-bottom: 1rem;
+  list-style: none;
+  display: flex;
+  justify-content: center;
+
+  .footer-social-item {
+    padding: 0 0.7rem;
+    margin: 0;
+
+    &:last-child {
+      #{$ltr} & {
+        padding-right: 0;
+      }
+
+      #{$rtl} & {
+        padding-left: 0;
+      }
+    }
+
+    &:first-child {
+      #{$ltr} & {
+        padding-left: 0;
+      }
+
+      #{$rtl} & {
+        padding-right: 0;
+      }
+    }
+  }
+
+  @include media-breakpoint-up(md) {
+    // START: Tablet size
+    justify-content: flex-start;
+    margin-bottom: 1rem;
+  }
+  // END: Tablet size
+  @include media-breakpoint-up(lg) {
+    // START: Desktop size
+    margin-bottom: 0;
+  }
+  // END: Desktop size
+}
+
+.icon-social-footer {
+  width: 2.14rem;
+  height: 2.14rem;
+  @include media-breakpoint-up(md) {
+    // START: Tablet size
+    width: 2.6rem;
+    height: 2.6rem;
+  }
+  // END: Tablet size
+}
+
+/*Start Footer Ask Community*/
+.footer-ask-community {
+  font-size: 1.3rem;
+  text-align: center;
+  margin-bottom: 1.6rem;
+  display: block;
+
+  .icon-social-footer {
+    #{$ltr} & {
+      margin-left: 0.3rem;
+    }
+
+    #{$rtl} & {
+      margin-right: 0.3rem;
+    }
+  }
+
+  @include media-breakpoint-up(md) {
+    // START: Tablet size
+    margin-bottom: 0;
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    @include font-light;
+  }
+  // END: Tablet size
+  @include media-breakpoint-up(lg) {
+    // START: Desktop size
+    margin-bottom: 0;
+    @include font-regular;
+  }
+  // END: Desktop size
+  #{$ltr} & {
+    @include media-breakpoint-up(md) {
+      // START: Tablet size
+      text-align: right;
+    }
+    // END: Tablet size
+  }
+
+  #{$rtl} & {
+    @include media-breakpoint-up(md) {
+      // START: Tablet size
+      text-align: left;
+    }
+    // END: Tablet size
+  }
+}
+
+/*Start Footer Accordion*/
+// Project condition
+@if $project-path == $path-ng {
+  @include _footer_accordion($ng-deep);
+} @else if $project-path == $path-static {
+  @include _footer_accordion();
+}
+
+/*Start Footer Accordion Arrow*/
+// Project condition
+@if $project-path == $path-ng {
+  @include _accordion_arrow($ng-deep);
+} @else if $project-path == $path-static {
+  @include _accordion_arrow();
+}
+
+/*Start Footer Contact Find Switch*/
+.footer-contact-find-switch {
+  margin-bottom: 1.5rem;
+
+  .footer-list-link {
+    font-size: 1.3rem;
+    cursor: pointer !important;
+    pointer-events: auto;
+    @extend .font-regular;
+    @include media-breakpoint-up(md) {
+      // START: Tablet size
+      @include font-light;
+    }
+    // END: Tablet size
+    @include media-breakpoint-up(lg) {
+      // START: Desktop size
+      font-size: 1.5rem;
+    }
+    // END: Desktop size
+  }
+
+  @include media-breakpoint-up(lg) {
+    // START: Desktop size
+    margin-bottom: 3.75rem;
+    margin-top: 0;
+  }
+  // END: Desktop size
+}
+
+/*Start Footer contracts*/
+.footer-contracts {
+  display: flex;
+  list-style: none;
+
+  .footer-list-item {
+    &:last-child {
+      border: none;
+
+      #{$ltr} & {
+        padding-right: 0;
+        margin-right: 0;
+        border-right: 0;
+      }
+
+      #{$rtl} & {
+        padding-left: 0;
+        margin-left: 0;
+        border-left: 0;
+      }
+    }
+
+    .footer-list-link {
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    #{$ltr} & {
+      padding-right: 0.3rem;
+      margin-right: 0.5rem;
+      border-right: 1px solid $color-monochrome-light-grey;
+      @include media-breakpoint-up(md) {
+        // START: Tablet size
+        padding-right: 0.9rem;
+        margin-right: 0.9rem;
+      }
+      // END: Tablet size
+    }
+
+    #{$rtl} & {
+      padding-left: 0.3rem;
+      margin-left: 0.5rem;
+      border-left: 1px solid $color-monochrome-light-grey;
+      @include media-breakpoint-up(md) {
+        // START: Tablet size
+        padding-left: 0.9rem;
+        margin-left: 0.9rem;
+      }
+      // END: Tablet size
+    }
+  }
+}
+
+/*Start Footer Copyright*/
+.footer-copyright {
+  font-size: 1rem;
+  margin-top: 1rem;
+  @include media-breakpoint-up(md) {
+    // START: Tablet size
+    margin-top: 0;
+  }
+  // END: Tablet size
+  #{$ltr} & {
+    text-align: left;
+    @include media-breakpoint-up(md) {
+      // START: Tablet size
+      text-align: right;
+    }
+    // END: Tablet size
+  }
+
+  #{$rtl} & {
+    text-align: right;
+    @include media-breakpoint-up(md) {
+      // START: Tablet size
+      text-align: left;
+    }
+    // END: Tablet size
+  }
+}
+
+/******** END: Footer ********/
