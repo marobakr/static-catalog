@@ -11,28 +11,36 @@
     #{$ltr} & {
       padding-left: 2.5rem;
     }
+
     #{$rtl} & {
       padding-right: 2.5rem;
     }
+
     & ~ .btn {
       // display: none;
     }
+
     & ~ .search-form-icon-clear {
       display: none;
     }
+
     &:focus {
       #{$ltr} & {
         padding-left: 1rem;
       }
+
       #{$rtl} & {
         padding-right: 1rem;
       }
+
       & ~ .search-form-icon {
         display: none;
       }
+
       & ~ .search-form-icon-clear {
         display: flex;
       }
+
       @include media-breakpoint-up(lg) {
         & ~ .btn {
           display: flex;
@@ -48,6 +56,7 @@
         }
       }
     }
+
     @include media-breakpoint-up(lg) {
       #{$ltr} & {
         border-top-right-radius: 0;
@@ -59,29 +68,36 @@
       }
     }
   }
+
   //icons
   &-icon {
     position: absolute;
     top: 50%;
     transform: translate(0, -50%);
     line-height: 1;
+
     #{$ltr} & {
       left: 1rem;
     }
+
     #{$rtl} & {
       right: 1rem;
     }
+
     &-clear {
       -webkit-appearance: none !important;
       right: 1rem;
+
       #{$ltr} & {
         right: 1rem;
         left: auto;
       }
+
       #{$rtl} & {
         left: 1rem;
         right: auto;
       }
+
       @include media-breakpoint-up(lg) {
         #{$ltr} & {
           right: 10rem;
@@ -92,6 +108,7 @@
       }
     }
   }
+
   //button
   .btn {
     display: none;
@@ -99,6 +116,7 @@
     &:focus {
       border-color: $color-primary-red;
     }
+
     @include media-breakpoint-up(lg) {
       // START: Desktop size
       display: inline-block;
@@ -145,6 +163,37 @@
             left: 1rem;
           }
         }
+      }
+    }
+  }
+
+  &.search-form-with-select {
+    flex-direction: column;
+
+    @include media-breakpoint-up(md) {
+      flex-direction: row;
+    }
+
+    .form-select {
+      position: relative;
+      min-width: fit-content;
+      margin-bottom: 1rem;
+
+      @include media-breakpoint-up(md) {
+        margin-bottom: 0;
+
+        #{$ltr} & {
+          margin-right: 1rem;
+        }
+
+        #{$rtl} & {
+          margin-left: 1rem;
+        }
+      }
+
+      select {
+        height: 100%;
+        @extend .radius;
       }
     }
   }

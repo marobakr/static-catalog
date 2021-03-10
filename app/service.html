@@ -277,8 +277,19 @@
 
           <!--------- START: Search form --------->
           <form class="form" novalidate>
-            <div class="search-form d-flex">
+            <div class="search-form search-form-with-select d-flex">
               <!-- TODO: Add select DD here -->
+              <div class="form-select">
+                <select class="p-start-3 radius" aria-label="Default select example">
+                  <option selected>Open this select menu</option>
+                  <option value="1">One</option>
+                  <option value="2">Two</option>
+                  <option value="3">Three</option>
+                </select>
+                <svg aria-hidden="true" focusable="false">
+                  <use xlink:href="#icon-arrow-down-red"></use>
+                </svg>
+              </div>
               <!--Input-->
               <input
                 class="form-control p-start-3"
@@ -1185,7 +1196,7 @@
           <p class="text-2x font-light">Join Vodafone and get the best services designed for you !</p>
           <div>
             <p class="font-regular bold">Available on:</p>
-            <ul class="footer-social">
+            <ul class="footer-social justify-content-start">
               <li class="footer-social-item">
                 <a href="">
                   <svg class="icon-4 icon-lg-6">
@@ -1868,6 +1879,9 @@
     <g>
       <path d="M140 910h105v105H140z"/>
     </g>
+  </symbol>
+  <symbol id="icon-arrow-down-red" viewBox="0 0 17.399 9.687" xmlns="http://www.w3.org/2000/svg">
+    <path d="M.501 1.01a.517.517 0 0 1 .88-.357l7.284 7.284 7.3-7.284a.514.514 0 0 1 .727.727L9.038 9.034a.508.508 0 0 1-.727 0L.654 1.38a.556.556 0 0 1-.153-.37z" fill="#e60000" stroke="#e60000"/>
   </symbol>
 </svg>
 <!--------- END: SVG Symbols --------->
