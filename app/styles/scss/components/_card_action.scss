@@ -41,9 +41,22 @@
         justify-content: flex-end;
       }
 
+      .view-more {
+        position: absolute;
+        right: 0;
+        left: 0;
+        bottom: -40px;
+        text-decoration: underline;
+        transition: all 0.3s ease-in-out;
+      }
+
       &:hover {
         & ~ .card-action-img {
           transform: scale(1.1);
+        }
+
+        .view-more {
+          bottom: 0.5rem;
         }
       }
     }
