@@ -280,11 +280,13 @@
             <div class="search-form search-form-with-select d-flex">
               <!-- TODO: Add select DD here -->
               <div class="form-select">
-                <select class="p-start-3 radius" aria-label="Default select example">
-                  <option selected>Open this select menu</option>
-                  <option value="1">One</option>
-                  <option value="2">Two</option>
-                  <option value="3">Three</option>
+                <select aria-label="Default select example" class="p-start-3 radius" id="category">
+                  <option disabled selected>Choose service type</option>
+                  <option value="stay-control">Stay in Control</option>
+                  <option value="connect-abroad">Call & Connect abroad</option>
+                  <option value="entertainment">Entertainment</option>
+                  <option value="shokran-services">Shokran services</option>
+                  <option value="other-services">Enjoy other services</option>
                 </select>
                 <svg aria-hidden="true" focusable="false">
                   <use xlink:href="#icon-arrow-down-red"></use>
@@ -299,7 +301,9 @@
               />
 
               <!-- .btn-disabled .border for dimmed button -->
-              <button class="btn btn-disabled border m-0 px-5" type="button">Search</button>
+              <button class="btn btn-primary btn-disabled border m-0 px-5" disabled="disabled" id="submit-btn"
+                      type="button">Search
+              </button>
             </div>
           </form>
           <!--------- END: Search form --------->
@@ -1918,7 +1922,7 @@
 <script>
   $(document).ready(function () {
     let submitBTn = $('#submit-btn');
-    let searchInput = $('#search-input');
+    let searchInput = $('#search');
     let categoryDropdown = $(`#category`);
     let sectionContext;
     let isSectionContextMatched;
@@ -1939,9 +1943,9 @@
     })
     searchInput.change(function () {
       if ($(this).val() !== '') {
-        return submitBTn.prop('disabled', false).removeClass('btn-disabled')
+        return submitBTn.prop('disabled', false).removeClass('btn-disabled border')
       } else {
-        submitBTn.prop('disabled', true).addClass('btn-disabled')
+        submitBTn.prop('disabled', true).addClass('btn-disabled border')
 
       }
 
