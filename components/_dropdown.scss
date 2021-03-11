@@ -106,6 +106,7 @@
   border: 1px solid $color-monochrome-aluminium;
   border-radius: $border-radius-default;
   padding: 0.5rem 0;
+  z-index: 2;
   #{$ltr} & {
     right: 0 !important;
     left: auto !important;
