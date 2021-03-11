@@ -80,12 +80,12 @@
               text-decoration: underline;
             }
           }
-          &:not(:last-child) {
-            border-bottom: 1px dashed $color-monochrome-silver;
-            @include media-breakpoint-up(lg) {
-              border: 0;
-            }
-          }
+          // &:not(:last-child) {
+          //   border-bottom: 1px dashed $color-monochrome-silver;
+          //   @include media-breakpoint-up(lg) {
+          //     border: 0;
+          //   }
+          // }
         }
         &:last-child {
           .card-spoc-bill-list-action {
