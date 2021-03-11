@@ -193,7 +193,7 @@
 
       select {
         height: 100%;
-        @extend .radius;
+        border-radius: $border-radius;
       }
     }
   }
