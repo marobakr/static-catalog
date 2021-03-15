@@ -9,6 +9,7 @@
       map-get($data, icon)
   );
 }
+
 .was-validated {
   .form-control {
     &:valid,
@@ -26,9 +27,11 @@
       border-color: $color-primary-red;
       box-shadow: none;
     }
+
     #{$ltr} & {
       padding-right: calc(1.5em + 0.75rem);
       padding-left: 1rem;
+
       &:valid,
       &.is-valid,
       &:invalid,
@@ -36,9 +39,11 @@
         background-position: center right calc(0.375em + 0.1875rem);
       }
     }
+
     #{$rtl} & {
       padding-left: calc(1.5em + 0.75rem);
       padding-right: 1rem;
+
       &:valid,
       &.is-valid,
       &:invalid,
@@ -48,12 +53,15 @@
     }
   }
 }
+
 .valid-feedback {
   color: $color-digital-green;
 }
+
 .invalid-feedback {
   color: $color-primary-red;
 }
+
 /******** End: Form Validation ********/
 
 /******** Start: Normal Form ********/
@@ -84,10 +92,12 @@
     }
   }
 }
+
 label {
   color: $black;
   display: block;
 }
+
 .form-control {
   display: block;
   width: 100%;
@@ -103,6 +113,7 @@ label {
   &:hover {
     border-color: $color-secondary-aqua-blue;
   }
+
   // Focus and Active
   &:focus,
   &:active,
@@ -112,11 +123,13 @@ label {
     box-shadow: none;
     outline: 0;
   }
+
   // Placeholder
   &::placeholder {
     color: $color-monochrome-platinum;
     opacity: 1;
   }
+
   //Disabled and read only
   &:disabled,
   &[readonly] {
@@ -126,6 +139,7 @@ label {
     opacity: 0.5;
   }
 }
+
 /******** End: Normal Form ********/
 
 /******** START: Dark Form ********/
@@ -134,16 +148,19 @@ label {
     color: $white;
   }
 }
+
 .form-control.form-control-dark {
   &:disabled {
     background: rgba(255, 255, 255, 0.25);
     border-color: rgba(204, 204, 204, 0.25);
+
     &::placeholder {
       color: $color-monochrome-platinum;
       opacity: 0.5;
     }
   }
 }
+
 /******** End: Dark Form ********/
 
 /******** START: Customize Form ********/
@@ -163,10 +180,11 @@ label {
     left: 1.5rem;
   }
 }
+
 /******** END: Customize Form ********/
 
 /******** START: Center icon container *******/
-.center-icon-container{
+.center-icon-container {
   width: 40px;
   height: 40px;
   display: flex;
@@ -179,6 +197,7 @@ label {
   border-radius: 50%;
   z-index: 2;
 }
+
 /******** END: Center icon container *******/
 
 /******** START: Dropdown Select *******/
@@ -243,4 +262,43 @@ label {
     font-family: $font-family-regular-en;
   }
 }
+
 /******** END: Dropdown Select *******/
+
+/******** START: form Select *******/
+.form-select {
+  select {
+    @extend .form-control;
+    appearance: none;
+
+    #{$ltr} & {
+      padding-right: 3rem;
+    }
+
+    #{$rtl} & {
+      padding-left: 3rem;
+    }
+  }
+
+  svg {
+    width: 15px;
+    height: 15px;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    margin: auto;
+    background: $white;
+    @extend .radius;
+
+    #{$ltr} & {
+      right: 1rem;
+    }
+
+    #{$rtl} & {
+      left: 1rem;
+    }
+  }
+}
+
+/******** END: form Select *******/
+
