@@ -288,7 +288,6 @@ label {
     bottom: 0;
     margin: auto;
     background: $white;
-    @extend .radius;
 
     #{$ltr} & {
       right: 1rem;
