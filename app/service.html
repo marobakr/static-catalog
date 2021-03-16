@@ -1917,40 +1917,42 @@
     })
     searchInput.change(function () {
       if ($(this).val() !== '') {
-        return submitBTn.prop('disabled', false).removeClass('btn-disabled border')
+        submitBTn.prop('disabled', false).removeClass('btn-disabled border')
       } else {
         submitBTn.prop('disabled', true).addClass('btn-disabled border')
-
       }
 
     })
+    searchInput.keypress(function () {
 
+    })
     submitBTn.click(function (e) {
-        e.preventDefault();
-        let searchInputValue = searchInput.val().toLowerCase().replace(/\s+/g, '');
-        let selectedCategory = $(`#category option:selected`).val();
+      e.preventDefault();
+      let searchInputValue = searchInput.val().toLowerCase().replace(/\s+/g, '');
+      let selectedCategory = $(`#category option:selected`).val();
       $('section.searchable').each(function () {
         sectionsIDArr.push(this.id)
       })
       console.log(sectionsIDArr)
       sectionID = sectionsIDArr.find(id => id === selectedCategory);
-        if (sectionID === selectedCategory) {
-          sectionContext = $(`#${sectionID}`).text().toLowerCase().replace(/\s+/g, '');
-          isSectionContextMatched = sectionContext.search(searchInputValue);
-          $(`#${sectionID} .search-item`).each(function (index, slide) {
-            slideContext = $(slide).text().toLowerCase().replace(/\s+/g, '')
-            $(this).removeClass('active');
-            $(this).addClass('d-none');
-            if (isSectionContextMatched > 1) {
-              isSlideContextMatched = slideContext.toLowerCase().search(searchInputValue);
-              if (isSlideContextMatched === 0) {
-                $(this).addClass('active')
-                $(this).removeClass('d-none')
-                return $('html, body').animate({
-                  scrollTop: $(`#${selectedCategory}`).offset().top
-                }, 1000, 'linear')
-              }
-            } else {
+      if (sectionID === selectedCategory) {
+        sectionContext = $(`#${sectionID}`).text().toLowerCase().replace(/\s+/g, '');
+        isSectionContextMatched = sectionContext.search(searchInputValue);
+        $(`#${sectionID} .search-item`).each(function (index, slide) {
+          slideContext = $(slide).text().toLowerCase().replace(/\s+/g, '')
+          $(this).removeClass('active');
+          $(this).addClass('d-none');
+          if (isSectionContextMatched > 1) {
+            isSlideContextMatched = slideContext.toLowerCase().search(searchInputValue);
+            console.log(isSlideContextMatched)
+            if (isSlideContextMatched >= 0) {
+              $(this).addClass('active')
+              $(this).removeClass('d-none')
+              return $('html, body').animate({
+                scrollTop: $(`#${selectedCategory}`).offset().top
+              }, 1000, 'linear')
+            }
+          } else {
               $(this).addClass('active')
               $(this).removeClass('d-none')
             }
