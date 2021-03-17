@@ -45,12 +45,6 @@
     "tasks": "gulp --tasks",
     "svg:output": "svg2sprite ./app/svgs/svg_src ./app/svgs/svg_output/all.svg id",
     "generate:svg-multicolor-sprite": "svg2sprite ./app/svgs/svg_multi_src ./app/svgs/svg_multi_output/all-multi.svg id",
-    "pull-hanan": "git pull &&  git subtree pull --prefix=app/styles/scss/ https://git.vf-eg.internal.vodafone.com/WEB/UI/SCSS.git develop",
-    "push-hanan": "git push && git subtree push --prefix=app/styles/scss/ https://git.vf-eg.internal.vodafone.com/WEB/UI/SCSS.git develop",
-    "pull-badr": "git pull &&  git subtree pull --prefix=app/styles/scss/ https://git.vf-eg.internal.vodafone.com/WEB/UI/SCSS.git develop",
-    "push-badr": "git push && git subtree push --prefix=app/styles/scss/ https://git.vf-eg.internal.vodafone.com/WEB/UI/SCSS.git develop",
-    "mohab-pull": "git pull &&  git subtree pull --prefix=app/styles/scss/ https://git.vf-eg.internal.vodafone.com/WEB/UI/SCSS.git develop",
-    "mohab-push": "git push && git subtree push --prefix=app/styles/scss/ https://git.vf-eg.internal.vodafone.com/WEB/UI/SCSS.git develop",
     "pull": "git pull &&  git subtree pull --prefix=app/styles/scss/ https://git.vf-eg.internal.vodafone.com/WEB/UI/SCSS.git develop",
     "push": "git push && git subtree push --prefix=app/styles/scss/ https://git.vf-eg.internal.vodafone.com/WEB/UI/SCSS.git develop"
   },
