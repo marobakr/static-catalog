@@ -170,9 +170,10 @@
     }
     .caption{
       position: relative;
-      padding: 40px 15px;
-      h2{
-        @include media-breakpoint-down(md){
+      padding: 4rem 1rem;
+
+      h2 {
+        @include media-breakpoint-down(md) {
           font-size: $h3-font-size;
         }
       }
