@@ -1,0 +1,148 @@
+// Imports
+@import "../imports/functions";
+@import "../utils/utils_font";
+
+/***** START: Card Ramadan Ezwa *****/
+.card-ramadan-ezwa {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  height: 100%;
+  background-color: $color-white;
+  padding: 1rem;
+  line-height: 1.25;
+  
+  @include media-breakpoint-up(lg) {
+    // START: Desktop size
+    padding: 1rem;
+    // END: Desktop size
+  }
+
+  // Card Header
+  &-header {
+    // background-color: orange;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+
+    &-action {
+      .btn {
+        min-width: 90px;
+      }
+    }
+  }
+  
+  // Card Body
+  &-body {
+    // background-color: green;
+    // display: flex;
+    // justify-content: space-between;
+    // flex: 1 1 auto;
+    margin-top: 0.75rem; 
+    overflow: hidden;
+    position: relative;
+
+    #{$rtl} & {
+      @extend .font-light;
+    }
+    
+    @include media-breakpoint-up(lg) {
+      // START: Desktop size
+      text-align: center;
+      flex-direction: column;
+      // END: Desktop size
+    }
+
+    &-img {
+      // position: absolute;
+      // top: 0;
+      // bottom: 0;
+      // left: 0;
+      // right: 0;
+      // height: 100%;
+      min-height: 202px;
+
+      img {
+        object-fit: cover;
+        width: 100%;
+        height: 100%;
+      }
+    }
+
+    &-text {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      right: 0;
+
+
+
+      // min-height: 160px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-evenly;
+      align-items: start;
+      padding: 1rem 1rem 1rem 0;
+      transform: translate(0);
+      
+      @include media-breakpoint-up(lg) {
+        // START: Desktop size
+        min-height: 210px;
+        padding: 2rem 2rem 2rem 0;
+        // END: Desktop size
+      }
+
+      .extra-gift {
+        display: flex;
+        align-items: center;
+
+        #{$ltr} & {
+          padding-left: 1rem;
+        }
+        #{$rtl} & {
+          padding-right: 1rem;
+        }
+
+        &-icon {
+          & > * {
+            width: 30px;
+            height: 30px;
+          }
+        }
+
+        &-text {
+          line-height: 1.1;
+        }
+      }
+
+      .icon-units {
+        width: 18px;
+        height: 18px;
+        transform: translateY(-2px);
+        
+        #{$ltr} & {
+          margin-right: 0.4rem;
+        }
+        #{$rtl} & {
+          margin-left: 0.4rem;
+        }
+      }
+    }
+  }
+
+  & > * {
+    width: 100%;
+  }
+}
+
+.col-mb-0 {
+  @include media-breakpoint-down(lg) {
+    // START: Desktop size
+    margin-bottom: 0;
+    // END: Desktop size
+  }
+}
+/***** END: Card Ramadan Ezwa *****/
