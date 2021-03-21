@@ -12,8 +12,8 @@ $shimmer-radius: 6px;
     user-select: none;
     
     &-red {
+      @extend .shimmer-bg;
       background: linear-gradient(125deg, $color-primary-red 4%, $color-primary-light-red 25%, $color-primary-red 36%);
-      background-size: 1200px 100%;
     }
   }
 
