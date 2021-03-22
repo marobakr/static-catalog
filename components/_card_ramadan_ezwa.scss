@@ -85,32 +85,46 @@ $ezwa-img-height: 202px;
       bottom: 0;
       left: 0;
       right: 0;
-
-
-
       // min-height: 160px;
       display: flex;
       flex-direction: column;
-      justify-content: space-evenly;
       align-items: start;
       transform: translate(0);
       
-      #{$ltr} & {
-        padding: 1rem 1rem 1rem 0;
-      }
-      #{$rtl} & {
-        padding: 1rem 0 1rem 1rem;
-      }
-      
-      @include media-breakpoint-up(lg) {
-        // START: Desktop size
-        min-height: 210px;
-        
+      .card-normal & {
         #{$ltr} & {
           padding: 2rem 2rem 2rem 0;
         }
         #{$rtl} & {
           padding: 2rem 0 2rem 2rem;
+        }
+      }
+      
+      .card-special & {
+        #{$ltr} & {
+          padding: 1rem 1rem 1rem 0;
+        }
+        #{$rtl} & {
+          padding: 1rem 0 1rem 1rem;
+        }
+      }
+
+      .card-normal & {
+        justify-content: start;
+      }
+      .card-special & {
+        justify-content: space-evenly;
+      }
+
+      @include media-breakpoint-up(lg) {
+        // START: Desktop size
+        min-height: 210px;
+        
+        #{$ltr} & {
+          padding: 2rem 2rem 2rem 0 !important;
+        }
+        #{$rtl} & {
+          padding: 2rem 0 2rem 2rem !important;
         }
         // END: Desktop size
       }
@@ -178,7 +192,6 @@ $ezwa-img-height: 202px;
   }
 }
 
-
 .card-locked-icon {
   display: none;
   justify-content: center;
@@ -193,5 +206,9 @@ $ezwa-img-height: 202px;
     width: 60px;
     height: 60px;
   }
+}
+
+.border-custom {
+  border: 2px solid rgba($color-black, 0.1);
 }
 /***** END: Card Ramadan Ezwa *****/
