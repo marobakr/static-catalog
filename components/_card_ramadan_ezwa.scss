@@ -48,7 +48,7 @@ $ezwa-img-height: 202px;
     overflow: hidden;
     position: relative;
 
-    #{$rtl} & {
+    #{$rtl-global} & {
       @extend .font-light;
     }
     
@@ -94,10 +94,10 @@ $ezwa-img-height: 202px;
       .card-normal & {
         justify-content: start;
 
-        #{$ltr} & {
+        #{$ltr-global} & {
           padding: 2rem 2rem 2rem 0;
         }
-        #{$rtl} & {
+        #{$rtl-global} & {
           padding: 2rem 0 2rem 2rem;
         }
       }
@@ -105,10 +105,10 @@ $ezwa-img-height: 202px;
       .card-special & {
         justify-content: space-evenly;
 
-        #{$ltr} & {
+        #{$ltr-global} & {
           padding: 1rem 1rem 1rem 0;
         }
-        #{$rtl} & {
+        #{$rtl-global} & {
           padding: 1rem 0 1rem 1rem;
         }
       }
@@ -121,10 +121,10 @@ $ezwa-img-height: 202px;
         // START: Desktop size
         min-height: 210px;
         
-        #{$ltr} & {
+        #{$ltr-global} & {
           padding: 2rem 2rem 2rem 0 !important;
         }
-        #{$rtl} & {
+        #{$rtl-global} & {
           padding: 2rem 0 2rem 2rem !important;
         }
 
@@ -138,10 +138,10 @@ $ezwa-img-height: 202px;
         display: flex;
         align-items: center;
 
-        #{$ltr} & {
+        #{$ltr-global} & {
           padding-left: 1rem;
         }
-        #{$rtl} & {
+        #{$rtl-global} & {
           padding-right: 1rem;
         }
 
@@ -162,10 +162,10 @@ $ezwa-img-height: 202px;
         height: 18px;
         transform: translateY(-2px);
         
-        #{$ltr} & {
+        #{$ltr-global} & {
           margin-right: 0.4rem;
         }
-        #{$rtl} & {
+        #{$rtl-global} & {
           margin-left: 0.4rem;
         }
       }
