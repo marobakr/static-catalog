@@ -92,6 +92,8 @@ $ezwa-img-height: 202px;
       transform: translate(0);
       
       .card-normal & {
+        justify-content: start;
+
         #{$ltr} & {
           padding: 2rem 2rem 2rem 0;
         }
@@ -101,6 +103,8 @@ $ezwa-img-height: 202px;
       }
       
       .card-special & {
+        justify-content: space-evenly;
+
         #{$ltr} & {
           padding: 1rem 1rem 1rem 0;
         }
@@ -108,12 +112,9 @@ $ezwa-img-height: 202px;
           padding: 1rem 0 1rem 1rem;
         }
       }
-
-      .card-normal & {
-        justify-content: start;
-      }
-      .card-special & {
-        justify-content: space-evenly;
+      
+      .shimmer & {
+        padding: 1rem !important;
       }
 
       @include media-breakpoint-up(lg) {
@@ -125,6 +126,10 @@ $ezwa-img-height: 202px;
         }
         #{$rtl} & {
           padding: 2rem 0 2rem 2rem !important;
+        }
+
+        .shimmer & {
+          padding: 1rem !important;
         }
         // END: Desktop size
       }
