@@ -2,6 +2,8 @@
 @import "../imports/functions";
 @import "../utils/utils_font";
 
+$ezwa-img-height: 202px;
+
 /***** START: Card Ramadan Ezwa *****/
 .card-ramadan-ezwa {
   display: flex;
@@ -12,6 +14,8 @@
   background-color: $color-white;
   padding: 1rem;
   line-height: 1.25;
+  position: relative;
+  overflow: hidden;
   
   @include media-breakpoint-up(lg) {
     // START: Desktop size
@@ -62,12 +66,16 @@
       // left: 0;
       // right: 0;
       // height: 100%;
-      min-height: 202px;
+      min-height: $ezwa-img-height;
 
       img {
         object-fit: cover;
         width: 100%;
         height: 100%;
+      }
+
+      .shimmer & > * {
+        height: $ezwa-img-height !important;
       }
     }
 
@@ -77,21 +85,52 @@
       bottom: 0;
       left: 0;
       right: 0;
-
-
-
       // min-height: 160px;
       display: flex;
       flex-direction: column;
-      justify-content: space-evenly;
       align-items: start;
-      padding: 1rem 1rem 1rem 0;
       transform: translate(0);
       
+      .card-normal & {
+        justify-content: start;
+
+        #{$ltr} & {
+          padding: 2rem 2rem 2rem 0;
+        }
+        #{$rtl} & {
+          padding: 2rem 0 2rem 2rem;
+        }
+      }
+      
+      .card-special & {
+        justify-content: space-evenly;
+
+        #{$ltr} & {
+          padding: 1rem 1rem 1rem 0;
+        }
+        #{$rtl} & {
+          padding: 1rem 0 1rem 1rem;
+        }
+      }
+      
+      .shimmer & {
+        padding: 1rem !important;
+      }
+
       @include media-breakpoint-up(lg) {
         // START: Desktop size
         min-height: 210px;
-        padding: 2rem 2rem 2rem 0;
+        
+        #{$ltr} & {
+          padding: 2rem 2rem 2rem 0 !important;
+        }
+        #{$rtl} & {
+          padding: 2rem 0 2rem 2rem !important;
+        }
+
+        .shimmer & {
+          padding: 1rem !important;
+        }
         // END: Desktop size
       }
 
@@ -136,6 +175,18 @@
   & > * {
     width: 100%;
   }
+
+  &.card-locked {
+    user-select: none;
+
+    .card-wrapper {
+      filter: blur(5px);
+    }
+
+    .card-locked-icon {
+      display: flex;
+    }
+  }
 }
 
 .col-mb-0 {
@@ -144,5 +195,25 @@
     margin-bottom: 0;
     // END: Desktop size
   }
+}
+
+.card-locked-icon {
+  display: none;
+  justify-content: center;
+  align-items: center;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  
+  & > * {
+    width: 60px;
+    height: 60px;
+  }
+}
+
+.border-custom {
+  border: 2px solid rgba($color-black, 0.1);
 }
 /***** END: Card Ramadan Ezwa *****/
