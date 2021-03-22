@@ -81,5 +81,9 @@
       // END: Desktop size
     }
   }
+
+  &-visible{
+    overflow: inherit !important;
+  }
 }
 /******** START: Card ********/
