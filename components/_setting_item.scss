@@ -54,13 +54,13 @@
   &-spoc-bill {
     border-top: 0;
     border-bottom: 1px dashed $color-monochrome-silver;
-    &:last-child {
-      border: 0;
-      padding-bottom: 0;
-    }
-    &:first-child {
-      padding-top: 0;
-    }
+    // &:last-child {
+    //   border: 0;
+    //   padding-bottom: 0;
+    // }
+    // &:first-child {
+    //   padding-top: 0;
+    // }
   }
 }
 /******** END: Setting Item ********/
