@@ -16,20 +16,13 @@ $ezwa-img-height: 202px;
   line-height: 1.25;
   position: relative;
   overflow: hidden;
-  
-  @include media-breakpoint-up(lg) {
-    // START: Desktop size
-    padding: 1rem;
-    // END: Desktop size
-  }
 
   // Card Header
   &-header {
-    // background-color: orange;
     display: flex;
     justify-content: space-between;
     align-items: center;
-
+    margin-bottom: 0.75rem; 
 
     &-action {
       .btn {
@@ -40,11 +33,6 @@ $ezwa-img-height: 202px;
   
   // Card Body
   &-body {
-    // background-color: green;
-    // display: flex;
-    // justify-content: space-between;
-    // flex: 1 1 auto;
-    margin-top: 0.75rem; 
     overflow: hidden;
     position: relative;
 
@@ -60,13 +48,14 @@ $ezwa-img-height: 202px;
     }
 
     &-img {
-      // position: absolute;
-      // top: 0;
-      // bottom: 0;
-      // left: 0;
-      // right: 0;
-      // height: 100%;
       min-height: $ezwa-img-height;
+      height: $ezwa-img-height;
+      
+      @include media-breakpoint-up(lg) {
+        // START: Desktop size
+        height: auto;
+        // END: Desktop size
+      }
 
       img {
         object-fit: cover;
@@ -79,59 +68,39 @@ $ezwa-img-height: 202px;
       }
     }
 
-    &-text {
+    &-content {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-evenly;
+      align-items: start;
+      padding: 1rem;
       position: absolute;
       top: 0;
       bottom: 0;
       left: 0;
       right: 0;
-      // min-height: 160px;
-      display: flex;
-      flex-direction: column;
-      align-items: start;
       transform: translate(0);
       
-      .card-normal & {
-        justify-content: start;
-
-        #{$ltr-global} & {
-          padding: 2rem 2rem 2rem 0;
-        }
-        #{$rtl-global} & {
-          padding: 2rem 0 2rem 2rem;
-        }
+      #{$ltr-global} & {
+        text-align: left;
       }
-      
-      .card-special & {
-        justify-content: space-evenly;
-
-        #{$ltr-global} & {
-          padding: 1rem 1rem 1rem 0;
-        }
-        #{$rtl-global} & {
-          padding: 1rem 0 1rem 1rem;
-        }
-      }
-      
-      .shimmer & {
-        padding: 1rem !important;
+      #{$rtl-global} & {
+        text-align: right;
       }
 
       @include media-breakpoint-up(lg) {
         // START: Desktop size
         min-height: 210px;
-        
-        #{$ltr-global} & {
-          padding: 2rem 2rem 2rem 0 !important;
-        }
-        #{$rtl-global} & {
-          padding: 2rem 0 2rem 2rem !important;
-        }
-
-        .shimmer & {
-          padding: 1rem !important;
-        }
         // END: Desktop size
+      }
+
+      .card-normal &,
+      .card-shared & {
+        justify-content: start;
+      }
+
+      .shimmer & {
+        padding: 1rem !important;
       }
 
       .extra-gift {
@@ -152,7 +121,7 @@ $ezwa-img-height: 202px;
           }
         }
 
-        &-text {
+        &-content {
           line-height: 1.1;
         }
       }
@@ -160,14 +129,6 @@ $ezwa-img-height: 202px;
       .icon-units {
         width: 18px;
         height: 18px;
-        transform: translateY(-2px);
-        
-        #{$ltr-global} & {
-          margin-right: 0.4rem;
-        }
-        #{$rtl-global} & {
-          margin-left: 0.4rem;
-        }
       }
     }
   }
@@ -176,11 +137,23 @@ $ezwa-img-height: 202px;
     width: 100%;
   }
 
+  &.card-shared {
+    padding: 0 !important;
+
+    .card-ramadan-ezwa-header {
+      display: none;
+    }
+  }
   &.card-locked {
     user-select: none;
+    pointer-events: none;
+    
+    * {
+      pointer-events: none;
+    }
 
     .card-wrapper {
-      filter: blur(5px);
+      filter: blur(8px);
     }
 
     .card-locked-icon {
@@ -210,6 +183,30 @@ $ezwa-img-height: 202px;
   & > * {
     width: 60px;
     height: 60px;
+  }
+}
+
+.collected-list {
+  list-style: none;
+  display: inline-flex;
+  
+  #{$ltr-global} & {
+    flex-direction: row-reverse;
+  }
+
+  li {
+    #{$ltr-global} & {
+      &:not(:first-child) {
+        margin-right: 0.5rem;
+      }
+    }
+
+    #{$rtl-global} & {
+      &:not(:last-child) {
+        margin-left: 0.5rem;
+
+      }
+    }
   }
 }
 
