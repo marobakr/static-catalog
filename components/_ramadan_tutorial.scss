@@ -48,39 +48,54 @@ $tutorial-dimensions: 500px;
   
   &-skip {
     cursor: pointer;
-    margin-top: 1rem;
-    margin-right: 1rem;
+    margin-top: 1.25rem;
+    
+    #{$ltr} & {
+      margin-right: 1.25rem;
+    }
+    #{$rtl} & {
+      margin-left: 1.25rem;
+    }
   }
   
   &-back {
     width: 50px;
     height: 50px;
-    margin-left: 0.25rem;
+    margin-top: 0.5rem;
     cursor: pointer;
     position: relative;
+    
+    #{$ltr} & {
+      margin-left: 0.25rem;
+    }
+    #{$rtl} & {
+      margin-right: 0.25rem;
+    }
 
     &::before {
       content: "";
       display: block;
       width: 15px;
       height: 15px;
-      border-left: 2px solid $color-monochrome-dark-grey;
       border-bottom: 2px solid $color-monochrome-dark-grey;
       position: absolute;
       top: 50%;
       left: 50%;
-      transform: translate(-20%, -50%) rotate(45deg);
+      
+      #{$ltr} & {
+        border-left: 2px solid $color-monochrome-dark-grey;
+        transform: translate(-20%, -50%) rotate(45deg);
+      }
+      #{$rtl} & {
+        border-right: 2px solid $color-monochrome-dark-grey;
+        transform: translate(-50%, -50%) rotate(-45deg);
+      }
     }
   }
 }
 
 
 ::ng-deep {
-  // .ehab {
-  //   position: relative;
-  //   background-color: pink;
-  // }
-
   .carousel-ramadan-tutorial {
     height: 100%;
 
@@ -97,8 +112,14 @@ $tutorial-dimensions: 500px;
       
       &-nav {
         position: absolute;
-        right: 1.5rem;
         bottom: 1.5rem;
+        
+        #{$ltr} & {
+          right: 1.5rem;
+        }
+        #{$rtl} & {
+          left: 1.5rem;
+        }
   
         .owl-prev {
           display: none;
@@ -122,12 +143,21 @@ $tutorial-dimensions: 500px;
             display: block;
             width: 16px;
             height: 16px;
-            border-right: 1px solid $color-white;
+            // border-right: 1px solid $color-white;
             border-top: 1px solid $color-white;
             position: absolute;
             top: 50%;
             left: 50%;
             transform: translate(-70%, -50%) rotate(45deg);
+            
+            #{$ltr} & {
+              border-right: 1px solid $color-white;
+              transform: translate(-70%, -50%) rotate(45deg);
+            }
+            #{$rtl} & {
+              border-left: 1px solid $color-white;
+              transform: translate(-25%, -50%) rotate(-45deg);
+            }
           }
         }
       }
@@ -139,6 +169,13 @@ $tutorial-dimensions: 500px;
           left: 1.5rem;
           bottom: 2.5rem;
           pointer-events: none;
+
+          #{$ltr} & {
+            left: 1.5rem;
+          }
+          #{$rtl} & {
+            right: 1.5rem;
+          }
         }
         
         width: 14px;
@@ -155,10 +192,21 @@ $tutorial-dimensions: 500px;
         }
 
         &:first-child {
-          margin-left: 0;
+          #{$ltr} & {
+            margin-left: 0;
+          }
+          #{$rtl} & {
+            margin-right: 0;
+          }
         }
+
         &:last-child {
-          margin-right: 0;
+          #{$ltr} & {
+            margin-right: 0;
+          }
+          #{$rtl} & {
+            margin-left: 0;
+          }
         }
         
         &.active {
@@ -173,3 +221,10 @@ $tutorial-dimensions: 500px;
   opacity: 0;
 }
 /***** END: Card Ramadan Tutorial *****/
+
+
+
+#{$ltr} & {
+}
+#{$rtl} & {
+}
