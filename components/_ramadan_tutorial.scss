@@ -143,7 +143,6 @@ $tutorial-dimensions: 500px;
             display: block;
             width: 16px;
             height: 16px;
-            // border-right: 1px solid $color-white;
             border-top: 1px solid $color-white;
             position: absolute;
             top: 50%;
@@ -221,10 +220,3 @@ $tutorial-dimensions: 500px;
   opacity: 0;
 }
 /***** END: Card Ramadan Tutorial *****/
-
-
-
-#{$ltr} & {
-}
-#{$rtl} & {
-}
