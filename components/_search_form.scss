@@ -178,7 +178,7 @@
 
     .form-select {
       position: relative;
-      min-width: fit-content;
+      min-width: auto;
       margin-bottom: 1rem;
 
       @include media-breakpoint-up(md) {
