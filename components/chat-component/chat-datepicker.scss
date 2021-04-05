@@ -1,0 +1,246 @@
+// Imports
+@import "../../imports/functions";
+
+/* .bs-datepicker */
+.bs-datepicker {
+  display: flex;
+  align-items: stretch;
+  flex-flow: row wrap;
+  background: $white;
+  position: relative;
+  z-index: 1;
+
+  &:after {
+    clear: both;
+    content: '';
+    display: block;
+  }
+
+  bs-day-picker {
+    float: left;
+  }
+
+  /* button */
+  button:hover,
+  button:focus,
+  button:active,
+  input:hover,
+  input:focus,
+  input:active,
+  &-btns button:hover,
+  &-btns button:focus,
+  &-btns button:active,
+  &-predefined-btns button:active,
+  &-predefined-btns button:focus {
+    outline: none;
+  }
+
+  /* .bs-datepicker-head */
+  &-head {
+    min-width: 270px;
+    height: 50px;
+    display: flex;
+    justify-content: center;
+    padding: 10px;
+    border-bottom: 1px solid $color-monochrome-aluminium;
+    text-align: justify;
+
+
+    /* .bs-datepicker-head button */
+    button {
+      display: inline-block;
+      vertical-align: top;
+      padding: 0;
+      height: 30px;
+      line-height: 30px;
+      border: 0;
+      background: transparent;
+      text-align: center;
+      cursor: pointer;
+      transition: 0.3s;
+
+      &[disabled],
+      &[disabled]:hover,
+      &[disabled]:active {
+        background: $color-monochrome-anthracite;
+        color: $color-monochrome-light-grey;
+        cursor: not-allowed;
+      }
+
+      &.next,
+      &.previous {
+        border-radius: 50%;
+        width: 30px;
+        height: 30px;
+
+        span {
+          font-size: 28px;
+          line-height: 1;
+          display: inline-block;
+          position: relative;
+          height: 100%;
+          width: 100%;
+          border-radius: 50%;
+        }
+      }
+
+      &.current {
+        border-radius: 15px;
+        max-width: 155px;
+        padding: 0 13px;
+      }
+    }
+  }
+
+  &-head {
+    button {
+      &:hover {
+        background-color: rgba(0, 0, 0, 0.1);
+      }
+      &:active {
+        background-color: rgba(0, 0, 0, 0.2);
+      }
+    }
+  }
+
+  /* .bs-datepicker-body */
+  &-body {
+    padding: 10px;
+    min-width: 278px;
+
+    .days.weeks {
+      position: relative;
+      z-index: 1;
+
+      thead, .week {
+        display: none;
+      }
+
+
+    }
+
+    /* .bs-datepicker-body table */
+    table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+
+      td {
+        text-align: center;
+        position: relative;
+        padding: 0;
+
+        span {
+          display: block;
+          margin: 0 auto;
+          border-radius: 50%;
+          position: relative;
+          /*z-index: 1;*/
+          -moz-user-select: none;
+          -webkit-user-select: none;
+          -ms-user-select: none;
+        }
+
+        // todo: check first :not(.disabled) usage
+        &:not(.disabled):not(.week) span:not(.disabled):not(.is-other-month) {
+          cursor: pointer;
+        }
+
+        &.is-highlighted:not(.disabled):not(.selected) span,
+        span.is-highlighted:not(.disabled):not(.selected) {
+          background-color: $color-monochrome-aluminium;
+          transition: 0s;
+        }
+
+        &.is-active-other-month:not(.disabled):not(.selected) span,
+        span.is-active-other-month:not(.disabled):not(.selected) {
+          background-color: $color-monochrome-aluminium;
+          transition: 0s;
+          cursor: pointer;
+        }
+
+        span.disabled,
+        &.disabled span {
+          color: $color-monochrome-mid-grey;
+        }
+
+        span.selected,
+        &.selected span {
+          color: $white;
+          background: $color-primary-red;
+        }
+
+        span.is-other-month,
+        &.is-other-month span {
+          color: $color-monochrome-platinum;
+        }
+
+      }
+
+      /* .bs-datepicker-body table.days */
+      &.days {
+        span {
+          width: 32px;
+          height: 32px;
+          line-height: 32px;
+        }
+      }
+
+      &:not(.weeks) {
+        tr {
+          td{
+            &:first-child:before {
+              border-radius: 3px 0 0 3px;
+            }
+          }
+        }
+      }
+
+      &.years {
+        td {
+          span {
+            width: 46px;
+            height: 46px;
+            line-height: 45px;
+            margin: 0 auto;
+          }
+        }
+
+        tr:not(:last-child) {
+          td {
+            span {
+              margin-bottom: 8px;
+            }
+          }
+        }
+      }
+
+      &.months {
+        td {
+          height: 52px;
+
+          span {
+            padding: 6px;
+            border-radius: 15px;
+          }
+        }
+      }
+    }
+  }
+}
+
+
+/* screen size < 1024px */
+@media (max-width: 768px) {
+  .bs-datepicker {
+    &-multiple {
+      display: flex;
+
+      & + & {
+        margin-top: 10px;
+        margin-left: 0;
+      }
+    }
+  }
+}
+
