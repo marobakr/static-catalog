@@ -222,3 +222,8 @@ a {
     @extend .shimmer-bg;
   }
 }
+
+.wrap-long-word {
+  width: 100%;
+  word-wrap: break-word;
+}
