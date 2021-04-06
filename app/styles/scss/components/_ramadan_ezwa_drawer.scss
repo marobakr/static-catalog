@@ -6,16 +6,6 @@ $drawer-radius: 0.75rem;
 
 /***** START: Drawer *****/
 .drawer {
-  // &-wrapper {
-  //   min-height: 180px;
-    
-  //   @include media-breakpoint-up(lg) {
-  //     // START: Desktop size
-  //     min-height: 120px;
-  //     // END: Desktop size
-  //   }
-  // }
-
   width: 100%;
   background-color: $color-white;
   padding: 1rem 0;
@@ -48,47 +38,8 @@ $drawer-radius: 0.75rem;
     }
   }
 
-  &-action {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    
-    @include media-breakpoint-up(lg) {
-      // START: Desktop size
-      flex-direction: row;
-      justify-content: space-between;
-      // END: Desktop size
-    }
-  }
-
-  &-counter {
-    font-size: 2.5rem;
-    @extend .font-light;
-    line-height: 1;
-    margin-top: 4px;
-    margin-bottom: 0;
-    @include media-breakpoint-up(lg) {
-      // START: Desktop size
-      margin-top: 6px;
-      // END: Desktop size
-    }
-  }
-
   &-text {
-    text-align: center;
-    
-    @include media-breakpoint-up(lg) {
-      // START: Desktop size
-      #{$ltr} & {
-        text-align: right;
-      }
-
-      #{$rtl} & {
-        text-align: left;
-      }
-      // END: Desktop size
-    }
+    line-height: 1.4;
   }
 }
 /***** END: Drawer *****/

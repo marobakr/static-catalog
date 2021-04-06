@@ -1,0 +1,62 @@
+// Imports
+@import "../imports/functions";
+@import "../utils/utils_font";
+
+$ezwa-img-height: 202px;
+%fadeSettings {
+  animation-duration: 2.5s;
+  animation-fill-mode: forwards;
+  animation-iteration-count: 1;
+  animation-timing-function: linear;
+}
+
+/***** START: Shares Disclaimer *****/
+.shares-disclaimer {
+  &-text {
+  }
+
+  &-img {
+    width: 100px;
+    
+    @include media-breakpoint-up(lg) {
+      // START: Desktop size
+      width: 150px;
+      // END: Desktop size
+    }
+  }
+
+}
+
+.fade-in {
+  @extend %fadeSettings;
+  animation-name: fade-in;
+}
+
+.fade-out {
+  @extend %fadeSettings;
+  animation-name: fade-out;
+}
+
+
+@keyframes fade-in {
+  0% {
+    display: none;
+    opacity: 0;
+  }
+  100% {
+    display: block;
+    opacity: 1;
+  }
+}
+
+@keyframes fade-out {
+  0% {
+    display: block;
+    opacity: 1;
+  }
+  100% {
+    display: none;
+    opacity: 0;
+  }
+}
+/***** END: Shares Disclaimer *****/
