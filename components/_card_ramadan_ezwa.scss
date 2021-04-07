@@ -2,7 +2,7 @@
 @import "../imports/functions";
 @import "../utils/utils_font";
 
-$ezwa-img-height: 202px;
+$ezwa-img-height-default: 192px;
 
 /***** START: Card Ramadan Ezwa *****/
 .card-ramadan-ezwa {
@@ -48,23 +48,20 @@ $ezwa-img-height: 202px;
     }
 
     &-img {
-      min-height: $ezwa-img-height;
-      height: $ezwa-img-height;
-      
-      @include media-breakpoint-up(lg) {
-        // START: Desktop size
-        height: auto;
-        // END: Desktop size
+      // for iPhone4
+      @include screen-device(iphone4, portrait) {
+        min-height: 160px;
+        height: 160px;
       }
 
-      img {
-        object-fit: cover;
-        width: 100%;
-        height: 100%;
+      // for iPhone5
+      @include screen-device(iphone5, portrait) {
+        min-height: 160px;
+        height: 160px;
       }
 
       .shimmer & > * {
-        height: $ezwa-img-height !important;
+        height: $ezwa-img-height-default;
       }
     }
 
@@ -130,6 +127,24 @@ $ezwa-img-height: 202px;
         width: 18px;
         height: 18px;
       }
+
+      .card-normal & > *:nth-child(3) {
+        // for iPhone4
+        @include screen-device(iphone4, portrait) {
+          margin-top: 1.5rem !important;
+        }
+
+        // for iPhone5
+        @include screen-device(iphone5, portrait) {
+          margin-top: 1.5rem !important;
+        }
+
+        @include media-breakpoint-only(lg) {
+          // START: Desktop size
+          margin-top: 1rem !important;
+          // END: Desktop size
+        }
+      }
     }
   }
 
@@ -144,6 +159,7 @@ $ezwa-img-height: 202px;
       display: none;
     }
   }
+  
   &.card-locked {
     user-select: none;
     pointer-events: none;
@@ -204,7 +220,6 @@ $ezwa-img-height: 202px;
     #{$rtl-global} & {
       &:not(:last-child) {
         margin-left: 0.5rem;
-
       }
     }
   }
