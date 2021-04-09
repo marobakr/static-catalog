@@ -70,6 +70,7 @@ $ezwa-img-height-default: 192px;
       flex-direction: column;
       justify-content: space-evenly;
       align-items: start;
+      width: 70%;
       padding: 1rem;
       position: absolute;
       top: 0;
@@ -98,6 +99,7 @@ $ezwa-img-height-default: 192px;
 
       .shimmer & {
         padding: 1rem !important;
+        width: 100%;
       }
 
       .extra-gift {
