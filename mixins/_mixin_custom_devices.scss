@@ -85,7 +85,7 @@
   }
     /* ----- iPhone 11 Pro Max and iPhone Xs Max ----- */
     /* portrait */
-  @else if ($device == 'iphoneX' or $device == 'iphoneXS') and $orientation == 'portrait' {
+  @else if ($device == 'iphone11ProMax') and $orientation == 'portrait' {
     @media only screen and (device-width: 375px) and (device-height: 812px) and (orientation: portrait) {
       @content;
     }
