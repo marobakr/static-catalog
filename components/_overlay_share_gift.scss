@@ -21,22 +21,22 @@
 
   
 
-  // for iPhone4
+  // For iPhone4
   @include screen-device(iphone4, portrait) {
     height: 175px;
   }
 
-  // for iPhone5
+  // For iPhone5
   @include screen-device(iphone5, portrait) {
     height: 265px;
   }
 
-  // for iphone6plus
+  // For iPhone6plus
   @include screen-device(iphone6plus, portrait) {
     height: 425px;
   }
 
-  // for iPhone11
+  // For iPhone11
   @include screen-device(iphoneXR, portrait) {
     height: 510px;
   }
