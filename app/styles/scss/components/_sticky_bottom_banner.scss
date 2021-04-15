@@ -117,12 +117,12 @@
         border-radius: 6px;
       }
       
-      // for iPhone4
+      // For iPhone4
       @include screen-device(iphone4, portrait) {
         display: none;
       }
       
-      // for iPhone5
+      // For iPhone5
       @include screen-device(iphone5, portrait) {
         display: none;
       }
@@ -133,12 +133,12 @@
       color: $color-white;
       padding: 0 15px;
       
-      // for iPhone4
+      // For iPhone4
       @include screen-device(iphone4, portrait) {
         padding: 0 6px;
       }
       
-      // for iPhone5
+      // For iPhone5
       @include screen-device(iphone5, portrait) {
         padding: 0 6px;
       }
