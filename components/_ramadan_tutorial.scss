@@ -3,6 +3,42 @@
 @import "../utils/utils_font";
 
 $tutorial-dimensions: 500px;
+$btn-space: 1.5rem;
+
+%tut-btn-style {
+  width: 50px;
+  height: 50px;
+  background-color: rgba($color-primary-red, 0.8);
+  border-radius: 50%;
+  font-size: 0;
+  position: relative;
+  transition: all 0.2s ease;
+  
+  &:hover {
+    background-color: $color-primary-red;
+  }
+  
+  &::before {
+    content: "";
+    display: block;
+    width: 16px;
+    height: 16px;
+    border-top: 1px solid $color-white;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-70%, -50%) rotate(45deg);
+    
+    #{$ltr} & {
+      border-right: 1px solid $color-white;
+      transform: translate(-70%, -50%) rotate(45deg);
+    }
+    #{$rtl} & {
+      border-left: 1px solid $color-white;
+      transform: translate(-25%, -50%) rotate(-45deg);
+    }
+  }
+}
 
 /***** START: Card Ramadan Tutorial *****/
 .ramadan-tutorial {
@@ -30,6 +66,7 @@ $tutorial-dimensions: 500px;
       max-height: 600px;
       width: 50vw;
       height: 80vh;
+      border-radius: 0.5rem;
       // END: Desktop size
     }
   }
@@ -48,39 +85,68 @@ $tutorial-dimensions: 500px;
   
   &-skip {
     cursor: pointer;
-    margin-top: 1rem;
-    margin-right: 1rem;
+    margin-top: 1.25rem;
+    
+    #{$ltr} & {
+      margin-right: 1.25rem;
+    }
+    #{$rtl} & {
+      margin-left: 1.25rem;
+    }
   }
   
-  &-back {
-    width: 50px;
-    height: 50px;
-    margin-left: 0.25rem;
-    cursor: pointer;
-    position: relative;
+  // &-back {
+  //   width: 50px;
+  //   height: 50px;
+  //   margin-top: 0.5rem;
+  //   cursor: pointer;
+  //   position: relative;
+    
+  //   #{$ltr} & {
+  //     margin-left: 0.25rem;
+  //   }
+  //   #{$rtl} & {
+  //     margin-right: 0.25rem;
+  //   }
 
-    &::before {
-      content: "";
-      display: block;
-      width: 15px;
-      height: 15px;
-      border-left: 2px solid $color-monochrome-dark-grey;
-      border-bottom: 2px solid $color-monochrome-dark-grey;
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-20%, -50%) rotate(45deg);
+  //   &::before {
+  //     content: "";
+  //     display: block;
+  //     width: 15px;
+  //     height: 15px;
+  //     border-bottom: 2px solid $color-monochrome-dark-grey;
+  //     position: absolute;
+  //     top: 50%;
+  //     left: 50%;
+      
+  //     #{$ltr} & {
+  //       border-left: 2px solid $color-monochrome-dark-grey;
+  //       transform: translate(-20%, -50%) rotate(45deg);
+  //     }
+  //     #{$rtl} & {
+  //       border-right: 2px solid $color-monochrome-dark-grey;
+  //       transform: translate(-50%, -50%) rotate(-45deg);
+  //     }
+  //   }
+  // }
+
+  &-finish {
+    @extend %tut-btn-style;
+    cursor: pointer;
+    position: absolute;
+    bottom: $btn-space;
+    z-index: 3;
+    
+    #{$ltr} & {
+      right: $btn-space;
+    }
+    #{$rtl} & {
+      left: $btn-space;
     }
   }
 }
 
-
 ::ng-deep {
-  // .ehab {
-  //   position: relative;
-  //   background-color: pink;
-  // }
-
   .carousel-ramadan-tutorial {
     height: 100%;
 
@@ -97,38 +163,21 @@ $tutorial-dimensions: 500px;
       
       &-nav {
         position: absolute;
-        right: 1.5rem;
-        bottom: 1.5rem;
+        bottom: $btn-space;
+        
+        #{$ltr} & {
+          right: $btn-space;
+        }
+        #{$rtl} & {
+          left: $btn-space;
+        }
   
         .owl-prev {
           display: none;
         }
 
         & > * {
-          width: 50px;
-          height: 50px;
-          background-color: rgba($color-primary-red, 0.88);
-          border-radius: 50%;
-          font-size: 0;
-          position: relative;
-          transition: all 0.2s ease;
-          
-          &:hover {
-            background-color: $color-primary-red;
-          }
-          
-          &::before {
-            content: "";
-            display: block;
-            width: 16px;
-            height: 16px;
-            border-right: 1px solid $color-white;
-            border-top: 1px solid $color-white;
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-70%, -50%) rotate(45deg);
-          }
+          @extend %tut-btn-style;
         }
       }
   
@@ -136,9 +185,15 @@ $tutorial-dimensions: 500px;
         &s {
           display: inline-flex;
           position: absolute;
-          left: 1.5rem;
           bottom: 2.5rem;
           pointer-events: none;
+
+          #{$ltr} & {
+            left: $btn-space;
+          }
+          #{$rtl} & {
+            right: $btn-space;
+          }
         }
         
         width: 14px;
@@ -147,7 +202,6 @@ $tutorial-dimensions: 500px;
         border-radius: 50%;
         margin: 0 5px;
         
-        
         @include media-breakpoint-up(lg) {
           // START: Desktop size
           margin: 0 3px;
@@ -155,10 +209,21 @@ $tutorial-dimensions: 500px;
         }
 
         &:first-child {
-          margin-left: 0;
+          #{$ltr} & {
+            margin-left: 0;
+          }
+          #{$rtl} & {
+            margin-right: 0;
+          }
         }
+
         &:last-child {
-          margin-right: 0;
+          #{$ltr} & {
+            margin-right: 0;
+          }
+          #{$rtl} & {
+            margin-left: 0;
+          }
         }
         
         &.active {

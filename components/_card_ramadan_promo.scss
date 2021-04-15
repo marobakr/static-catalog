@@ -39,7 +39,7 @@
       background-color: $color-monochrome-light-grey;
       border-radius: 50%;
       
-      // for iPhone4
+      // For iPhone4
       @include screen-device(iphone4, portrait) {
         width: 54px;
         height: 54px;
@@ -131,7 +131,7 @@
       display: flex;
       align-items: center;
 
-      // for iPhone4
+      // For iPhone4
       @include screen-device(iphone4, portrait) {
         .btn {
           padding: 0.5rem 1rem;

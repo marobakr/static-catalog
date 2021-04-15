@@ -1,8 +1,9 @@
 // Imports
 @import "../imports/functions";
 @import "../utils/utils_font";
+@import "../utils/utils_icon";
 
-$ezwa-img-height: 202px;
+$ezwa-img-height-default: 192px;
 
 /***** START: Card Ramadan Ezwa *****/
 .card-ramadan-ezwa {
@@ -24,9 +25,25 @@ $ezwa-img-height: 202px;
     align-items: center;
     margin-bottom: 0.75rem; 
 
+    &-info {
+      font-size: 1.25rem;
+      
+      @include media-breakpoint-up(md) {
+        // START: Tablet size
+        font-size: 1rem;
+        // END: Tablet size
+      }
+    }
+
     &-action {
       .btn {
         min-width: 90px;
+
+        @include media-breakpoint-down(sm) {
+          // START: Mobile size
+          font-size: 1rem;
+          // END: Mobile size
+        }
       }
     }
   }
@@ -48,23 +65,20 @@ $ezwa-img-height: 202px;
     }
 
     &-img {
-      min-height: $ezwa-img-height;
-      height: $ezwa-img-height;
-      
-      @include media-breakpoint-up(lg) {
-        // START: Desktop size
-        height: auto;
-        // END: Desktop size
+      // For iPhone4
+      @include screen-device(iphone4, portrait) {
+        min-height: 160px;
+        height: 160px;
       }
 
-      img {
-        object-fit: cover;
-        width: 100%;
-        height: 100%;
+      // For iPhone5
+      @include screen-device(iphone5, portrait) {
+        min-height: 160px;
+        height: 160px;
       }
 
       .shimmer & > * {
-        height: $ezwa-img-height !important;
+        height: $ezwa-img-height-default;
       }
     }
 
@@ -72,7 +86,8 @@ $ezwa-img-height: 202px;
       display: flex;
       flex-direction: column;
       justify-content: space-evenly;
-      align-items: start;
+      align-items: flex-start;
+      width: 62%;
       padding: 1rem;
       position: absolute;
       top: 0;
@@ -87,10 +102,28 @@ $ezwa-img-height: 202px;
       #{$rtl-global} & {
         text-align: right;
       }
+      
+      @include media-breakpoint-up(md) {
+        // START: Tablet size
+        width: 70%;
+        // END: Tablet size
+      }
+
+      @include media-breakpoint-only(md) {
+        // START: Desktop size
+        width: 66%;
+        // END: Desktop size
+      }
+
+      @include media-breakpoint-only(lg) {
+        // START: Desktop size
+        width: 65%;
+        // END: Desktop size
+      }
 
       @include media-breakpoint-up(lg) {
         // START: Desktop size
-        min-height: 210px;
+        min-height: 190px;
         // END: Desktop size
       }
 
@@ -100,6 +133,7 @@ $ezwa-img-height: 202px;
       }
 
       .shimmer & {
+        width: 100%;
         padding: 1rem !important;
       }
 
@@ -130,6 +164,75 @@ $ezwa-img-height: 202px;
         width: 18px;
         height: 18px;
       }
+
+      .card-normal & > *:nth-child(3) {
+        // For iPhone4
+        // @include screen-device(iphone4, portrait) {
+        //   margin-top: 0.75rem !important;
+        // }
+
+        // For iPhone5
+        // @include screen-device(iphone5, portrait) {
+        //   margin-top: 0.75rem !important;
+        // }
+
+        // For iPhone7plus
+        @include screen-device(iphone7plus, portrait) {
+          margin-top: 1.5rem !important;
+        }
+
+        // @include media-breakpoint-only(lg) {
+        //   // START: Desktop size
+        //   margin-top: 1rem !important;
+        //   // END: Desktop size
+        // }
+      }
+
+      .card-shared & {
+        width: 64%;
+        
+        @include media-breakpoint-up(lg) {
+          // START: Desktop size
+          width: 68%;
+          // END: Desktop size
+        }
+      }
+    }
+
+    .card-ramadan-ezwa-title {
+      @include media-breakpoint-down(sm) {
+        // START: Mobile size
+        font-size: 1.4rem;
+        // END: Mobile size
+      }
+      
+      // For iPhone4
+      @include screen-device(iphone4, portrait) {
+        font-size: 1.11rem;
+      }
+        
+      // For iPhone5
+      @include screen-device(iphone5, portrait) {
+        font-size: 1.11rem;
+      }
+    }
+
+    p {
+      @include media-breakpoint-down(sm) {
+        // START: Mobile size
+        font-size: 1.15rem;
+        // END: Mobile size
+      }
+      
+      // For iPhone4
+      @include screen-device(iphone4, portrait) {
+        font-size: 1rem;
+      }
+        
+      // For iPhone5
+      @include screen-device(iphone5, portrait) {
+        font-size: 1rem;
+      }
     }
   }
 
@@ -144,6 +247,7 @@ $ezwa-img-height: 202px;
       display: none;
     }
   }
+  
   &.card-locked {
     user-select: none;
     pointer-events: none;
@@ -204,7 +308,6 @@ $ezwa-img-height: 202px;
     #{$rtl-global} & {
       &:not(:last-child) {
         margin-left: 0.5rem;
-
       }
     }
   }
@@ -212,5 +315,32 @@ $ezwa-img-height: 202px;
 
 .border-custom {
   border: 2px solid rgba($color-black, 0.1);
+}
+
+.special {
+  &-icon {
+    margin-top: 0.75em;
+    @extend .icon-6;
+  
+    // For iPhone4
+    @include screen-device(iphone4, portrait) {
+      width: 2.5rem;
+      height: 2.5rem;
+    }
+  
+    // For iPhone5
+    @include screen-device(iphone5, portrait) {
+      width: 2.5rem;
+      height: 2.5rem;
+    }
+  }
+  
+  &-units {
+    @include media-breakpoint-down(sm) {
+      // START: Mobile size
+      font-size: 1.11rem;
+      // END: Mobile size
+    }
+  }
 }
 /***** END: Card Ramadan Ezwa *****/
