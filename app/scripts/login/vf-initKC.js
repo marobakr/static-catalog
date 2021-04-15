@@ -163,7 +163,7 @@ var userRolesObj = {
            if (roles.includes(userRolesObj.roleConverged || userRolesObj.roleredfamily )) {
               return  window.location.replace('https://web.vodafone.com.eg/spa/redHome');
            }else{
-              if(window.ngMode == 'systemjs'){
+              if(window.ngMode == "systemjs"){
               AngularAppsLoader.loadingSemaphore++;        
                 }
               return  window.location.replace('redmanagement');
