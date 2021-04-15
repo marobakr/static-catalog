@@ -21,15 +21,16 @@ function closeStickyBannerOverlay() {
 function stickyBannerOverlayAvailability() {
   var stickyOverlay = $('.js-sticky-bottom-banner-overlay'),
       stickyBackdrop = $('.js-sticky-bottom-banner-backdrop');
-
-  if ( isMobile() ) {
-    if ( ! (stickyOverlay.hasClass('d-none') & stickyBackdrop.hasClass('d-none')) ) {
-      $('html, body').addClass('overflow-hidden');
+      
+  if ( stickyOverlay.length > 0 && stickyBackdrop.length > 0 ) {
+    if ( isMobile() ) {
+      if ( ! (stickyOverlay.hasClass('d-none') && stickyBackdrop.hasClass('d-none')) ) {
+        $('html, body').addClass('overflow-hidden');
       } else {
         $('html, body').removeClass('overflow-hidden');
+      }
     }
   }
-
 }
 
 
