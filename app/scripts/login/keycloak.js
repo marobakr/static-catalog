@@ -53,7 +53,7 @@
                 adapter = loadAdapter('cordova');
             } else if (initOptions && initOptions.adapter === 'default') {
                 adapter = loadAdapter();
-            } else if (initOptions && typeof initOptions.adapter === "object") {
+            } else if (initOptions && typeof initOptions.adapter === 'object') {
                 adapter = initOptions.adapter;
             } else {
                 if (window.Cordova || window.cordova) {
@@ -254,7 +254,7 @@
                 baseUrl = kc.endpoints.authorize();
             }
 
-            var scope = (options && options.scope) ? "openid " + options.scope : "openid";
+            var scope = (options && options.scope) ? 'openid ' + options.scope : 'openid';
 
             var url = baseUrl
                 + '?client_id=' + encodeURIComponent(kc.clientId)
@@ -529,7 +529,7 @@
 
         function getOrigin() {
             if (!window.location.origin) {
-                return window.location.protocol + "//" + window.location.hostname + (window.location.port ? ':' + window.location.port: '');
+                return window.location.protocol + '//' + window.location.hostname + (window.location.port ? ':' + window.location.port: '');
             } else {
                 return window.location.origin;
             }
@@ -657,13 +657,13 @@
                         },
                         logout: function() {
                             if (!oidcConfiguration.end_session_endpoint) {
-                                throw "Not supported by the OIDC server";
+                                throw 'Not supported by the OIDC server';
                             }
                             return oidcConfiguration.end_session_endpoint;
                         },
                         checkSessionIframe: function() {
                             if (!oidcConfiguration.check_session_iframe) {
-                                throw "Not supported by the OIDC server";
+                                throw 'Not supported by the OIDC server';
                             }
                             return oidcConfiguration.check_session_iframe;
                         },
@@ -672,7 +672,7 @@
                         },
                         userinfo: function() {
                             if (!oidcConfiguration.userinfo_endpoint) {
-                                throw "Not supported by the OIDC server";
+                                throw 'Not supported by the OIDC server';
                             }
                             return oidcConfiguration.userinfo_endpoint;
                         }
@@ -972,7 +972,7 @@
         }
 
         function createPromise() {
-            if (typeof Promise === "function") {
+            if (typeof Promise === 'function') {
                 return createNativePromise();
             } else {
                 return createLegacyPromise();
@@ -1160,7 +1160,7 @@
                         if (typeof accountUrl !== 'undefined') {
                             window.location.href = accountUrl;
                         } else {
-                            throw "Not supported by the OIDC server";
+                            throw 'Not supported by the OIDC server';
                         }
                         return createPromise().promise;
                     },
@@ -1285,7 +1285,7 @@
                                 }
                             });
                         } else {
-                            throw "Not supported by the OIDC server";
+                            throw 'Not supported by the OIDC server';
                         }
                     },
 
@@ -1418,13 +1418,13 @@
         }
     }
 
-    if ( typeof module === "object" && module && typeof module.exports === "object" ) {
+    if ( typeof module === 'object' && module && typeof module.exports === 'object' ) {
         module.exports = Keycloak;
     } else {
         window.Keycloak = Keycloak;
 
-        if ( typeof define === "function" && define.amd ) {
-            define( "keycloak", [], function () { return Keycloak; } );
+        if ( typeof define === 'function' && define.amd ) {
+            define( 'keycloak', [], function () { return Keycloak; } );
         }
     }
 })( window );
