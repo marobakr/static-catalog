@@ -167,25 +167,25 @@ $ezwa-img-height-default: 192px;
 
       .card-normal & > *:nth-child(3) {
         // For iPhone4
-        @include screen-device(iphone4, portrait) {
-          margin-top: 0.75rem !important;
-        }
+        // @include screen-device(iphone4, portrait) {
+        //   margin-top: 0.75rem !important;
+        // }
 
         // For iPhone5
-        @include screen-device(iphone5, portrait) {
-          margin-top: 0.75rem !important;
-        }
+        // @include screen-device(iphone5, portrait) {
+        //   margin-top: 0.75rem !important;
+        // }
 
         // For iPhone7plus
         @include screen-device(iphone7plus, portrait) {
           margin-top: 1.5rem !important;
         }
 
-        @include media-breakpoint-only(lg) {
-          // START: Desktop size
-          margin-top: 1rem !important;
-          // END: Desktop size
-        }
+        // @include media-breakpoint-only(lg) {
+        //   // START: Desktop size
+        //   margin-top: 1rem !important;
+        //   // END: Desktop size
+        // }
       }
 
       .card-shared & {
@@ -319,6 +319,7 @@ $ezwa-img-height-default: 192px;
 
 .special {
   &-icon {
+    margin-top: 0.75em;
     @extend .icon-6;
   
     // For iPhone4
