@@ -18,6 +18,7 @@
     &-img {
       @extend %img-fit-wrapper;
       transition: all 0.3s ease-in-out;
+
       img {
         object-fit: cover;
         width: 100%;
@@ -31,12 +32,19 @@
       flex-direction: column;
       position: relative;
       z-index: 1;
+
+      .multi-lines {
+        white-space: break-spaces;
+      }
+
       .card-style-between & {
         justify-content: space-between;
       }
+
       .card-style-start & {
         justify-content: flex-start;
       }
+
       .card-style-end & {
         justify-content: flex-end;
       }
@@ -93,6 +101,7 @@
           // END: Desktop size
         }
       }
+
       &.card-full-width {
         .card-action-img img {
           width: 100%;
@@ -112,4 +121,5 @@
     }
   }
 }
+
 /******** END: Card Action ********/
