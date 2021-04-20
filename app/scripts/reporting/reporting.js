@@ -1,9 +1,18 @@
-document.getElementById('watchit-plus-weekly').addEventListener('click', function(){
-  clickTagging('home_watchitPage_bundle15')
-});
-document.getElementById('watchit-plus-monthly').addEventListener('click', function(){
-clickTagging('home_watchitPage_bundle50')
-});
+let watchitWeekly = document.getElementById('watchit-plus-weekly');
+let watchitMonthly = document.getElementById('watchit-plus-monthly');
+
+// We will edit this condition to be genaric
+if (watchitWeekly && watchitMonthly) {
+  watchitWeekly.addEventListener('click', function(){
+    clickTagging('home_watchitPage_bundle15')
+  });
+
+  watchitMonthly.addEventListener('click', function(){
+    clickTagging('home_watchitPage_bundle50')
+  });
+}
+
+
 
 function clickTagging(trackingId) {
   if(trackingId) {
