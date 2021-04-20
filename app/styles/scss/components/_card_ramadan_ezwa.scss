@@ -343,4 +343,34 @@ $ezwa-img-height-default: 192px;
     }
   }
 }
+
+.btn-sound {
+  border-radius: 50%;
+  cursor: pointer;
+
+  #{$rtl-global} & {
+    transform: scaleX(-1);
+  }
+
+  & > svg {
+    transform: scale(1);
+    transition: all 0.1s ease;
+  }
+
+  &-unmute {
+    transform: scale(1);
+    position: relative;
+    left: -1px;
+  }
+
+  &:hover {
+    & > svg {
+      transform: scale(1.1);
+    }
+
+    .btn-sound-unmute {
+      transform: scale(1.1);
+    }
+  }
+}
 /***** END: Card Ramadan Ezwa *****/
