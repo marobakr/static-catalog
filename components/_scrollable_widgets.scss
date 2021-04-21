@@ -23,29 +23,6 @@ $widget-width: 200px;
     width: 100%;
     overflow-x: auto;
     white-space: nowrap;
-
-    &:before {
-      content: "";
-      width: 40px;
-      height: 100%;
-      position: absolute;
-      z-index: 2;
-    }
-
-
-    #{$ltr} & {
-      &:before {
-        margin-left: -20px;
-        background-image: linear-gradient(to right, $white, $white, rgba(255, 255, 255, 0));
-      }
-    }
-
-    #{$rtl} & {
-      &:before {
-        margin-right: -20px;
-        background-image: linear-gradient(to left, $white, $white, rgba(255, 255, 255, 0));
-      }
-    }
   }
 
   &-single {
@@ -60,7 +37,7 @@ $widget-width: 200px;
       max-width: 200px;
       height: 200px;
 
-      &:last-child{
+      &:last-child {
         margin-bottom: 0;
       }
     }
@@ -71,7 +48,7 @@ $widget-width: 200px;
     flex-wrap: wrap;
 
     & > * {
-      max-width: 200px;
+      width: 200px;
       height: 200px;
       margin-bottom: 0px;
 
@@ -85,7 +62,7 @@ $widget-width: 200px;
       }
 
       &:first-child {
-        max-width: 100%;
+        width: 100%;
         margin-bottom: $grid-gutter-width/2;
         flex-grow: 1;
 
@@ -114,7 +91,7 @@ $widget-width: 200px;
       flex-wrap: wrap;
 
       & > * {
-        max-width: 200px;
+        width: 200px;
         height: 200px;
         margin-bottom: 0px;
 
@@ -128,7 +105,7 @@ $widget-width: 200px;
         }
 
         &:last-child {
-          max-width: 100%;
+          width: 100%;
           margin-top: $grid-gutter-width/2;
           flex-grow: 1;
 
