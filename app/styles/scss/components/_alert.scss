@@ -316,6 +316,10 @@ $alert-arrow-corner-space: 40px;
       background-color: $color-monochrome-dark-grey;
       color: $white;
     }
+    
+    &::after {
+      background-color: $color-monochrome-dark-grey;
+    }
   }
 }
 
