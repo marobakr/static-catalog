@@ -5,12 +5,12 @@ let myTaggingBtn = $('.js-tagging-btn');
 myTaggingBtn.on('click', function () {
   let trackingName = $(this).attr('data-tracking');
   let trackingPath = $(this).attr('data-href');
-  
+
   clickTagging(trackingName);
   
   // $(this).removeAttr('data-tracking data-href');
   window.location.href = trackingPath;
-})
+});
 
 // We will edit this condition to be genaric
 // if (watchitWeekly && watchitMonthly) {
