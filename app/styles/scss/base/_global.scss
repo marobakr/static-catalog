@@ -130,11 +130,11 @@ a {
 
 /******** START: Accordion List ********/
 .accordion-list {
-  #{$ltr} & {
+  #{$ltr-global} & {
     margin-left: 1rem;
   }
 
-  #{$rtl} & {
+  #{$rtl-global} & {
     margin-right: 1rem;
   }
 
