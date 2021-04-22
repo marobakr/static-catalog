@@ -1,24 +1,37 @@
-let watchitWeekly = document.getElementById('watchit-plus-weekly');
-let watchitMonthly = document.getElementById('watchit-plus-monthly');
+// let watchitWeekly = document.getElementById('watchit-plus-weekly');
+// let watchitMonthly = document.getElementById('watchit-plus-monthly');
+let myTaggingBtn = $('.js-tagging-btn');
+
+myTaggingBtn.on('click', function () {
+  let trackingName = $(this).attr('data-tracking');
+  let trackingPath = $(this).attr('data-href');
+  
+  clickTagging(trackingName);
+  
+  // $(this).removeAttr('data-tracking data-href');
+  window.location.href = trackingPath;
+})
 
 // We will edit this condition to be genaric
-if (watchitWeekly && watchitMonthly) {
-  watchitWeekly.addEventListener('click', function(){
-    clickTagging('home_watchitPage_bundle15')
-  });
+// if (watchitWeekly && watchitMonthly) {
+//   watchitWeekly.addEventListener('click', function(){
+//     clickTagging('home_watchitPage_bundle15')
 
-  watchitMonthly.addEventListener('click', function(){
-    clickTagging('home_watchitPage_bundle50')
-  });
-}
+//   });
+
+//   watchitMonthly.addEventListener('click', function(){
+//     clickTagging('home_watchitPage_bundle50')
+//   });
+
+// }
 
 
 
 function clickTagging(trackingId) {
   if(trackingId) {
-      const data = getTrackingObject({ trackingId: trackingId, trackingObject: '' });
-      trackEvent(data);
-    }
+    const data = getTrackingObject({ trackingId: trackingId, trackingObject: '' });
+    trackEvent(data);
+  }
 }
 
 function getTrackingObject({ trackingId, trackingObject }) {
