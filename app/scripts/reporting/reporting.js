@@ -1,31 +1,11 @@
-// let watchitWeekly = document.getElementById('watchit-plus-weekly');
-// let watchitMonthly = document.getElementById('watchit-plus-monthly');
 let myTaggingBtn = $('.js-tagging-btn');
+var trackingPath = '';
 
 myTaggingBtn.on('click', function () {
   let trackingName = $(this).attr('data-tracking');
-  let trackingPath = $(this).attr('data-href');
-
-  clickTagging(trackingName);
-  
-  // $(this).removeAttr('data-tracking data-href');
-  window.location.href = trackingPath;
+  trackingPath = $(this).attr('data-href');
+  clickTagging(trackingName); 
 });
-
-// We will edit this condition to be genaric
-// if (watchitWeekly && watchitMonthly) {
-//   watchitWeekly.addEventListener('click', function(){
-//     clickTagging('home_watchitPage_bundle15')
-
-//   });
-
-//   watchitMonthly.addEventListener('click', function(){
-//     clickTagging('home_watchitPage_bundle50')
-//   });
-
-// }
-
-
 
 function clickTagging(trackingId) {
   if(trackingId) {
@@ -86,10 +66,15 @@ function trackEvent(trackingData) {
   }
   var trackObj = Object.assign({visitor_customer_id: visitor_customer_id, page_language: currentLang},trackingData, fixedParamtersForAllTaggig);
   track('link', JSON.parse(JSON.stringify(trackObj)));
+  setTimeout(function(){
+    window.location.href = trackingPath;
+  },500);
 }
 
 function track(tealiumEvent, data) {
+  if(window.utag) {
     (window).utag.track(tealiumEvent, data);
+  }
 }
 
 function getCookie(cname) {
