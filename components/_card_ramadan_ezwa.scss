@@ -129,7 +129,7 @@ $ezwa-img-height-default: 192px;
 
       .card-normal &,
       .card-shared & {
-        justify-content: start;
+        justify-content: flex-start;
       }
 
       .shimmer & {
