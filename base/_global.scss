@@ -94,7 +94,7 @@ a {
 
 // For pages with mini content
 .page-mini {
-  min-height: calc(100vh - 180px ); // 100vh - Height header - Height footer spoc
+  min-height: calc(100vh - 130px ); // 100vh - Height header - Height footer spoc
 }
 
 /******** START: Nav backdrop Header ********/
@@ -130,11 +130,11 @@ a {
 
 /******** START: Accordion List ********/
 .accordion-list {
-  #{$ltr} & {
+  #{$ltr-global} & {
     margin-left: 1rem;
   }
 
-  #{$rtl} & {
+  #{$rtl-global} & {
     margin-right: 1rem;
   }
 

@@ -112,6 +112,7 @@
   //button
   .btn {
     display: none;
+    padding: 0.80rem 1.25rem;
 
     &:focus {
       border-color: $color-primary-red;
@@ -172,11 +173,12 @@
 
     @include media-breakpoint-up(md) {
       flex-direction: row;
+      align-items: baseline;
     }
 
     .form-select {
       position: relative;
-      min-width: fit-content;
+      min-width: auto;
       margin-bottom: 1rem;
 
       @include media-breakpoint-up(md) {

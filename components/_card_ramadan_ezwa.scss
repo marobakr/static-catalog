@@ -129,7 +129,7 @@ $ezwa-img-height-default: 192px;
 
       .card-normal &,
       .card-shared & {
-        justify-content: start;
+        justify-content: flex-start;
       }
 
       .shimmer & {
@@ -340,6 +340,36 @@ $ezwa-img-height-default: 192px;
       // START: Mobile size
       font-size: 1.11rem;
       // END: Mobile size
+    }
+  }
+}
+
+.btn-sound {
+  border-radius: 50%;
+  cursor: pointer;
+
+  #{$rtl-global} & {
+    transform: scaleX(-1);
+  }
+
+  & > svg {
+    transform: scale(1);
+    transition: all 0.1s ease;
+  }
+
+  &-unmute {
+    transform: scale(1);
+    position: relative;
+    left: -1px;
+  }
+
+  &:hover {
+    & > svg {
+      transform: scale(1.1);
+    }
+
+    .btn-sound-unmute {
+      transform: scale(1.1);
     }
   }
 }
