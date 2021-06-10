@@ -11,7 +11,7 @@
   z-index: 9;
 
   @include media-breakpoint-up(md){
-    z-index: 2;
+    z-index: 3;
   }
 
   #{$ltr} & {
