@@ -52,5 +52,11 @@
       z-index: -1;
     }
   }
+
+  &-body {
+    .panel-group {
+      width: 100%;
+    }
+  }
 }
 /******** END: Challenges Promo ********/
