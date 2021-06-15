@@ -32,6 +32,8 @@
 
     
     &-body {
+      display: flex;
+      flex-direction: column;
       position: relative;
     
       &::before {
@@ -78,6 +80,11 @@
         
         #{$rtl} & {
           right: 0;
+        }
+
+        &.item-locked {
+          background-color: $color-monochrome-aluminium;
+          border-color: $color-monochrome-aluminium;
         }
       }
 
