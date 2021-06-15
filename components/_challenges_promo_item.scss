@@ -1,0 +1,39 @@
+// Imports
+@import "../imports/functions";
+
+/******** START: Challenges Promo - Item ********/
+.cp {
+  &-round {
+    &-item {
+    
+      // .cp-body-item-icon
+      &-icon {
+        padding: 0.5rem;
+        background-color: $color-white;
+        border: 1px solid $color-primary-red;
+        border-radius: 50%;
+        position: absolute;
+        top: 0;
+        
+        #{$ltr} & {
+          left: 0;
+        }
+        
+        #{$rtl} & {
+          right: 0;
+        }
+
+        &.item-locked {
+          background-color: $color-monochrome-aluminium;
+          border-color: $color-monochrome-aluminium;
+        }
+      }
+
+    }
+  }
+  
+  &-card {
+    width: 80%;
+  }
+}
+/******** END: Challenges Promo - Item ********/
