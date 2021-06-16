@@ -1,16 +1,15 @@
 // Imports
 @import "../imports/functions";
+$color-fresh-green: #2eac6d;
 
 /******** START: Challenges Promo - Item ********/
 .cp {
   &-round {
-    &-item {
-    
-      // .cp-body-item-icon
+    &-item {    
       &-icon {
         padding: 0.5rem;
         background-color: $color-white;
-        border: 1px solid $color-primary-red;
+        border: 1px solid $color-monochrome-aluminium;
         border-radius: 50%;
         position: absolute;
         top: 0;
@@ -28,12 +27,42 @@
           border-color: $color-monochrome-aluminium;
         }
       }
-
     }
   }
   
   &-card {
     width: 80%;
+    padding: 1rem !important;
+    background-color: $color-white;
+  }
+}
+
+.icon-status {
+  width: 0.8rem;
+  height: 0.8rem;
+  position: inherit;
+  top: 0;
+  
+  #{$ltr} & {
+    right: 0;
+  }
+  
+  #{$rtl} & {
+    left: 0;
   }
 }
 /******** END: Challenges Promo - Item ********/
+
+
+// Utils
+.color-fresh-green {
+  color: $color-fresh-green;
+}
+
+.bg-fresh-green {
+  background-color: $color-fresh-green;
+}
+
+.border-color-fresh-green {
+  border: 1px solid $color-fresh-green;
+}
