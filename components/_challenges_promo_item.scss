@@ -8,7 +8,6 @@ $color-fresh-green: #2eac6d;
     &-item {    
       &-icon {
         padding: 0.5rem;
-        background-color: $color-white;
         border: 1px solid $color-monochrome-aluminium;
         border-radius: 50%;
         position: absolute;
@@ -33,7 +32,12 @@ $color-fresh-green: #2eac6d;
   &-card {
     width: 80%;
     padding: 1rem !important;
+    color: $color-monochrome-anthracite;
     background-color: $color-white;
+
+    &.cp-card-locked {
+      background-color: $color-monochrome-aluminium;
+    }
   }
 }
 
