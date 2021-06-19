@@ -20,7 +20,7 @@ $color-fresh-green: #2eac6d;
         #{$rtl} & {
           right: 0;
         }
-
+        
         &.item-locked {
           background-color: $color-monochrome-aluminium;
           border-color: $color-monochrome-aluminium;
@@ -34,9 +34,38 @@ $color-fresh-green: #2eac6d;
     padding: 1rem !important;
     color: $color-monochrome-anthracite;
     background-color: $color-white;
-
+    
     &.cp-card-locked {
       background-color: $color-monochrome-aluminium;
+    }
+    
+    &.cp-card-end {
+      background: url("/assets/images/promo-end.png") no-repeat center;
+      background-size: 100%;
+
+      #{$ltr} & {
+       
+      }
+      
+      #{$rtl} & {
+        transform: scaleX(-1);
+        filter: FlipH;
+      }
+
+      .cp-card-flip {
+        #{$ltr} & {
+        }
+        
+        #{$rtl} & {
+          transform: scaleX(-1);
+        filter: FlipH;
+        }
+      }
+    }
+
+    &.cp-card-is-end {
+      color: $color-white;
+      background-color: $color-primary-red;
     }
   }
 }
