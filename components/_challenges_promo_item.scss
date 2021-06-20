@@ -67,6 +67,17 @@ $color-fresh-green: #2eac6d;
       color: $color-white;
       background-color: $color-primary-red;
     }
+
+    &-offer {
+      position: relative;
+
+      .offer-icon {
+        position: absolute;
+        top: 0;
+        left: 50%;
+        transform: translate(-50%, -50%);
+      }
+    }
   }
 }
 
