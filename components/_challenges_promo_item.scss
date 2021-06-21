@@ -71,6 +71,15 @@ $color-fresh-green: #2eac6d;
     &-offer {
       position: relative;
 
+      &-wrapper {
+        display:inline-flex;
+        justify-content: center;
+        align-items: center;
+        color: $color-white;
+        background-color: $color-primary-red;
+        text-align: center;
+      }
+
       .offer-icon {
         position: absolute;
         top: 0;
