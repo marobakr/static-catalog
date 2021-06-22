@@ -1,0 +1,16 @@
+// Imports
+@import "../imports/functions";
+
+/******** START: Challenges Promo - Gifts ********/
+
+.cp {
+  &-gift {
+    &-item {  
+      display: flex;
+      background-color: $color-white;  
+      margin-bottom: 1rem;
+      padding: 1rem;
+    }
+  }
+}
+/******** END: Challenges Promo - Gifts ********/
