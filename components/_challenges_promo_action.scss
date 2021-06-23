@@ -1,0 +1,26 @@
+// Imports
+@import "../imports/functions";
+
+/******** START: Challenges Promo - Action ********/
+.cp {
+  &-action {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    
+    &-notification {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 1.25rem;
+      height: 1.25rem;
+      color: $color-primary-red;
+      background-color: $color-white;
+      position: absolute;
+      top: 0;
+      right: 0;
+    }
+  }
+}
+/******** END: Challenges Promo - Action ********/
