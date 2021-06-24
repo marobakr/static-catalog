@@ -1,0 +1,86 @@
+// Imports
+@import "../imports/functions";
+
+//START: Promo landing
+.promo {
+  &-landing {
+    height: 100%;
+  }
+
+  &-details-space {
+    width: 100%;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    margin: auto;
+    padding-bottom: $grid-gutter-width;
+  }
+
+  &s-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    &.two-promos {
+      .promo-details {
+        &:first-child {
+          padding-bottom: $grid-gutter-width;
+        }
+
+        &:last-child {
+          padding-top: $grid-gutter-width;
+        }
+      }
+    }
+
+    .or {
+      width: 55px;
+      height: 55px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: $color-monochrome-aluminium;
+      color: $color-primary-red;
+      border-radius: 50%;
+      margin: -15px 0;
+      z-index: 1;
+    }
+  }
+
+  &-details {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: $grid-gutter-width/2;
+    background-color: $white;
+    border-radius: $border-radius;
+
+    div {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+
+      p {
+        #{$ltr} & {
+          padding-right: $grid-gutter-width/2;
+        }
+
+        #{$rtl} & {
+          padding-left: $grid-gutter-width/2;
+        }
+      }
+    }
+
+    &.dimmed {
+      background-color: $color-monochrome-silver;
+      color: $color-monochrome-anthracite;
+
+      svg {
+        opacity: 0.6;
+      }
+    }
+  }
+}
