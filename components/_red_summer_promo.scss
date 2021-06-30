@@ -57,7 +57,7 @@
     justify-content: space-between;
     padding: $grid-gutter-width/2;
     background-color: $white;
-    border-radius: $border-radius;
+    border-radius: $border-radius * 2;
 
     div {
       display: flex;
