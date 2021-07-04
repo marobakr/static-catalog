@@ -42,10 +42,7 @@ $color-fresh-green: #2eac6d;
     &.cp-card-end {
       background: url("/assets/images/promo-end.png") no-repeat center;
       background-size: 100%;
-
-      #{$ltr} & {
-       
-      }
+      background-color: $color-white;
       
       #{$rtl} & {
         transform: scaleX(-1);
@@ -53,12 +50,9 @@ $color-fresh-green: #2eac6d;
       }
 
       .cp-card-flip {
-        #{$ltr} & {
-        }
-        
         #{$rtl} & {
           transform: scaleX(-1);
-        filter: FlipH;
+          filter: FlipH;
         }
       }
     }
