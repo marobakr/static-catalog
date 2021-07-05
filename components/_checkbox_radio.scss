@@ -88,8 +88,8 @@
   cursor: pointer;
 
   position: relative;
-  width: 30px;
-  height: 30px;
+  width: 24px;
+  height: 24px;
   // background: #ccc;
   display: flex;
   justify-content: center;
@@ -110,8 +110,8 @@
     border: $custom-control-indicator-border-color solid
       $custom-control-indicator-border-width;
     // @include box-shadow($custom-control-indicator-box-shadow);
-    width: 30px;
-    height: 30px;
+    width: 24px;
+    height: 24px;
     position: initial !important;
   }
 
@@ -127,8 +127,8 @@
     content: "";
     background: no-repeat 50% / 70% 70%;
 
-    width: 20px;
-    height: 20px;
+    width: 16px;
+    height: 16px;
     position: absolute;
     left: 50% !important;
     right: auto !important;
