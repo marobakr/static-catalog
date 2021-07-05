@@ -81,6 +81,20 @@ $color-fresh-green: #2eac6d;
         transform: translate(-50%, -50%);
       }
     }
+    
+    .cp-card-start {
+      display: none;
+    }
+
+    &-not-started {
+      .cp-card-content {
+        display: none;
+      }
+
+      .cp-card-start {
+        display: block;
+      }
+    }
   }
 }
 
