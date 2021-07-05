@@ -76,6 +76,23 @@
       vertical-align: top;
     } // END: To Tablet size
   }
+
+  &-sm {
+    @include media-breakpoint-down(sm) {
+      // START: To Tablet size
+      display: table;
+      margin: 0 -10px;
+    } // END: To Tablet size
+  }
+
+  &-cell-sm {
+    @include media-breakpoint-down(sm) {
+      // START: To Tablet size
+      display: table-cell;
+      width: auto;
+      vertical-align: top;
+    } // END: To Tablet size
+  }
 }
 
 .horizontal-item {
