@@ -5,17 +5,24 @@
 .promo {
   &-landing {
     height: 100%;
-    position: relative;
+    position: absolute;
+
+    @include media-breakpoint-up(sm) {
+      position: relative;
+    }
   }
 
   &-details-space {
     width: 100%;
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    margin: auto;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
     padding-bottom: $grid-gutter-width;
+
+    @include media-breakpoint-up(sm){
+      min-height: 715px;
+    }
   }
 
   &s-container {
