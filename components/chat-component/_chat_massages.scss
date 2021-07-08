@@ -123,6 +123,8 @@ $sender-icon-width: 55px;
 
     .autocomplete-list {
       width: 100%;
+      max-height: 175px;
+      overflow-y: auto;
 
       li {
         padding: 5px 15px;
