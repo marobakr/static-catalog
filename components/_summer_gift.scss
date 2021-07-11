@@ -1,0 +1,107 @@
+// START: Imports
+@import "../imports/functions";
+// END: Imports
+
+// START: Banner
+.banner {
+
+  // START: Container
+  &-container{
+    width: 100%;
+    height: 200px;
+    position: relative;
+    border-radius: 0 0 2*$border-radius-lg 2*$border-radius-lg;
+    overflow: hidden;
+  }
+  // END: Container
+
+  // START: Background image
+  &-bg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    z-index: -1;
+  }
+  // END: Background image
+
+  // START: Text
+  &-text{
+    padding: $grid-gutter-width;
+    color: $white;
+
+    h1 {
+      font-size: $h3-size;
+      font-family: $font-bold;
+    }
+  }
+  // END: Text
+}
+// END: Banner
+
+// START: How to win card
+.card {
+  // START: CONTAINER
+  &-how-win{
+    width: 100%;
+    position: relative;
+    padding: $grid-gutter-width $grid-gutter-width/2 $grid-gutter-width/2 $grid-gutter-width/2;
+    margin-top: -70px;
+    margin-bottom: $grid-gutter-width;
+    background-color: $white;
+    border-radius: 2*$border-radius-lg;
+    box-shadow: $box-shadow;
+
+    &>img {
+      position: absolute;
+      right: $grid-gutter-width/2;
+      top: -95px;
+    }
+
+    h2 {
+      font-size: $h4-size;
+      font-family: $font-bold;
+    }
+
+    P {
+      margin: 0;
+    }
+
+    // START: OR separator
+    .or-separator {
+      display: flex;
+      justify-content: center;
+      padding: $grid-gutter-width/2;
+      position: relative;
+
+      &:after {
+        content: "";
+        width: 100%;
+        height: 1px;
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        margin: auto;
+        background-color: $color-monochrome-aluminium;
+      }
+
+      span {
+        width: 35px;
+        height: 35px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: $white;
+        font-family: $font-bold;
+        padding: 0 10px;
+        background-color: $color-secondary-fresh-orange;
+        border-radius: 50%;
+        z-index: 1;
+      }
+    }
+    // END: OR separator
+
+  }
+  // END: CONTAINER
+}
+// END: How to win card
