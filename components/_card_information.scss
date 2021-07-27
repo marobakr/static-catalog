@@ -1,0 +1,30 @@
+// Imports
+@import "../imports/functions";
+
+/******** START: Card Information ********/
+.video-thumbnail {
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  background: $color-monochrome-silver;
+  
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  
+  .icon-play {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: absolute;
+    background-color: rgba($color-black, 0.4);
+    color: $color-white;
+    cursor: pointer;
+  }
+}
+/******** END: Card Information ********/
