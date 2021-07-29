@@ -64,6 +64,10 @@
       z-index: 1;
       transform: translateX(-50%);
       display: none;
+      
+      &.open {
+        display: block;
+      }
     }
   
     height: 250px;
@@ -72,10 +76,6 @@
     border-radius: 5px;
     overflow: hidden;
     
-    &.open {
-      display: block;
-    }
-  
     ::ng-deep {
       video {
         width: 100%;
