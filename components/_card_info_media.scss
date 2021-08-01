@@ -8,7 +8,26 @@
   position: relative;
   overflow: hidden;
   background: $color-monochrome-silver;
+
+  &:not(.thumbnail-solo) {
+    width: 130px;
+    height: 130px;
+    
+    @include media-breakpoint-up(md) {
+      width: 200px;
+      height: 200px;
+    }
+  }
   
+  
+  &.thumbnail-solo {
+    height: 200px;
+    
+    @include media-breakpoint-up(md) {
+      height: 260px;
+    }
+  }
+
   img {
     width: 100%;
     height: 100%;
