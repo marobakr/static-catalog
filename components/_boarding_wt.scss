@@ -1,0 +1,33 @@
+@import "../imports/functions";
+
+.boarding-wt {
+  width: 100%;
+  height: 100%;
+  padding: $grid-gutter-width*2;
+  position: fixed;
+  background: $color-primary-red;
+  color: $white;
+
+  .next-link{
+    cursor: pointer;
+  }
+
+  .image {
+    width: 200px;
+    height: 200px;
+    margin-top: $grid-gutter-width;
+    border-radius: 50%;
+    overflow: hidden;
+
+    &.order-first{
+      margin-bottom: 0;
+      margin-bottom: $grid-gutter-width;
+    }
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+}
