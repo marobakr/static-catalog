@@ -1,0 +1,48 @@
+// Imports
+@import "../imports/functions";
+
+.votes-promo-history {
+  background-color: $color-white;
+  padding: 1rem;
+  margin-bottom: 1.5rem;
+  cursor: pointer;
+
+  &-body {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 1.25rem;
+    text-align: center;
+  }
+
+  &-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 1rem 0 0;
+    padding-top: 1rem;
+    border-top: 1px dashed $color-monochrome-silver;
+  }
+
+  * {
+    pointer-events: none;
+  }
+}
+
+
+
+.item-overlap {
+  margin-top: -1rem;
+  position: relative;
+  z-index: 1;
+  
+  &-text {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 0;
+    padding: 0.25rem 0.5em;
+    color: $color-white;
+    line-height: 1;
+  }
+}
