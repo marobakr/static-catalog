@@ -26,12 +26,16 @@
       padding: 1.5rem 0 0.5rem;
     
       & h4 {
-        letter-spacing: 0.25rem;
+        #{$ltr} & {
+          letter-spacing: 0.25rem;
+        }
       }
       
       & h3 {
         text-transform: uppercase;
-        letter-spacing: 0.1rem;
+        #{$ltr} & {
+          letter-spacing: 0.1rem;
+        }
       }
     }
 
