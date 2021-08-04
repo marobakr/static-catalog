@@ -24,8 +24,44 @@
     border-top: 1px dashed $color-monochrome-silver;
   }
 
+
+  &-title {
+    font-size: 1.332rem;
+    
+    @include media-breakpoint-up(md) {
+      font-size: 1.15rem;
+    }
+  }
+
+  &-img {
+    width: 6rem;
+    height: 6rem;
+    
+    @include media-breakpoint-up(md) {
+      width: 5rem;
+      height: 5rem;
+    }
+  }
+
+  &-votes {
+    font-size: 1.25rem;
+    
+    @include media-breakpoint-up(md) {
+      font-size: 1.1rem;
+    }
+  }
+
+  &-name {
+    font-size: 1.332rem;
+    margin-bottom: 0;
+    
+    @include media-breakpoint-up(md) {
+      font-size: 1.2rem;
+    }
+  }
+
   * {
-    pointer-events: none;
+    // pointer-events: none;
   }
 }
 
