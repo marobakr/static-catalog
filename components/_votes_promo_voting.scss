@@ -1,0 +1,88 @@
+// Imports
+@import "../imports/functions";
+
+.voting-avatar {
+  min-width: 6rem;
+}
+
+
+.progress-bar {
+  animation-duration: 3s;
+  animation-fill-mode: forwards;
+  animation-iteration-count: 2;
+  animation-name: loader;
+  animation-timing-function: ease-in-out;
+  
+  @include media-breakpoint-up(md) {
+    animation-duration: 4s;
+  }
+}
+
+
+
+
+@-webkit-keyframes loader {
+  0% {
+    width: 0;
+    background-color: $color-primary-red;
+  }
+  
+  25% {
+    background-color: $color-primary-red;
+  }
+  
+  40% {
+    background-color: $color-digital-green;
+  }
+
+  50% {
+    width: 100%;
+    background-color: $color-digital-green;
+  }
+
+  60% {
+    background-color: $color-digital-green;
+  }
+  
+  75% {
+    background-color: $color-primary-red;
+  }
+  
+  100% {
+    width: 0;
+    background-color: $color-primary-red;
+  }
+}
+
+@keyframes loader {
+  0% {
+    width: 0;
+    background-color: $color-primary-red;
+  }
+  
+  25% {
+    background-color: $color-primary-red;
+  }
+  
+  40% {
+    background-color: $color-digital-green;
+  }
+
+  50% {
+    width: 100%;
+    background-color: $color-digital-green;
+  }
+  
+  60% {
+    background-color: $color-digital-green;
+  }
+  
+  75% {
+    background-color: $color-primary-red;
+  }
+  
+  100% {
+    width: 0;
+    background-color: $color-primary-red;
+  }
+}
