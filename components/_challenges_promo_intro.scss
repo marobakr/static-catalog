@@ -89,13 +89,6 @@ $btn-space: 1.5rem;
   &-skip {
     cursor: pointer;
     margin-top: 1.25rem;
-    
-    // #{$ltr} & {
-    //   margin-right: 1.25rem;
-    // }
-    // #{$rtl} & {
-    //   margin-left: 1.25rem;
-    // }
   }
 
   &-finish {
@@ -107,13 +100,6 @@ $btn-space: 1.5rem;
     bottom: $btn-space * 2.5;
     z-index: 3;
     cursor: pointer;
-    
-    // #{$ltr} & {
-    //   right: $btn-space;
-    // }
-    // #{$rtl} & {
-    //   left: $btn-space;
-    // }
     
     & > * {
       // @extend %tut-btn-style;
@@ -155,13 +141,6 @@ $btn-space: 1.5rem;
         position: absolute;
         bottom: $btn-space * 2.5;
         padding: 0 $btn-space;
-        
-        #{$ltr} & {
-          // right: $btn-space;
-        }
-        #{$rtl} & {
-          // left: $btn-space;
-        }
   
         .owl-prev {
           display: none;
@@ -189,13 +168,6 @@ $btn-space: 1.5rem;
           position: absolute;
           left: 50%;
           transform: translateX(-50%);
-
-          #{$ltr} & {
-            // left: $btn-space;
-          }
-          #{$rtl} & {
-            // right: $btn-space;
-          }
         }
         
         width: 14px;
@@ -244,9 +216,13 @@ $btn-space: 1.5rem;
 .intro-img {
   width: 90%;
   
+  @include media-breakpoint-down(sm) {
+    width: 70%;
+  }
+  
   // For iPhone4
   @include screen-device(iphone4, portrait) {
-    width: 80%;
+    width: 75%;
   }
 }
 /***** END: Card Ramadan Tutorial *****/
