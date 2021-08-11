@@ -3,12 +3,19 @@
 @import "../utils/utils_icon";
 
 /******** START: Challenges Promo ********/
+
+#{$ng-deep} body {
+  overflow: visible;
+}
+
 .cp {
   // .cp-header
   &-header {
     background: url("/assets/images/offers-tab/mi-offer-desktop.png") no-repeat center;
     background-size: cover;
-    position: relative;
+    // position: relative;
+    position: sticky;
+    top: 0;
     z-index: 1;
     
     &::before {
