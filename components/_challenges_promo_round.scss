@@ -70,6 +70,21 @@
       &:not(:last-child) {
         margin-bottom: 1rem;
       }
+
+      &:last-child {
+        #{$ng-deep} .cp-round-item-icon {
+          &::after {
+            content: "";
+            width: 1rem;
+            height: 50vh;
+            background-color: $color-monochrome-light-grey;
+            position: absolute;
+            bottom: 1rem;
+            z-index: -1;
+            transform: translateY(100%);
+          }
+        }
+      }
     }
   }
 }
@@ -84,20 +99,3 @@
   -webkit-appearance: none;
 }
 /******** END: Challenges Promo - Round ********/
-
-
-
-.cp-round-item:last-child {
-  #{$ng-deep} .cp-round-item-icon {
-    &::after {
-      content: "";
-      width: 20px;
-      height: 50vh;
-      background-color: $color-monochrome-light-grey;
-      position: absolute;
-      bottom: 1rem;
-      z-index: -1;
-      transform: translateY(100%);
-    }
-  }
-}
