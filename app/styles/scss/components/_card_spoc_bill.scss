@@ -39,7 +39,7 @@
     .card-info {
       margin-bottom: 0;
       color: $color-monochrome-anthracite;
-      span {
+      &-large {
         font-size: 28px;
         display: block;
         color: $color-monochrome-dark-grey;

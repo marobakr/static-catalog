@@ -21,7 +21,7 @@
     // background: $color-secondary-yellow-warning;
     padding: 1rem;
     // margin-bottom: 1rem;
-    border: 1px solid $color-monochrome-light-grey;
+    border: 1px solid $color-monochrome-silver;
 
     @include media-breakpoint-up(lg) {
       // START: Desktop size
@@ -85,7 +85,7 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
-        min-height: 98px;
+        // min-height: 98px;
         // background-color: $color-monochrome-light-grey;
         border-radius: 0.25rem;
         padding: 0.5rem;
@@ -103,7 +103,7 @@
 
       .fix-height{
         height: 70px;
-        overflow: hidden;;
+        overflow: hidden;
       }
     }
 
