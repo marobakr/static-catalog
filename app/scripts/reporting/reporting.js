@@ -1,88 +1,82 @@
-let myTaggingBtn = $('.js-tagging-btn');
-var trackingPath = '';
-
-myTaggingBtn.on('click', function () {
-  let trackingName = $(this).attr('data-tracking');
-  trackingPath = $(this).attr('data-href');
-  clickTagging(trackingName); 
+document.getElementById('watchit-plus-weekly').addEventListener('click', function(){
+    clickTagging('home_watchitPage_bundle15')
+});
+document.getElementById('watchit-plus-monthly').addEventListener('click', function(){
+  clickTagging('home_watchitPage_bundle50')
 });
 
 function clickTagging(trackingId) {
-  if(trackingId) {
-    const data = getTrackingObject({ trackingId: trackingId, trackingObject: '' });
-    trackEvent(data);
-  }
+    if(trackingId) {
+        const data = getTrackingObject({ trackingId: trackingId, trackingObject: '' });
+        trackEvent(data);
+      }
 }
 
 function getTrackingObject({ trackingId, trackingObject }) {
 
-  let data = {};
-  if (trackingId) {
-    const parts = trackingId.split('_');
-    data =  TrackingConfig[parts[0]][parts[1]][parts[2]];
+    let data = {};
+    if (trackingId) {
+      const parts = trackingId.split('_');
+      data =  TrackingConfig[parts[0]][parts[1]][parts[2]];
+    }
+    if (trackingObject) {
+       data =  Object.assign(data, trackingObject);
+    }
+    return data;
   }
-  if (trackingObject) {
-     data =  Object.assign(data, trackingObject);
-  }
-  return data;
-}
-const TrackingConfig = {  
-  home: {
-      watchitPage: {
-          bundle15: {
-              button_name: 'WatchIT:Bundle:15',
-              button_click: 'click',
-          },
-          bundle50: {
-              button_name: 'WatchIT:Bundle:50',
-              button_click: 'click',
-          }
-      }
-  }
-}
-const fixedParamtersForAllTaggig={
-  page_server:'web.vodafone.com.eg',
-  page_channel: 'Consumer',
-  page_market: 'EG',
-}
-
-function trackEvent(trackingData) {
-  const currentLang = localStorage.getItem('language').substr(0,2).toUpperCase();
-  let visitor_customer_id;
-  if (!localStorage.getItem('MSISDNX')) {
-    visitor_customer_id = 'NoID';
-    trackingData.visitor_login_status = 'Logged Out';
-    trackingData.rate_plan = 'NoRatePlan';
-  }
-  else {
-    visitor_customer_id = localStorage.getItem('MSISDNX');
-    trackingData.visitor_login_status = 'Logged In';
-    if (localStorage.getItem('MSISDNX')) {
-      fixedParamtersForAllTaggig['rate_plan'] =localStorage.getItem('contractType') === 'prepaid'?
-      localStorage.getItem('serviceClassName') : localStorage.getItem('rateplanName');
-      fixedParamtersForAllTaggig['visitor_new_or_repeat'] = getCookie('visit_'+localStorage.getItem('MSISDN'));
-      fixedParamtersForAllTaggig.page_url = window.location.href.split('?')[0];
+  const TrackingConfig = {
+    home: {
+        watchitPage: {
+            bundle15: {
+                button_name: 'WatchIT:Bundle:15',
+                button_click: 'click',
+            },
+            bundle50: {
+                button_name: 'WatchIT:Bundle:50',
+                button_click: 'click',
+            }
+        }
     }
   }
-  var trackObj = Object.assign({visitor_customer_id: visitor_customer_id, page_language: currentLang},trackingData, fixedParamtersForAllTaggig);
-  track('link', JSON.parse(JSON.stringify(trackObj)));
-  setTimeout(function(){
-    window.location.href = trackingPath;
-  },500);
-}
-
-function track(tealiumEvent, data) {
-  if(window.utag) {
-    (window).utag.track(tealiumEvent, data);
+  const fixedParamtersForAllTaggig={
+    page_server:'web.vodafone.com.eg',
+    page_channel: 'Consumer',
+    page_market: 'EG',
   }
-}
 
-function getCookie(cname) {
-  const cookies = Object.fromEntries(
-    document.cookie.split(/; /).map(c => {
-      const [key, v] = c.split('=', 2);
-      return [key, decodeURIComponent(v)];
-    })
-  );
-  return cookies[cname] || '';
-}
+  function trackEvent(trackingData) {
+    const currentLang = localStorage.getItem('language').substr(0,2).toUpperCase();
+    let visitor_customer_id;
+    if (!localStorage.getItem('MSISDNX')) {
+      visitor_customer_id = 'NoID';
+      trackingData.visitor_login_status = 'Logged Out';
+      trackingData.rate_plan = 'NoRatePlan';
+    }
+    else {
+      visitor_customer_id = localStorage.getItem('MSISDNX');
+      trackingData.visitor_login_status = 'Logged In';
+      if (localStorage.getItem('MSISDNX')) {
+        fixedParamtersForAllTaggig['rate_plan'] =localStorage.getItem('contractType') === 'prepaid'?
+        localStorage.getItem('serviceClassName') : localStorage.getItem('rateplanName');
+        fixedParamtersForAllTaggig['visitor_new_or_repeat'] = getCookie('visit_'+localStorage.getItem('MSISDN'));
+        fixedParamtersForAllTaggig.page_url = window.location.href.split('?')[0];
+      }
+    }
+    var trackObj = Object.assign({visitor_customer_id: visitor_customer_id, page_language: currentLang},trackingData, fixedParamtersForAllTaggig);
+    track('link', JSON.parse(JSON.stringify(trackObj)));
+  }
+
+  function track(tealiumEvent, data) {
+      (window).utag.track(tealiumEvent, data);
+  }
+
+  function getCookie(cname) {
+    const cookies = Object.fromEntries(
+      document.cookie.split(/; /).map(c => {
+        const [key, v] = c.split('=', 2);
+        return [key, decodeURIComponent(v)];
+      })
+    );
+    return cookies[cname] || '';
+  }
+

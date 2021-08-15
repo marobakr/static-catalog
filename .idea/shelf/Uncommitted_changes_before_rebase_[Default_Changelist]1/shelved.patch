@@ -1,0 +1,171 @@
+Index: app/scripts/reporting/reporting.js
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+>let myTaggingBtn = $('.js-tagging-btn');\nvar trackingPath = '';\n\nmyTaggingBtn.on('click', function () {\n  let trackingName = $(this).attr('data-tracking');\n  trackingPath = $(this).attr('data-href');\n  clickTagging(trackingName); \n});\n\nfunction clickTagging(trackingId) {\n  if(trackingId) {\n    const data = getTrackingObject({ trackingId: trackingId, trackingObject: '' });\n    trackEvent(data);\n  }\n}\n\nfunction getTrackingObject({ trackingId, trackingObject }) {\n\n  let data = {};\n  if (trackingId) {\n    const parts = trackingId.split('_');\n    data =  TrackingConfig[parts[0]][parts[1]][parts[2]];\n  }\n  if (trackingObject) {\n     data =  Object.assign(data, trackingObject);\n  }\n  return data;\n}\nconst TrackingConfig = {  \n  home: {\n      watchitPage: {\n          bundle15: {\n              button_name: 'WatchIT:Bundle:15',\n              button_click: 'click',\n          },\n          bundle50: {\n              button_name: 'WatchIT:Bundle:50',\n              button_click: 'click',\n          }\n      }\n  }\n}\nconst fixedParamtersForAllTaggig={\n  page_server:'web.vodafone.com.eg',\n  page_channel: 'Consumer',\n  page_market: 'EG',\n}\n\nfunction trackEvent(trackingData) {\n  const currentLang = localStorage.getItem('language').substr(0,2).toUpperCase();\n  let visitor_customer_id;\n  if (!localStorage.getItem('MSISDNX')) {\n    visitor_customer_id = 'NoID';\n    trackingData.visitor_login_status = 'Logged Out';\n    trackingData.rate_plan = 'NoRatePlan';\n  }\n  else {\n    visitor_customer_id = localStorage.getItem('MSISDNX');\n    trackingData.visitor_login_status = 'Logged In';\n    if (localStorage.getItem('MSISDNX')) {\n      fixedParamtersForAllTaggig['rate_plan'] =localStorage.getItem('contractType') === 'prepaid'?\n      localStorage.getItem('serviceClassName') : localStorage.getItem('rateplanName');\n      fixedParamtersForAllTaggig['visitor_new_or_repeat'] = getCookie('visit_'+localStorage.getItem('MSISDN'));\n      fixedParamtersForAllTaggig.page_url = window.location.href.split('?')[0];\n    }\n  }\n  var trackObj = Object.assign({visitor_customer_id: visitor_customer_id, page_language: currentLang},trackingData, fixedParamtersForAllTaggig);\n  track('link', JSON.parse(JSON.stringify(trackObj)));\n  setTimeout(function(){\n    window.location.href = trackingPath;\n  },500);\n}\n\nfunction track(tealiumEvent, data) {\n  if(window.utag) {\n    (window).utag.track(tealiumEvent, data);\n  }\n}\n\nfunction getCookie(cname) {\n  const cookies = Object.fromEntries(\n    document.cookie.split(/; /).map(c => {\n      const [key, v] = c.split('=', 2);\n      return [key, decodeURIComponent(v)];\n    })\n  );\n  return cookies[cname] || '';\n}
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/app/scripts/reporting/reporting.js b/app/scripts/reporting/reporting.js
+--- a/app/scripts/reporting/reporting.js	(revision 7e35259820da5c4857d2b2dec1344a1c406776da)
++++ b/app/scripts/reporting/reporting.js	(date 1629032036822)
+@@ -1,88 +1,82 @@
+-let myTaggingBtn = $('.js-tagging-btn');
+-var trackingPath = '';
+-
+-myTaggingBtn.on('click', function () {
+-  let trackingName = $(this).attr('data-tracking');
+-  trackingPath = $(this).attr('data-href');
+-  clickTagging(trackingName); 
++document.getElementById('watchit-plus-weekly').addEventListener('click', function(){
++    clickTagging('home_watchitPage_bundle15')
++});
++document.getElementById('watchit-plus-monthly').addEventListener('click', function(){
++  clickTagging('home_watchitPage_bundle50')
+ });
+ 
+ function clickTagging(trackingId) {
+-  if(trackingId) {
+-    const data = getTrackingObject({ trackingId: trackingId, trackingObject: '' });
+-    trackEvent(data);
+-  }
++    if(trackingId) {
++        const data = getTrackingObject({ trackingId: trackingId, trackingObject: '' });
++        trackEvent(data);
++      }
+ }
+ 
+ function getTrackingObject({ trackingId, trackingObject }) {
+ 
+-  let data = {};
+-  if (trackingId) {
+-    const parts = trackingId.split('_');
+-    data =  TrackingConfig[parts[0]][parts[1]][parts[2]];
+-  }
+-  if (trackingObject) {
+-     data =  Object.assign(data, trackingObject);
+-  }
+-  return data;
+-}
+-const TrackingConfig = {  
+-  home: {
+-      watchitPage: {
+-          bundle15: {
+-              button_name: 'WatchIT:Bundle:15',
+-              button_click: 'click',
+-          },
+-          bundle50: {
+-              button_name: 'WatchIT:Bundle:50',
+-              button_click: 'click',
+-          }
+-      }
+-  }
+-}
+-const fixedParamtersForAllTaggig={
+-  page_server:'web.vodafone.com.eg',
+-  page_channel: 'Consumer',
+-  page_market: 'EG',
+-}
++    let data = {};
++    if (trackingId) {
++      const parts = trackingId.split('_');
++      data =  TrackingConfig[parts[0]][parts[1]][parts[2]];
++    }
++    if (trackingObject) {
++       data =  Object.assign(data, trackingObject);
++    }
++    return data;
++  }
++  const TrackingConfig = {
++    home: {
++        watchitPage: {
++            bundle15: {
++                button_name: 'WatchIT:Bundle:15',
++                button_click: 'click',
++            },
++            bundle50: {
++                button_name: 'WatchIT:Bundle:50',
++                button_click: 'click',
++            }
++        }
++    }
++  }
++  const fixedParamtersForAllTaggig={
++    page_server:'web.vodafone.com.eg',
++    page_channel: 'Consumer',
++    page_market: 'EG',
++  }
+ 
+-function trackEvent(trackingData) {
+-  const currentLang = localStorage.getItem('language').substr(0,2).toUpperCase();
+-  let visitor_customer_id;
+-  if (!localStorage.getItem('MSISDNX')) {
+-    visitor_customer_id = 'NoID';
+-    trackingData.visitor_login_status = 'Logged Out';
+-    trackingData.rate_plan = 'NoRatePlan';
+-  }
+-  else {
+-    visitor_customer_id = localStorage.getItem('MSISDNX');
+-    trackingData.visitor_login_status = 'Logged In';
+-    if (localStorage.getItem('MSISDNX')) {
+-      fixedParamtersForAllTaggig['rate_plan'] =localStorage.getItem('contractType') === 'prepaid'?
+-      localStorage.getItem('serviceClassName') : localStorage.getItem('rateplanName');
+-      fixedParamtersForAllTaggig['visitor_new_or_repeat'] = getCookie('visit_'+localStorage.getItem('MSISDN'));
+-      fixedParamtersForAllTaggig.page_url = window.location.href.split('?')[0];
+-    }
+-  }
+-  var trackObj = Object.assign({visitor_customer_id: visitor_customer_id, page_language: currentLang},trackingData, fixedParamtersForAllTaggig);
+-  track('link', JSON.parse(JSON.stringify(trackObj)));
+-  setTimeout(function(){
+-    window.location.href = trackingPath;
+-  },500);
+-}
++  function trackEvent(trackingData) {
++    const currentLang = localStorage.getItem('language').substr(0,2).toUpperCase();
++    let visitor_customer_id;
++    if (!localStorage.getItem('MSISDNX')) {
++      visitor_customer_id = 'NoID';
++      trackingData.visitor_login_status = 'Logged Out';
++      trackingData.rate_plan = 'NoRatePlan';
++    }
++    else {
++      visitor_customer_id = localStorage.getItem('MSISDNX');
++      trackingData.visitor_login_status = 'Logged In';
++      if (localStorage.getItem('MSISDNX')) {
++        fixedParamtersForAllTaggig['rate_plan'] =localStorage.getItem('contractType') === 'prepaid'?
++        localStorage.getItem('serviceClassName') : localStorage.getItem('rateplanName');
++        fixedParamtersForAllTaggig['visitor_new_or_repeat'] = getCookie('visit_'+localStorage.getItem('MSISDN'));
++        fixedParamtersForAllTaggig.page_url = window.location.href.split('?')[0];
++      }
++    }
++    var trackObj = Object.assign({visitor_customer_id: visitor_customer_id, page_language: currentLang},trackingData, fixedParamtersForAllTaggig);
++    track('link', JSON.parse(JSON.stringify(trackObj)));
++  }
+ 
+-function track(tealiumEvent, data) {
+-  if(window.utag) {
+-    (window).utag.track(tealiumEvent, data);
++  function track(tealiumEvent, data) {
++      (window).utag.track(tealiumEvent, data);
+   }
+-}
+ 
+-function getCookie(cname) {
+-  const cookies = Object.fromEntries(
+-    document.cookie.split(/; /).map(c => {
+-      const [key, v] = c.split('=', 2);
+-      return [key, decodeURIComponent(v)];
+-    })
+-  );
+-  return cookies[cname] || '';
+-}
+\ No newline at end of file
++  function getCookie(cname) {
++    const cookies = Object.fromEntries(
++      document.cookie.split(/; /).map(c => {
++        const [key, v] = c.split('=', 2);
++        return [key, decodeURIComponent(v)];
++      })
++    );
++    return cookies[cname] || '';
++  }
++
