@@ -5,10 +5,34 @@
 .cp {
   &-gift {
     &-item {  
-      display: flex;
-      background-color: $color-white;  
-      padding: 1rem;
+      position: relative;
+      overflow: hidden;
     }
+  }
+}
+
+.card-wrapper {
+  display: flex;
+  background-color: $color-white;
+  padding: 1rem;
+}
+
+.card-locked {
+  box-shadow: none !important;
+
+  &-icon {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  * {
+    pointer-events: none;
+  }
+  
+  .card-wrapper {
+    filter: blur(7px);
   }
 }
 /******** END: Challenges Promo - Gifts ********/
