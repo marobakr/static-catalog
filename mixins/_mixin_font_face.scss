@@ -1,10 +1,15 @@
 // Font Face
 
 @mixin font-face($font-name) {
-  $font-path: "/" + $project-path + "/fonts/" + $font-name + ".woff";
+  // $font-path: "/" + $project-path + "/fonts/" + $font-name + ".woff";
+  // font-family: $font-name;
+  // font-display: swap;
+  // src: local($font-name), url($font-path) format("woff");
+
+
+  $font-path: $project-path + "/fonts/" + $font-name + ".woff";
   font-family: $font-name;
-  font-display: swap;
-  src: local($font-name), url($font-path) format("woff");
+  src: url($font-path) format("woff");
 }
 
 // Changed English font to ttf only
