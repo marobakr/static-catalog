@@ -1,6 +1,13 @@
 // Imports
 @import "../imports/functions";
 
+$votes-promo-gradient: linear-gradient(180deg, rgba($color-black, 1) 0%, rgba($color-monochrome-dark-grey, 1) 77%, rgba($color-monochrome-anthracite, 1) 98%);
+
+#{$ng-deep} body {
+  min-height: 100vh;
+  background: $votes-promo-gradient;
+}
+
 .votes-promo-share-wrapper {
   width: 100%;
   margin: auto;
