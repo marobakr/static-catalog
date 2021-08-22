@@ -13,13 +13,19 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      width: 1.25rem;
-      height: 1.25rem;
+      width: 1.5rem;
+      height: 1.5rem;
       color: $color-primary-red;
       background-color: $color-white;
       position: absolute;
-      top: 0;
-      right: 0;
+      top: -0.25rem;
+      
+      #{$ltr} & {
+        right: -0.5rem;
+      }
+      #{$rtl} & {
+        left: -0.5rem;
+      }
     }
   }
 }
