@@ -18,7 +18,16 @@
   }
 }
 
+.icon-voted {
+  position: absolute;
 
+  #{$ltr} & {
+    right: 0;
+  }
+  #{$rtl} & {
+    left: 0;
+  }
+}
 
 
 @-webkit-keyframes loader {
