@@ -2,7 +2,11 @@
 @import "../imports/functions";
 
 .voting-avatar {
+  display: flex;
+  align-items: center;
   min-width: 6rem;
+  margin-bottom: 0;
+  position: relative;
 }
 
 
@@ -16,16 +20,23 @@
   @include media-breakpoint-up(md) {
     animation-duration: 4s;
   }
+
+  &.animation-delay {
+    animation-delay: .5s;
+  }
 }
 
 .icon-voted {
   position: absolute;
+  bottom: -2px;
 
   #{$ltr} & {
-    right: 0;
+    left: 45%;
+    transform: scale(1.1) translateX(-50%);
   }
   #{$rtl} & {
-    left: 0;
+    right: 45%;
+    transform: scale(1.1) translateX(50%);
   }
 }
 
