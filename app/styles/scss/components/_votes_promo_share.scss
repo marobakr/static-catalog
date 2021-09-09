@@ -1,0 +1,34 @@
+// Imports
+@import "../imports/functions";
+
+$votes-promo-gradient: linear-gradient(180deg, rgba($color-black, 1) 0%, rgba($color-monochrome-dark-grey, 1) 77%, rgba($color-monochrome-anthracite, 1) 98%);
+
+#{$ng-deep} body {
+  min-height: 100vh;
+  background: $votes-promo-gradient;
+}
+
+.votes-promo-share-wrapper {
+  width: 100%;
+  margin: auto;
+
+  @include media-breakpoint-up(md) {
+    width: 75%;
+  }
+}
+
+.btn-error {
+  width: 100%;
+
+  @include media-breakpoint-up(md) {
+    width: auto;
+  }
+}
+
+.img-error {
+  width: 50%;
+
+  @include media-breakpoint-up(lg) {
+    width: 25%;
+  }
+}
