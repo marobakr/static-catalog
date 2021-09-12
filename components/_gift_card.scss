@@ -4,9 +4,10 @@
 //START: Gift card
 .gift-card {
   width: 215px;
+  height: 100%;
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: space-between;
   align-items: center;
   position: relative;
   padding: $grid-gutter-width/2;
