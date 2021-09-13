@@ -39,12 +39,12 @@
         -webkit-tap-highlight-color: $color-transparent;
         margin-top: 10px;
       }
-  
+
       // .owl-dot Style
       display: inline-block;
       margin: 0 3px;
       zoom: 1;
-  
+
       span {
         width: $dot-width;
         height: $dot-height;
@@ -54,7 +54,7 @@
         border-radius: 50%;
         position: relative;
       }
-  
+
       // Active style
       &.active {
         span {
@@ -100,7 +100,7 @@
         padding: 20px;
         border-radius: 50%;
         font-size: 0;
-    
+
         .card-carousel & {
           background-color: $color-white;
           box-shadow: 0 1px 3px 0 $color-monochrome-platinum;
@@ -114,7 +114,7 @@
           position: absolute;
           left: 30%;
           top: 70%;
-          
+
           .card-carousel & {
             border-width: 1px !important;
             border-color: $color-monochrome-dark-grey !important;
@@ -122,15 +122,15 @@
         }
 
       }
-      
+
       .card-carousel & {
         button.disabled {
           opacity: 0.7;
-          
+
           span {
             cursor: default;
             background-color: $color-monochrome-aluminium;
-            
+
             &::before {
               border-color: $color-monochrome-silver !important;
             }
@@ -144,7 +144,7 @@
         #{$ltr} & {
           left: 70px;
         }
-        
+
         #{$rtl} & {
           right: 70px;
         }
@@ -153,28 +153,28 @@
         #{$ltr} & {
           left: -30px;
         }
-        
+
         #{$rtl} & {
           right: -30px;
         }
       }
-      
+
 
       span {
         #{$ltr} & {
           @extend %arrow-wrapper-left;
         }
-  
+
         #{$rtl} & {
           @extend %arrow-wrapper-right;
         }
-  
+
         &::before {
           #{$ltr} & {
             border-left: 2px solid $color-white;
             @extend %arrow-left;
           }
-          
+
           #{$rtl} & {
             border-right: 2px solid $color-white;
             @extend %arrow-right;
@@ -188,7 +188,7 @@
         #{$ltr} & {
           right: 70px;
         }
-        
+
         #{$rtl} & {
           left: 70px;
         }
@@ -197,7 +197,7 @@
         #{$ltr} & {
           right: -30px;
         }
-        
+
         #{$rtl} & {
           left: -30px;
         }
@@ -217,7 +217,7 @@
             border-right: 2px solid $color-white;
             @extend %arrow-right;
           }
-          
+
           #{$rtl} & {
             border-left: 2px solid $color-white;
             @extend %arrow-left;
@@ -263,6 +263,12 @@
 .carousel {
   &-container {
     position: relative;
+
+    &.carousel-center {
+      @include media-breakpoint-down(sm){
+        margin: 0 -15px;
+      }
+    }
   }
 }
 

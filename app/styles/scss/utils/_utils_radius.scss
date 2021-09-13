@@ -16,4 +16,26 @@
     border-bottom-left-radius: $font-size-base * .5;
     border-bottom-right-radius: $font-size-base * .5;
   }
+
+  &-start {
+    #{$ltr-global} & {
+      border-top-left-radius: $font-size-base * .5;
+      border-bottom-left-radius: $font-size-base * .5;
+    }
+    #{$rtl-global} & {
+      border-top-right-radius: $font-size-base * .5;
+      border-bottom-right-radius: $font-size-base * .5;
+    }
+  }
+
+  &-end {
+    #{$ltr-global} & {
+      border-top-right-radius: $font-size-base * .5;
+      border-bottom-right-radius: $font-size-base * .5;
+    }
+    #{$rtl-global} & {
+      border-top-left-radius: $font-size-base * .5;
+      border-bottom-left-radius: $font-size-base * .5;
+    }
+  }
 }

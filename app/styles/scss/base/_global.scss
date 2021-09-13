@@ -92,7 +92,7 @@ a {
   overflow: hidden;
 }
 
-//For pages with mini content
+// For pages with mini content
 .page-mini {
   min-height: calc(100vh - 180px ); // 100vh - Height header - Height footer spoc
 }
@@ -130,11 +130,11 @@ a {
 
 /******** START: Accordion List ********/
 .accordion-list {
-  #{$ltr} & {
+  #{$ltr-global} & {
     margin-left: 1rem;
   }
 
-  #{$rtl} & {
+  #{$rtl-global} & {
     margin-right: 1rem;
   }
 
@@ -221,4 +221,9 @@ a {
   &.lazy-card {
     @extend .shimmer-bg;
   }
+}
+
+.wrap-long-word {
+  width: 100%;
+  word-wrap: break-word;
 }

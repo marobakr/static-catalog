@@ -22,6 +22,7 @@ $(document).ready(function () {
   }
 
   // Sticky bottom banner overlay settings
-  stickyBannerOverlayAvailability();
-  // showStickyBannerOverlay();
+  setTimeout(() => {
+    showStickyBannerOverlay();
+  }, 2000);
 });
