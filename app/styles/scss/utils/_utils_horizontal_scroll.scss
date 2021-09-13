@@ -59,6 +59,42 @@
   }
 }
 
+// Horizontal Scroll-all
+.horizontal-scroll-all {
+  @extend %smooth-scroll;
+  overflow-x: auto;
+  overflow-y: hidden;
+
+  /* Not touchscreens */
+  @media (any-hover: hover) {
+    @include scroll-bar(
+      0.5rem,
+      inset 0 0 3px rgba(0, 0, 0, 0.3),
+      $color-monochrome-dark-grey
+    );
+  }
+
+  &-flex {
+    text-align: center;
+    overflow-x: auto;
+  
+  
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+}
+
+.table-horizontal {
+  display: table;
+  margin: 0 -10px;
+}
+.table-cell {
+  display: table-cell;
+  width: auto;
+  vertical-align: top;
+}
+
 .table {
   &-md {
     @include media-breakpoint-down(md) {
@@ -70,6 +106,23 @@
 
   &-cell-md {
     @include media-breakpoint-down(md) {
+      // START: To Tablet size
+      display: table-cell;
+      width: auto;
+      vertical-align: top;
+    } // END: To Tablet size
+  }
+
+  &-sm {
+    @include media-breakpoint-down(sm) {
+      // START: To Tablet size
+      display: table;
+      margin: 0 -10px;
+    } // END: To Tablet size
+  }
+
+  &-cell-sm {
+    @include media-breakpoint-down(sm) {
       // START: To Tablet size
       display: table-cell;
       width: auto;
