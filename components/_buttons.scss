@@ -254,15 +254,25 @@
           margin-right: $font-size-base;
         }
       }
-    }
-    svg {
-      width: $font-size-base * 0.8;
-      height: $font-size-base * 0.8;
-      position: relative;
-      top: -1px;
+      
+      & > span{
+        &:first-child {
+          display: inline-flex;
+          align-items: center;
+        }
 
-      #{$rtl-global} & {
-        transform: scaleX(-1);
+        &:last-child {
+          svg {
+            width: $font-size-base * 0.8;
+            height: $font-size-base * 0.8;
+            position: relative;
+            top: -1px;
+      
+            #{$rtl-global} & {
+              transform: scaleX(-1);
+            }
+          }
+        }
       }
     }
   }
