@@ -97,5 +97,14 @@
     display: inline-block;
     border-radius: 50%;
   }
+
+  &-arrow-down {
+    svg {
+      transition: all 0.3s ease;
+      &.open {
+        transform: scaleY(-1);
+      }
+    }
+  }
 }
 /******** END: Icons ********/
