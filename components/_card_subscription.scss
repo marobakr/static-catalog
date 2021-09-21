@@ -126,6 +126,22 @@
       margin-bottom: 0.5rem;
       font-size: 12px;
 
+      &-init {
+        padding: 0.25rem 0.5rem;
+        margin-bottom: 0;
+        border-radius: $border-radius-default;
+        color: $color-white;
+        
+        #{$ltr} & {
+          margin-right: 0.5rem;
+        }
+
+        #{$rtl} & {
+          margin-left: 0.5rem;
+        }
+
+      }
+
       svg {
         width: 1.75rem;
         height: 1rem;
