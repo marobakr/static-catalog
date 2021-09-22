@@ -98,12 +98,11 @@
     border-radius: 50%;
   }
 
-  &-arrow-down {
-    svg {
-      transition: all 0.3s ease;
-      &.open {
-        transform: scaleY(-1);
-      }
+  //Arrow flip top when click
+  &-flip-v {
+    transition: all 0.3s ease;
+    .open & {
+      transform: scaleY(-1);
     }
   }
 }
