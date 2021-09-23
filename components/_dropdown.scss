@@ -150,10 +150,12 @@
     .dropdown-item{
       padding: 0.25rem 1rem;
       #{$ltr} & {
-        border-left: 3px solid $color-primary-red;
+        border-width: 0 !important;
+        border-left-width: 3px !important;
       }
       #{$rtl} & {
-        border-right: 3px solid $color-primary-red;
+        border-width: 0 !important;
+        border-left-width: 3px !important;
       }
     }
   }
