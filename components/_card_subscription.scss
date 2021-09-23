@@ -143,6 +143,30 @@
 
       }
 
+      &-bg {
+        &-dark-blue {
+          background-color: #3E00B2;
+        }
+        &-fauiros {
+          background-color: #017C92;
+        }
+        &-green {
+          background-color: #8F9500;
+        }
+      }
+
+      &-color {
+        &-dark-blue {
+          color: #3E00B2;
+        }
+        &-fauiros {
+          color: #017C92;
+        }
+        &-green {
+          color: #8F9500;
+        }
+      }
+
       svg {
         width: 1.75rem;
         height: 1rem;
