@@ -221,5 +221,18 @@
       }
     }
   }
+
+  &-border {
+    // padding: 1rem 0.5rem;
+    padding: 0.25rem 1rem;
+      #{$ltr} & {
+        border-width: 0 !important;
+        border-left-width: 3px !important;
+      }
+      #{$rtl} & {
+        border-width: 0 !important;
+        border-left-width: 3px !important;
+      }
+  }
 }
 /******** END: Dropdown ********/
