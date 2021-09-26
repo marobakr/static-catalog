@@ -1,0 +1,38 @@
+// Imports
+@import "../imports/functions";
+
+/******** START: Info List ********/
+.info-list {
+  &-item {
+    display: flex;
+    justify-content: space-between;
+    
+    &:not(:last-child) {
+      .info-list-content {
+        border-bottom: 1px dashed $color-monochrome-silver;
+      }
+    }
+    
+    @include media-breakpoint-up(md) {
+      // START: Tablet size
+      align-items: center;
+      // END: Tablet size
+    }
+  }
+
+  &-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 0.5rem 0;
+    
+
+    @include media-breakpoint-up(md) {
+      // START: Tablet size
+      flex-direction: row;
+      align-items: center;
+      // END: Tablet size
+    }
+  }
+}
+/******** END: Info List ********/
