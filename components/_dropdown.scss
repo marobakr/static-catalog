@@ -3,7 +3,6 @@
 
 /******** START: Dropdown ********/
 .dropdown-toggle {
-  
   // For Liferay
   &:not(.icon-monospaced) {
     white-space: nowrap;
@@ -20,22 +19,31 @@
     // align-items: center;
     font-size: 1.1rem;
     margin-bottom: 0;
+    align-items: center;
+
     .icon-down-arrow {
-      background: $white;
-      height: 100%;
-      width: 50px;
-      // line-height: 43px;
-      position: absolute;
-      top: 0;
-  
       display: flex;
       justify-content: center;
       align-items: center;
-      svg {
-        width: 20px;
-        height: 20px;
-        transform: rotateZ(90deg);
+      width: 50px;
+      height: 100%;
+      background: $white;
+      position: absolute;
+      top: 0;
+      transform: scaleY(1);
+      transition: all 0.25s linear;
+
+      .open & {
+        transform: scaleY(-1);
+        filter: fliph;
       }
+
+      svg {
+        // width: 20px;
+        // height: 20px;
+        // transform: rotateZ(90deg);
+      }
+
       #{$ltr} & {
         border-top-right-radius: 6px;
         border-bottom-right-radius: 6px;
@@ -187,13 +195,13 @@
   &-white {
     .btn {
       min-width: 150px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 1rem;
-    background: $color-white;
-    color: $color-primary-red;
-    border: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem;
+      background: $color-white;
+      color: $color-primary-red;
+      border: 0;
     }
   }
 
@@ -223,16 +231,24 @@
   }
 
   &-border {
-    // padding: 1rem 0.5rem;
+  .btn {
+    border-color: $color-monochrome-silver !important;
+    border-radius: $border-radius-default !important;
+  }
+   &-text {
     padding: 0.25rem 1rem;
-      #{$ltr} & {
-        border-width: 0 !important;
-        border-left-width: 3px !important;
-      }
-      #{$rtl} & {
-        border-width: 0 !important;
-        border-left-width: 3px !important;
-      }
+    #{$ltr} & {
+      border-width: 0 !important;
+      border-left-width: 3px !important;
+    }
+    #{$rtl} & {
+      border-width: 0 !important;
+      border-left-width: 3px !important;
+    }
+    & ~ .icon-down-arrow {
+      border: 0 !important;
+    }
+   }
   }
 }
 /******** END: Dropdown ********/
