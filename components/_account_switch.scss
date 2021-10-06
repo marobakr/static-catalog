@@ -15,6 +15,7 @@
   border: 0;
   border-top: 1px solid $color-monochrome-silver;
   margin-bottom: 0;
+  border-radius: $border-radius-default;
   // margin-bottom: 1rem;
 
   #{$ltr} & {
@@ -49,16 +50,16 @@
   }
 
   &-img {
-    width: 45px;
-    height: 45px;
+    width: 40px;
+    height: 40px;
     border-radius: 50%;
     overflow: hidden;
 
     #{$ltr} & {
-      margin-right: 0.6rem;
+      margin-right: 1rem;
     }
     #{$rtl} & {
-      margin-left: 0.6rem;
+      margin-left: 1rem;
     }
 
     & > *,
@@ -70,31 +71,38 @@
   }
 
   &-name {
-    margin-bottom: 0;
+    margin-bottom: 0.5rem;
+    @include font-regular;
+    color: $color-monochrome-dark-grey;
   }
 
   &-number {
     margin-bottom: 0;
     color: $color-primary-grey;
+    @include font-regular;
 
     .badge {
-      color: $white;
-      background-color: $color-monochrome-anthracite;
-      padding: 0.25em 0.4em;
-      font-size: 75%;
+      color: $color-monochrome-dark-grey;
+      background-color: $color-monochrome-light-grey;
+      padding: 0.25rem 0.75rem;
+      font-size: 12px;
       line-height: 1;
       white-space: nowrap;
-      border-radius: 0.25rem;
-      text-transform: uppercase;
+      border-radius: 10px;
       vertical-align: bottom;
 
       #{$ltr} & {
-        margin-left: 5px;
+        margin-left: 0.75rem;
         // letter-spacing: 0.13rem;
       }
 
       #{$rtl} & {
-        margin-right: 5px;
+        margin-right: 0.75rem;
+      }
+
+      &-active {
+        background: $color-digital-green;
+        color: $color-white;
       }
     }
   }
