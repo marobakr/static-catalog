@@ -13,7 +13,7 @@
   line-height: 1;
   box-shadow: none;
   border: 0;
-  border-top: 1px solid $color-monochrome-silver;
+  // border-top: 1px solid $color-monochrome-silver;
   margin-bottom: 0;
   border-radius: $border-radius-default;
   // margin-bottom: 1rem;
@@ -108,14 +108,16 @@
   }
 
   &-list {
-    background-color: $color-monochrome-light-grey;
-    border: 1px solid $color-monochrome-silver;
-    border-bottom-right-radius: $border-radius-default;
-    border-bottom-left-radius: $border-radius-default;
+    background-color: $color-white;
+    border: 0;
+    // border-top: 1px solid $color-monochrome-silver;
+    // border-bottom-right-radius: $border-radius-default;
+    // border-bottom-left-radius: $border-radius-default;
     z-index: 2;
 
-    li:first-child .account-switch-btn {
-      border-top: 0;
+    li .account-switch-btn {
+      border-top: 1px solid $color-monochrome-silver;
+      border-radius: 0;
     }
 
     .custom-control {
@@ -165,6 +167,19 @@
       transform: scaleY(-1);
       filter: fliph;
     }
+  }
+
+  &-add {
+    //bg-red color-white h-100 mb-0 p-4 radius
+    background: $color-primary-red;
+    height: 100%;
+    color: $color-white;
+    margin-bottom: 0;
+    padding: 0.5rem;
+    border-radius: $border-radius-default;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
   }
 }
 /******** END: Account Switch ********/
