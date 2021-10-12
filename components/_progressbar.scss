@@ -42,18 +42,6 @@
   border-radius: $progressbar-radius;
   background-color: $color-primary-red;
   @include transition($progress-bar-transition);
-  
-  .secondary & {
-    background-color: $color-monochrome-anthracite;
-  }
-  
-  .success & {
-    background-color: $color-digital-green;
-  }
-  
-  .warning & {
-    background-color: $color-secondary-yellow-warning;
-  }
 }
 
 .progress-bar-striped {
