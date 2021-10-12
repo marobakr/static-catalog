@@ -146,7 +146,7 @@ $btn-space: 1.5rem;
   }
 }
 
-#{$ng-deep} {
+::ng-deep {
   .carousel-ramadan-tutorial {
     height: 100%;
 
