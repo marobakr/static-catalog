@@ -55,6 +55,6 @@ header {
     }
   }
 }
-#{$ng-deep} .icon-stroke {
+::ng-deep .icon-stroke {
   stroke: $color-monochrome-black;
 }
