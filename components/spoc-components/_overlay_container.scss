@@ -53,6 +53,20 @@
     #{$rtl} & {
       right: 0;
     }
+
+    &-bottom {
+      background: $color-monochrome-dark-grey;
+      height: auto;
+      top: auto;
+      bottom: 0;
+      padding: 1.5rem 0;
+      .overlay-close {
+        right: auto !important;
+        left: 1rem;
+        top: 50%;
+        transform: translate(1rem, -50%);
+      }
+    }
   }
 
   // Overlay Body
