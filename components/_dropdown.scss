@@ -263,4 +263,19 @@
    }
   }
 }
+
+.dropup-menu {
+  position: relative;
+
+  .dropdown-toggle{
+    border-radius: $border-radius-default !important;
+  }
+
+  .dropdown-menu {
+    top: auto !important;
+    bottom: 100% !important;
+    margin-top: 0;
+    margin-bottom: .125rem;
+  }
+}
 /******** END: Dropdown ********/
