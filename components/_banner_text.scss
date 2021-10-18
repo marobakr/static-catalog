@@ -178,7 +178,7 @@
       object-fit: fill;
       height: 3.5rem;
       width: 6rem;
-      animation: change 5s infinite linear;
+      animation: change 5s linear forwards;
       top: 0;
       right: 0;
       bottom: auto;
@@ -195,31 +195,32 @@
     left: auto;
   }
   25% {
-    top: 25%;
-    right: 25%;
+    top: 30%;
+    right: 30%;
     bottom: auto;
     left: auto;
     transform: scale(1.5);
   }
   50% {
-    top: 50%;
-    right: 50%;
+    top: 60%;
+    right: 60%;
     bottom: auto;
     left: auto;
     transform: scale(2);
   }
   75% {
-    top: 75%;
-    right: 75%;
+    top: 90%;
+    right: 90%;
     bottom: auto;
     left: auto;
     transform: scale(2.5);
   }
   100% {
-    top: 100%;
-    right: 100%;
+    top: 120%;
+    right: 120%;
     bottom: auto;
     left: auto;
     transform: scale(3);
+    display: none;
   }
 }

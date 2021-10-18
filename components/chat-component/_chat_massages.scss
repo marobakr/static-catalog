@@ -38,7 +38,6 @@ $sender-icon-width: 55px;
     overflow-y: auto;
     scroll-behavior: smooth;
 
-
     &::-webkit-scrollbar {
       width: 5px;
     }
@@ -107,7 +106,6 @@ $sender-icon-width: 55px;
         #{$rtl} & {
           margin-left: -4px;
         }
-
         //}
       }
 
@@ -191,12 +189,10 @@ $sender-icon-width: 55px;
     }
 
     #{$ng-deep} {
-
       a {
         color: $color-primary-red;
         word-break: break-all;
         text-decoration: underline;
-
         &:hover {
           color: $color-digital-dark-red;
         }
@@ -216,13 +212,13 @@ $sender-icon-width: 55px;
       width: 12px;
       float: left;
       margin: 0 1px;
-      background-color: #9E9EA1;
+      background-color: #9e9ea1;
       display: block;
       border-radius: 50%;
       opacity: 0.4;
       @for $i from 1 through 3 {
         &:nth-of-type(#{$i}) {
-          animation: 1s blink infinite ($i * .3333s);
+          animation: 1s blink infinite ($i * 0.3333s);
         }
       }
     }
@@ -272,7 +268,6 @@ $sender-icon-width: 55px;
   }
 }
 
-
 @keyframes blink {
   50% {
     opacity: 1;
@@ -284,6 +279,5 @@ $sender-icon-width: 55px;
     transform: scale(1.05);
   }
 }
-
 
 /******** START: Chat Messages ********/
