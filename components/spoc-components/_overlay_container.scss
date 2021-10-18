@@ -101,6 +101,25 @@
       max-width: 367px;
       border-radius: $border-radius;
     }
+
+    &-side {
+      top: 0;
+      position: absolute;
+      height: 100%;
+      max-width: 350px !important;
+      max-height: 100%;
+      border-radius: 0;
+      overflow: hidden;
+      // EN style
+      #{$ltr} & {
+        right: 0;
+      }
+
+      // AR style
+      #{$rtl} & {
+        left: 0;
+      }
+    }
   }
 
   // Overlay close icon
