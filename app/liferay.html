@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="">
+
+<head>
+  <meta charset="utf-8"/>
+  <meta name="description" content=""/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Home</title>
+  <link rel="apple-touch-icon" href="apple-touch-icon.png"/>
+  <!-- Place favicon.ico in the root directory -->
+  <!-- build:css styles/style.css -->
+  <link href="styles/style.css" rel="stylesheet"/>
+  <!-- endbuild -->
+</head>
+
+<body dir="ltr">
+
+<div id="bodyContainer"></div>
+
+<section class="section bg-aluminium">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-6 col-mb">
+        <!--------- START: Tiles --------->
+        <div class="tiles shadow radius-2x">
+          <a class="tiles-link">
+            <div class="tiles-content p-0">
+              <div class="tiles-img tiles-img-md">
+                <div class="h-100">
+                  <img data-src="images/home/card3.jpg" class="lazy" alt=""/>
+                </div>
+              </div>
+            </div>
+            <div class="tiles-content">
+              <h3 class="tiles-title h4-3x font-light mb-0">
+                <span>Lorem ipsum dolor</span>
+                <span class="tiles-chevron">
+                    <svg focusable="false" aria-hidden="true" class="icon icon-3 rtl-flip-v">
+                      <use xlink:href="#icon-chevron-right"></use>
+                    </svg>
+                  </span>
+              </h3>
+              <p class="tiles-text mb-0 mt-3">
+                Lorem ipsum dolor sit amet, consectetur adipisicing elit. Mollitia nihil sint consequatur sed obcaecati earum?
+              </p>
+            </div>
+          </a>
+        </div>
+        <!--------- END: Tiles --------->
+      </div>
+    </div>
+</section>
+
+
+
+
+
+<!--------- START: SVG Symbols --------->
+<svg class="d-none">
+  <symbol id="icon-chevron-right" viewBox="0 0 76 144"><path data-name="&lt;Pfad&gt;" stroke-linecap="round" stroke-linejoin="round" d="M4 4l68 68-68 68"/></symbol>
+  </svg>
+<!--------- END: SVG Symbols --------->
+
+  <!-- build:js scripts/scripts.js -->
+
+  <!-- Login & Integration -->
+  <!-- <script src="scripts/login/keycloak.js"></script> -->
+  <script src="scripts/vendors/dist/jquery.min.js"></script>
+  <!-- <script src="scripts/login/vf-initKC.js"></script> -->
+  <!-- <script src="scripts/reporting/reporting.js"></script> -->
+  
+  
+  <!-- Vendors -->
+  <script src="scripts/vendors/dist/bootstrap.bundle.min.js"></script>
+  <script src="scripts/vendors/dist/vanilla-lazyLoad.js"></script>
+  <script src="scripts/vendors/dist/owl.carousel.min.js"></script>
+  <script src="scripts/vendors/config/owl.config.js"></script>
+
+  <!-- Theme -->
+  <script src="scripts/custom/general/ready.js"></script>
+  <script src="scripts/custom/general/load.js"></script>
+  <script src="scripts/custom/general/resize.js"></script>
+  <script src="scripts/custom/general/header.js"></script>
+  <script src="scripts/custom/general/footer.js"></script>
+  <script src="scripts/custom/general/sticky-bottom-banner.js"></script>
+  <script src="scripts/custom/components/nudge.js"></script>
+  <script src="scripts/custom/components/dropdown-settings.js"></script>
+  <script src="scripts/custom/general/global-scripts.js"></script>
+  
+  <!-- Caching -->
+  <!-- <script src="scripts/custom/general/service-workers.js"></script> -->
+
+  <!-- endbuild -->
+
+</body>
+</html>
