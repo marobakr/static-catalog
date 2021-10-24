@@ -94,6 +94,12 @@ function owlInit(lang) {
       dotsSm = carouselContainer[i].getAttribute('dots-sm');
     }
 
+    // Carousel dotsSm
+    let mouseDrag = false;
+    if (carouselContainer[i].hasAttribute('mouseDrag')) {
+      mouseDrag = carouselContainer[i].getAttribute('mouseDrag');
+    }
+
     // Carousel dotsMd
     let dotsMd = dots;
     if (carouselContainer[i].hasAttribute('dots-md')) {
@@ -126,7 +132,7 @@ function owlInit(lang) {
       loop: loop,
       dots: dots,
       center: center,
-      mouseDrag: false,
+      mouseDrag: mouseDrag,
       rtl: rtl,
 
       responsive: {
