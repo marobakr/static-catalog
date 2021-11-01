@@ -1,0 +1,34 @@
+// List Marked utility
+
+.list-marked {
+  list-style: none;
+
+  li {
+    display: flex;
+    padding-left: 3rem;
+    margin-bottom: 0.5rem;
+    position: relative;
+    
+    @include media-breakpoint-up(md) {
+      padding-left: 2.5rem;
+    }
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+
+    &::before {
+      content: "";
+      display: inline-block;
+      width: 8px;
+      height: 16px;
+      border-bottom: 2px solid $color-secondary-go-green;
+      border-right: 2px solid $color-secondary-go-green;
+      border-bottom-right-radius: 1px;
+      transform: rotate(45deg);
+      position: absolute;
+      left: 20px;
+      top: 2px;
+    }
+  }
+}
