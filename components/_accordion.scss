@@ -195,4 +195,18 @@ accordion-group,
     }
   }
 }
+
+.accordion-collapse {
+  #{$ng-deep}  {
+    @include media-breakpoint-up(md) {
+      .panel-collapse {
+        display: block !important;
+      }
+      
+      .panel-heading {
+        display: none !important;
+      }
+    }
+  }
+}
 /******** END: Accordion ********/
