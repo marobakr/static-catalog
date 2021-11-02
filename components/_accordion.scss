@@ -184,5 +184,15 @@ accordion-group,
       }
     }
   }
+
+  &-reverse {
+    #{$ng-deep}  {
+      & > .panel, 
+      & > .card {
+        display: flex;
+        flex-direction: column-reverse;
+      } 
+    }
+  }
 }
 /******** END: Accordion ********/
