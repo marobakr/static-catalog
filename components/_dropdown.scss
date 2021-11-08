@@ -279,4 +279,35 @@
     margin-bottom: .125rem;
   }
 }
+
+.dropleft-menu {
+  position: relative;
+  display: inline-block !important;
+
+  &-btn-up {
+    position: absolute;
+    top: 0;
+    right: 0;
+  }
+
+  .dropdown-menu {
+    top: 0 !important;
+    margin-top: 0;
+
+    right: 0 !important;
+    left: auto !important;
+    margin-right: 0;
+
+    // #{$ltr} & {
+    //   right: 60px !important;
+    //   left: auto !important;
+    //   margin-right: $dropdown-spacer;
+    // }
+    // #{$rtl} & {
+    //   left: 60px !important;
+    //   right: auto !important;
+    //   margin-left: $dropdown-spacer;
+    // }
+  }
+}
 /******** END: Dropdown ********/
