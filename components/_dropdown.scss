@@ -287,16 +287,28 @@
   &-btn-up {
     position: absolute;
     top: 0;
-    right: 0;
+    #{$ltr} & {
+      right: 0;
+    }
+    #{$rtl} & {
+      left: 0;
+    }
   }
 
   .dropdown-menu {
     top: 0 !important;
     margin-top: 0;
-
-    right: 0 !important;
-    left: auto !important;
-    margin-right: 0;
+    
+    #{$ltr} & {
+      right: 0 !important;
+      left: auto !important;
+      margin-right: 0;
+    }
+    #{$rtl} & {
+      left: 0 !important;
+      right: auto !important;
+      margin-left: 0;
+    }
 
     // #{$ltr} & {
     //   right: 60px !important;
