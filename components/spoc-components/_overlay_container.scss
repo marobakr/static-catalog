@@ -62,6 +62,7 @@
       padding: 1.5rem 0;
       .overlay-close {
         top: 1rem;
+        z-index: 1;
         #{$ltr} & {
           right: 1rem !important;
         }
