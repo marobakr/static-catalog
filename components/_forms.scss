@@ -345,7 +345,7 @@ label {
   -webkit-appearance: none;
   width: 100%;
   height: 10px;
-  background: $color-monochrome-light-grey;
+  background: $color-white;
   background-image: linear-gradient($color-primary-red, $color-primary-red);
   background-size: 0 100%;
   background-repeat: no-repeat;
@@ -357,8 +357,8 @@ label {
     height: 18px;
     width: 18px;
     border-radius: 10px;
-    background: $color-primary-red;
-    border-color: $color-primary-red;
+    background: $color-white;
+    border: 1px solid $color-monochrome-silver;
     cursor: pointer;
   }
 
@@ -367,8 +367,8 @@ label {
     height: 18px;
     width: 18px;
     border-radius: 10px;
-    background: $color-primary-red;
-    border-color: $color-primary-red;
+    background: $color-white;
+    border: 1px solid $color-monochrome-silver;
     cursor: pointer;
   }
   
@@ -377,20 +377,8 @@ label {
     height: 18px;
     width: 18px;
     border-radius: 10px;
-    background: $color-primary-red;
-    border-color: $color-primary-red;
+    background: $color-white;
+    border: 1px solid $color-monochrome-silver;
     cursor: pointer;
-  }
-  
-  &::-webkit-slider-thumb:hover {
-    background: $color-primary-red;
-  }
-  
-  &::-moz-range-thumb:hover {
-    background: $color-primary-red;
-  }
-  
-  &::-ms-thumb:hover {
-    background: $color-primary-red;
   }
 }
