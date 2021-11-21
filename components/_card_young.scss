@@ -20,7 +20,7 @@ $card-young-hover-space: -1px;
   justify-content: center;
   flex-direction: column;
   // width: 110px;
-  height: 124px;
+  height: 150px;
   text-align: center;
   background-color: $color-white;
   position: relative;
@@ -35,7 +35,7 @@ $card-young-hover-space: -1px;
   
   @include media-breakpoint-up(lg) {
     // START: Desktop size
-    height: 124px;
+    height: 150px;
     // END: Desktop size
   }
 
