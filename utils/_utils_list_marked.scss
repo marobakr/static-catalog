@@ -10,7 +10,12 @@
     position: relative;
     
     @include media-breakpoint-up(md) {
-      padding-left: 2.5rem;
+      #{$ltr-global} & {
+        padding-left: 2.5rem;
+      }
+      #{$rtl-global} & {
+        padding-right: 2.5rem;
+      }
     }
 
     &:last-child {
@@ -27,8 +32,14 @@
       border-bottom-right-radius: 1px;
       transform: rotate(45deg);
       position: absolute;
-      left: 20px;
       top: 2px;
+
+      #{$ltr-global} & {
+        left: 20px;
+      }
+      #{$rtl-global} & {
+        right: 20px;
+      }
     }
   }
 }
