@@ -95,6 +95,9 @@
   width: 100%;
   z-index: 1;
   min-width: 10rem;
+  max-height: 120px;
+  overflow-x: hidden;
+  overflow-y: scroll;
 
   &[x-placement^="top"],
   &[x-placement^="right"],
@@ -120,9 +123,6 @@
     border-radius: $border-radius-default;
     padding: 0.5rem 0;
     z-index: 2;
-    max-height: 120px;
-    overflow-x: hidden;
-    overflow-y: scroll;
     #{$ltr} & {
       right: 0 !important;
       left: auto !important;
@@ -131,6 +131,27 @@
       right: auto !important;
       left: 0 !important;
     }
+  }
+  /* Custom Scroll bar */
+  /* Height */
+  &::-webkit-scrollbar {
+    height: 5px;
+    width: 5px;
+  }
+
+  /* Track */
+  &::-webkit-scrollbar-track {
+    background: $color-monochrome-light-grey;
+  }
+
+  /* Handle */
+  &::-webkit-scrollbar-thumb {
+    background: $color-monochrome-mid-grey;
+  }
+
+  /* Handle on hover */
+  &::-webkit-scrollbar-thumb:hover {
+    background: $color-monochrome-anthracite;
   }
 }
 
@@ -176,6 +197,7 @@
     }
   }
 }
+
 .btn-group {
   position: relative;
   &.show {
