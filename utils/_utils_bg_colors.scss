@@ -60,7 +60,11 @@
     }
   }
 
-
+  &-grey {
+    &-50 {
+      background-color: rgba($color-monochrome-light-grey, 0.5);
+    }
+  }
 
   // Social icons
 
