@@ -95,6 +95,9 @@
   width: 100%;
   z-index: 1;
   min-width: 10rem;
+  max-height: 120px;
+  overflow-x: hidden;
+  overflow-y: scroll;
 
   &[x-placement^="top"],
   &[x-placement^="right"],
@@ -120,9 +123,6 @@
     border-radius: $border-radius-default;
     padding: 0.5rem 0;
     z-index: 2;
-    max-height: 120px;
-    overflow-x: hidden;
-    overflow-y: scroll;
     #{$ltr} & {
       right: 0 !important;
       left: auto !important;
