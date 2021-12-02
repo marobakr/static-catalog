@@ -1,0 +1,58 @@
+// Imports
+@import "../imports/functions";
+@import "../utils/utils_font";
+
+/******** START: mobile Viewer ********/
+.mobile-viewer {
+  border-radius: 40px;
+  
+  &-wrapper {
+    overflow: hidden;
+    border-radius: 40px;
+    position: relative;
+  }
+
+  &-frame {
+    position: relative;
+    z-index: 1;
+  }
+
+  &-src {
+    position: absolute;
+    top: 0;
+    left: 0;
+  }
+}
+
+
+.section-long-shadow {
+  & > * {
+    position: relative;
+    z-index: 1;
+  }
+  // &::after {
+  //   content: "";
+  //   display: inline-block;
+  //   width: 100%;
+  //   height: 100%;
+  //   // background-color: red;
+  //   background-image: url(../../../images/ana-vodafone/polygon.png);
+  //   background-repeat: no-repeat;
+  //   background-size: contain;
+  //   background-position: 50% 50%;
+  //   position: absolute;
+  //   top: 0;
+  //   left: 0;
+  //   z-index: 0;
+  // }
+
+  .shadow-item {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 0;
+    width: 1500px;
+    transform: translate(-40%, 5%);
+  }
+}
+/******** END: mobile Viewer ********/
