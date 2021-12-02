@@ -352,6 +352,15 @@ label {
   border: 1px solid $color-monochrome-silver;
   border-radius: 10px;
 
+  #{$ltr-global} & {}
+
+  #{$rtl-global} & {
+    direction: ltr !important;
+    transform: scaleX(-1);
+    filter: FlipH;
+    -ms-filter: "FlipH";
+  }
+
   &::-webkit-slider-thumb {
     -webkit-appearance: none;
     height: 18px;
