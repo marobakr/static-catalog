@@ -1,7 +1,12 @@
 // General utilities
 
-.pointer-none {
-  pointer-events: none;
+.pointer {
+  &-none {
+    pointer-events: none;
+  }
+  &-auto {
+    pointer-events: auto;
+  }
 }
 
 .user-select {
