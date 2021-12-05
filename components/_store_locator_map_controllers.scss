@@ -88,8 +88,8 @@ $bg-dark-input: #525252;
   &::after {
     content: "";
     display: block;
-    width: 0.6rem;
-    height: 0.6rem;
+    width: 10px;
+    height: 10px;
     background-color: $color-primary-red;
     border-radius: 50%;
     position: absolute;
