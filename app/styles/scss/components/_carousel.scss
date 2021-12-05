@@ -293,6 +293,18 @@
       }
     }
   }
+
+  &-center-opacity {
+    .owl-item {
+      .center {
+        opacity: 1;
+      }
+
+      &:not(.center) {
+        opacity: 0.4;
+      }
+    }
+  }
 }
 
 // Carousel dots
