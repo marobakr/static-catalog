@@ -42,3 +42,29 @@
     }
   }
 }
+
+
+.list-red-bullets {
+	list-style: none;
+
+	#{$ltr-global} & {
+		margin-left: 1.5rem;
+	}
+	#{$rtl-global} & {
+		margin-right: 1.5rem;
+	}
+
+	li {
+		position: relative;
+
+		&::before {
+			content: "•";
+			color: $color-primary-red;
+			font-size: 34px;
+			position: absolute;
+			top: 0;
+			left: -25px;
+			transform: translateY(-25%);
+		}
+	}
+}
