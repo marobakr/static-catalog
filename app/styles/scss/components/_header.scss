@@ -83,6 +83,8 @@ header {
     font-size: 0.8rem;
     color: darken($color-white, 10%);
     background-color: $color-monochrome-dark-grey;
+    position: relative;
+    z-index: 1;
   }
 }
 

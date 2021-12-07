@@ -6,6 +6,10 @@
 .mobile-viewer {
   border-radius: 40px;
   
+  @include media-breakpoint-up(md) {
+    margin-top: -6rem;
+  }
+  
   &-wrapper {
     overflow: hidden;
     border-radius: 40px;
