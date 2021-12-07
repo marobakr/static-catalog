@@ -301,3 +301,55 @@ label {
 
 /******** END: form Select *******/
 
+/******** START: Input Range *******/
+.custom-range {
+  -webkit-appearance: none;
+  width: 100%;
+  height: 10px;
+  background: $color-white;
+  background-image: linear-gradient($color-primary-red, $color-primary-red);
+  background-size: 0 100%;
+  background-repeat: no-repeat;
+  border: 1px solid $color-monochrome-silver;
+  border-radius: 10px;
+
+  #{$ltr-global} & {}
+
+  #{$rtl-global} & {
+    direction: ltr !important;
+    transform: scaleX(-1);
+    filter: FlipH;
+    -ms-filter: "FlipH";
+  }
+
+  &::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    height: 18px;
+    width: 18px;
+    border-radius: 10px;
+    background: $color-white;
+    border: 1px solid $color-monochrome-silver;
+    cursor: pointer;
+  }
+
+  &::-moz-range-thumb {
+    -webkit-appearance: none;
+    height: 18px;
+    width: 18px;
+    border-radius: 10px;
+    background: $color-white;
+    border: 1px solid $color-monochrome-silver;
+    cursor: pointer;
+  }
+  
+  &::-ms-thumb {
+    -webkit-appearance: none;
+    height: 18px;
+    width: 18px;
+    border-radius: 10px;
+    background: $color-white;
+    border: 1px solid $color-monochrome-silver;
+    cursor: pointer;
+  }
+}
+/******** END: Input Range *******/
