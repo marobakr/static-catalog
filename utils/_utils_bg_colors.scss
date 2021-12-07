@@ -3,7 +3,7 @@
 .bg {
   @each $color in $vodafone-colors {
     &-#{ "" + nth($color, 1) } {
-      background-color: nth($color, 2);
+      background-color: nth($color, 2) !important;
     }
   }
 }
@@ -24,17 +24,42 @@
     }
   }
 
-  &-black-40 {
-    background-color: rgba($color-black, 0.4);
+
+  &-black {
+    &-60 {
+      background-color: rgba($color-black, 0.6);
+    }
+  
+    &-50 {
+      background-color: rgba($color-black, 0.5);
+    }
+  
+    &-40 {
+      background-color: rgba($color-black, 0.4);
+    }
+  
+    &-20 {
+      background-color: rgba($color-black, 0.2);
+    }
+  
+    &-10 {
+      background-color: rgba($color-black, 0.1);
+    }
   }
 
-  &-black-20 {
-    background-color: rgba($color-black, 0.2);
+  &-white {
+    &-40 {
+      background-color: rgba($color-white, 0.4);
+    }
+    &-20 {
+      background-color: rgba($color-white, 0.2);
+    }
+  
+    &-10 {
+      background-color: rgba($color-white, 0.1);
+    }
   }
 
-  &-black-10 {
-    background-color: rgba($color-black, 0.1);
-  }
 
 
   // Social icons

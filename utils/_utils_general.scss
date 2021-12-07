@@ -21,3 +21,24 @@
   position: absolute;
   z-index: -1;
 }
+
+
+.list-inline-item {
+  display: inline-block;
+  
+  #{$ltr-global} & {
+    margin-left: 0;
+  }
+  #{$rtl-global} & {
+    margin-right: 0;
+  }
+
+  &:not(:last-child) {
+    #{$ltr-global} & {
+      margin-right: $list-inline-padding;
+    }
+    #{$rtl-global} & {
+      margin-left: $list-inline-padding;
+    }
+  }
+}
