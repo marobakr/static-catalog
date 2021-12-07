@@ -4,8 +4,23 @@
 /******** START: ACL Gift ********/
 .acl-gift {
   width: 200px;
+  padding: 1rem;
   background-color: $color-white;
   text-align: center;
-  padding: 1rem;
+  position: relative;
+  overflow: hidden;
+
+  &-locked {
+    .card-wrapper {
+      filter: blur(7px);
+    }
+  }
+
+  .card-locked-icon {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
 }
 /******** END: ACL Gift ********/
