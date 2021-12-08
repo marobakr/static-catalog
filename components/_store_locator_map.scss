@@ -5,11 +5,15 @@
 /******** START: Store Locator Map ********/
 .store-locator-map {
   width: 100%;
-  height: calc(100vh - 90px);
+  height: 100vh;
   background: $color-monochrome-aluminium;
   // position: absolute;
   top: 0;
   z-index: 0;
+
+  @include media-breakpoint-up(md) {
+    height: calc(100vh - 90px);
+  }
 
   .map {
     width: 100%;
