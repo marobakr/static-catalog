@@ -43,6 +43,17 @@
 
       .multi-lines {
         white-space: break-spaces;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        display: -webkit-box;
+        -webkit-line-clamp: 4;
+        line-clamp: 4; 
+        -webkit-box-orient: vertical;
+        
+        @include media-breakpoint-up(md) {
+          -webkit-line-clamp: 3;
+          line-clamp: 3; 
+        }
       }
 
       .card-style-between & {
