@@ -283,6 +283,14 @@
   }
 
   &-h-100 {
+    .owl-stage {
+      display: flex;
+    }
+    
+    .owl-item {
+      min-height: 100%;
+    }
+      
     #{$ng-deep} {
       .owl-stage {
         display: flex;
