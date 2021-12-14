@@ -53,6 +53,38 @@
     #{$rtl} & {
       right: 0;
     }
+
+    &-bottom {
+      background: $color-monochrome-dark-grey;
+      height: auto;
+      top: auto;
+      bottom: 0;
+      padding: 1.5rem 0;
+      z-index: 2;
+      .overlay-close {
+        top: 1rem;
+        z-index: 1;
+        #{$ltr} & {
+          right: 1rem !important;
+        }
+        #{$rtl} & {
+          left: 1rem !important;
+        }
+
+        @include media-breakpoint-up(md) {
+          top: 50%;
+          transform: translate(0, -50%);
+          #{$ltr} & {
+            right: auto !important;
+            left: 0.5rem !important;
+          }
+          #{$rtl} & {
+            left: auto !important;
+            right: 0.5rem !important;
+          }
+        }
+      }
+    }
   }
 
   // Overlay Body
@@ -70,6 +102,25 @@
     @include media-breakpoint-up(md) {
       max-width: 367px;
       border-radius: $border-radius;
+    }
+
+    &-side {
+      top: 0;
+      position: absolute;
+      height: 100%;
+      max-width: 375px !important;
+      max-height: 100%;
+      border-radius: 0;
+      overflow: hidden;
+      // EN style
+      #{$ltr} & {
+        right: 0;
+      }
+
+      // AR style
+      #{$rtl} & {
+        left: 0;
+      }
     }
   }
 

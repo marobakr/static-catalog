@@ -94,6 +94,10 @@
   border-top: 0;
   width: 100%;
   z-index: 1;
+  min-width: 8.75rem;
+  max-height: 120px;
+  overflow-x: hidden;
+  overflow-y: scroll;
 
   &[x-placement^="top"],
   &[x-placement^="right"],
@@ -119,9 +123,6 @@
     border-radius: $border-radius-default;
     padding: 0.5rem 0;
     z-index: 2;
-    max-height: 120px;
-    overflow-x: hidden;
-    overflow-y: scroll;
     #{$ltr} & {
       right: 0 !important;
       left: auto !important;
@@ -130,6 +131,27 @@
       right: auto !important;
       left: 0 !important;
     }
+  }
+  /* Custom Scroll bar */
+  /* Height */
+  &::-webkit-scrollbar {
+    height: 5px;
+    width: 5px;
+  }
+
+  /* Track */
+  &::-webkit-scrollbar-track {
+    background: $color-monochrome-light-grey;
+  }
+
+  /* Handle */
+  &::-webkit-scrollbar-thumb {
+    background: $color-monochrome-mid-grey;
+  }
+
+  /* Handle on hover */
+  &::-webkit-scrollbar-thumb:hover {
+    background: $color-monochrome-anthracite;
   }
 }
 
@@ -175,6 +197,7 @@
     }
   }
 }
+
 .btn-group {
   position: relative;
   &.show {
@@ -261,6 +284,64 @@
       border: 0 !important;
     }
    }
+  }
+}
+
+.dropup-menu {
+  position: relative;
+
+  .dropdown-toggle{
+    border-radius: $border-radius-default !important;
+  }
+
+  .dropdown-menu {
+    top: auto !important;
+    bottom: 100% !important;
+    margin-top: 0;
+    margin-bottom: .125rem;
+  }
+}
+
+.dropleft-menu {
+  position: relative;
+  display: inline-block !important;
+
+  &-btn-up {
+    position: absolute;
+    top: 0;
+    #{$ltr-global} & {
+      right: 0;
+    }
+    #{$rtl-global} & {
+      left: 0;
+    }
+  }
+
+  .dropdown-menu {
+    top: 0 !important;
+    margin-top: 0;
+    
+    #{$ltr-global} & {
+      right: 0 !important;
+      left: auto !important;
+      margin-right: 0;
+    }
+    #{$rtl-global} & {
+      left: 0 !important;
+      right: auto !important;
+      margin-left: 0;
+    }
+
+    // #{$ltr} & {
+    //   right: 60px !important;
+    //   left: auto !important;
+    //   margin-right: $dropdown-spacer;
+    // }
+    // #{$rtl} & {
+    //   left: 60px !important;
+    //   right: auto !important;
+    //   margin-left: $dropdown-spacer;
+    // }
   }
 }
 /******** END: Dropdown ********/
