@@ -275,6 +275,8 @@
 /******** END: Tabs ********/
 
 .nav-horizontal {
+  @include remove-scroll-bar;
+  
   @include media-breakpoint-down(md) {
     // START: To Tablet size
     overflow-x: auto;
