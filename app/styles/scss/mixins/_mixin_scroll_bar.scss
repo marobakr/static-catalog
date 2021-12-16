@@ -15,3 +15,10 @@
     border-radius: 99rem;
   }
 }
+@mixin remove-scroll-bar() {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
