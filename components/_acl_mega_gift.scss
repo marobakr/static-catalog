@@ -6,5 +6,18 @@
   width: 75vw;
   background-color: $color-white;
   padding: 1rem;
+
+  &-locked {
+    .card-wrapper {
+      filter: blur(7px);
+    }
+  }
+
+  .card-locked-icon {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
 }
 /******** END: ACL Mega Gift ********/
