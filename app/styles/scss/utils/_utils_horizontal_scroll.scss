@@ -14,7 +14,9 @@
       $color-monochrome-dark-grey
     );
   }
-
+  
+  @include remove-scroll-bar;
+  
   .d-table-cell {
     width: auto;
   }
