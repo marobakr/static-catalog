@@ -14,8 +14,17 @@
   background: $color-monochrome-dark-grey;
   border-radius: 50%;
 
+  @include media-breakpoint-down(md) {
+    width: 130px;
+    height: 130px;
+    padding: 5px;
+   }
+
   p{
     font-size: $font-size-sm;
+    @include media-breakpoint-down(md) {
+      font-size: 12px;
+     }
   }
 
   *{

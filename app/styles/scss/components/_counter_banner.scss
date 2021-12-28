@@ -14,18 +14,25 @@
   p {
     margin: 0;
 
+    &.ton {
+      font-size: 2rem;
+      @include media-breakpoint-up(lg) {
+       font-size: 3rem;
+      }
+    }
+
     &.percentage{
       color:$color-digital-green;
       font-size: $h2-font-size;
+      #{$rtl} & {
+        padding-right: 1rem;
+      }
+  
+      #{$ltr} & {
+        padding-left: 1rem;
+      }
     }
 
-    #{$rtl} & {
-      padding-left: $grid-gutter-width;
-    }
-
-    #{$ltr} & {
-      padding-right: $grid-gutter-width;
-    }
   }
 }
 // END: Counter banner

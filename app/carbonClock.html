@@ -338,20 +338,21 @@
   </div>
 
   <div class="container">
-
-    <div class="d-flex align-items-center justify-content-start">
-
-      <p class="text-3x">Vodafone 2020 Total emissions</p>
-
-      <p class="h2 font-weight-bold">
-        <span class="value" akhi="155104">0</span> Ton Co2
-      </p>
-      <p class="percentage">
-        -20%
-      </p>
-
+    <div class="row">
+      <div class="col-12">
+        <div class="d-lg-flex align-items-center justify-content-start">
+          <p class="text-3x mb-2 mb-lg-0">Vodafone 2020 Total emissions</p>
+          <div class="d-flex align-items-center">
+            <p class="ton mx-lg-4 h2 font-weight-bold">
+              <span class="value" akhi="155104">0</span> Ton Co2
+            </p>
+            <p class="percentage">
+              -20%
+            </p>
+          </div>
+        </div>
+      </div>
     </div>
-
   </div>
 </div>
 <!-- END: Counter banner -->
@@ -1078,7 +1079,7 @@
     for (const cardTitle in scopeData) {
       if (cardTitle != 'total') {
         const cardCol = document.createElement('div');
-        cardCol.classList = 'col-12 col-md-4';
+        cardCol.classList = 'col-12 col-md-6 col-lg-4';
         cardCol.innerHTML = `<div class="card radius shadow d-flex mb-3">
                                 <div class="m-end-3">
                                     <div class="icon-9 radius overflow-hidden">
