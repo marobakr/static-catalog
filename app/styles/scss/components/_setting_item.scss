@@ -20,6 +20,12 @@
         padding-bottom: 1rem;
       }
     }
+
+    &-top {
+      border-top: 0;
+      border-bottom: 1px dashed $color-monochrome-silver;
+    }
+
     &.mi{
       padding: 1rem;
       margin-bottom: 1rem;
