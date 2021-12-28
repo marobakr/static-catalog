@@ -305,12 +305,12 @@
     <div class="container">
       <div class="row">
         <div class="col-12">
-          <div class="text-center">
+          <div class="text-start">
 
             <!-- Hidden page title -->
             <h1 class="d-none">CARBON CLOCK</h1>
 
-            <p class="hello-title animation-startup">CARBON CLOCK</p>
+            <p class="hello-title animation-startup">CARBON <br> CLOCK</p>
           </div>
         </div>
       </div>
@@ -339,17 +339,17 @@
 
   <div class="container">
 
-    <div class="d-flex align-items-center justify-content-start">
+    <div class="d-md-flex align-items-center justify-content-start">
 
       <p>Vodafone 2020 Total emissions</p>
 
-      <p class="h2 font-weight-bold">
+      <p class="align-items-center d-flex font-weight-bold h2">
         <span class="value" akhi="155104">0</span> Ton Co2
+        <span class="percentage text-3x m-start-3 color-green">
+          -20%
+        </span>
       </p>
 
-      <p class="percentage">
-        -20%
-      </p>
     </div>
 
   </div>
@@ -357,15 +357,21 @@
 <!-- END: Counter banner -->
 
 <!-- START: Tab linkes -->
-<div class="nav-horizontal">
-  <ul class="nav nav-tabs" role="tablist">
-    <li class="nav-item">
-      <a class="nav-link" href="./targetsAndInitiatives.html">Targets and Initiatives</a>
-    </li>
-    <li class="nav-item">
-      <a class="nav-link active" href="./carbonClock.html">Carbon Clock</a>
-    </li>
-  </ul>
+<div class="container">
+  <div class="row">
+    <div class="col-12">
+      <div class="nav-horizontal">
+        <ul class="nav nav-start nav-tabs" role="tablist">
+          <li class="nav-item">
+            <a class="nav-link" href="./targetsAndInitiatives.html">Targets and Initiatives</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" href="./carbonClock.html">Carbon Clock</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
 </div>
 <!-- END: Tab linkes -->
 
@@ -374,17 +380,9 @@
 <section class="section-md bg-aluminium">
   <div class="container">
     <div class="row">
-      <div class="col-12">
-        <div class="section-title text-center">
-          <h2 class="h3-2x">Vodafone Egypt Carbon Clock</h2>
-        </div>
-      </div>
-    </div>
-
-
-    <div class="row">
 
       <div class="col-12 col-md-6">
+        <h1 class="font-bold mb-5 h3-3x">Vodafone Egypt Carbon Clock</h1>
         <h3 class="bold">
           We manage what we measure!
         </h3>
@@ -431,26 +429,21 @@
 
     <div class="row">
       <div class="col-12 my-3">
-        <h3 class="bold text-center">Total emission of Mar <span id="yearSpan"></span>: <span class="color-red"><span
+        <h3 class="bold text-start">Total emission of Mar <span id="yearSpan"></span>: <span class="color-red"><span
           id="yearTotal">50,423</span> Ton CO2</span></h3>
       </div>
     </div>
 
     <div class="row">
       <div class="col-12">
-
         <!-- Tabs buttons -->
         <div class="nav-horizontal">
-          <ul class="nav nav-tabs" role="tablist" id="scopesTapHead">
+          <ul class="nav nav-start nav-tabs" role="tablist" id="scopesTapHead">
           </ul>
         </div>
-
-        <div id="scopesTabs" class="tab-content">
-
-
-        </div>
-
       </div>
+    </div>
+    <div id="scopesTabs" class="tab-content">
     </div>
 
 
@@ -460,13 +453,13 @@
 
 
 <!-- START: Chart -->
-<section class="section-md">
+<section class="section-md bg-white">
   <div class="container">
     <div class="row">
 
       <div class="col-12">
-        <div class="section-title text-center">
-          <h2 class="h3-2x">Total Emissions</h2>
+        <div class="section-title text-start">
+          <h2 class="h3-2x font-bold">Total Emissions</h2>
         </div>
       </div>
     </div>
@@ -1046,16 +1039,16 @@
     const tabContentContainer = document.createElement('div');
     const tabsContentContainer = document.getElementById('scopesTabs')
     if (fristTabContent) {
-      tabContentContainer.classList = 'tab-pane pt-4 px-4 fade show active';
+      tabContentContainer.classList = 'tab-pane pt-4 fade show active';
       fristTabContent = false;
     } else {
-      tabContentContainer.classList = 'tab-pane pt-4 px-4 fade';
+      tabContentContainer.classList = 'tab-pane pt-4 fade';
     }
     tabContentContainer.setAttribute('id', scopeName);
     tabContentContainer.setAttribute('role', 'tabpanel');
     tabContentContainer.setAttribute('aria-labelledby', scopeName);
     const paragraphRow = document.createElement('div');
-    paragraphRow.classList = 'row m-0';
+    paragraphRow.classList = 'row';
     const paragraphCol = document.createElement('div');
     paragraphCol.classList = 'col-12';
     const scopeParagraph = document.createElement('p');
@@ -1065,7 +1058,7 @@
     tabContentContainer.appendChild(paragraphRow);
     // START total div
     const totalRow = document.createElement('div');
-    totalRow.classList = 'row m-0';
+    totalRow.classList = 'row';
     const totalCol = document.createElement('div');
     totalCol.classList = 'col-12 mb-3';
     const totalHead = document.createElement('h4');
@@ -1077,7 +1070,7 @@
     // END total div
     // START cards div
     const cardsRow = document.createElement('div');
-    cardsRow.classList = 'row m-0';
+    cardsRow.classList = 'row';
     for (const cardTitle in scopeData) {
       if (cardTitle != 'total') {
         const cardCol = document.createElement('div');
