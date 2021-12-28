@@ -97,5 +97,13 @@
     display: inline-block;
     border-radius: 50%;
   }
+
+  //Arrow flip top when click
+  &-flip-v {
+    transition: all 0.3s ease;
+    .open & {
+      transform: scaleY(-1);
+    }
+  }
 }
 /******** END: Icons ********/

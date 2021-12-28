@@ -14,7 +14,9 @@
       $color-monochrome-dark-grey
     );
   }
-
+  
+  @include remove-scroll-bar;
+  
   .d-table-cell {
     width: auto;
   }
@@ -179,6 +181,7 @@
 
   .d-table-cell {
     width: auto;
+    vertical-align: top;
   }
 
   .tile-width {
