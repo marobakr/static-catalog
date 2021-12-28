@@ -290,13 +290,13 @@
 
     <picture>
       <!-- Small screen image -->
-      <source media="(max-width: 575px)" srcset="images/carbon/Group 145419@2x.png">
+      <source media="(max-width: 575px)" srcset="images/carbon/carbon-bg.png">
 
       <!-- Medium screen image -->
-      <source media="(max-width: 991px)" srcset="images/carbon/Group 145419@2x.png">
+      <source media="(max-width: 991px)" srcset="images/carbon/carbon-bg.png">
 
       <!-- Large screen image -->
-      <img src="images/carbon/Group 145419@2x.png" class="lazy section-img" alt="hello flex">
+      <img src="images/carbon/carbon-bg.png" class="lazy section-img" alt="hello flex">
     </picture>
 
   </div>
@@ -339,15 +339,15 @@
 
   <div class="container">
 
-    <div class="d-md-flex align-items-center justify-content-start">
+    <div class="d-flex align-items-center justify-content-start">
 
-      <p>Vodafone 2020 Total emissions</p>
+      <p class="text-3x">Vodafone 2020 Total emissions</p>
 
-      <p class="align-items-center d-flex font-weight-bold h2">
+      <p class="h2 font-weight-bold">
         <span class="value" akhi="155104">0</span> Ton Co2
-        <span class="percentage text-3x m-start-3 color-green">
-          -20%
-        </span>
+      </p>
+      <p class="percentage">
+        -20%
       </p>
 
     </div>
@@ -363,10 +363,10 @@
       <div class="nav-horizontal">
         <ul class="nav nav-start nav-tabs" role="tablist">
           <li class="nav-item">
-            <a class="nav-link" href="./targetsAndInitiatives.html">Targets and Initiatives</a>
+            <a class="nav-link px-4 py-3" href="./targetsAndInitiatives.html">Targets and Initiatives</a>
           </li>
           <li class="nav-item">
-            <a class="nav-link active" href="./carbonClock.html">Carbon Clock</a>
+            <a class="nav-link px-4 py-3 active" href="./carbonClock.html">Carbon Clock</a>
           </li>
         </ul>
       </div>
@@ -380,46 +380,49 @@
 <section class="section-md bg-aluminium">
   <div class="container">
     <div class="row">
-
+      <div class="col-12">
+        <h1 class="font-bold mb-4 h3-2x">Vodafone Egypt Carbon Clock</h1>
+      </div>
+    </div>
+    <div class="row align-items-center">
       <div class="col-12 col-md-6">
-        <h1 class="font-bold mb-5 h3-3x">Vodafone Egypt Carbon Clock</h1>
-        <h3 class="bold">
+        <h4 class="bold mb-3">
           We manage what we measure!
-        </h3>
-        <p>
+        </h4>
+        <p class="text-2x mb-2">
           At Vodafone Egypt, we operate and make decisions with the highest sense of responsibility towards the
           environment, At Vodafone Egypt, we operate and make decisions with the highest sense of resphe high with the
           highest sense
         </p>
-        <p>
+        <p class="text-2x mb-4">
           At Vodafone Egypt, we operate and make decisions with the highest sense of responsibility towards the
           environment, At Vodafone Egypt, we operate and make decisions with the highest sense of resphe high
         </p>
 
       </div>
 
-      <div class="col-12 col-md-6 d-flex justify-content-around flex-wrap">
-        <div class="info-ball">
+      <div class="col-12 col-md-6 d-flex justify-content-center flex-wrap">
+        <div class="info-ball bg-black-60">
           <span class="order">1</span>
           <p class="m-0">Measuring GHG Emissions</p>
         </div>
 
-        <div class="info-ball">
+        <div class="info-ball bg-black-60">
           <span class="order">2</span>
           <p class="m-0">Monitoring GHG Emissions on Monthly/ quarter/ semiannual/ annual basis</p>
         </div>
 
-        <div class="info-ball">
+        <div class="info-ball bg-black-60">
           <span class="order">3</span>
           <p class="m-0">Monitoring GHG Emissions on Monthly/ quarter/ semiannual/ annual basis</p>
         </div>
 
-        <div class="info-ball">
+        <div class="info-ball bg-black-60">
           <span class="order">4</span>
           <p class="m-0">Monitoring GHG Emissions on Monthly/ quarter/ semiannual/ annual basis</p>
         </div>
 
-        <div class="info-ball">
+        <div class="info-ball bg-black-60">
           <span class="order">5</span>
           <p class="m-0">Monitoring GHG Emissions on Monthly/ quarter/ semiannual/ annual basis</p>
         </div>
@@ -428,9 +431,9 @@
     </div>
 
     <div class="row">
-      <div class="col-12 my-3">
-        <h3 class="bold text-start">Total emission of Mar <span id="yearSpan"></span>: <span class="color-red"><span
-          id="yearTotal">50,423</span> Ton CO2</span></h3>
+      <div class="col-12 mb-4 mt-5">
+        <h4 class="bold text-start">Total emission of Mar <span id="yearSpan"></span>: <span class="color-red"><span
+          id="yearTotal">50,423</span> Ton CO2</span></h4>
       </div>
     </div>
 
@@ -458,8 +461,8 @@
     <div class="row">
 
       <div class="col-12">
-        <div class="section-title text-start">
-          <h2 class="h3-2x font-bold">Total Emissions</h2>
+        <div class="section-title text-start mb-4">
+          <h2 class="font-bold h3-2x">Total Emissions</h2>
         </div>
       </div>
     </div>
@@ -1019,10 +1022,10 @@
     const text = document.createTextNode(scopeName.replace('_', ' '));
     tag.classList = 'nav-item';
     if (fristTabHeader) {
-      link.classList = 'nav-link active';
+      link.classList = 'nav-link px-3 active';
       fristTabHeader = false;
     } else {
-      link.classList = 'nav-link';
+      link.classList = 'nav-link px-3';
     }
     link.appendChild(text);
     link.setAttribute('data-toggle', 'tab');
@@ -1052,6 +1055,7 @@
     const paragraphCol = document.createElement('div');
     paragraphCol.classList = 'col-12';
     const scopeParagraph = document.createElement('p');
+    scopeParagraph.classList = 'text-2x';
     scopeParagraph.innerText = `Scope 3 – All Other Indirect Emissions from activities of the organisation, occuring from sources that they do not own or control. These are usually the greatest share of the carbon footprint, covering emissions associated with business travel, procurement, waste and water.`;
     paragraphCol.appendChild(scopeParagraph);
     paragraphRow.appendChild(paragraphCol);
@@ -1082,7 +1086,7 @@
                                     </div>
                                 </div>
                                 <div class="d-flex flex-column justify-content-between">
-                                     <p class="bold m-0">${cardTitle.replace('_', ' ')}</p>
+                                     <p class="bold text-2x m-0">${cardTitle.replace('_', ' ')}</p>
                                      <p class="bold color-red m-0">${scopeData[cardTitle]} Ton CO2</p>
                                 </div>
                              </div>`
