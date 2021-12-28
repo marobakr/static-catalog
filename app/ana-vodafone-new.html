@@ -263,22 +263,27 @@
   <!--------- END: Header --------->
 
 
-  <!--------- START: Section image --------->
+  <!--------- START: App Redirection --------->
   <section class="d-md-none">
-    <a href="" class="w-100" id="app-redirection" target="_blank">
-      <img src="./images/ana-vodafone/DownloadIOSApp-ar.png" alt="Ana Vodafone" class="app-image w-100">
+    <a href="" class="shimmer-bg app-redirection js-app-redirection w-100" target="_blank">
+      <img src="./images/ana-vodafone/DownloadIOSApp-ar.png" alt="Ana Vodafone" class="app-image js-app-image w-100">
     </a>
 
     <script>
-      let isPhone = navigator.userAgent.match(/(iPhone|iPod|iPad|Android|BlackBerry|IEMobile)/)?.length
-      if (isPhone) {
-        initDevice();
+      var downloadVfApp = function() {
+        const isPhone = navigator.userAgent.match(/(iPhone|iPod|iPad|Android|BlackBerry|IEMobile)/)?.length
+        if (isPhone) {
+          initDevice();
+        }
       }
+      
+      downloadVfApp();
+      window.addEventListener('resize', downloadVfApp);
 
       function initDevice() {
         const deviceType = navigator.userAgent;
-        const appLink = document.getElementById('app-redirection');
-        const appImg = document.querySelector('.app-image');
+        const appLink = document.querySelector('.js-app-redirection');
+        const appImg = document.querySelector('.js-app-redirection .js-app-image');
 
         if ( deviceType.includes('Mac')) {
           appLink.setAttribute('href','https://apps.apple.com/eg/app/ana-vodafone/id437564823')
@@ -287,12 +292,11 @@
           appLink.setAttribute('href','https://play.google.com/store/apps/details?id=com.emeint.android.myservices')
           appImg.setAttribute('alt', appImg.getAttribute('alt') + " Play Store")
         }
-
       };
     </script>
 
   </section>
-  <!--------- END: Section image --------->
+  <!--------- END: App Redirection --------->
 
   <!--------- START: Section image --------->
   <section class="section-md color-white pb-sm-0">
@@ -328,48 +332,48 @@
 
   <section class="section-md section-long-shadow">
     <div class="container">
-      <div class="row justify-content-between">
-        <a href="#" class="col col-md-3 col-lg text-center mb-3">
+      <div class="row justify-content-center">
+        <a href="#" class="col-3 col-lg text-center mb-3">
           <svg focusable="false" aria-hidden="true" class="icon-6 mb-2">
             <use xlink:href="#icon-app-bill"></use>
           </svg>
-          <h4 class="h6 font-regular text-capitalize mb-0">Bill & Balance</h4>
+          <h4 class="h6 font-bold text-capitalize mb-0">Bill & Balance</h4>
         </a>
-        <a href="#" class="col col-md-3 col-lg text-center mb-3">
+        <a href="#" class="col-3 col-lg text-center mb-3">
           <svg focusable="false" aria-hidden="true" class="icon-6 mb-2">
             <use xlink:href="#icon-app-cart"></use>
           </svg>
-          <h4 class="h6 font-regular text-capitalize mb-0">Shop</h4>
+          <h4 class="h6 font-bold text-capitalize mb-0">Shop</h4>
         </a>
-        <a href="#" class="col col-md-3 col-lg text-center mb-3">
+        <a href="#" class="col-3 col-lg text-center mb-3">
           <svg focusable="false" aria-hidden="true" class="icon-6 mb-2">
             <use xlink:href="#icon-app-offers"></use>
           </svg>
-          <h4 class="h6 font-regular text-capitalize mb-0">Offers</h4>
+          <h4 class="h6 font-bold text-capitalize mb-0">Offers</h4>
         </a>
-        <a href="#" class="col col-md-3 col-lg text-center mb-3">
+        <a href="#" class="col-3 col-lg text-center mb-3">
           <svg focusable="false" aria-hidden="true" class="icon-6 mb-2">
             <use xlink:href="#icon-app-store"></use>
           </svg>
-          <h4 class="h6 font-regular text-capitalize mb-0">Store locator</h4>
+          <h4 class="h6 font-bold text-capitalize mb-0">Store locator</h4>
         </a>
-        <a href="#" class="col col-md-3 col-lg text-center mb-3">
+        <a href="#" class="col-3 col-lg text-center mb-3">
           <svg focusable="false" aria-hidden="true" class="icon-6 mb-2">
             <use xlink:href="#icon-app-report"></use>
           </svg>
-          <h4 class="h6 font-regular text-capitalize mb-0">Reports</h4>
+          <h4 class="h6 font-bold text-capitalize mb-0">Reports</h4>
         </a>
-        <a href="#" class="col col-md-3 col-lg text-center mb-3">
+        <a href="#" class="col-3 col-lg text-center mb-3">
           <svg focusable="false" aria-hidden="true" class="icon-6 mb-2">
             <use xlink:href="#icon-app-data"></use>
           </svg>
-          <h4 class="h6 font-regular text-capitalize mb-0">Internet</h4>
+          <h4 class="h6 font-bold text-capitalize mb-0">Internet</h4>
         </a>
-        <a href="#" class="col col-md-3 col-lg text-center mb-3">
+        <a href="#" class="col-3 col-lg text-center mb-3">
           <svg focusable="false" aria-hidden="true" class="icon-6 mb-2">
             <use xlink:href="#icon-app-support"></use>
           </svg>
-          <h4 class="h6 font-regular text-capitalize mb-0">Support</h4>
+          <h4 class="h6 font-bold text-capitalize mb-0">Support</h4>
         </a>
       </div>
     </div>
