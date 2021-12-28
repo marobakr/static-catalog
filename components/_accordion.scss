@@ -209,4 +209,22 @@ accordion-group,
     }
   }
 }
+
+.collapse {
+  &-more {
+    display: block;
+    
+    .panel-open & {
+      display: none;
+    }
+  }
+  
+  &-less {
+    display: none;
+
+    .panel-open & {
+      display: block;
+    }
+  }
+}
 /******** END: Accordion ********/

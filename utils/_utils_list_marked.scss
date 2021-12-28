@@ -42,4 +42,8 @@
       }
     }
   }
+
+  &.list-marked-column {
+    flex-direction: column;
+  }
 }
