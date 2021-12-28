@@ -1,0 +1,15 @@
+// Imports
+@import "../imports/functions";
+
+/******** START: App Redirection ********/
+.app-redirection {
+  display: block;
+  overflow: hidden;
+  
+  height: calc(100vh - 50px);
+  
+  @include media-breakpoint-up(md) {
+    height: calc(100vh - 56px);
+  }
+}
+/******** END: App Redirection ********/
