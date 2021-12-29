@@ -344,4 +344,10 @@
     // }
   }
 }
+
+.dropdown-disabled {
+  pointer-events: none;
+  user-select: none;
+  opacity: 0.5;
+}
 /******** END: Dropdown ********/
