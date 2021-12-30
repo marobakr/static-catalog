@@ -1,0 +1,38 @@
+@import "../imports/functions";
+
+// START: Counter banner
+.counter-banner{
+  padding: $grid-gutter-width 0;
+  color: $white;
+  position: relative;
+  overflow: hidden;
+
+  .section-img-wrapper{
+    z-index: -1;
+  }
+
+  p {
+    margin: 0;
+
+    &.ton {
+      font-size: 2rem;
+      @include media-breakpoint-up(lg) {
+       font-size: 3rem;
+      }
+    }
+
+    &.percentage{
+      color:$color-digital-green;
+      font-size: $h2-font-size;
+      #{$rtl} & {
+        padding-right: 1rem;
+      }
+  
+      #{$ltr} & {
+        padding-left: 1rem;
+      }
+    }
+
+  }
+}
+// END: Counter banner
