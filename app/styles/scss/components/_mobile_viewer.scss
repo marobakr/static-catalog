@@ -5,6 +5,7 @@
 /******** START: mobile Viewer ********/
 .mobile-viewer {
   border-radius: 29px;
+  position: relative;
   
   @media screen and (min-width: 400px) and (max-width: 767px) {
     border-radius: 53px;
@@ -46,6 +47,38 @@
     position: absolute;
     top: 0;
     left: 0;
+  }
+
+  &-side-img {
+    width: 120px;
+    height: 120px;
+    position: absolute;
+    bottom: 0;
+    z-index: 2;
+    
+    #{$ltr-global} & {
+      left: 0;
+      transform: translate(-30%, 30%);
+    }
+    
+    #{$rtl-global} & {
+      right: 0;
+      transform: translate(30%, 30%);
+    }
+    
+    .flex-row-reverse & {
+      #{$ltr-global} & {
+        left: auto;
+        right: 0;
+        transform: translate(30%, 30%);
+      }
+      
+      #{$rtl-global} & {
+        right: auto;
+        left: 0;
+        transform: translate(-30%, 30%);
+      }
+    }
   }
 }
 

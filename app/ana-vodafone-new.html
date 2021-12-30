@@ -266,7 +266,7 @@
   <!--------- START: App Redirection --------->
   <section class="d-md-none">
     <a href="" class="shimmer-bg app-redirection js-app-redirection w-100" target="_blank">
-      <img src="./images/ana-vodafone/DownloadIOSApp-ar.png" alt="Ana Vodafone" class="app-image js-app-image w-100">
+      <img src="./images/ana-vodafone/DownloadIOSApp-ar.png" alt="Ana Vodafone" class="app-image js-app-image img-fit">
     </a>
 
     <script>
@@ -298,37 +298,66 @@
   </section>
   <!--------- END: App Redirection --------->
 
-  <!--------- START: Section image --------->
-  <section class="section-md color-white pb-sm-0">
+  <!--------- START: Section Ana Vodafone Banner --------->
+  <section class="section-lg color-white">
     <div class="section-img-wrapper">
-      <img src="images/ana-vodafone/article-1.jpg" alt="" class="section-img" />
+      <!-- <img src="images/ana-vodafone/article-1.jpg" alt="" class="section-img" /> -->
+      <img src="images/ana-vodafone/banner.png" alt="" class="section-img" />
     </div>
-
-    <div class="container-fluid-end">
-        <div class="row align-items-center">
-          <div class="col-sm-6 text-center text-sm-start">
-            <h2 class="h3-3x font-bold mb-2">Ana Vodafone App</h2>
-            <p class="lead font-light">All Vodafone services are at your fingertips</p>
-            <h3>
-            Join  Our
-            <p class="h1-3x font-bold mb-0">+ 10,000,000</p>
-            Active users
-            </h3>
-
-            <div class="row text-center mt-4">
-              <div class="col-lg-9 col-xl-7">
-              
-              </div>
+  
+    <div class="container ana-vf-banner">
+      <div class="row justify-content-between align-items-center align-items-lg-end">
+        <div class="col-md-8 text-center text-md-start">
+          <div class="position-relative d-inline-block">
+            <h2 class="h2 title font-bold mb-0">Ana Vodafone App</h2>
+            <p class="subtitle lead font-light">All Vodafone services are at your fingertips</p>
+            
+            <svg class="ana-vf-banner-logo">
+              <use xlink:href="#icon-banner-logo" xmlns:xlink="http://www.w3.org/1999/xlink"></use>
+            </svg>
+          </div>
+          <h3 class="pt-4 mb-0">
+            <span class="font-light mb-1">Join Our</span>
+            <p class="counter h3-3x font-bold my-n1 my-md-n2">+ 10,000,000</p>
+            <span class="h4-3x font-light">Active users</span>
+          </h3>
+  
+          <div class="row text-center text-md-start mt-4">
+            <div class="col-lg-9 col-xl-7">
+              <ul class="list-inline">
+                <li class="list-inline-item">
+                  <a href="#">
+                    <svg focusable="false" aria-hidden="true" class="icon-6">
+                      <use xlink:href="#icon-apple"></use>
+                    </svg>
+                  </a>
+                </li>
+                <li class="list-inline-item">
+                  <a href="#">
+                    <svg focusable="false" aria-hidden="true" class="icon-6">
+                      <use xlink:href="#icon-android"></use>
+                    </svg>
+                  </a>
+                </li>
+                <li class="list-inline-item">
+                  <a href="#">
+                    <svg focusable="false" aria-hidden="true" class="icon-6">
+                      <use xlink:href="#icon-huawei"></use>
+                    </svg>
+                  </a>
+                </li>
+              </ul>
             </div>
           </div>
-
-          <div class="col-sm-6 text-end d-none d-sm-block">
-            <img src="images/ana-vodafone/article-2.png" class="img-fluid" alt="">
-          </div>
+        </div>
+  
+        <div class="col-md-4 col-lg-3 text-end d-none d-md-block">
+          <img src="images/ana-vodafone/mobile.png" class="img-fluid" alt="">
         </div>
       </div>
+    </div>
   </section>
-  <!--------- END: Section image --------->
+  <!--------- END: Section Ana Vodafone Banner --------->
 
   <section class="section-md section-long-shadow">
     <div class="container">
@@ -382,7 +411,7 @@
   <section class="section-lg section-long-shadow">
     <div class="container">
       <div class="row justify-content-center justify-content-md-between d-md-none">
-        <div class="col-md-5 text-center text-md-start">
+        <div class="col-md-7 col-lg-5 z-index-1 text-center text-md-start">
           <svg focusable="false" aria-hidden="true" class="icon-6 mb-3 mb-md-4">
             <use xlink:href="#icon-vodafone-logo"></use>
           </svg>
@@ -390,7 +419,7 @@
         </div>
       </div>
       <div class="row justify-content-center justify-content-md-between">
-        <div class="col-md-5 text-center text-md-start order-2 order-md-1">
+        <div class="col-md-7 col-lg-5 z-index-1 text-center text-md-start order-2 order-md-1">
           <div class="d-none d-md-block">
             <svg focusable="false" aria-hidden="true" class="icon-6 mb-3 mb-md-4">
               <use xlink:href="#icon-vodafone-logo"></use>
@@ -410,6 +439,7 @@
               <img src="images/ana-vodafone/iphone.png" class="mobile-viewer-frame img-fluid" alt="">
               <img data-src="images/ana-vodafone/video-to-gif-converter1.gif" class="lazy mobile-viewer-src img-fluid" alt="">
             </div>
+            <img data-src="images/ana-vodafone/app-side-img.png" class="lazy mobile-viewer-side-img" alt="">
           </div>
         </div>
       </div>
@@ -421,7 +451,7 @@
   <section class="section-lg section-long-shadow">
     <div class="container">
       <div class="row justify-content-center justify-content-md-between flex-row-reverse d-md-none">
-        <div class="col-md-5 text-center text-md-start">
+        <div class="col-md-7 col-lg-5 z-index-1 text-center text-md-start">
           <svg focusable="false" aria-hidden="true" class="icon-6 mb-3 mb-md-4">
             <use xlink:href="#icon-vodafone-logo"></use>
           </svg>
@@ -429,7 +459,7 @@
         </div>
       </div>
       <div class="row justify-content-center justify-content-md-between flex-row-reverse">
-        <div class="col-md-5 text-center text-md-start order-2 order-md-1">
+        <div class="col-md-7 col-lg-5 z-index-1 text-center text-md-start order-2 order-md-1">
           <div class="d-none d-md-block">
             <svg focusable="false" aria-hidden="true" class="icon-6 mb-3 mb-md-4">
               <use xlink:href="#icon-vodafone-logo"></use>
@@ -449,6 +479,7 @@
               <img src="images/ana-vodafone/iphone.png" class="mobile-viewer-frame img-fluid" alt="">
               <img data-src="images/ana-vodafone/video-to-gif-converter2.gif" class="lazy mobile-viewer-src img-fluid" alt="">
             </div>
+            <img data-src="images/ana-vodafone/app-side-img.png" class="lazy mobile-viewer-side-img" alt="">
           </div>
         </div>
       </div>
@@ -460,7 +491,7 @@
   <section class="section-lg section-long-shadow">
     <div class="container">
       <div class="row justify-content-center justify-content-md-between d-md-none">
-        <div class="col-md-5 text-center text-md-start">
+        <div class="col-md-7 col-lg-5 z-index-1 text-center text-md-start">
           <svg focusable="false" aria-hidden="true" class="icon-6 mb-3 mb-md-4">
             <use xlink:href="#icon-vodafone-logo"></use>
           </svg>
@@ -468,7 +499,7 @@
         </div>
       </div>
       <div class="row justify-content-center justify-content-md-between">
-        <div class="col-md-5 text-center text-md-start order-2 order-md-1">
+        <div class="col-md-7 col-lg-5 z-index-1 text-center text-md-start order-2 order-md-1">
           <div class="d-none d-md-block">
             <svg focusable="false" aria-hidden="true" class="icon-6 mb-3 mb-md-4">
               <use xlink:href="#icon-vodafone-logo"></use>
@@ -527,7 +558,7 @@
   <section class="section-lg section-long-shadow">
     <div class="container">
       <div class="row justify-content-center justify-content-md-between flex-row-reverse d-md-none">
-        <div class="col-md-5 text-center text-md-start">
+        <div class="col-md-7 col-lg-5 z-index-1 text-center text-md-start">
           <svg focusable="false" aria-hidden="true" class="icon-6 mb-3 mb-md-4">
             <use xlink:href="#icon-vodafone-logo"></use>
           </svg>
@@ -535,7 +566,7 @@
         </div>
       </div>
       <div class="row justify-content-center justify-content-md-between flex-row-reverse">
-        <div class="col-md-5 text-center text-md-start order-2 order-md-1">
+        <div class="col-md-7 col-lg-5 z-index-1 text-center text-md-start order-2 order-md-1">
           <div class="d-none d-md-block">
             <svg focusable="false" aria-hidden="true" class="icon-6 mb-3 mb-md-4">
               <use xlink:href="#icon-vodafone-logo"></use>
@@ -576,7 +607,7 @@
   <section class="section-lg section-long-shadow">
     <div class="container">
       <div class="row justify-content-center justify-content-md-between">
-        <div class="col-md-5 text-center text-md-start">
+        <div class="col-md-7 col-lg-5 z-index-1 text-center text-md-start">
           <svg focusable="false" aria-hidden="true" class="icon-6 mb-3 mb-md-4">
             <use xlink:href="#icon-vodafone-logo"></use>
           </svg>
@@ -584,7 +615,7 @@
         </div>
       </div>
       <div class="row justify-content-center justify-content-md-between">
-        <div class="col-md-5 text-center text-md-start order-2 order-md-1">
+        <div class="col-md-7 col-lg-5 z-index-1 text-center text-md-start order-2 order-md-1">
           <div class="mt-3">
             <p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's. Lorem Ipsum has been the industry's.</p>
 
@@ -1040,5 +1071,7 @@
   <symbol id="icon-apple" viewBox="0 0 70 70" xmlns="http://www.w3.org/2000/svg"><g transform="translate(-560 -398)"><rect class="aa" width="70" height="70" rx="12" transform="translate(560 398)" fill="#fff"/><path d="M596.73 416.062a8.778 8.778 0 0 1 6.441-3.569 8.758 8.758 0 0 1-2.12 6.556c-2.859 3.435-6.108 2.873-6.108 2.873s-.609-2.701 1.787-5.86zm-1.448 8.199c1.386 0 3.959-1.906 7.308-1.906a9.154 9.154 0 0 1 8.033 4.1 8.906 8.906 0 0 0-4.436 7.771 9.133 9.133 0 0 0 5.526 8.347s-3.863 10.872-9.08 10.872c-2.4 0-4.259-1.615-6.784-1.615-2.573 0-5.126 1.675-6.789 1.675-4.759.002-10.778-10.312-10.778-18.601 0-8.156 5.094-12.434 9.873-12.434 3.106 0 5.517 1.791 7.132 1.791z"/></g></symbol>
   <symbol id="icon-android" viewBox="0 0 70 70" xmlns="http://www.w3.org/2000/svg"><g transform="translate(-560 -398)"><rect class="aa" width="70" height="70" rx="12" transform="translate(560 398)" fill="#fff"/><path class="ab" d="M612.898 431.312a2.386 2.386 0 0 1 0 4.151l-33.813 19.167c-2.323.128-3.085-.247-3.085-2.076v-38.333c0-1.829.407-2.052 3.085-2.076z" fill="#00c8fe"/><path class="ac" d="M597.468 433.388l-20.912-20.903s1.789-.853 2.768-.3l25.026 14.189z" fill="#00f466"/><path class="ad" d="M613.137 431.332a2.386 2.386 0 0 1 0 4.151l-8.718 4.942-7-7 6.927-7.074z" fill="#fecb00"/><path class="ae" d="M597.467 433.388l-20.912 20.903s1.789.853 2.768.3l25.026-14.189z" fill="#fe0142"/></g></symbol>
   <symbol id="icon-huawei" viewBox="0 0 70 69.998" xmlns="http://www.w3.org/2000/svg"><path class="aa" d="M34.997 69.991c-6.706 0-13.412.02-20.119-.005A15.057 15.057 0 0 1 .35 58.135a15.886 15.886 0 0 1-.347-3.3q0-19.839.005-39.677A15.091 15.091 0 0 1 13.422.1a16.06 16.06 0 0 1 1.763-.1h39.678a15.083 15.083 0 0 1 14.756 11.692 14.264 14.264 0 0 1 .379 3.267q0 20.031-.006 40.061a15.036 15.036 0 0 1-11.753 14.61 15.808 15.808 0 0 1-3.5.365q-9.868-.008-19.736 0z" fill="#f42f55"/><path class="ab" d="M52.67 8.477a20.746 20.746 0 0 1-3.264 4.114 19.6 19.6 0 0 1-9.912 5.078 23.861 23.861 0 0 1-7.67.284 19.637 19.637 0 0 1-12.039-5.765 18.956 18.956 0 0 1-2.469-3.14c-.11-.173-.224-.343-.338-.515a3.41 3.41 0 0 1-.7-1.205 1.028 1.028 0 0 1 .468-1.053.9.9 0 0 1 1.047.363c.21.305.413.616.618.926a.359.359 0 0 1 .1.266 20.418 20.418 0 0 0 5.945 5.668 18.874 18.874 0 0 0 7.8 2.8 19.251 19.251 0 0 0 13.46-3.206 20.624 20.624 0 0 0 5.365-5.276 1.091 1.091 0 0 0 .057-.1.524.524 0 0 1 .139-.314 7.11 7.11 0 0 0 .49-.765.91.91 0 0 1 1.234-.274.88.88 0 0 1 .281 1.138c-.137.259-.268.522-.422.771-.047.078-.081.178-.19.205zM40.045 40.725l.544-1.6c.492-1.468.989-2.934 1.474-4.4.064-.193.137-.291.363-.276a9.462 9.462 0 0 0 1.03 0 .284.284 0 0 1 .33.239q.954 2.874 1.926 5.74l.105.307c.194-.587.373-1.123.549-1.66.476-1.453.954-2.9 1.419-4.36a.318.318 0 0 1 .372-.264c.548.015 1.1.005 1.678.005-.284.81-.555 1.585-.828 2.36-.764 2.162-1.534 4.322-2.289 6.487-.081.234-.183.327-.434.308a7.863 7.863 0 0 0-1 0c-.2.011-.285-.059-.352-.25-.634-1.824-1.279-3.643-1.922-5.463-.026-.074-.054-.147-.082-.221-.115.048-.108.162-.138.248q-.957 2.7-1.9 5.408a.338.338 0 0 1-.4.279 8.477 8.477 0 0 0-1 0 .32.32 0 0 1-.375-.262q-1.347-3.841-2.713-7.678c-.121-.342-.237-.685-.365-1.024-.053-.14-.039-.194.123-.192.55.006 1.1.01 1.65 0 .2-.005.21.129.252.257l1.876 5.726c.031.071.059.151.107.286zM15.207 39.057c0 1.423 0 2.847.005 4.269 0 .213-.044.292-.273.282q-.676-.029-1.354 0c-.23.01-.274-.07-.272-.282.01-1.05 0-2.1.009-3.151 0-.224-.048-.3-.287-.3q-1.84.02-3.68 0c-.254 0-.306.078-.3.314.013 1.04 0 2.082.011 3.121 0 .236-.067.3-.3.293a15.232 15.232 0 0 0-1.3 0c-.244.011-.313-.059-.312-.307.01-2.208.006-4.416.006-6.625 0-.647.007-1.3-.005-1.943 0-.208.037-.3.271-.287.461.019.923.015 1.384 0 .2-.007.247.065.246.252-.007 1.05.005 2.1-.009 3.15 0 .25.072.31.313.308q1.841-.018 3.681 0c.221 0 .279-.059.277-.279-.012-1.05 0-2.1-.01-3.15 0-.216.047-.291.273-.281.451.018.9.019 1.355 0 .232-.01.272.073.271.283-.007 1.447 0 2.89 0 4.333zM51.369 39.025c0-1.433.005-2.866-.006-4.3 0-.223.062-.275.279-.274q3.151.012 6.3 0c.219 0 .289.053.278.275a11.185 11.185 0 0 0 0 1.119c.012.222-.057.278-.277.277-1.463-.01-2.926 0-4.388-.012-.276 0-.353.077-.34.344.021.421.017.844 0 1.266-.008.216.049.284.275.281.962-.013 1.924 0 2.886-.012.258 0 .311.081.3.315a8.538 8.538 0 0 0 0 1.03c.016.252-.048.337-.317.331-.952-.018-1.9 0-2.856-.011-.217 0-.292.054-.286.278q.023.869 0 1.737c-.006.229.074.275.287.274 1.532-.008 3.063 0 4.594-.011.254 0 .315.074.3.313a10.017 10.017 0 0 0 0 1.06c.009.218-.037.3-.283.3q-3.241-.017-6.479 0c-.224 0-.275-.064-.274-.28.011-1.433.007-2.868.007-4.3zM17.829 37.67c0-1.106.006-2.019 0-2.932 0-.208.036-.3.27-.286.451.02.9.019 1.355 0 .225-.009.277.065.276.281-.009 1.58-.006 3.16 0 4.741a4.707 4.707 0 0 0 .056.85 1.911 1.911 0 0 0 2.238 1.642c1.306-.1 1.936-.835 1.949-2.245.014-1.649.009-3.3 0-4.948 0-.253.051-.342.319-.327.44.025.884.014 1.324 0 .182-.005.257.033.256.239-.009 1.709 0 3.416-.011 5.124a4.651 4.651 0 0 1-.365 1.806 3.23 3.23 0 0 1-2.03 1.876 5.117 5.117 0 0 1-3.07.062 3.3 3.3 0 0 1-2.471-2.846 22.608 22.608 0 0 1-.096-3.037zM26.821 43.597c.266-.6.515-1.161.766-1.723q1.607-3.582 3.21-7.165a.369.369 0 0 1 .415-.264c.382.018.766.012 1.148 0a.286.286 0 0 1 .316.191q1.949 4.378 3.911 8.753c.081.18.033.211-.144.208-.5-.008-1-.011-1.5 0a.315.315 0 0 1-.352-.225c-.2-.489-.426-.969-.63-1.457a.3.3 0 0 0-.32-.222q-1.914.012-3.829 0a.278.278 0 0 0-.305.2c-.214.505-.445 1-.669 1.505-.043.1-.068.2-.216.2-.589-.005-1.175-.001-1.801-.001zM60.645 39.027c0-1.434.005-2.866 0-4.3 0-.215.049-.292.276-.283.461.018.923.011 1.384 0 .166 0 .217.048.216.215q-.006 4.358 0 8.716c0 .2-.077.222-.242.219a23.413 23.413 0 0 0-1.325 0c-.239.01-.315-.052-.313-.3.011-1.421.004-2.844.004-4.267z" fill="#fefefe"/><path class="ac" d="M18.513 7.832a13.036 13.036 0 0 1-.815-1.218.735.735 0 0 0-.739-.31.57.57 0 0 0-.517.416.926.926 0 0 0 .044.92c.188.282.33.6.491.9a1.978 1.978 0 1 1 1.23-3.591 2.011 2.011 0 0 1 .511 2.739.27.27 0 0 1-.205.144zM52.674 8.477c.186-.343.374-.684.557-1.029a.822.822 0 0 0-.291-1.05.848.848 0 0 0-1.079.249 11.647 11.647 0 0 1-.719 1.067.993.993 0 0 1-.4-.746 1.985 1.985 0 1 1 2.318 1.548.4.4 0 0 1-.386-.039z" fill="#c63148"/><path class="ad" d="M31.721 36.763l1.364 3.1c.019.044.03.091.059.182H30.55c-.107 0-.269.043-.176-.173.44-1.013.878-2.028 1.347-3.109z" fill="#e04459"/></symbol>
+
+  <symbol id="icon-banner-logo" viewBox="0 0 270.535 369.16" xmlns="http://www.w3.org/2000/svg"><g data-name="Group 6821"><path data-name="Path 6465" d="M13.32 134.989c13.688-30.031 34.219-56.583 57.53-75.886 41.51-34.373 98.376-56.431 149.951-56.6a74.528 74.528 0 0 1 15.424 1.306l.078.017c1.026.224 1.2.913.072 1.143-.031.006-.063.015-.094.022-43.984 10.3-78.629 51.633-78.473 98.415a25.82 25.82 0 0 0 .3 4.038c41.535 10.117 70.587 28.459 88.349 53.413 14.508 20.382 21.483 45.175 21.577 73.5.21 63-49.528 132.027-133.59 132.306-54.541.181-110.844-37.069-131.295-99.985" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/></g></symbol>
 </svg>
 <!--------- END: SVG Symbols --------->
