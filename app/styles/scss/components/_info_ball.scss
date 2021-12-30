@@ -1,0 +1,63 @@
+@import "../imports/functions";
+
+//START: Info Ball
+.info-ball{
+  width: 160px;
+  height: 160px;
+  display: flex;
+  align-items: center;
+  position: relative;
+  text-align: center;
+  padding: $grid-gutter-width/2;
+  margin: 0 0.5rem $grid-gutter-width/2 0.5rem;
+  color:$white;
+  background: $color-monochrome-dark-grey;
+  border-radius: 50%;
+
+  @include media-breakpoint-down(md) {
+    width: 130px;
+    height: 130px;
+    padding: 5px;
+   }
+
+  p{
+    font-size: $font-size-sm;
+    @include media-breakpoint-down(md) {
+      font-size: 12px;
+     }
+  }
+
+  *{
+    transition: all 1s ease-in-out;
+  }
+
+  .order{
+    width: 40px;
+    height: 40px;
+    padding: $grid-gutter-width/3;
+    position: absolute;
+    background-color: $color-primary-red;
+    top: 0px;
+    border-radius: 50%;
+
+
+    #{$ltr} & {
+      left: 0px;
+    }
+
+    #{$rtl} & {
+      right: 0px;
+    }
+  }
+
+  &:hover {
+    width: 170px;
+    height: 170px;
+    .order {
+      opacity: 0;
+    }
+    p{
+      font-size: $font-size-base;
+    }
+  }
+}
