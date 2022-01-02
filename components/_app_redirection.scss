@@ -5,12 +5,15 @@
 .app-redirection {
   display: block;
   overflow: hidden;
-  object-position: top;
   
   height: calc(100vh - 50px);
   
   @include media-breakpoint-up(md) {
     height: calc(100vh - 56px);
+  }
+  
+  .app-image {
+    object-position: top;
   }
 }
 /******** END: App Redirection ********/
