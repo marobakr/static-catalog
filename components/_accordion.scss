@@ -184,5 +184,47 @@ accordion-group,
       }
     }
   }
+
+  &-reverse {
+    #{$ng-deep}  {
+      & > .panel, 
+      & > .card {
+        display: flex;
+        flex-direction: column-reverse;
+      } 
+    }
+  }
+}
+
+.accordion-collapse {
+  #{$ng-deep}  {
+    @include media-breakpoint-up(md) {
+      .panel-collapse {
+        display: block !important;
+      }
+      
+      .panel-heading {
+        display: none !important;
+      }
+    }
+  }
+}
+
+.collapse {
+  &-more {
+    display: block;
+    
+    .panel-open & {
+      display: none;
+    }
+  }
+  
+  &-less {
+    display: none;
+
+    .panel-open & {
+      display: block;
+    }
+  }
 }
 /******** END: Accordion ********/
