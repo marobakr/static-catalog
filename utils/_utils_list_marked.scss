@@ -5,10 +5,16 @@
 
   li {
     display: flex;
-    padding-left: 3rem;
     margin-bottom: 0.5rem;
     position: relative;
     
+    #{$ltr-global} & {
+      padding-left: 3rem;
+    }
+    #{$rtl-global} & {
+      padding-right: 3rem;
+    }
+
     @include media-breakpoint-up(md) {
       #{$ltr-global} & {
         padding-left: 2.5rem;
