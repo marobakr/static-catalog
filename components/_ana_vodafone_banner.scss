@@ -1,0 +1,50 @@
+// Imports
+@import "../imports/functions";
+
+$ana-vf-logo-size-lg: 320px;
+$ana-vf-logo-size-xl: 400px;
+
+/******** START: Ana Vodafone - Banner ********/
+.ana-vf-banner {
+  .title {
+    @include media-breakpoint-down(xs) {
+      font-size: 2.5rem;
+    }
+  }
+
+  .counter {
+    @include media-breakpoint-down(xs) {
+      font-size: 2.25rem;
+    }
+  }
+
+  &-logo {
+    display: none;
+    position: absolute;
+   
+    #{$rtl-global} & {
+      display: none;
+    }
+    
+    @include media-breakpoint-up(lg) {
+      display: block;
+      width: $ana-vf-logo-size-lg;
+      height: $ana-vf-logo-size-lg;
+      top: 50%;
+      right: 0;
+      transform: translate(60%, -55%);
+    }
+    
+    @include media-breakpoint-up(xl) {
+      width: $ana-vf-logo-size-xl;
+      height: $ana-vf-logo-size-xl;
+    }
+  }
+
+  & > :first-child {
+    #{$rtl-global} & {
+      align-items: center !important;
+    }
+  }
+}
+/******** END: Ana Vodafone - Banner ********/
