@@ -13,9 +13,8 @@
   line-height: 1;
   box-shadow: none;
   border: 0;
-  // border-top: 1px solid $color-monochrome-silver;
+  border-top: 1px solid $color-monochrome-silver;
   margin-bottom: 0;
-  border-radius: $border-radius-default;
   // margin-bottom: 1rem;
 
   #{$ltr} & {
@@ -50,16 +49,16 @@
   }
 
   &-img {
-    width: 40px;
-    height: 40px;
+    width: 45px;
+    height: 45px;
     border-radius: 50%;
     overflow: hidden;
 
     #{$ltr} & {
-      margin-right: 1rem;
+      margin-right: 0.6rem;
     }
     #{$rtl} & {
-      margin-left: 1rem;
+      margin-left: 0.6rem;
     }
 
     & > *,
@@ -71,53 +70,44 @@
   }
 
   &-name {
-    margin-bottom: 0.5rem;
-    @include font-regular;
-    color: $color-monochrome-dark-grey;
+    margin-bottom: 0;
   }
 
   &-number {
     margin-bottom: 0;
     color: $color-primary-grey;
-    @include font-regular;
 
     .badge {
-      color: $color-monochrome-dark-grey;
-      background-color: $color-monochrome-light-grey;
-      padding: 0.25rem 0.75rem;
-      font-size: 12px;
+      color: $white;
+      background-color: $color-monochrome-anthracite;
+      padding: 0.25em 0.4em;
+      font-size: 75%;
       line-height: 1;
       white-space: nowrap;
-      border-radius: 10px;
+      border-radius: 0.25rem;
+      text-transform: uppercase;
       vertical-align: bottom;
 
       #{$ltr} & {
-        margin-left: 0.75rem;
+        margin-left: 5px;
         // letter-spacing: 0.13rem;
       }
 
       #{$rtl} & {
-        margin-right: 0.75rem;
-      }
-
-      &-active {
-        background: $color-digital-green;
-        color: $color-white;
+        margin-right: 5px;
       }
     }
   }
 
   &-list {
-    background-color: $color-white;
-    border: 0;
-    // border-top: 1px solid $color-monochrome-silver;
-    // border-bottom-right-radius: $border-radius-default;
-    // border-bottom-left-radius: $border-radius-default;
+    background-color: $color-monochrome-light-grey;
+    border: 1px solid $color-monochrome-silver;
+    border-bottom-right-radius: $border-radius-default;
+    border-bottom-left-radius: $border-radius-default;
     z-index: 2;
 
-    li .account-switch-btn {
-      border-top: 1px solid $color-monochrome-silver;
-      border-radius: 0;
+    li:first-child .account-switch-btn {
+      border-top: 0;
     }
 
     .custom-control {
@@ -167,19 +157,6 @@
       transform: scaleY(-1);
       filter: fliph;
     }
-  }
-
-  &-add {
-    //bg-red color-white h-100 mb-0 p-4 radius
-    background: $color-primary-red;
-    height: 100%;
-    color: $color-white;
-    margin-bottom: 0;
-    padding: 0.5rem;
-    border-radius: $border-radius-default;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
   }
 }
 /******** END: Account Switch ********/
