@@ -89,6 +89,21 @@
       color: $table-hover-color;
       background-color: rgba($color: $color-primary-red, $alpha: 0.1);
     }
+
+    .show-onhover{
+      min-width: 150px;
+      .action {
+        display: none;
+      }
+    }
+    
+    &:hover {
+      .show-onhover{
+        .action {
+          display: block;
+        }
+      }
+    }
   }
 }
 
