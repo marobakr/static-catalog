@@ -38,9 +38,19 @@
       height: 250px;
       // END: Tablet size
     }
-
+    
     img {
       object-position: top;
+    }
+    
+    &.large {
+      height: 220px;
+   
+      @include media-breakpoint-up(md) {
+        // START: Tablet size
+        height: 420px;
+        // END: Tablet size
+      }
     }
   }
 }
