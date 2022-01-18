@@ -1,0 +1,57 @@
+// Imports
+@import "../imports/functions";
+
+/******** START: Service Card Visual ********/
+.service-card-visual {
+  &-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    .header-title {
+      font-size: 1.85rem;
+      
+      @include media-breakpoint-up(md) {
+        // START: Tablet size
+        font-size: 2.22rem;
+        // END: Tablet size
+      }
+    }
+
+    .header-subtitle {
+      display: flex;
+      align-items: center;
+      margin-bottom: 0;
+
+      * {
+        line-height: 1;
+      }
+    }
+  }
+
+  &-img {
+    height: 150px;
+    overflow: hidden;
+    
+    @include media-breakpoint-up(md) {
+      // START: Tablet size
+      height: 250px;
+      // END: Tablet size
+    }
+    
+    img {
+      object-position: top;
+    }
+    
+    &.large {
+      height: 220px;
+   
+      @include media-breakpoint-up(md) {
+        // START: Tablet size
+        height: 420px;
+        // END: Tablet size
+      }
+    }
+  }
+}
+/******** END: Service Card Visual ********/
