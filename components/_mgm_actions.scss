@@ -1,0 +1,56 @@
+// Imports
+@import "../imports/functions";
+
+/******** START: Challenges Promo - Action ********/
+.mgm {
+  &-action {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    
+    &-notification {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 1.75rem;
+      height: 1.75rem;
+      color: $color-white;
+      background-color: $color-primary-red;
+      position: absolute;
+      bottom: -0.25rem;
+      
+      #{$ltr} & {
+        right: -0.5rem;
+      }
+      #{$rtl} & {
+        left: -0.5rem;
+      }
+    }
+
+    &-subtitle {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+
+      &::after {
+        content: "";
+        display: inline-block;
+        width: 6px;
+        height: 6px;
+        border-top: 1px solid $color-monochrome-dark-grey;
+        border-right: 1px solid $color-monochrome-dark-grey;
+        
+        #{$ltr} & {
+          margin-left: 2px;
+          transform: rotate(45deg);
+        }
+        #{$rtl} & {
+          margin-right: 2px;
+          transform: rotate(-135deg);
+        }
+      }
+    }
+  }
+}
+/******** END: Challenges Promo - Action ********/
