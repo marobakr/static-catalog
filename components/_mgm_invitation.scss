@@ -1,7 +1,7 @@
 // Imports
 @import "../imports/functions";
 
-/******** START:  Promo - Action ********/
+/******** START: MGM Invitation ********/
 .mgm {
   &-invitation {
 
@@ -16,21 +16,20 @@
    }
 
   &-icon{
-      position: absolute;
-      top:50%;
-      z-index: 2;
-      line-height: 1rem;
-      transform: translateY(-50%);
+    position: absolute;
+    top:50%;
+    z-index: 2;
+    line-height: 1rem;
+    transform: translateY(-50%);
 
-      #{$ltr} & {
-        right: 1rem;
-      }
+    #{$ltr} & {
+      right: 1rem;
+    }
 
-      #{$rtl} & {
-        left: 1rem;
+    #{$rtl} & {
+      left: 1rem;
       }
     }
-   
   }
 }
-/******** END: Challenges Promo - Action ********/
+/******** END: MGM Invitation ********/
