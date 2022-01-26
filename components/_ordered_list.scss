@@ -7,6 +7,20 @@ $icon-radius: 12px;
 
 .ordered-list {
   list-style: none;
+  overflow: hidden;
+  position: relative;
+
+  &::before {
+    content: "";
+    display: inline-block;
+    width: 1px;
+    height: 100%;
+    border-left: 1px dotted $color-monochrome-dark-grey;
+    position: absolute;
+    left: $icon-radius;
+    top: 0;
+    z-index: -1;
+  }
 
   &-item {
     display: flex;
@@ -14,6 +28,8 @@ $icon-radius: 12px;
     &:not(:last-child) {
       margin-bottom: 0.75rem;
     }
+
+   
 
     .list {
       &-icon {
@@ -35,6 +51,25 @@ $icon-radius: 12px;
           background-color: $color-secondary-turquoise;
           border-radius: 50%;
         } 
+      }
+    }
+    
+    &:last-child {
+      position: relative;
+      
+      .list-icon {
+        &::after {
+          content: "";
+          display: inline-block;
+          width: 3px;
+          height: 120%;
+          background-color: $color-white;
+          position: absolute;
+          left: 12px;
+          top: 0;
+          z-index: -1;
+          transform: translateX(-50%);
+        }
       }
     }
   }
