@@ -15,11 +15,19 @@ $icon-radius: 12px;
     display: inline-block;
     width: 1px;
     height: 100%;
-    border-left: 1px dotted $color-monochrome-dark-grey;
     position: absolute;
-    left: $icon-radius;
     top: 0;
     z-index: -1;
+    
+    #{$ltr} & {
+      border-left: 1px dotted $color-monochrome-dark-grey;
+      left: $icon-radius;
+    }
+    
+    #{$rtl} & {
+      border-right: 1px dotted $color-monochrome-dark-grey;
+      right: $icon-radius;
+    }
   }
 
   &-item {
@@ -65,10 +73,18 @@ $icon-radius: 12px;
           height: 120%;
           background-color: $color-white;
           position: absolute;
-          left: 12px;
           top: 0;
           z-index: -1;
-          transform: translateX(-50%);
+          
+          #{$ltr} & {
+            left: 12px;
+            transform: translateX(-50%);
+          }
+          
+          #{$rtl} & {
+            right: 12px;
+            transform: translateX(50%);
+          }
         }
       }
     }
