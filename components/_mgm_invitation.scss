@@ -1,0 +1,36 @@
+// Imports
+@import "../imports/functions";
+
+/******** START:  Promo - Action ********/
+.mgm {
+  &-invitation {
+
+   &-input {
+    #{$ltr} & {
+      padding-right: 2.5rem;
+    }
+
+    #{$rtl} & {
+      padding-left: 2.5rem;
+    }
+   }
+
+  &-icon{
+      position: absolute;
+      top:50%;
+      z-index: 2;
+      line-height: 1rem;
+      transform: translateY(-50%);
+
+      #{$ltr} & {
+        right: 1rem;
+      }
+
+      #{$rtl} & {
+        left: 1rem;
+      }
+    }
+   
+  }
+}
+/******** END: Challenges Promo - Action ********/
