@@ -1,0 +1,42 @@
+// Imports
+@import "../imports/functions";
+
+/******** START: Ordered List ********/
+
+$icon-radius: 12px;
+
+.ordered-list {
+  list-style: none;
+
+  &-item {
+    display: flex;
+
+    &:not(:last-child) {
+      margin-bottom: 0.75rem;
+    }
+
+    .list {
+      &-icon {
+        #{$ltr} & {
+          margin-right: 0.75rem;
+        }
+  
+        #{$rtl} & {
+          margin-left: 0.75rem;
+        }
+
+        & > :first-child {
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          width: $icon-radius * 2;
+          height: $icon-radius * 2;
+          color: $color-white;
+          background-color: $color-secondary-turquoise;
+          border-radius: 50%;
+        } 
+      }
+    }
+  }
+}
+/******** END: Ordered List ********/

@@ -8,8 +8,8 @@
   overflow: visible !important;
 }
 
-.cp {
-  // .cp-header
+.mgm {
+  // .mgm-header
   &-header {
     background-color: $color-black;
     position: sticky;
@@ -57,6 +57,12 @@
       position: absolute;
       bottom: -1px;
       z-index: 0;
+    }
+  }
+
+  &-body {
+    .panel-group {
+      width: 100%;
     }
   }
 }
