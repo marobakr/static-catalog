@@ -65,11 +65,21 @@
   }
 
   li {
+    $list-space: 0.5rem;
     padding: 0.5rem;
-    margin: 0 2px;
     border: 1px solid $color-secondary-aqua-blue;
     color: $color-primary-red;
     background-color: $color-white;
+    
+    &:not(:last-child) {
+      #{$ltr} & {
+        margin-right: 4px;
+      }
+      
+      #{$rtl} & {
+        margin-left: 4px;
+      }
+    }
 
     & > :first-child {
       transform: scale(1.25);
