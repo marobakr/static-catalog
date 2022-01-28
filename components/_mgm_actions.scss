@@ -29,27 +29,8 @@
     }
 
     &-subtitle {
-      display: flex;
       justify-content: center;
-      align-items: center;
-
-      &::after {
-        content: "";
-        display: inline-block;
-        width: 6px;
-        height: 6px;
-        border-top: 1px solid $color-monochrome-dark-grey;
-        border-right: 1px solid $color-monochrome-dark-grey;
-        
-        #{$ltr} & {
-          margin-left: 2px;
-          transform: rotate(45deg);
-        }
-        #{$rtl} & {
-          margin-right: 2px;
-          transform: rotate(-135deg);
-        }
-      }
+      @include btn-arrow($color-monochrome-dark-grey);
     }
   }
 }

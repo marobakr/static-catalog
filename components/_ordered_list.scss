@@ -20,13 +20,13 @@ $icon-radius: 12px;
     z-index: 0;
     
     #{$ltr} & {
-      border-left: 1px dotted $color-monochrome-dark-grey;
+      border-left: 1px dotted $color-primary-grey;
       left: $icon-radius;
       transform: translateX(-50%);
     }
     
     #{$rtl} & {
-      border-right: 1px dotted $color-monochrome-dark-grey;
+      border-right: 1px dotted $color-primary-grey;
       right: $icon-radius;
       transform: translateX(50%);
     }
