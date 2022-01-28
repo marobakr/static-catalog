@@ -17,16 +17,18 @@ $icon-radius: 12px;
     height: 100%;
     position: absolute;
     top: 0;
-    z-index: -1;
+    z-index: 0;
     
     #{$ltr} & {
       border-left: 1px dotted $color-monochrome-dark-grey;
       left: $icon-radius;
+      transform: translateX(-50%);
     }
     
     #{$rtl} & {
       border-right: 1px dotted $color-monochrome-dark-grey;
       right: $icon-radius;
+      transform: translateX(50%);
     }
   }
 
@@ -62,6 +64,11 @@ $icon-radius: 12px;
       }
     }
     
+    .list-icon {
+      position: relative;
+      z-index: 1;
+    }
+
     &:last-child {
       position: relative;
       
