@@ -1,0 +1,211 @@
+// Imports
+@import "../imports/functions";
+@import "../utils/utils_font";
+
+$tutorial-dimensions: 500px;
+$btn-space: 1.5rem;
+
+%tut-btn-style {
+  width: 50px;
+  height: 50px;
+  background-color: rgba($color-primary-red, 0.8);
+  border-radius: 50%;
+  font-size: 0;
+  position: relative;
+  transition: all 0.2s ease;
+  
+  &:hover {
+    background-color: $color-primary-red;
+  }
+  
+  &::before {
+    content: "";
+    display: block;
+    width: 16px;
+    height: 16px;
+    border-top: 1px solid $color-white;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-70%, -50%) rotate(45deg);
+    
+    #{$ltr} & {
+      border-right: 1px solid $color-white;
+      transform: translate(-70%, -50%) rotate(45deg);
+    }
+    #{$rtl} & {
+      border-left: 1px solid $color-white;
+      transform: translate(-25%, -50%) rotate(-45deg);
+    }
+  }
+}
+
+/***** START: Card Ramadan Tutorial *****/
+.acn-tutorial {
+  background-color: rgba($color-black, 0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 10;
+  transition: all 1.25s ease-out;
+  
+  &-inside {
+    background-color: $color-white;
+    width: 100%;
+    height: 100%;
+    position: relative;
+    
+    @include media-breakpoint-up(lg) {
+      // START: Desktop size
+      max-width: 700px;
+      max-height: 600px;
+      width: 50vw;
+      height: 80vh;
+      border-radius: 0.5rem;
+      // END: Desktop size
+    }
+  }
+
+  &-header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 2;
+  }
+
+  &-body {
+    height: 100%;
+  }
+  
+  &-skip {
+    cursor: pointer;
+    margin-top: 1.25rem;
+    
+    #{$ltr} & {
+      margin-right: 1.25rem;
+    }
+    #{$rtl} & {
+      margin-left: 1.25rem;
+    }
+  }
+
+  &-content {
+    min-height: 100vh;
+    background-color: $color-white;
+    text-align: center;
+  }
+
+  &-finish {
+    @extend %tut-btn-style;
+    cursor: pointer;
+    position: absolute;
+    bottom: $btn-space;
+    z-index: 3;
+    
+    #{$ltr} & {
+      right: $btn-space;
+    }
+    #{$rtl} & {
+      left: $btn-space;
+    }
+  }
+}
+
+#{$ng-deep} {
+  .carousel-acn-tutorial {
+    height: 100%;
+
+    .owl {
+      &-carousel {
+        height: 100%;
+      }
+
+      &-stage-outer {
+        height: 100%;
+        display: flex;
+        align-items: center;
+      }
+      
+      &-nav {
+        position: absolute;
+        bottom: $btn-space;
+        
+        #{$ltr} & {
+          right: $btn-space;
+        }
+        #{$rtl} & {
+          left: $btn-space;
+        }
+  
+        .owl-prev {
+          display: none;
+        }
+
+        & > * {
+          @extend %tut-btn-style;
+        }
+      }
+  
+      &-dot {
+        &s {
+          display: inline-flex;
+          position: absolute;
+          bottom: 2.5rem;
+          pointer-events: none;
+
+          #{$ltr} & {
+            left: $btn-space;
+          }
+          #{$rtl} & {
+            right: $btn-space;
+          }
+        }
+        
+        width: 14px;
+        height: 14px;
+        background-color: lighten($color-primary-red, 40%);
+        border-radius: 50%;
+        margin: 0 5px;
+        
+        @include media-breakpoint-up(lg) {
+          // START: Desktop size
+          margin: 0 3px;
+          // END: Desktop size
+        }
+
+        &:first-child {
+          #{$ltr} & {
+            margin-left: 0;
+          }
+          #{$rtl} & {
+            margin-right: 0;
+          }
+        }
+
+        &:last-child {
+          #{$ltr} & {
+            margin-right: 0;
+          }
+          #{$rtl} & {
+            margin-left: 0;
+          }
+        }
+        
+        &.active {
+          background-color: $color-primary-red;
+        }
+      }
+    }
+  }
+}
+
+.opacity-0 {
+  opacity: 0;
+}
+/***** END: Card Ramadan Tutorial *****/
