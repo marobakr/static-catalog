@@ -71,13 +71,7 @@
     background-color: $color-white;
     
     &:not(:last-child) {
-      #{$ltr} & {
-        margin-right: 4px;
-      }
-      
-      #{$rtl} & {
-        margin-left: 4px;
-      }
+      margin-right: 4px;
     }
 
     & > :first-child {
