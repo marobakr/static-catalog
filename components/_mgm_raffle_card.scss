@@ -1,0 +1,82 @@
+// Imports
+@import "../imports/functions";
+
+%mb-0 {margin-bottom: 0;}
+
+/******** START: MGM Weekly Raffle ********/
+.mgm {
+  &-wr {
+    color: $color-white;
+    background-color: $color-primary-red;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    
+    &:hover {
+      .raffle-btn {
+        text-decoration: underline;
+      }
+    }
+    
+    & > :first-child {
+      width: 60%;
+    }
+    
+    &-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .raffle {
+      &-img {
+        width: 100%;
+        position: absolute;
+        top: 0;
+        left: 0;
+      }
+
+      &-title {
+        @extend %mb-0;
+        text-transform: capitalize;
+      }
+      
+      &-subtitle {
+        @extend %mb-0;
+      }
+      
+      &-btn {
+        @include btn-arrow($color-white);
+        margin-top: 4px;
+      }
+    }
+  }
+}
+
+.raffle-chances {
+  display: flex;
+  list-style: none;
+  
+  #{$rtl} & {
+    flex-direction: row-reverse;
+  }
+
+  li {
+    padding: 0.5rem;
+    border: 1px solid $color-secondary-aqua-blue;
+    color: $color-primary-red;
+    background-color: $color-white;
+    
+    &:not(:last-child) {
+      margin-right: 4px;
+    }
+
+    & > :first-child {
+      transform: scale(1.25);
+    }
+  }
+}
+/******** END: MGM Weekly Raffle ********/
