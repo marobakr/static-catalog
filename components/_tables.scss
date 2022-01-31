@@ -93,7 +93,9 @@
     .show-onhover{
       min-width: 150px;
       .action {
-        display: none;
+        @include media-breakpoint-up(lg) {
+          display: none;
+        }
       }
     }
     

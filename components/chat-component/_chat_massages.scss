@@ -256,7 +256,25 @@ $sender-icon-width: 55px;
   }
 }
 
+.chat-greeting {
+  width: 70%;
+  margin: 0 auto;
+
+  &-balloon {
+    position: absolute;
+    width: 100%;
+    left: 0;
+    bottom: 0;
+    z-index: 10;
+    user-select: none;
+    pointer-events: none;
+    opacity: 1;
+    transition: all 1s ease;
+  }
+}
 /******** START: Chat Messages ********/
+
+
 /******** START: Vedio Messages ********/
 .video-container {
   display: flex;
