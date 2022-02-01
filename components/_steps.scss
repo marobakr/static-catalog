@@ -165,3 +165,24 @@
     }
   }
 }
+
+.store-locator-cancel {
+  position: absolute;
+  top: 0;
+  transform: translateY(-70%);
+  z-index: 4;
+  cursor: pointer;
+  
+  @include media-breakpoint-up(md) {
+    top: 50%;
+    transform: translateY(-20%);
+  }
+
+  #{$ltr} & {
+    right: 10px;
+  }
+
+  #{$rtl} & {
+    left: 10px;
+  }
+}
