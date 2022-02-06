@@ -1,0 +1,11 @@
+// Imports
+@import "../imports/functions";
+
+/******** START: MGM Weekly Raffle ********/
+.mgm {
+  &-raffle-banner {
+    background-color: red;
+    height: 300px;
+  }
+}
+/******** END: MGM Weekly Raffle ********/
