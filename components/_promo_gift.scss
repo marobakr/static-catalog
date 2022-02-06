@@ -1,0 +1,15 @@
+// Imports
+@import "../imports/functions";
+
+/******** START: Promo Gift ********/
+.promo-gift {
+  position: relative;
+  overflow: hidden;
+  
+  &-container {
+    display: flex;
+    background-color: $color-white;
+    padding: 1rem;
+  }
+}
+/******** END: Promo Gift ********/
