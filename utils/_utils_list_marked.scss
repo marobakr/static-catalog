@@ -1,0 +1,55 @@
+// List Marked utility
+
+.list-marked {
+  list-style: none;
+
+  li {
+    display: flex;
+    margin-bottom: 0.5rem;
+    position: relative;
+    
+    #{$ltr-global} & {
+      padding-left: 3rem;
+    }
+    #{$rtl-global} & {
+      padding-right: 3rem;
+    }
+
+    @include media-breakpoint-up(md) {
+      #{$ltr-global} & {
+        padding-left: 2.5rem;
+      }
+      #{$rtl-global} & {
+        padding-right: 2.5rem;
+      }
+    }
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+
+    &::before {
+      content: "";
+      display: inline-block;
+      width: 8px;
+      height: 16px;
+      border-bottom: 2px solid $color-secondary-go-green;
+      border-right: 2px solid $color-secondary-go-green;
+      border-bottom-right-radius: 1px;
+      transform: rotate(45deg);
+      position: absolute;
+      top: 2px;
+
+      #{$ltr-global} & {
+        left: 20px;
+      }
+      #{$rtl-global} & {
+        right: 20px;
+      }
+    }
+  }
+
+  &.list-marked-column {
+    flex-direction: column;
+  }
+}

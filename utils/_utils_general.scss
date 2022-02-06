@@ -1,0 +1,89 @@
+// General utilities
+
+.pointer-none {
+  pointer-events: none;
+}
+
+.user-select {
+  &-none {
+    user-select: none;
+  }
+}
+
+.dimmed-img {
+  filter: brightness(40%);
+}
+
+.image-background{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: absolute;
+  z-index: -1;
+}
+
+
+.list-inline-item {
+  display: inline-block;
+  
+  #{$ltr-global} & {
+    margin-left: 0;
+  }
+  #{$rtl-global} & {
+    margin-right: 0;
+  }
+
+  &:not(:last-child) {
+    #{$ltr-global} & {
+      margin-right: $list-inline-padding;
+    }
+    #{$rtl-global} & {
+      margin-left: $list-inline-padding;
+    }
+  }
+}
+
+.visibility-hidden {
+  visibility: hidden;
+}
+
+.list-red-bullets {
+	list-style: none;
+
+	#{$ltr-global} & {
+		margin-left: 1.5rem;
+	}
+	#{$rtl-global} & {
+		margin-right: 1.5rem;
+	}
+
+	li {
+		position: relative;
+
+		&::before {
+			content: "•";
+			color: $color-primary-red;
+			font-size: 34px;
+			position: absolute;
+			top: 0;
+			transform: translateY(-25%);
+      
+      #{$ltr-global} & {
+        left: -25px;
+      }
+      #{$rtl-global} & {
+        right: -25px;
+      }
+		}
+	}
+}
+
+
+.opacity {
+  &-0 {
+    opacity: 0 !important;
+  }
+  &-1 {
+    opacity: 1 !important;
+  }
+}
