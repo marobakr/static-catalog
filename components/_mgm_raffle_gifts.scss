@@ -1,1 +1,34 @@
+// Imports
+@import "../imports/functions";
 
+/******** START: MGM Raffle List ********/
+.raffle-list {
+  list-style: none;
+  margin-bottom: 1.5rem;
+
+  li {
+    position: relative;
+  }
+
+  &-body {
+    display: flex;
+    align-items: center;
+  }
+  
+  &-lock {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    
+    #{$ltr} & {
+      right: 2rem;
+    }
+    #{$rtl} & {
+      left: 2rem;
+    }
+  }
+}
+/******** END: MGM Raffle List ********/
