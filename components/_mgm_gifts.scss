@@ -1,0 +1,15 @@
+// Imports
+@import "../imports/functions";
+
+/******** START: MGM Gifts ********/
+
+.mgm {
+  &-gifts {
+    min-height: 100vh;
+    background-color: $color-white;
+    position: absolute;
+    top: 0;
+    left: 0;
+  }
+}
+/******** END: MGM Gifts ********/
