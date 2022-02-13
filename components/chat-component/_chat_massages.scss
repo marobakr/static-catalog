@@ -112,6 +112,27 @@ $sender-icon-width: 55px;
         background-color: $color-primary-red;
       }
     }
+
+    &.autocomplete-active {
+      flex-wrap: wrap;
+      border-radius: $border-radius $border-radius 0 0;
+    }
+
+    .autocomplete-list {
+      width: 100%;
+      max-height: 175px;
+      overflow-y: auto;
+
+      li {
+        padding: 5px 15px;
+        border-bottom: 1px solid $color-monochrome-aluminium;
+
+        span {
+          color: $color-primary-red;
+        }
+      }
+    }
+
   }
 }
 
