@@ -662,7 +662,7 @@
       <div class="widget widget-single">
         <!--------- START: Card action --------->
         <div class="card-action radius shadow-sm m-0 search-item">
-          <a class="w-100 h-100" href="">
+          <a class="w-100 h-100"  data-toggle="modal" data-target="#exampleModal">
             <div class="card-action-body w-100 h-100">
               <div>
                 <h4 class="font-bold h4 multi-lines">Hussein</h4>
@@ -1291,6 +1291,7 @@
           </div>
         </div>
         <a href="" class="mt-3 text-underline mb-3">How it work?</a>
+        <button type="button" class="my-3 text-underline bg-none border-none border-0 color-white" data-toggle="modal" data-target="#exampleModal">How it work?</button>
       </div>
     </div>
   </div>
@@ -1603,8 +1604,36 @@
 </footer>
 <!--------- END: Footer --------->
 
+
+
+<!--------- START: Modal --------->
+<div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content overlay-container">
+      <div class="modal-header overlay-header">
+        <svg class="icon-close" data-dismiss="modal">
+          <use xlink:href="#icon-modal-close" xmlns:xlink="http://www.w3.org/1999/xlink"></use>
+        </svg>
+      </div>
+      <div class="modal-body overlay-body color-dark-grey text-center overlay-sm">
+        <div class="px-1 px-md-4">
+       <img src="" alt="">
+        </div>
+
+        <h4 class="mt-2 mb-0">
+          <strong class="d-block mb-2">Title</strong>
+          <span class="font-light d-block">Subtitle</span>
+        </h4>
+      </div>
+    </div>
+  </div>
+</div>
+<!--------- END: Modal --------->
+
 <!--------- START: SVG Symbols --------->
 <svg class="d-none">
+  <symbol id="icon-modal-close" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path class="aa" fill="none" stroke="#333" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5.85 18.151L18.142 6.243M18.142 18.151L5.85 6.243"/><path class="ab" fill="none" d="M0 0h24v24H0z"/><path class="ab" fill="none" d="M0 0h24v24H0z"/></symbol>
+
   <symbol id="icon-vodafone-logo" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
     <g class="ab" clip-path="url(#a)">
       <path class="ac"
