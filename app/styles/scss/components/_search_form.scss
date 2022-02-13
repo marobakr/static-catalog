@@ -199,6 +199,19 @@
       }
     }
   }
+
+  &.small-btn {
+    .search-form-icon-clear {
+      @include media-breakpoint-up(lg) {
+        #{$ltr} & {
+          right: 5rem;
+        }
+        #{$rtl} & {
+          left: 5rem;
+        }
+      }
+    }
+  }
 }
 
 /******** END: Search Form ********/
