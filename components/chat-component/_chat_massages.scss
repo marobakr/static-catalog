@@ -106,7 +106,6 @@ $sender-icon-width: 55px;
         #{$rtl} & {
           margin-left: -4px;
         }
-        //}
       }
 
       &.btn-send-active {
@@ -159,17 +158,20 @@ $sender-icon-width: 55px;
       &:last-child {
         margin: 0;
       }
+
       #{$ng-deep} {
         span {
           direction: ltr;
         }
       }
     }
+
     #{$ng-deep} {
       a {
         color: $color-primary-red;
         word-break: break-all;
         text-decoration: underline;
+
         &:hover {
           color: $color-digital-dark-red;
         }
@@ -235,6 +237,7 @@ $sender-icon-width: 55px;
           color: $color-white;
           word-break: break-all;
           text-decoration: underline;
+
           &:hover {
             color: $color-monochrome-aluminium;
           }
@@ -272,6 +275,7 @@ $sender-icon-width: 55px;
     transition: all 1s ease;
   }
 }
+
 /******** START: Chat Messages ********/
 
 
@@ -322,7 +326,10 @@ $sender-icon-width: 55px;
     }
   }
 }
+
 /******** END: Vedio Messages ********/
+
+
 /******** START: Audio Messages ********/
 .audio-container {
   --seek-before-width: 0%;
@@ -332,17 +339,6 @@ $sender-icon-width: 55px;
   width: 100%;
   background: $color-white;
 
-  //   &:before {
-  //     position: absolute;
-  //     content: '';
-  //     width: calc(100% + 4px);
-  //     height: calc(100% + 4px);
-  //     left: -2px;
-  //     top: -2px;
-  //     background: linear-gradient(to left, #007db5, #ff8a00);
-  //     z-index: -1;
-  // }
-
   &-content {
     position: relative;
     width: 100%;
@@ -350,11 +346,11 @@ $sender-icon-width: 55px;
 
   &-btn {
     padding: 0;
-    
+
     #{$ltr} & {
       margin: 0 0.25rem 0 0;
     }
-    
+
     #{$rtl} & {
       margin: 0 0 0 0.25rem;
     }
@@ -372,11 +368,11 @@ $sender-icon-width: 55px;
     color: $color-monochrome-mid-grey;
     position: absolute;
     bottom: -1rem;
-    
+
     #{$ltr} & {
       left: 0.25rem;
     }
-    
+
     #{$rtl} & {
       right: 0.25rem;
     }
@@ -399,7 +395,7 @@ $sender-icon-width: 55px;
       border: 1px solid $color-monochrome-silver;
       border-radius: 10px;
     }
-    
+
     &::-webkit-slider-thumb {
       position: relative;
       -webkit-appearance: none;
@@ -412,8 +408,8 @@ $sender-icon-width: 55px;
       cursor: pointer;
       margin-top: -6px;
     }
-    
-    &:active::-webkit-slider-thumb  {
+
+    &:active::-webkit-slider-thumb {
       transform: scale(1.2);
       background: $color-primary-red;
     }
@@ -426,7 +422,7 @@ $sender-icon-width: 55px;
       border: 1px solid $color-monochrome-silver;
       border-radius: 10px;
     }
-    
+
     &::-moz-range-thumb {
       position: relative;
       -webkit-appearance: none;
@@ -439,7 +435,7 @@ $sender-icon-width: 55px;
       cursor: pointer;
       margin-top: -6px;
     }
-    
+
     &:active::-moz-range-thumb {
       transform: scale(1.2);
       background: $color-primary-red;
@@ -448,6 +444,23 @@ $sender-icon-width: 55px;
 }
 
 
-
 /******** END: Audio Messages ********/
 
+
+/******** START: Message With Icon ********/
+.message-icon {
+  &-container {
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-start;
+  }
+  
+  #{$ltr} & {
+    margin-right: 0.8rem;
+  }
+
+  #{$rtl} & {
+    margin-left: 0.8rem;
+  }
+}
+/******** END: Message With Icon ********/
