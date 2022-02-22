@@ -51,4 +51,14 @@
   }
 
 }
+
+.btn-mgm-chances {
+  background-color: $color-monochrome-aluminium;
+  color: $color-secondary-turquoise;
+  box-shadow: none;
+
+  &:focus {
+    border-color: $color-monochrome-aluminium;
+  }
+}
 /******** END: Hub Profile ********/
