@@ -58,9 +58,14 @@
 .raffle-chances {
   display: flex;
   list-style: none;
+  justify-content: center;
   
   #{$rtl} & {
     flex-direction: row-reverse;
+  }
+
+  &-text {
+    min-width: 66px;
   }
 
   li {
