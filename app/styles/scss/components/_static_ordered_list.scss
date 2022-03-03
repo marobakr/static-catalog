@@ -1,0 +1,100 @@
+// Imports
+@import "../imports/functions";
+
+/******** START: Ordered List ********/
+
+$icon-radius: 12px;
+
+.ordered-list {
+  list-style: none;
+  overflow: hidden;
+  position: relative;
+
+  &::before {
+    content: "";
+    display: inline-block;
+    width: 1px;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    z-index: 0;
+    
+    #{$ltr} & {
+      border-left: 1px dotted $color-primary-grey;
+      left: $icon-radius;
+      transform: translateX(-50%);
+    }
+    
+    #{$rtl} & {
+      border-right: 1px dotted $color-primary-grey;
+      right: $icon-radius;
+      transform: translateX(50%);
+    }
+  }
+
+  &-item {
+    display: flex;
+
+    &:not(:last-child) {
+      margin-bottom: 0.75rem;
+    }
+
+   
+
+    .list {
+      &-icon {
+        #{$ltr} & {
+          margin-right: 0.75rem;
+        }
+  
+        #{$rtl} & {
+          margin-left: 0.75rem;
+        }
+
+        & > :first-child {
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          width: $icon-radius * 2;
+          height: $icon-radius * 2;
+          color: $color-white;
+          background-color: $color-secondary-turquoise;
+          border-radius: 50%;
+        } 
+      }
+    }
+    
+    .list-icon {
+      position: relative;
+      z-index: 1;
+    }
+
+    &:last-child {
+      position: relative;
+      
+      .list-icon {
+        &::after {
+          content: "";
+          display: inline-block;
+          width: 3px;
+          height: 120%;
+          background-color: $color-white;
+          position: absolute;
+          top: 0;
+          z-index: -1;
+          
+          #{$ltr} & {
+            left: 12px;
+            transform: translateX(-50%);
+          }
+          
+          #{$rtl} & {
+            right: 12px;
+            transform: translateX(50%);
+          }
+        }
+      }
+    }
+  }
+}
+/******** END: Ordered List ********/
