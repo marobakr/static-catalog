@@ -3,58 +3,85 @@
 // END: Imports
 
 // START: Banner
-.banner {
-
-  // START: Container
-  &-container {
+.ramadan-mi {
+  &-header {
     width: 100%;
     height: 200px;
     position: relative;
-    border-radius: 0 0 2*$border-radius-lg 2*$border-radius-lg;
-    overflow: hidden;
-  }
 
-  // END: Container
-
-  // START: Background image
-  &-bg {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    position: absolute;
-    z-index: -1;
-  }
-
-  // END: Background image
-
-  // START: Text
-  &-text {
-    padding: $grid-gutter-width;
-    color: $white;
-
-    h1 {
-      font-size: $h3-size;
-      font-family: $font-bold;
+    &-img {
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      z-index: -1;
     }
   }
 
-  // END: Text
+  &-body {
+    width: 100%;
+    position: relative;
+    margin-top: -70px;
+  }
+
+  &-card {
+    background-color: $color-white;
+    padding: 1.25rem;
+    overflow: hidden;
+
+    &-header {
+      .header-icon {
+        width: 160px;
+        height: 40px;
+      }
+    }
+
+    .card-title {
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .icon-bar {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      list-style: none;
+  
+      svg {
+        max-height: 30px;
+        max-width: 90px;
+      }
+    }
+  }
 }
 
-// END: Banner
+
+// OR Separator
+.separator {
+  display: flex;
+  justify-content: center;
+  padding: 1.25rem 0;
+
+  span {
+    width: 35px;
+    height: 35px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: $color-monochrome-dark-grey;
+    background-color: $color-secondary-lemon-yellow;
+    font-family: $font-bold;
+    border-radius: 50%;
+  }
+}
+
+
 
 // START: How to win card
 .card {
   // START: CONTAINER
   &-how-win {
-    width: 100%;
-    position: relative;
-    padding: $grid-gutter-width $grid-gutter-width/2 $grid-gutter-width/2 $grid-gutter-width/2;
-    margin-top: -70px;
-    background-color: $white;
-    border-radius: 2*$border-radius-lg;
-    box-shadow: $box-shadow;
-
 
     // END: Image style
 
@@ -157,38 +184,7 @@
       margin: 0;
     }
 
-    // START: OR separator
-    .or-separator {
-      display: flex;
-      justify-content: center;
-      padding: $grid-gutter-width/2;
-      position: relative;
-
-      &:after {
-        content: "";
-        width: 100%;
-        height: 1px;
-        position: absolute;
-        top: 0;
-        bottom: 0;
-        margin: auto;
-        background-color: $color-monochrome-aluminium;
-      }
-
-      span {
-        width: 35px;
-        height: 35px;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        color: $white;
-        font-family: $font-bold;
-        padding: 0 10px;
-        background-color: $color-secondary-fresh-orange;
-        border-radius: 50%;
-        z-index: 1;
-      }
-    }
+ 
 
     // END: OR separator
 
