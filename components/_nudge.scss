@@ -1,82 +1,87 @@
+// Imports
+@import "../imports/functions";
+@import "../utils/utils_font";
 
-.nudge{
+/******** START: Nudge ********/
+.nudge {
   position: relative;
   width: 100%;
   // transition: all 0.3s ease-in-out;
 
-  &-top{
+  &-top {
     background: $color-primary-red;
     overflow: hidden;
     height: auto;
 
-    &-close-icon{
+    &-close-icon {
       cursor: pointer;
       padding: 25px;
       position: absolute;
       top: 0;
       z-index: 2;
 
-      #{$ltr} &{
+      #{$ltr} & {
         right: 0;
       }
 
-      #{$rtl} &{
+      #{$rtl} & {
         left: 0;
       }
 
-      svg{
+      svg {
         stroke: $color-white;
       }
     }
 
-    .container{
-     .row{
-       @include media-breakpoint-down(sm){
-         flex-direction: column-reverse;
-       }
+    .container {
+      .row {
+        @include media-breakpoint-down(sm) {
+          flex-direction: column-reverse;
+        }
 
-       .nudge-image{
-         @include media-breakpoint-up(md){
-           max-height: 345px;
-         }
+        .nudge-image {
+          @include media-breakpoint-up(md) {
+            max-height: 345px;
+          }
 
-         {
-           height: 100%;
-           object-fit: contain;
+          img {
+            height: 100%;
+            object-fit: contain;
 
-           @include media-breakpoint-down(sm){
-             max-width: 100%;
-             height: auto;
-           }
-         }
-       }
-       .nudge-content{
-         color: $color-white;
-         padding: 15px;
-         
-         @include media-breakpoint-up(md){
-           padding-top: 40px;
-         }
+            @include media-breakpoint-down(sm) {
+              max-width: 100%;
+              height: auto;
+            }
+          }
+        }
 
-         @include media-breakpoint-down(md){
-           text-align: center;
-         }
+        .nudge-content {
+          color: $color-white;
+          padding: 15px;
+          
+          @include media-breakpoint-up(md) {
+            padding-top: 40px;
+          }
 
-         p{
-           font-size: $h3-size;
+          @include media-breakpoint-down(md) {
+            text-align: center;
+          }
 
-           @include media-breakpoint-up(md){
-             max-width: 350px;
-           }
-         }
+          p {
+            font-size: $h3-size;
 
-         .btn{
-           @include media-breakpoint-down(sm){
-             width: 100%;
-           }
-         }
-       }
-     }
+            @include media-breakpoint-up(md) {
+              max-width: 350px;
+            }
+          }
+
+          .btn {
+            @include media-breakpoint-down(sm) {
+              width: 100%;
+            }
+          }
+        }
+      }
     }
   }
 
@@ -94,3 +99,4 @@
     transition: all 0.3s ease-in-out;
   }
 }
+/******** END: Nudge ********/
