@@ -1,0 +1,72 @@
+// Imports
+@import "../imports/functions";
+
+/******** START: Overlay Wheel ********/
+.overlay {
+  &-wheel {
+    &-content {
+      position: fixed;
+      width: 100%;
+      bottom: 0;
+      z-index: 3;
+      padding: 1rem;
+      background: $color-monochrome-dark-grey;
+      color: $color-white;
+    }
+    &-bg {
+      position: fixed;
+      width: 100%;
+      bottom: 0;
+      top: 0;
+      z-index: 4;
+      background: rgba($color-black, 0.5);
+      transition: 1s;
+    }
+    &-wow {
+      position: fixed;
+      bottom: 0;
+      right: 0;
+      z-index: 4;
+      width: 150px;
+      height: 150px;
+      overflow: hidden;
+      background: rgba($color-white, 0.1);
+      border-radius: 50%;
+    }
+    &-spin {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100px;
+      height: 100px;
+      transform: translate(-50px, -50px);
+      z-index: 5;
+      animation: pulse 5s forwards;
+    }
+  }
+}
+
+@keyframes pulse {
+  from {
+    width: 100px;
+    height: 100px;
+    left: 0px;
+    top: 0px;
+    transform: translate(-50px, -50px);
+  }
+  50% {
+    width: 300px;
+    height: 300px;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+  }
+  to {
+    width: 100px;
+    height: 100px;
+    left: 100%;
+    top: 100%;
+    transform: translate(-100%, -100%);
+  }
+}
+/******** END: Overlay Wheel ********/
