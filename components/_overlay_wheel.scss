@@ -6,41 +6,56 @@
   &-wheel {
     &-content {
       position: fixed;
-      width: 100%;
       bottom: 0;
       z-index: 3;
+      width: 100%;
       padding: 1rem;
       background: $color-monochrome-dark-grey;
       color: $color-white;
     }
     &-bg {
       position: fixed;
-      width: 100%;
       bottom: 0;
       top: 0;
       z-index: 4;
+      width: 100%;
       background: rgba($color-black, 0.5);
       transition: 1s;
     }
+    &-notification{
+      position: fixed;
+      bottom: 6rem;
+      right: 2rem;
+      z-index: 6;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: $color-primary-red;
+      color: $color-white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+  }
+    
     &-wow {
       position: fixed;
-      bottom: 0;
-      right: 0;
+      bottom: 2rem;
+      right: 1rem;
       z-index: 4;
-      width: 150px;
-      height: 150px;
+      width: 140px;
+      height: 140px;
       overflow: hidden;
-      background: rgba($color-white, 0.1);
+      // background: rgba($color-white, 0.1);
       border-radius: 50%;
     }
     &-spin {
       position: fixed;
       top: 0;
       left: 0;
+      z-index: 5;
       width: 100px;
       height: 100px;
-      transform: translate(-50px, -50px);
-      z-index: 5;
+      transform: translate(-50%, -50%);
       animation: pulse 5s forwards;
     }
   }
@@ -52,7 +67,7 @@
     height: 100px;
     left: 0px;
     top: 0px;
-    transform: translate(-50px, -50px);
+    transform: translate(-50%, -50%);
   }
   50% {
     width: 300px;
@@ -64,8 +79,8 @@
   to {
     width: 100px;
     height: 100px;
-    left: 100%;
-    top: 100%;
+    left: calc(100% - 2rem);
+    top: calc(100% - 1rem);
     transform: translate(-100%, -100%);
   }
 }
