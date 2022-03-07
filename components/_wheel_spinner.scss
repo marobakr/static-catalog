@@ -1,18 +1,75 @@
 // Imports
 @import "../imports/functions";
 
-/******** START: Banner ********/
+%wheel-centering {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+}
 
-.lucky-wheel {
+/******** START: Banner ********/
+.wheel-spinner {
+	&-container {
+		position: relative;
+	}
+	
 	width: 300px;
 	height: 300px;
+	margin: 0 auto;
 	background-repeat: no-repeat;
 	background-size: cover;
 	background-position: center;
 	position: relative;
-
+	z-index: 2;
+	
 	transition: all 6s ease-in-out;
 	// transition: all 0.5s linear;
+
+	&-btn {
+		@extend %wheel-centering;
+		$btn-dimensions: 70px;
+		width: $btn-dimensions;
+		height: $btn-dimensions;
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		color: $color-primary-red;
+		background-color: $color-secondary-lemon-yellow;
+		border-radius: 50%;
+		z-index: 5;
+		user-select: none;
+		cursor: pointer;
+	}
+	
+	&-mark {
+		position: absolute;
+    top: 0px;
+    left: 50%;
+    transform: translateX(-50%);
+		z-index: 3;
+	}
+
+	&-flash {
+		width: 160%;
+		height: 160%;
+		@extend %wheel-centering;
+		z-index: 0;
+	}
+
+	&-bubbles {
+		width: 140%;
+		height: 140%;
+		@extend %wheel-centering;
+		z-index: 1;
+	}
+
+	&-loader {
+		width: 100%;
+		height: 100%;
+		@extend %wheel-centering;
+		z-index: 3;
+	}
 }
   
 @for $i from 4 through 10 {
@@ -26,7 +83,6 @@
 }
   
 [class^="slice-"] {
-	width: 50px;
 	height: 50%;
 	transform-origin: bottom;
 	text-align: center;
@@ -34,7 +90,35 @@
 	top: 0;
 	left: 50%;
 	transform: translateX(-50%);
-	background-color: red;
+	background-color: black;
+	
+	.slices-4 & {
+		width: 90px;
+	}
+	
+	.slices-5 & {
+		width: 85px;
+	}
+	
+	.slices-6 & {
+		width: 80px;
+	}
+	
+	.slices-7 & {
+		width: 75px;
+	}
+	
+	.slices-8 & {
+		width: 70px;
+	}
+	
+	.slices-9 & {
+		width: 65px;
+	}
+	
+	.slices-10 & {
+		width: 60px;
+	}
 }
 
 .slice {
