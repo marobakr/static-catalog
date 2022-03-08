@@ -1,0 +1,482 @@
+// Imports
+@import "../imports/functions";
+
+%wheel-centering {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+}
+
+/******** START: Banner ********/
+.wheel-spinner {
+	&-container {
+		position: relative;
+	}
+	
+	width: 300px;
+	height: 300px;
+	margin: 0 auto;
+	background-repeat: no-repeat;
+	background-size: cover;
+	background-position: center;
+	position: relative;
+	z-index: 2;
+	
+	transition: all 6s ease-in-out;
+	// transition: all 0.5s linear;
+
+	&-btn {
+		@extend %wheel-centering;
+		$btn-dimensions: 70px;
+		width: $btn-dimensions;
+		height: $btn-dimensions;
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		color: $color-primary-red;
+		background-color: $color-secondary-lemon-yellow;
+		border-radius: 50%;
+		z-index: 5;
+		user-select: none;
+		cursor: pointer;
+	}
+	
+	&-mark {
+		position: absolute;
+    top: 0px;
+    left: 50%;
+    transform: translateX(-50%);
+		z-index: 3;
+	}
+
+	&-flash {
+		width: 160%;
+		height: 160%;
+		@extend %wheel-centering;
+		z-index: 0;
+	}
+
+	&-bubbles {
+		width: 140%;
+		height: 140%;
+		@extend %wheel-centering;
+		z-index: 1;
+	}
+
+	&-loader {
+		width: 100%;
+		height: 100%;
+		@extend %wheel-centering;
+		z-index: 3;
+	}
+}
+  
+@for $i from 4 through 10 {
+	.slices-#{$i} { 
+		background-image: url(/assets/images/wheel/wheel-#{$i}.png);
+
+		& > [class*="slice-"]:not(:nth-child(-n+#{$i})) {
+			display: none;
+		}
+	}
+}
+  
+[class^="slice-"] {
+	height: 50%;
+	transform-origin: bottom;
+	text-align: center;
+	position: absolute;
+	top: 0;
+	left: 50%;
+	transform: translateX(-50%);
+	background-color: black;
+	
+	.slices-4 & {
+		width: 90px;
+	}
+	
+	.slices-5 & {
+		width: 85px;
+	}
+	
+	.slices-6 & {
+		width: 80px;
+	}
+	
+	.slices-7 & {
+		width: 75px;
+	}
+	
+	.slices-8 & {
+		width: 70px;
+	}
+	
+	.slices-9 & {
+		width: 65px;
+	}
+	
+	.slices-10 & {
+		width: 60px;
+	}
+}
+
+.slice {
+	&-1 {
+		.slices-4 & {
+			transform: translateX(-50%) rotate(45deg);
+		}
+		.slices-5 & {
+			transform: translateX(-50%) rotate(36deg);
+		}
+		.slices-6 & {
+			transform: translateX(-50%) rotate(30deg);
+		}
+		.slices-7 & {
+			transform: translateX(-50%) rotate(25.7142857143deg);
+		}
+		.slices-8 & {
+			transform: translateX(-50%) rotate(22.5deg);
+		}
+		.slices-9 & {
+			transform: translateX(-50%) rotate(20deg);
+		}
+		.slices-10 & {
+			transform: translateX(-50%) rotate(18deg);
+		}
+	}
+	
+	&-2 {
+		.slices-4 & {
+			transform: translateX(-50%) rotate(135deg);
+		}
+		.slices-5 & {
+			transform: translateX(-50%) rotate(108deg);
+		}
+		.slices-6 & {
+			transform: translateX(-50%) rotate(90deg);
+		}
+		.slices-7 & {
+			transform: translateX(-50%) rotate(77.1428571429deg);
+		}
+		.slices-8 & {
+			transform: translateX(-50%) rotate(67.5deg);
+		}
+		.slices-9 & {
+			transform: translateX(-50%) rotate(60deg);
+		}
+		.slices-10 & {
+			transform: translateX(-50%) rotate(54deg);
+		}
+	}
+	
+	&-3 {
+		.slices-4 & {
+			transform: translateX(-50%) rotate(225deg);
+		}
+		.slices-5 & {
+			transform: translateX(-50%) rotate(180deg);
+		}
+		.slices-6 & {
+			transform: translateX(-50%) rotate(150deg);
+		}
+		.slices-7 & {
+			transform: translateX(-50%) rotate(128.571428572deg);
+		}
+		.slices-8 & {
+			transform: translateX(-50%) rotate(112.5deg);
+		}
+		.slices-9 & {
+			transform: translateX(-50%) rotate(100deg);
+		}
+		.slices-10 & {
+			transform: translateX(-50%) rotate(90deg);
+		}
+	}
+	
+	&-4 {
+		.slices-4 & {
+			transform: translateX(-50%) rotate(315deg);
+		}
+		.slices-5 & {
+			transform: translateX(-50%) rotate(252deg);
+		}
+		.slices-6 & {
+			transform: translateX(-50%) rotate(210deg);
+		}
+		.slices-7 & {
+			transform: translateX(-50%) rotate(180deg);
+		}
+		.slices-8 & {
+			transform: translateX(-50%) rotate(157.5deg);
+		}
+		.slices-9 & {
+			transform: translateX(-50%) rotate(140deg);
+		}
+		.slices-10 & {
+			transform: translateX(-50%) rotate(126deg);
+		}
+	}
+	
+	&-5 {
+		.slices-5 & {
+			transform: translateX(-50%) rotate(324deg);
+		}
+		.slices-6 & {
+			transform: translateX(-50%) rotate(270deg);
+		}
+		.slices-7 & {
+			transform: translateX(-50%) rotate(231.428571429deg);
+		}
+		.slices-8 & {
+			transform: translateX(-50%) rotate(202.5deg);
+		}
+		.slices-9 & {
+			transform: translateX(-50%) rotate(180deg);
+		}
+		.slices-10 & {
+			transform: translateX(-50%) rotate(162deg);
+		}
+	}
+	
+	&-6 {
+		.slices-6 & {
+			transform: translateX(-50%) rotate(330deg);
+		}
+		.slices-7 & {
+			transform: translateX(-50%) rotate(282.857142858deg);
+		}
+		.slices-8 & {
+			transform: translateX(-50%) rotate(247.5deg);
+		}
+		.slices-9 & {
+			transform: translateX(-50%) rotate(220deg);
+		}
+		.slices-10 & {
+			transform: translateX(-50%) rotate(198deg);
+		}
+	}
+	
+	&-7 {
+		.slices-7 & {
+			transform: translateX(-50%) rotate(334.285714287deg);
+		}
+		.slices-8 & {
+			transform: translateX(-50%) rotate(292.5deg);
+		}
+		.slices-9 & {
+			transform: translateX(-50%) rotate(260deg);
+		}
+		.slices-10 & {
+			transform: translateX(-50%) rotate(234deg);
+		}
+	}
+	
+	&-8 {
+		.slices-8 & {
+			transform: translateX(-50%) rotate(337.5deg);
+		}
+		.slices-9 & {
+			transform: translateX(-50%) rotate(300deg);
+		}
+		.slices-10 & {
+			transform: translateX(-50%) rotate(270deg);
+		}
+	}
+	
+	&-9 {
+		.slices-9 & {
+			transform: translateX(-50%) rotate(340deg);
+		}
+		.slices-10 & {
+			transform: translateX(-50%) rotate(306deg);
+		}
+	}
+	
+	&-10 {
+		.slices-10 & {
+			transform: translateX(-50%) rotate(342deg);
+		}
+	}
+}
+
+.to-slice {
+	$rounds: 6;
+	&-1 {
+		&.slices-4 {
+			transform: rotate((360 * $rounds) + 315deg);
+		}
+		&.slices-5 {
+			transform: rotate((360 * $rounds) + 324deg);
+		}
+		&.slices-6 {
+			transform: rotate((360 * $rounds) + 330deg);
+		}
+		&.slices-7 {
+			transform: rotate((360 * $rounds) + 334.28571429deg);
+		}
+		&.slices-8 {
+			transform: rotate((360 * $rounds) + 337.5deg);
+		}
+		&.slices-9 {
+			transform: rotate((360 * $rounds) + 340deg);
+		}
+		&.slices-10 {
+			transform: rotate((360 * $rounds) + 342deg);
+		}
+	}
+
+	&-2 {
+		&.slices-4 {
+			transform: rotate((360 * $rounds) + 225deg);
+		}
+		&.slices-5 {
+			transform: rotate((360 * $rounds) + 252deg);
+		}
+		&.slices-6 {
+			transform: rotate((360 * $rounds) + 270deg);
+		}
+		&.slices-7 {
+			transform: rotate((360 * $rounds) + 282.85714286deg);
+		}
+		&.slices-8 {
+			transform: rotate((360 * $rounds) + 292.5deg);
+		}
+		&.slices-9 {
+			transform: rotate((360 * $rounds) + 300deg);
+		}
+		&.slices-10 {
+			transform: rotate((360 * $rounds) + 306deg);
+		}
+	}
+
+	&-3 {
+		&.slices-4 {
+			transform: rotate((360 * $rounds) + 135deg);
+		}
+		&.slices-5 {
+			transform: rotate((360 * $rounds) + 180deg);
+		}
+		&.slices-6 {
+			transform: rotate((360 * $rounds) + 210deg);
+		}
+		&.slices-7 {
+			transform: rotate((360 * $rounds) + 231.42857143deg);
+		}
+		&.slices-8 {
+			transform: rotate((360 * $rounds) + 247.5deg);
+		}
+		&.slices-9 {
+			transform: rotate((360 * $rounds) + 260deg);
+		}
+		&.slices-10 {
+			transform: rotate((360 * $rounds) + 270deg);
+		}
+	}
+
+	&-4 {
+		&.slices-4 {
+			transform: rotate((360 * $rounds) + 45deg);
+		}
+		&.slices-5 {
+			transform: rotate((360 * $rounds) + 108deg);
+		}
+		&.slices-6 {
+			transform: rotate((360 * $rounds) + 150deg);
+		}
+		&.slices-7 {
+			transform: rotate((360 * $rounds) + 180deg);
+		}
+		&.slices-8 {
+			transform: rotate((360 * $rounds) + 202.5deg);
+		}
+		&.slices-9 {
+			transform: rotate((360 * $rounds) + 220deg);
+		}
+		&.slices-10 {
+			transform: rotate((360 * $rounds) + 234deg);
+		}
+	}
+
+	&-5 {
+		&.slices-5 {
+			transform: rotate((360 * $rounds) + 36deg);
+		}
+		&.slices-6 {
+			transform: rotate((360 * $rounds) + 90deg);
+		}
+		&.slices-7 {
+			transform: rotate((360 * $rounds) + 128.57142857deg);
+		}
+		&.slices-8 {
+			transform: rotate((360 * $rounds) + 157.5deg);
+		}
+		&.slices-9 {
+			transform: rotate((360 * $rounds) + 180deg);
+		}
+		&.slices-10 {
+			transform: rotate((360 * $rounds) + 198deg);
+		}
+	}
+
+	&-6 {
+		&.slices-6 {
+			transform: rotate((360 * $rounds) + 30deg);
+		}
+		&.slices-7 {
+			transform: rotate((360 * $rounds) + 77.14285714deg);
+		}
+		&.slices-8 {
+			transform: rotate((360 * $rounds) + 112.5deg);
+		}
+		&.slices-9 {
+			transform: rotate((360 * $rounds) + 140deg);
+		}
+		&.slices-10 {
+			transform: rotate((360 * $rounds) + 162deg);
+		}
+	}
+
+	&-7 {
+		&.slices-7 {
+			transform: rotate((360 * $rounds) + 25.71428571deg);
+		}
+		&.slices-8 {
+			transform: rotate((360 * $rounds) + 67.5deg);
+		}
+		&.slices-9 {
+			transform: rotate((360 * $rounds) + 100deg);
+		}
+		&.slices-10 {
+			transform: rotate((360 * $rounds) + 126deg);
+		}
+	}
+
+	&-8 {
+		&.slices-8 {
+			transform: rotate((360 * $rounds) + 22.5deg);
+		}
+		&.slices-9 {
+			transform: rotate((360 * $rounds) + 60deg);
+		}
+		&.slices-10 {
+			transform: rotate((360 * $rounds) + 90deg);
+		}
+	}
+
+	&-9 {
+		&.slices-9 {
+			transform: rotate((360 * $rounds) + 20deg);
+		}
+		&.slices-10 {
+			transform: rotate((360 * $rounds) + 54deg);
+		}
+	}
+
+	&-10 {
+		&.slices-10 {
+			transform: rotate((360 * $rounds) + 18deg);
+		}
+	}
+}
+/******** END: Banner ********/

@@ -1,0 +1,12 @@
+// Imports
+@import "../imports/functions";
+
+/******** START: Wheel Home ********/
+.wheel {
+  &-container {
+    min-height: 100vh;
+    color: $color-white;
+    background-color: $color-primary-red;
+  }
+}
+/******** END: Wheel Home ********/
