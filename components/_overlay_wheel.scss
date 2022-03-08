@@ -53,18 +53,22 @@
       top: 0;
       left: 0;
       z-index: 5;
-      width: 100px;
-      height: 100px;
+      width: 120px;
+      height: 120px;
       transform: translate(-50%, -50%);
-      animation: pulse 5s forwards;
+      animation: topDwon 5s forwards;
+      &-img {
+        animation: rotation 5s infinite;
+        animation-delay: 5s;
+      }
     }
   }
 }
 
-@keyframes pulse {
+@keyframes topDwon {
   from {
-    width: 100px;
-    height: 100px;
+    width: 120px;
+    height: 120px;
     left: 0px;
     top: 0px;
     transform: translate(-50%, -50%);
@@ -77,11 +81,20 @@
     transform: translate(-50%, -50%);
   }
   to {
-    width: 100px;
-    height: 100px;
+    width: 120px;
+    height: 120px;
     left: calc(100% - 2rem);
     top: calc(100% - 1rem);
     transform: translate(-100%, -100%);
+  }
+}
+
+@keyframes rotation {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(359deg);
   }
 }
 /******** END: Overlay Wheel ********/
