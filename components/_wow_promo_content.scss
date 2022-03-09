@@ -86,6 +86,39 @@
       &:after {
         background-color: $color-monochrome-silver;
       }
+
+      &-step {
+        &-1 {
+          opacity: 1;
+          height: auto;
+          animation: fadeOut 2s forwards;
+          animation-delay: 2s;
+        }
+        &-2 {
+          opacity: 0;
+          height: 0;
+          animation: fadeIn 2s forwards;
+          animation-delay: 4s;
+        }
+        &-3 {
+          opacity: 0;
+          height: 0;
+          animation: fadeIn 2s forwards;
+          animation-delay: 5s;
+        }
+        &-4 {
+          opacity: 0;
+          height: 0;
+          animation: fadeIn 2s forwards;
+          animation-delay: 6s;
+        }
+        &-5 {
+          opacity: 0;
+          height: 0;
+          animation: fadeIn 2s forwards;
+          animation-delay: 7s;
+        }
+      }
     }
 
     &-next {
@@ -113,5 +146,27 @@
     transform: translateY(0);
   }
 
+}
+
+@keyframes fadeOut {
+  0% {
+    opacity: 1;
+    height: auto;
+  }
+  100% {
+    opacity: 0;
+    height: 0;
+  }
+}
+
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+    height: 0;
+  }
+  100% {
+    opacity: 1;
+    height: auto;
+  }
 }
 /******** END: WOW Promo ********/
