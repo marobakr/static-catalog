@@ -28,6 +28,7 @@
       z-index: -1;
       border-radius: 50%;
       transform: rotate(5deg);
+      box-shadow: 0 -8px 8px -8px #00000052;
     }
 
     &-question {
@@ -118,18 +119,32 @@
           animation: fadeIn 2s forwards;
           animation-delay: 7s;
         }
+        &-6 {
+          opacity: 0;
+          height: 0;
+          animation: fadeIn 2s forwards;
+          animation-delay: 8s;
+        }
       }
     }
 
+    &-lottie{
+      position: absolute;
+      top: 35%;
+      left: 50%;
+      height: 300px;
+      width: 300px;
+      transform: translate(-50%, -50%);
+    }
+
+    &-gif {
+      position: absolute;
+      bottom: 4rem;
+      left: 3rem;
+      transform: rotate(-10deg);
+    }
+
     &-next {
-      width: 3.5rem;
-      height: 3.5rem;
-      background: $color-primary-red;
-      border-radius: 50%;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      color: $color-white;
       position: absolute;
       bottom: 2rem;
       right: 2rem;
