@@ -34,6 +34,52 @@
       &:after {
         background-color: $color-digital-maroon;
       }
+      &-answers {
+        &-item {
+          background: $color-white;
+          width: 60%;
+          margin-bottom: 1rem;
+          padding: 1rem;
+          border-radius: $border-radius-default;
+          font-size: 1.25rem;
+          display: flex;
+          align-items: center;
+    
+          &-correct{
+            background: $color-digital-green;
+            border: 2px solid $color-white;
+            color: $color-white;
+            .wow-content-question-answers-label{
+              border-color: $color-white;
+            }
+          }
+    
+          &-wrong{
+            background: $color-primary-red;
+            border: 2px solid $color-primary-red;
+            color: $color-white;
+            .wow-content-question-answers-label{
+              border-color: $color-white;
+            }
+          }
+        }
+    
+        &-label{
+          border: 1px solid $color-monochrome-dark-grey;
+          border-radius: 50%;
+          width: 30px;
+          height: 30px;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          #{$ltr} & {
+            margin-right: 0.5rem;
+          }
+          #{$rtl} & {
+            margin-left: 0.5rem;
+          }
+        }
+      }
     }
 
     &-answer {
@@ -54,53 +100,6 @@
       position: absolute;
       bottom: 2rem;
       right: 2rem;
-    }
-  }
-
-  &-answers {
-    &-item {
-      background: $color-white;
-      width: 60%;
-      margin-bottom: 1rem;
-      padding: 1rem;
-      border-radius: $border-radius-default;
-      font-size: 1.25rem;
-      display: flex;
-      align-items: center;
-
-      &-correct{
-        background: $color-digital-green;
-        border: 2px solid $color-white;
-        color: $color-white;
-        .wow-answers-label{
-          border-color: $color-white;
-        }
-      }
-
-      &-wrong{
-        background: $color-primary-red;
-        border: 2px solid $color-primary-red;
-        color: $color-white;
-        .wow-answers-label{
-          border-color: $color-white;
-        }
-      }
-    }
-
-    &-label{
-      border: 1px solid $color-monochrome-dark-grey;
-      border-radius: 50%;
-      width: 30px;
-      height: 30px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      #{$ltr} & {
-        margin-right: 0.5rem;
-      }
-      #{$rtl} & {
-        margin-left: 0.5rem;
-      }
     }
   }
 }
