@@ -31,6 +31,17 @@
       box-shadow: 0 -8px 8px -8px #00000052;
     }
 
+    &-wrapper {
+      max-height: 500px;
+      overflow: hidden;
+      overflow-y: scroll;
+      -ms-overflow-style: none;  /* IE and Edge */
+      scrollbar-width: none;  /* Firefox */
+      &::-webkit-scrollbar {
+        display: none;
+      }
+    }
+
     &-question {
       &:after {
         background-color: $color-digital-maroon;
