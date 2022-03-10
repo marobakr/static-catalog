@@ -27,6 +27,38 @@
     background-color: $color-white;
     padding: 1.25rem;
     overflow: hidden;
+    position: relative;
+
+    
+    .badge {
+      display: none;
+      padding: 2rem 4rem .75rem;
+      background: linear-gradient(180deg, rgba(254,203,0,1) 0%, rgba(209,150,1,1) 75%);
+      text-align: center;
+      font-family: $font-bold;
+      position: absolute;
+      top: -1rem;
+      
+      #{$ltr} & {
+        left: 1rem;
+        transform: translateX(-50%) rotate(-45deg);
+      }
+      
+      #{$rtl} & {
+        right: 1rem;
+        transform: translateX(50%) rotate(45deg);
+      }
+
+      & > * {
+        transform: scale(1.2) translateY(2px);
+      }
+    }
+
+    &.badged {
+      .badge {
+        display: block;
+      }
+    }
 
     &-header {
       .header-icon {
