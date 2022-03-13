@@ -85,7 +85,7 @@
 }
   
 [class^="slice-"] {
-	// width: 25px !important;
+	width: 45px;
 	height: 50%;
 	transform-origin: bottom;
 	text-align: center;
@@ -93,90 +93,53 @@
 	top: 0;
 	left: 50%;
 	transform: translateX(-50%);
-	background-color: black;
-	
-	.slices-4 & {
-		width: 90px;
-	}
-	
-	.slices-5 & {
-		width: 85px;
-	}
-	
-	.slices-6 & {
-		width: 80px;
-	}
-	
-	.slices-7 & {
-		width: 75px;
-	}
-	
-	.slices-8 & {
-		width: 70px;
-	}
-	
-	.slices-9 & {
-		width: 65px;
-	}
-	
-	.slices-10 & {
-		width: 60px;
-	}
-	
-	.slices-11 & {
-		width: 55px;
-	}
-	
-	.slices-12 & {
-		width: 50px;
-	}
 	
 	.slices-13 & {
-		width: 45px;
+		width: 43px;
 	}
 	
 	.slices-14 & {
-		width: 90px;
+		width: 42px;
 	}
 	
 	.slices-15 & {
-		width: 40px;
+		width: 42px;
 	}
 	
 	.slices-16 & {
-		width: 35px;
+		width: 42px;
 	}
 	
 	.slices-17 & {
-		width: 30px;
+		width: 40px;
 	}
 	
 	.slices-18 & {
-		width: 25px;
+		width: 40px;
 	}
 	
 	.slices-19 & {
-		width: 20px;
+		width: 38px;
 	}
 	
 	.slices-20 & {
-		width: 15px;
+		width: 37px;
 	}
 	
 	.slices-21 & {
-		width: 10px;
+		width: 36px;
 	}
 	
 	.slices-22 & {
-		width: 5px;
+		width: 35px;
 	}
 	
 	.slices-23 & {
-		width: 5px;
+		width: 32px;
 	}
 	
 	.slices-24 & {
-		width: 25px;
+		width: 30px;
 	}
 }
 
