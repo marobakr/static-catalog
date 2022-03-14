@@ -1,7 +1,7 @@
 // Imports
 @import "../imports/functions";
 
-/******** START: promo - Actions ********/
+/******** START: Promo - Actions ********/
 .promo {
   &-action {
     display: inline-flex;
@@ -72,7 +72,20 @@
       height: calc(100% - 1rem) !important;
     }
   }
+
+  &-card-gift {
+    width: 180px;
+    height: 100%;
+    padding: 1.5rem;
+    background-color: $color-white;
+    position: relative;
+    
+    @include media-breakpoint-up(lg) {
+      width: 100%;
+    }
+  }
 }
+
 .card-locked-icon {
   display: none;
   justify-content: center;
@@ -88,4 +101,4 @@
     height: 60px;
   }
 }
-/******** END: promo - Actions ********/
+/******** END: Promo - Actions ********/

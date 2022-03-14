@@ -13,6 +13,7 @@
       background: $color-monochrome-dark-grey;
       color: $color-white;
     }
+
     &-bg {
       position: fixed;
       bottom: 0;
@@ -22,6 +23,7 @@
       background: rgba($color-black, 0.5);
       transition: 1s;
     }
+
     &-notification{
       position: fixed;
       bottom: 6rem;
@@ -35,7 +37,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-  }
+    }
     
     &-wow {
       position: fixed;
@@ -45,9 +47,9 @@
       width: 140px;
       height: 140px;
       overflow: hidden;
-      // background: rgba($color-white, 0.1);
       border-radius: 50%;
     }
+
     &-spin {
       position: fixed;
       top: 0;
@@ -56,7 +58,8 @@
       width: 120px;
       height: 120px;
       transform: translate(-50%, -50%);
-      animation: topDwon 5s forwards;
+      animation: top-to-down 5s forwards;
+
       &-img {
         animation: rotation 5s infinite;
         animation-delay: 5s;
@@ -65,7 +68,7 @@
   }
 }
 
-@keyframes topDwon {
+@keyframes top-to-down {
   from {
     width: 120px;
     height: 120px;

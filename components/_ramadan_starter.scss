@@ -1,0 +1,23 @@
+// Imports
+@import "../imports/functions";
+
+/******** START: Wheel Home ********/
+.card-starter {
+  background-color: $color-white;
+  overflow: hidden;
+
+  &-img {
+    height: 108px;
+  }
+}
+
+.action-hint {
+  display: flex;
+  align-items: center;
+  color: $color-secondary-go-green;
+
+  * {
+    line-height: 1;
+  }
+}
+/******** END: Wheel Home ********/
