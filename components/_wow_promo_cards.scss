@@ -17,6 +17,17 @@
     width: 100%;
     padding: 0.5rem;
     position: relative;
+
+    &-bg {
+      background-repeat: no-repeat;
+      background-size: contain;
+      #{$ltr} & {
+        background-position: top right;
+      }
+      #{$rtl} & {
+        background-position: top left;
+      }
+    }
   }
 }
 
