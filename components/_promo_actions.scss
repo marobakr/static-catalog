@@ -63,6 +63,14 @@
         display: flex;
       }
     }
+
+    &-bg {
+      background-repeat: no-repeat;
+      background-position: top;
+      background-size: cover;
+      margin-bottom: 1rem;
+      height: calc(100% - 1rem) !important;
+    }
   }
 
   &-card-gift {

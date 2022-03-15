@@ -1,0 +1,198 @@
+// Imports
+@import "../imports/functions";
+
+/******** START: WOW Promo ********/
+
+#{$ng-deep} body {
+  overflow: visible !important;
+}
+
+.wow {
+  &-content {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    min-height: 550px;
+    padding: 2rem 1rem;
+    transform: translateY(100%);
+    animation:topToBottom 0.5s forwards;
+
+    &:after {
+      content: "";
+      display: block;
+      width: 200%;
+      height: 70px;
+      position: absolute;
+      top: -30px;
+      left: -50%;
+      z-index: -1;
+      border-radius: 50%;
+      transform: rotate(2deg);
+      box-shadow: 0 -8px 8px -8px #00000052;
+    }
+
+    &-wrapper {
+      max-height: 500px;
+      overflow: hidden;
+      overflow-y: scroll;
+      -ms-overflow-style: none;  /* IE and Edge */
+      scrollbar-width: none;  /* Firefox */
+      &::-webkit-scrollbar {
+        display: none;
+      }
+    }
+
+    &-question {
+      &:after {
+        background-color: $color-digital-maroon;
+      }
+      &-answers {
+        &-item {
+          background: $color-white;
+          width: 60%;
+          margin-bottom: 1rem;
+          padding: 1rem;
+          border-radius: $border-radius-default;
+          font-size: 1.25rem;
+          display: flex;
+          align-items: center;
+    
+          &-correct{
+            background: $color-digital-green;
+            border: 2px solid $color-white;
+            color: $color-white;
+            .wow-content-question-answers-label{
+              border-color: $color-white;
+            }
+          }
+    
+          &-wrong{
+            background: $color-primary-red;
+            border: 2px solid $color-primary-red;
+            color: $color-white;
+            .wow-content-question-answers-label{
+              border-color: $color-white;
+            }
+          }
+        }
+    
+        &-label{
+          border: 1px solid $color-monochrome-dark-grey;
+          border-radius: 50%;
+          width: 30px;
+          height: 30px;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          #{$ltr} & {
+            margin-right: 0.5rem;
+          }
+          #{$rtl} & {
+            margin-left: 0.5rem;
+          }
+        }
+      }
+    }
+
+    &-answer {
+      &:after {
+        background-color: $color-monochrome-silver;
+      }
+
+      &-step {
+        &-1 {
+          opacity: 1;
+          height: auto;
+          animation: fadeOut 2s forwards;
+          animation-delay: 2s;
+        }
+        &-2 {
+          opacity: 0;
+          height: 0;
+          animation: fadeIn 2s forwards;
+          animation-delay: 3s;
+        }
+        &-3 {
+          opacity: 0;
+          height: 0;
+          animation: fadeIn 2s forwards;
+          animation-delay: 4s;
+        }
+        &-4 {
+          opacity: 0;
+          height: 0;
+          animation: fadeIn 2s forwards;
+          animation-delay: 5s;
+        }
+        &-5 {
+          opacity: 0;
+          height: 0;
+          animation: fadeIn 2s forwards;
+          animation-delay: 6s;
+        }
+        &-6 {
+          opacity: 0;
+          height: 0;
+          animation: fadeIn 2s forwards;
+          animation-delay: 7s;
+        }
+      }
+    }
+
+    &-lottie{
+      position: absolute;
+      top: 35%;
+      left: 50%;
+      height: 300px;
+      width: 300px;
+      transform: translate(-50%, -50%);
+    }
+
+    &-gif {
+      position: absolute;
+      bottom: 4rem;
+      left: 3rem;
+      transform: rotate(-10deg);
+    }
+
+    &-next {
+      position: absolute;
+      bottom: 2rem;
+      right: 2rem;
+    }
+  }
+}
+
+@keyframes topToBottom  {
+  0% {
+    transform: translateY(100%);
+  }
+  
+  100% {
+    transform: translateY(0);
+  }
+
+}
+
+@keyframes fadeOut {
+  0% {
+    opacity: 1;
+    height: auto;
+  }
+  100% {
+    opacity: 0;
+    height: 0;
+  }
+}
+
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+    height: 0;
+  }
+  100% {
+    opacity: 1;
+    height: auto;
+  }
+}
+/******** END: WOW Promo ********/
