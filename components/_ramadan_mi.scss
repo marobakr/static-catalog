@@ -72,6 +72,20 @@
       justify-content: space-between;
     }
 
+    .card-hint {
+      display: inline-flex;
+      justify-content: center;
+      padding: 4px 0.5rem;
+      color: $color-primary-grey;
+      line-height: 1;
+
+      &-icon {
+        width: 32px;
+        height: 16px;
+        margin: 0 4px;
+      }
+    }
+
     .icon-bar {
       width: 100%;
       display: flex;
