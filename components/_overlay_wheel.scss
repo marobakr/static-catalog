@@ -64,20 +64,35 @@
 
     &-spin {
       position: fixed;
-      top: 0;
       z-index: 5;
       width: 120px;
       height: 120px;
 
       #{$ltr} & {
-        left: 0;
-        transform: translate(-50%, -50%);
-        animation: left-top-to-right-down 5s forwards;
+        left: calc(100% - 2rem);
+        top: calc(100% - 1rem);
+        transform: translate(-100%, -100%);
+
       }
       #{$rtl} & {
-        left: 100%;
-        transform: translate(-50%, -50%);
-        animation: right-top-to-left-down 5s forwards;
+        left: 2rem;
+        top: calc(100% - 1rem);
+        transform: translate( 0, -100%);
+      }
+
+      &-animate {
+        #{$ltr} & {
+          left: 0;
+          top: 0;
+          transform: translate(-50%, -50%);
+          animation: left-top-to-right-down 5s forwards;
+        }
+        #{$rtl} & {
+          left: 100%;
+          top: 0;
+          transform: translate(-50%, -50%);
+          animation: right-top-to-left-down 5s forwards;
+        }
       }
 
       &-img {
