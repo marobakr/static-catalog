@@ -1,0 +1,30 @@
+// Imports
+@import "../imports/functions";
+
+/******** START: Wheel Assigned Gift ********/
+.wheel-assigned-gift {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: $color-monochrome-dark-grey;
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  z-index: 11;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 1s linear;
+  
+  &.open {
+    opacity: 1;
+  }
+
+  .gift-img {
+    width: 200px;
+    margin: 0 auto;
+  }
+}
+/******** END: Wheel Assigned Gift ********/
