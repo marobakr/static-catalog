@@ -13,13 +13,12 @@
   top: 0;
   left: 0;
   height: 100vh;
-  z-index: 11;
   opacity: 0;
-  pointer-events: none;
   transition: all 1s linear;
   
   &.open {
     opacity: 1;
+    z-index: 11;
   }
 
   .gift-img {

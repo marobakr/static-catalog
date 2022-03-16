@@ -23,6 +23,10 @@
 	position: relative;
 	z-index: 2;
 	transition: all 6s ease-in-out;
+
+	&.transition-0 {
+		transition: all 0s;
+	}
 	
 	@include media-breakpoint-up(lg) {
 		width: 420px;
