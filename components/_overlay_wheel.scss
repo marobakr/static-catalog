@@ -9,9 +9,13 @@
       bottom: 0;
       z-index: 3;
       width: 100%;
-      padding: 1rem;
+      padding: 0 1rem;
       background: $color-monochrome-dark-grey;
       color: $color-white;
+      min-height: 95px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
     }
 
     &-bg {
