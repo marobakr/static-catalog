@@ -7,6 +7,8 @@
     min-height: 100vh;
     color: $color-white;
     background-color: $color-primary-red;
+    filter: blur(0);
+		transition: all 1s linear;
   }
 
   &-gifts {
@@ -67,9 +69,5 @@
       }
     }
   }
-}
-  
-.assigned-gift {
-  user-select: none;
 }
 /******** END: Wheel Home ********/
