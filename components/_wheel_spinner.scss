@@ -9,79 +9,87 @@
 }
 
 /******** START: Banner ********/
-.wheel-spinner {
-	&-container {
-		position: relative;
-	}
-	
-	width: 300px;
-	height: 300px;
-	margin: 0 auto;
-	background-repeat: no-repeat;
-	background-size: cover;
-	background-position: center;
-	position: relative;
-	z-index: 2;
-	transition: all 6s ease-in-out;
-
-	&.transition-0 {
-		transition: all 0s;
-	}
-	
-	@include media-breakpoint-up(lg) {
-		width: 420px;
-		height: 420px;
-	}
-
-	&-btn {
-		@extend %wheel-centering;
-		$btn-dimensions: 70px;
-		width: $btn-dimensions;
-		height: $btn-dimensions;
-		display: flex;
-		justify-content: center;
-		align-items: center;
-		color: $color-primary-red;
-		background-color: $color-secondary-lemon-yellow;
-		border-radius: 50%;
-		z-index: 5;
-		user-select: none;
-		cursor: pointer;
-	}
-	
-	&-mark {
-		position: absolute;
-    top: 6px;
-    left: 50%;
-    transform: translateX(-50%);
-		z-index: 3;
-	}
-
-	&-flash {
-		width: 160%;
-		height: 160%;
-		@extend %wheel-centering;
-		z-index: 0;
-	}
-
-	&-bubbles {
-		width: 170%;
-		height: 170%;
-		@extend %wheel-centering;
-		z-index: 1;
-	}
-
-	&-loader {
+.wheel {
+	&-circle {
 		width: 100%;
 		height: 100%;
-		@extend %wheel-centering;
-		z-index: 5;
-		transition: all 0.25s linear;
-		opacity: 0;
-		pointer-events: none;
+		background-repeat: no-repeat;
+		background-size: cover;
+		background-position: center;
+		transition: all 6s ease-in-out;
+		
+		&.transition-0 {
+			transition: all 0s;
+		}
+	}
+
+	&-spinner {
+		&-container {
+			position: relative;
+		}
+		
+		width: 300px;
+		height: 300px;
+		margin: 0 auto;
+		position: relative;
+		z-index: 2;
+	
+		
+		@include media-breakpoint-up(lg) {
+			width: 420px;
+			height: 420px;
+		}
+	
+		&-btn {
+			@extend %wheel-centering;
+			$btn-dimensions: 70px;
+			width: $btn-dimensions;
+			height: $btn-dimensions;
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			color: $color-primary-red;
+			background-color: $color-secondary-lemon-yellow;
+			border-radius: 50%;
+			z-index: 5;
+			user-select: none;
+			cursor: pointer;
+		}
+		
+		&-mark {
+			position: absolute;
+			top: 6px;
+			left: 50%;
+			transform: translateX(-50%);
+			z-index: 3;
+		}
+	
+		&-flash {
+			width: 160%;
+			height: 160%;
+			@extend %wheel-centering;
+			z-index: 0;
+		}
+	
+		&-bubbles {
+			width: 170%;
+			height: 170%;
+			@extend %wheel-centering;
+			z-index: 1;
+		}
+	
+		&-loader {
+			width: 100%;
+			height: 100%;
+			@extend %wheel-centering;
+			z-index: 5;
+			transition: all 0.25s linear;
+			opacity: 0;
+			pointer-events: none;
+		}
 	}
 }
-  
+
 @for $i from 4 through 24 {
 	.wheel-#{$i} { 
 		background-image: url(/assets/images/wheel/wheel-#{$i}.png);

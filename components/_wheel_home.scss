@@ -12,7 +12,7 @@
   }
 
   &-gifts {
-    padding: 1.5rem 0;
+    padding: 1.5rem 0 0;
     border-top-left-radius: 20px;
     border-top-right-radius: 20px;
     background-color: #9D0000;
@@ -21,7 +21,7 @@
 
     
     @include media-breakpoint-up(lg) {
-      padding: 2rem 0;
+      padding: 2rem 0 0;
       border-radius: 0;
     }
 
@@ -69,5 +69,26 @@
       }
     }
   }
+
+  &-shimmer {
+		width: 300px;
+		height: 300px;
+		border: 8px solid $color-digital-dark-red;
+    border-radius: 50%;
+    margin: 2rem auto;
+    animation-duration: 2s;
+    animation-fill-mode: forwards;
+    animation-iteration-count: infinite;
+    animation-name: shimmer;
+    animation-timing-function: linear;
+    background: linear-gradient(125deg, $color-digital-dark-red 12%, $color-primary-red 25%, $color-digital-dark-red 36%);
+    background-size: 1200px 100%;
+    user-select: none;
+
+    @include media-breakpoint-up(lg) {
+			width: 420px;
+			height: 420px;
+		}
+	}
 }
 /******** END: Wheel Home ********/
