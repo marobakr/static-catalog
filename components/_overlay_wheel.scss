@@ -26,6 +26,7 @@
       width: 100%;
       background: rgba($color-black, 0.5);
       transition: 1s;
+      display: none;
     }
 
     &-notification{
@@ -84,7 +85,21 @@
         transform: translate( 0, -100%);
       }
 
-      &-animate {
+      &-img {
+        animation: rotation 5s infinite;
+        animation-delay: 1s;
+      }
+    }
+
+    &-animation {
+      .overlay-wheel-notification,
+      .overlay-wheel-wow {
+        display: none;
+      }
+      .overlay-wheel-bg{
+        display: block;
+      }
+      .overlay-wheel-spin{
         #{$ltr} & {
           left: 0;
           top: 0;
@@ -98,9 +113,7 @@
           animation: right-top-to-left-down 5s forwards;
         }
       }
-
-      &-img {
-        animation: rotation 5s infinite;
+      .overlay-wheel-spin-img {
         animation-delay: 5s;
       }
     }
