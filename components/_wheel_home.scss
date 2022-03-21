@@ -91,4 +91,12 @@
 		}
 	}
 }
+
+.promo-gift-shimmer {
+  width: 180px;
+  
+  @include media-breakpoint-up(lg) {
+    width: auto;
+  }
+}
 /******** END: Wheel Home ********/
