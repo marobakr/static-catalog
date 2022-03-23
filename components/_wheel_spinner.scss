@@ -91,6 +91,10 @@
 			left: 50%;
 			transform: translate(-50%, -50%) scale(3.5);
 			z-index: 1;
+			
+			@include media-breakpoint-up(lg) {
+				transform: translate(-50%, -50%) scale(1.75);
+			}
 		}
 	
 		&-loader {
