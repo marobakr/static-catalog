@@ -86,8 +86,8 @@
       }
 
       &-img {
-        animation: rotation 5s infinite;
-        animation-delay: 1s;
+        animation: rotation 3s infinite;
+        animation-delay: 0;
       }
     }
 
@@ -104,17 +104,17 @@
           left: 0;
           top: 0;
           transform: translate(-50%, -50%);
-          animation: left-top-to-right-down 5s forwards;
+          animation: left-top-to-right-down 2s forwards;
         }
         #{$rtl} & {
           left: 100%;
           top: 0;
           transform: translate(-50%, -50%);
-          animation: right-top-to-left-down 5s forwards;
+          animation: right-top-to-left-down 2s forwards;
         }
       }
       .overlay-wheel-spin-img {
-        animation-delay: 5s;
+        animation-delay: 2s;
       }
     }
   }
