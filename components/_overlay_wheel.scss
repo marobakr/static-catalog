@@ -3,6 +3,8 @@
 
 /******** START: Overlay Wheel ********/
 .overlay {
+  $animation-delay: 2s;
+
   &-wheel {
     &-content {
       position: fixed;
@@ -84,7 +86,7 @@
 
       &-img {
         animation: rotation 3s infinite;
-        animation-delay: 2s;
+        animation-delay: $animation-delay;
       }
     }
 
@@ -114,7 +116,7 @@
       }
 
       .overlay-wheel-spin-img {
-        animation-delay: 2s;
+        animation-delay: $animation-delay;
       }
     }
   }
