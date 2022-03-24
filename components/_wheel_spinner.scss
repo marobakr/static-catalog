@@ -36,9 +36,19 @@
 		position: relative;
 		z-index: 2;
 	
+		@media (min-width: 360px) {
+			width: 340px;
+			height: 340px;
+		}
+	
+		@include media-breakpoint-up(md) {
+			width: 380px;
+			height: 380px;
+		}
+	
 		@include media-breakpoint-up(lg) {
-			width: 420px;
-			height: 420px;
+			width: 440px;
+			height: 440px;
 		}
 	
 		&-btn {
@@ -58,16 +68,23 @@
 		}
 		
 		&-mark {
+			width: 30px;
 			position: absolute;
-			top: 6px;
+			width: 30px;
+			top: 26px;
 			left: 50%;
 			transform: translateX(-50%);
 			z-index: 3;
+			
+			@include media-breakpoint-up(lg) {
+				width: 36px;
+				top: 20px;
+			}
 
 			&.rolling {
 				transform-origin: 50% 0;
 				transition: all 0.5s linear;
-				animation-duration: 0.45s;
+				animation-duration: 0.65s;
 				animation-fill-mode: forwards;
 				animation-iteration-count: infinite;
 				animation-name: rolling;
@@ -119,277 +136,367 @@
 	}
 }
 
-.gift-1 {
-	background-position: -65px -45px;
-}
 
-.gift-2 {
-	background-position: -213px -45Besipx;
-}
+.gift {
+	&s-wrapper {
+		width: 100%;
+		height: 80%;
+		transform-origin: 50% 0;
+		// transform: scale(1.75);
+		overflow: hidden;
 
-.gift-3 {
-	background-position: -361px -45Besipx;
-}
+		@include media-breakpoint-up(lg) {
+			height: 65%;
+		}
+		
+		// Scaling
 
-.gift-4 {
-	background-position: -509px -45px;
-}
+		.wheel-4 & {
+			transform: scale(1.55);
 
-.gift-5 {
-	background-position: -657px -45px;
-}
+			@include media-breakpoint-up(lg) {
+				transform: scale(2.35);
+			}
+		}
 
-.gift-6 {
-	background-position: -804px -45px;
-}
+		.wheel-5 &,
+		.wheel-6 &,
+		.wheel-7 & {
+			transform: scale(1.5);
 
-.gift-7 {
-	background-position: -952px -45px;
-}
+			@include media-breakpoint-up(lg) {
+				transform: scale(2.25);
+			}
+		}
 
-.gift-8 {
-	background-position: -1100px -45px;
-}
+		.wheel-8 &,
+		.wheel-9 & {
+			transform: scale(1.45);
 
-.gift-9 {
-	background-position: -1240px -45px;
-}
+			@include media-breakpoint-up(lg) {
+				transform: scale(2.2);
+			}
+		}
 
-.gift-10 {
-	background-position: -1390px -45px;
-}
+		.wheel-10 & {
+			transform: scale(1.45);
 
-.gift-11 {
-	background-position: -1536px -45px;
-}
+			@include media-breakpoint-up(lg) {
+				transform: scale(2.15);
+			}
+		}
 
-.gift-12 {
-	background-position: -1685px -45px;
-}
+		.wheel-11 & {
+			transform: scale(1.4);
 
-.gift-13 {
-	background-position: -65px -260px;
-}
+			@include media-breakpoint-up(lg) {
+				transform: scale(2.05);
+			}
+		}
 
-.gift-14 {
-	background-position: -213px -260px;
-}
+		.wheel-12 & {
+			transform: scale(1.4);
 
-.gift-15 {
-	background-position: -361px -260px;
-}
+			@include media-breakpoint-up(lg) {
+				transform: scale(1.95);
+			}
+		}
 
-.gift-16 {
-	background-position: -509px -260px;
-}
+		.wheel-13 & {
+			transform: scale(1.4);
 
-.gift-17 {
-	background-position: -657px -260px;
-}
+			@include media-breakpoint-up(lg) {
+				transform: scale(1.95);
+			}
+		}
 
-.gift-18 {
-	background-position: -806px -260px;
-}
+		.wheel-14 & {
+			transform: scale(1.3);
 
-.gift-19 {
-	background-position: -954px -260px;
-}
+			@include media-breakpoint-up(lg) {
+				transform: scale(1.85);
+			}
+		}
 
-.gift-20 {
-	background-position: -1100px -260px;
-}
+		.wheel-15 & {
+			transform: scale(1.25);
 
-.gift-21 {
-	background-position: -1239px -260px;
-}
+			@include media-breakpoint-up(lg) {
+				transform: scale(1.8);
+			}
+		}
 
-.gift-22 {
-	background-position: -1389px -260px;
-}
+		.wheel-16 & {
+			transform: scale(1.25);
 
-.gift-23 {
-	background-position: -1535px -260px;
-}
+			@include media-breakpoint-up(lg) {
+				transform: scale(1.75);
+			}
+		}
 
-.gift-24 {
-	background-position: -1685px -260px;
-}
+		.wheel-17 &,
+		.wheel-18 & {
+			transform: scale(1.2);
 
-.gift-25 {
-	background-position: -65px -469px;
-}
+			@include media-breakpoint-up(lg) {
+				transform: scale(1.75);
+			}
+		}
 
-.gift-26 {
-	background-position: -212px -469px;
-}
+		.wheel-19 & {
+			transform: scale(1.13);
 
-.gift-27 {
-	background-position: -359px -469px;
-}
+			@include media-breakpoint-up(lg) {
+				transform: scale(1.7);
+			}
+		}
 
-.gift-28 {
-	background-position: -508px -469px;
-}
+		.wheel-20 & {
+			transform: scale(1.1);
 
-.gift-29 {
-	background-position: -656px -469px;
-}
+			@include media-breakpoint-up(lg) {
+				transform: scale(1.65);
+			}
+		}
 
-.gift-30 {
-	background-position: -804px -469px;
-}
+		.wheel-21 & {
+			transform: scale(1.1);
 
-.gift-31 {
-	background-position: -951px -469px;
-}
+			@include media-breakpoint-up(lg) {
+				transform: scale(1.6);
+			}
+		}
 
-.gift-32 {
-	background-position: -1100px -469px;
-}
+		.wheel-22 & {
+			transform: scale(1.05);
 
-.gift-33 {
-	background-position: -1240px -469px;
-}
+			@include media-breakpoint-up(lg) {
+				transform: scale(1.5);
+			}
+		}
+		
+		.wheel-23 & {
+			transform: scale(1.25);
 
-.gift-34 {
-	background-position: -1389px -469px;
-}
-
-.gift-35 {
-	background-position: -1536px -469px;
-}
-
-.gift-36 {
-	background-position: -1685px -469px;
-}
-
-.gift-37 {
-	background-position: -64px -678px;
-}
-
-.gift-38 {
-	background-position: -212px -678px;
-}
-
-.gift-39 {
-	background-position: -360px -678px;
-}
-
-.gift-40 {
-	background-position: -508px -678px;
-}
-
-.gift-41 {
-	background-position: -655px -678px;
-}
-
-.gift-42 {
-	background-position: -804px -678px;
-}
-
-.gift-43 {
-	background-position: -952px -678px;
-}
-
-.gift-44 {
-	background-position: -1101px -678px;
-}
-
-.gift-45 {
-	background-position: -1239px -678px;
-}
-
-.gift-46 {
-	background-position: -1388px -678px;
-}
-
-.gift-47 {
-	background-position: -1536px -678px;
-}
-
-.gift-48 {
-	background-position: -1685px -678px;
-}
-
-.gift-49 {
-	background-position: -63px -889px;
-}
-
-.gift-50 {
-	background-position: -212px -889px;
-}
-
-.gift-51 {
-	background-position: -359px -889px;
-}
-
-.gift-52 {
-	background-position: -509px -889px;
-}
-
-.gift-53 {
-	background-position: -656px -889px;
+			@include media-breakpoint-up(lg) {
+				transform: scale(1.3);
+			}
+		}
+		
+		.wheel-24 & {
+			@include media-breakpoint-up(lg) {
+				transform: scale(1.25);
+			}
+		}
+		
+		[class*="gift-"] {
+			width: 100%;
+			height: 100%;
+		}
+	}
+	
+	&-1 {
+		background-position: -8px 0;
+	}
+	
+	&-2 {
+		background-position: -78px 0;
+	}
+	
+	&-3 {
+		background-position: -148px 0;
+	}
+	
+	&-4 {
+		background-position: -218px 0;
+	}
+	
+	&-5 {
+		background-position: -288px 0;
+	}
+	
+	&-6 {
+		background-position: -358px 0;
+	}
+	
+	&-7 {
+		background-position: -428px 0;
+	}
+	
+	&-8 {
+		background-position: -498px 0;
+	}
+	
+	&-9 {
+		background-position: -568px 0;
+	}
+	
+	&-10 {
+		background-position: -638px 0;
+	}
+	
+	&-11 {
+		background-position: -708px 0;
+	}
+	
+	&-12 {
+		background-position: -778px 0;
+	}
+	
+	&-13 {
+		background-position: -8px -150px;
+	}
+	
+	&-14 {
+		background-position: -78px -150px;
+	}
+	
+	&-15 {
+		background-position: -148px -150px;
+	}
+	
+	&-16 {
+		background-position: -218px -150px;
+	}
+	
+	&-17 {
+		background-position: -288px -150px;
+	}
+	
+	&-18 {
+		background-position: -358px -150px;
+	}
+	
+	&-19 {
+		background-position: -428px -150px;
+	}
+	
+	&-20 {
+		background-position: -498px -150px;
+	}
+	
+	&-21 {
+		background-position: -568px -150px;
+	}
+	
+	&-22 {
+		background-position: -638px -150px;
+	}
+	
+	&-23 {
+		background-position: -708px -150px;
+	}
+	
+	&-24 {
+		background-position: -778px -150px;
+	}
+	
+	&-25 {
+		background-position: -8px -300px;
+	}
+	
+	&-26 {
+		background-position: -78px -300px;
+	}
+	
+	&-27 {
+		background-position: -148px -300px;
+	}
+	
+	&-28 {
+		background-position: -218px -300px;
+	}
+	
+	&-29 {
+		background-position: -288px -300px;
+	}
+	
+	&-30 {
+		background-position: -358px -300px;
+	}
+	
+	&-31 {
+		background-position: -428px -300px;
+	}
+	
+	&-32 {
+		background-position: -498px -300px;
+	}
+	
+	&-33 {
+		background-position: -568px -300px;
+	}
+	
+	&-34 {
+		background-position: -638px -300px;
+	}
+	
+	&-35 {
+		background-position: -708px -300px;
+	}
+	
+	&-36 {
+		background-position: -778px -300px;
+	}
+	
+	&-37 {
+		background-position: -8px -450px;
+	}
+	
+	&-38 {
+		background-position: -78px -450px;
+	}
+	
+	&-39 {
+		background-position: -148px -450px;
+	}
+	
+	&-40 {
+		background-position: -218px -450px;
+	}
+	
+	&-41 {
+		background-position: -288px -450px;
+	}
+	
+	&-42 {
+		background-position: -358px -450px;
+	}
+	
+	&-43 {
+		background-position: -428px -450px;
+	}
+	
+	&-44 {
+		background-position: -498px -450px;
+	}
+	
+	&-45 {
+		background-position: -568px -450px;
+	}
+	
+	&-46 {
+		background-position: -638px -450px;
+	}
+	
+	&-47 {
+		background-position: -708px -450px;
+	}
+	
+	&-48 {
+		background-position: -778px -450px;
+	}
 }
 
 [class*="slice-"] {
-	// width: 45px;
 	width: 34px;
 	height: 50%;
-	transform-origin: bottom;
 	text-align: center;
 	position: absolute;
 	top: 0;
 	left: 50%;
 	transform: translateX(-50%);
-	// background-color:  black;
-	
-	// .wheel-13 & {
-	// 	width: 43px;
-	// }
-	
-	// .wheel-14 & {
-	// 	width: 42px;
-	// }
-	
-	// .wheel-15 & {
-	// 	width: 42px;
-	// }
-	
-	// .wheel-16 & {
-	// 	width: 42px;
-	// }
-	
-	// .wheel-17 & {
-	// 	width: 40px;
-	// }
-	
-	// .wheel-18 & {
-	// 	width: 40px;
-	// }
-	
-	// .wheel-19 & {
-	// 	width: 38px;
-	// }
-	
-	// .wheel-20 & {
-	// 	width: 37px;
-	// }
-	
-	// .wheel-21 & {
-	// 	width: 36px;
-	// }
-	
-	// .wheel-22 & {
-	// 	width: 35px;
-	// }
-	
-	// .wheel-23 & {
-	// 	width: 32px;
-	// }
-	
-	// .wheel-24 & {
-	// 	width: 30px;
-	// }
+	transform-origin: bottom;
 }
 
 .slice {
@@ -1344,963 +1451,6 @@
 	&-24 {
 		.wheel-24 & {
 			transform: translateX(-50%) rotate(352.5deg);
-		}
-	}
-}
-
-.to-gift {
-	$rounds: 6;
-	&-1 {
-		&.wheel-4 {
-			transform: rotate((360 * $rounds) + 315deg);
-		}
-		&.wheel-5 {
-			transform: rotate((360 * $rounds) + 324deg);
-		}
-		&.wheel-6 {
-			transform: rotate((360 * $rounds) + 330deg);
-		}
-		&.wheel-7 {
-			transform: rotate((360 * $rounds) + 334.28571429deg);
-		}
-		&.wheel-8 {
-			transform: rotate((360 * $rounds) + 337.5deg);
-		}
-		&.wheel-9 {
-			transform: rotate((360 * $rounds) + 340deg);
-		}
-		&.wheel-10 {
-			transform: rotate((360 * $rounds) + 342deg);
-		}
-		&.wheel-11 {
-			transform: rotate((360 * $rounds) + 343.636363634deg);
-		}
-		&.wheel-12 {
-			transform: rotate((360 * $rounds) + 345deg);
-		}
-		&.wheel-13 {
-			transform: rotate((360 * $rounds) + 346.153846152deg);
-		}
-		&.wheel-14 {
-			transform: rotate((360 * $rounds) + 347.14285714deg);
-		}
-		&.wheel-15 {
-			transform: rotate((360 * $rounds) + 348deg);
-		}
-		&.wheel-16 {
-			transform: rotate((360 * $rounds) + 348.75deg);
-		}
-		&.wheel-17 {
-			transform: rotate((360 * $rounds) + 349.411764703deg);
-		}
-		&.wheel-18 {
-			transform: rotate((360 * $rounds) + 350deg);
-		}
-		&.wheel-19 {
-			transform: rotate((360 * $rounds) + 350.526315789deg);
-		}
-		&.wheel-20 {
-			transform: rotate((360 * $rounds) + 351deg);
-		}
-		&.wheel-21 {
-			transform: rotate((360 * $rounds) + 351.428571431deg);
-		}
-		&.wheel-22 {
-			transform: rotate((360 * $rounds) + 351.818181824deg);
-		}
-		&.wheel-23 {
-			transform: rotate((360 * $rounds) + 352.173913043deg);
-		}
-		&.wheel-24 {
-			transform: rotate((360 * $rounds) + 352.5deg);
-		}
-	}
-
-	&-2 {
-		&.wheel-4 {
-			transform: rotate((360 * $rounds) + 225deg);
-		}
-		&.wheel-5 {
-			transform: rotate((360 * $rounds) + 252deg);
-		}
-		&.wheel-6 {
-			transform: rotate((360 * $rounds) + 270deg);
-		}
-		&.wheel-7 {
-			transform: rotate((360 * $rounds) + 282.85714286deg);
-		}
-		&.wheel-8 {
-			transform: rotate((360 * $rounds) + 292.5deg);
-		}
-		&.wheel-9 {
-			transform: rotate((360 * $rounds) + 300deg);
-		}
-		&.wheel-10 {
-			transform: rotate((360 * $rounds) + 306deg);
-		}
-		&.wheel-11 {
-			transform: rotate((360 * $rounds) + 310.909090907deg);
-		}
-		&.wheel-12 {
-			transform: rotate((360 * $rounds) + 315deg);
-		}
-		&.wheel-13 {
-			transform: rotate((360 * $rounds) + 318.46153846deg);
-		}
-		&.wheel-14 {
-			transform: rotate((360 * $rounds) + 321.428571426deg);
-		}
-		&.wheel-15 {
-			transform: rotate((360 * $rounds) + 324deg);
-		}
-		&.wheel-16 {
-			transform: rotate((360 * $rounds) + 326.25deg);
-		}
-		&.wheel-17 {
-			transform: rotate((360 * $rounds) + 328.235294115deg);
-		}
-		&.wheel-18 {
-			transform: rotate((360 * $rounds) + 330deg);
-		}
-		&.wheel-19 {
-			transform: rotate((360 * $rounds) + 331.578947368deg);
-		}
-		&.wheel-20 {
-			transform: rotate((360 * $rounds) + 333deg);
-		}
-		&.wheel-21 {
-			transform: rotate((360 * $rounds) + 334.285714288deg);
-		}
-		&.wheel-22 {
-			transform: rotate((360 * $rounds) + 335.45454546deg);
-		}
-		&.wheel-23 {
-			transform: rotate((360 * $rounds) + 336.52173913deg);
-		}
-		&.wheel-24 {
-			transform: rotate((360 * $rounds) + 337.5deg);
-		}
-	}
-
-	&-3 {
-		&.wheel-4 {
-			transform: rotate((360 * $rounds) + 135deg);
-		}
-		&.wheel-5 {
-			transform: rotate((360 * $rounds) + 180deg);
-		}
-		&.wheel-6 {
-			transform: rotate((360 * $rounds) + 210deg);
-		}
-		&.wheel-7 {
-			transform: rotate((360 * $rounds) + 231.42857143deg);
-		}
-		&.wheel-8 {
-			transform: rotate((360 * $rounds) + 247.5deg);
-		}
-		&.wheel-9 {
-			transform: rotate((360 * $rounds) + 260deg);
-		}
-		&.wheel-10 {
-			transform: rotate((360 * $rounds) + 270deg);
-		}
-		&.wheel-11 {
-			transform: rotate((360 * $rounds) + 278.18181818deg);
-		}
-		&.wheel-12 {
-			transform: rotate((360 * $rounds) + 285deg);
-		}
-		&.wheel-13 {
-			transform: rotate((360 * $rounds) + 290.769230768deg);
-		}
-		&.wheel-14 {
-			transform: rotate((360 * $rounds) + 295.714285712deg);
-		}
-		&.wheel-15 {
-			transform: rotate((360 * $rounds) + 300deg);
-		}
-		&.wheel-16 {
-			transform: rotate((360 * $rounds) + 303.75deg);
-		}
-		&.wheel-17 {
-			transform: rotate((360 * $rounds) + 307.058823527deg);
-		}
-		&.wheel-18 {
-			transform: rotate((360 * $rounds) + 310deg);
-		}
-		&.wheel-19 {
-			transform: rotate((360 * $rounds) + 312.631578947deg);
-		}
-		&.wheel-20 {
-			transform: rotate((360 * $rounds) + 315deg);
-		}
-		&.wheel-21 {
-			transform: rotate((360 * $rounds) + 317.142857145deg);
-		}
-		&.wheel-22 {
-			transform: rotate((360 * $rounds) + 319.090909096deg);
-		}
-		&.wheel-23 {
-			transform: rotate((360 * $rounds) + 320.869565217deg);
-		}
-		&.wheel-24 {
-			transform: rotate((360 * $rounds) + 322.5deg);
-		}
-	}
-
-	&-4 {
-		&.wheel-4 {
-			transform: rotate((360 * $rounds) + 45deg);
-		}
-		&.wheel-5 {
-			transform: rotate((360 * $rounds) + 108deg);
-		}
-		&.wheel-6 {
-			transform: rotate((360 * $rounds) + 150deg);
-		}
-		&.wheel-7 {
-			transform: rotate((360 * $rounds) + 180deg);
-		}
-		&.wheel-8 {
-			transform: rotate((360 * $rounds) + 202.5deg);
-		}
-		&.wheel-9 {
-			transform: rotate((360 * $rounds) + 220deg);
-		}
-		&.wheel-10 {
-			transform: rotate((360 * $rounds) + 234deg);
-		}
-		&.wheel-11 {
-			transform: rotate((360 * $rounds) + 245.454545453deg);
-		}
-		&.wheel-12 {
-			transform: rotate((360 * $rounds) + 255deg);
-		}
-		&.wheel-13 {
-			transform: rotate((360 * $rounds) + 263.076923076deg);
-		}
-		&.wheel-14 {
-			transform: rotate((360 * $rounds) + 269.999999998deg);
-		}
-		&.wheel-15 {
-			transform: rotate((360 * $rounds) + 276deg);
-		}
-		&.wheel-16 {
-			transform: rotate((360 * $rounds) + 281.25deg);
-		}
-		&.wheel-17 {
-			transform: rotate((360 * $rounds) + 285.882352939deg);
-		}
-		&.wheel-18 {
-			transform: rotate((360 * $rounds) + 290deg);
-		}
-		&.wheel-19 {
-			transform: rotate((360 * $rounds) + 293.684210526deg);
-		}
-		&.wheel-20 {
-			transform: rotate((360 * $rounds) + 297deg);
-		}
-		&.wheel-21 {
-			transform: rotate((360 * $rounds) + 300deg);
-		}
-		&.wheel-22 {
-			transform: rotate((360 * $rounds) + 302.727272732deg);
-		}
-		&.wheel-23 {
-			transform: rotate((360 * $rounds) + 305.217391304deg);
-		}
-		&.wheel-24 {
-			transform: rotate((360 * $rounds) + 307.5deg);
-		}
-	}
-
-	&-5 {
-		&.wheel-5 {
-			transform: rotate((360 * $rounds) + 36deg);
-		}
-		&.wheel-6 {
-			transform: rotate((360 * $rounds) + 90deg);
-		}
-		&.wheel-7 {
-			transform: rotate((360 * $rounds) + 128.57142857deg);
-		}
-		&.wheel-8 {
-			transform: rotate((360 * $rounds) + 157.5deg);
-		}
-		&.wheel-9 {
-			transform: rotate((360 * $rounds) + 180deg);
-		}
-		&.wheel-10 {
-			transform: rotate((360 * $rounds) + 198deg);
-		}
-		&.wheel-11 {
-			transform: rotate((360 * $rounds) + 212.727272726deg);
-		}
-		&.wheel-12 {
-			transform: rotate((360 * $rounds) + 225deg);
-		}
-		&.wheel-13 {
-			transform: rotate((360 * $rounds) + 235.384615384deg);
-		}
-		&.wheel-14 {
-			transform: rotate((360 * $rounds) + 244.285714284deg);
-		}
-		&.wheel-15 {
-			transform: rotate((360 * $rounds) + 252deg);
-		}
-		&.wheel-16 {
-			transform: rotate((360 * $rounds) + 258.75deg);
-		}
-		&.wheel-17 {
-			transform: rotate((360 * $rounds) + 264.705882351deg);
-		}
-		&.wheel-18 {
-			transform: rotate((360 * $rounds) + 270deg);
-		}
-		&.wheel-19 {
-			transform: rotate((360 * $rounds) + 274.736842105deg);
-		}
-		&.wheel-20 {
-			transform: rotate((360 * $rounds) + 279deg);
-		}
-		&.wheel-21 {
-			transform: rotate((360 * $rounds) + 282.857142859deg);
-		}
-		&.wheel-22 {
-			transform: rotate((360 * $rounds) + 286.363636368deg);
-		}
-		&.wheel-23 {
-			transform: rotate((360 * $rounds) + 289.565217391deg);
-		}
-		&.wheel-24 {
-			transform: rotate((360 * $rounds) + 292.5deg);
-		}
-	}
-
-	&-6 {
-		&.wheel-6 {
-			transform: rotate((360 * $rounds) + 30deg);
-		}
-		&.wheel-7 {
-			transform: rotate((360 * $rounds) + 77.14285714deg);
-		}
-		&.wheel-8 {
-			transform: rotate((360 * $rounds) + 112.5deg);
-		}
-		&.wheel-9 {
-			transform: rotate((360 * $rounds) + 140deg);
-		}
-		&.wheel-10 {
-			transform: rotate((360 * $rounds) + 162deg);
-		}
-		&.wheel-11 {
-			transform: rotate((360 * $rounds) + 179.9deg);
-		}
-		&.wheel-12 {
-			transform: rotate((360 * $rounds) + 195deg);
-		}
-		&.wheel-13 {
-			transform: rotate((360 * $rounds) + 207.692307692deg);
-		}
-		&.wheel-14 {
-			transform: rotate((360 * $rounds) + 218.57142857deg);
-		}
-		&.wheel-15 {
-			transform: rotate((360 * $rounds) + 228deg);
-		}
-		&.wheel-16 {
-			transform: rotate((360 * $rounds) + 236.25deg);
-		}
-		&.wheel-17 {
-			transform: rotate((360 * $rounds) + 243.529411763deg);
-		}
-		&.wheel-18 {
-			transform: rotate((360 * $rounds) + 250deg);
-		}
-		&.wheel-19 {
-			transform: rotate((360 * $rounds) + 255.789473684deg);
-		}
-		&.wheel-20 {
-			transform: rotate((360 * $rounds) + 261deg);
-		}
-		&.wheel-21 {
-			transform: rotate((360 * $rounds) + 265.714285716deg);
-		}
-		&.wheel-22 {
-			transform: rotate((360 * $rounds) + 270deg);
-		}
-		&.wheel-23 {
-			transform: rotate((360 * $rounds) + 273.913043478deg);
-		}
-		&.wheel-24 {
-			transform: rotate((360 * $rounds) + 277.5deg);
-		}
-	}
-
-	&-7 {
-		&.wheel-7 {
-			transform: rotate((360 * $rounds) + 25.71428571deg);
-		}
-		&.wheel-8 {
-			transform: rotate((360 * $rounds) + 67.5deg);
-		}
-		&.wheel-9 {
-			transform: rotate((360 * $rounds) + 100deg);
-		}
-		&.wheel-10 {
-			transform: rotate((360 * $rounds) + 126deg);
-		}
-		&.wheel-11 {
-			transform: rotate((360 * $rounds) + 147.272727272deg);
-		}
-		&.wheel-12 {
-			transform: rotate((360 * $rounds) + 165deg);
-		}
-		&.wheel-13 {
-			transform: rotate((360 * $rounds) + 180deg);
-		}
-		&.wheel-14 {
-			transform: rotate((360 * $rounds) + 192.857142856deg);
-		}
-		&.wheel-15 {
-			transform: rotate((360 * $rounds) + 204deg);
-		}
-		&.wheel-16 {
-			transform: rotate((360 * $rounds) + 213.75deg);
-		}
-		&.wheel-17 {
-			transform: rotate((360 * $rounds) + 222.352941175deg);
-		}
-		&.wheel-18 {
-			transform: rotate((360 * $rounds) + 230deg);
-		}
-		&.wheel-19 {
-			transform: rotate((360 * $rounds) + 236.842105263deg);
-		}
-		&.wheel-20 {
-			transform: rotate((360 * $rounds) + 243deg);
-		}
-		&.wheel-21 {
-			transform: rotate((360 * $rounds) + 248.571428573deg);
-		}
-		&.wheel-22 {
-			transform: rotate((360 * $rounds) + 253.63636364deg);
-		}
-		&.wheel-23 {
-			transform: rotate((360 * $rounds) + 258.260869565deg);
-		}
-		&.wheel-24 {
-			transform: rotate((360 * $rounds) + 262.5deg);
-		}
-	}
-
-	&-8 {
-		&.wheel-8 {
-			transform: rotate((360 * $rounds) + 22.5deg);
-		}
-		&.wheel-9 {
-			transform: rotate((360 * $rounds) + 60deg);
-		}
-		&.wheel-10 {
-			transform: rotate((360 * $rounds) + 90deg);
-		}
-		&.wheel-11 {
-			transform: rotate((360 * $rounds) + 114.545454545deg);
-		}
-		&.wheel-12 {
-			transform: rotate((360 * $rounds) + 135deg);
-		}
-		&.wheel-13 {
-			transform: rotate((360 * $rounds) + 152.307692308deg);
-		}
-		&.wheel-14 {
-			transform: rotate((360 * $rounds) + 167.142857142deg);
-		}
-		&.wheel-15 {
-			transform: rotate((360 * $rounds) + 180deg);
-		}
-		&.wheel-16 {
-			transform: rotate((360 * $rounds) + 191.25deg);
-		}
-		&.wheel-17 {
-			transform: rotate((360 * $rounds) + 201.176470587deg);
-		}
-		&.wheel-18 {
-			transform: rotate((360 * $rounds) + 210deg);
-		}
-		&.wheel-19 {
-			transform: rotate((360 * $rounds) + 217.894736842deg);
-		}
-		&.wheel-20 {
-			transform: rotate((360 * $rounds) + 225deg);
-		}
-		&.wheel-21 {
-			transform: rotate((360 * $rounds) + 231.42857143deg);
-		}
-		&.wheel-22 {
-			transform: rotate((360 * $rounds) + 237.272727276deg);
-		}
-		&.wheel-23 {
-			transform: rotate((360 * $rounds) + 242.608695652deg);
-		}
-		&.wheel-24 {
-			transform: rotate((360 * $rounds) + 247.5deg);
-		}
-	}
-
-	&-9 {
-		&.wheel-9 {
-			transform: rotate((360 * $rounds) + 20deg);
-		}
-		&.wheel-10 {
-			transform: rotate((360 * $rounds) + 54deg);
-		}
-		&.wheel-11 {
-			transform: rotate((360 * $rounds) + 81.818181818deg);
-		}
-		&.wheel-12 {
-			transform: rotate((360 * $rounds) + 105deg);
-		}
-		&.wheel-13 {
-			transform: rotate((360 * $rounds) + 124.615384616deg);
-		}
-		&.wheel-14 {
-			transform: rotate((360 * $rounds) + 141.428571428deg);
-		}
-		&.wheel-15 {
-			transform: rotate((360 * $rounds) + 156deg);
-		}
-		&.wheel-16 {
-			transform: rotate((360 * $rounds) + 168.75deg);
-		}
-		&.wheel-17 {
-			transform: rotate((360 * $rounds) + 179.999999999deg);
-		}
-		&.wheel-18 {
-			transform: rotate((360 * $rounds) + 190deg);
-		}
-		&.wheel-19 {
-			transform: rotate((360 * $rounds) + 198.947368421deg);
-		}
-		&.wheel-20 {
-			transform: rotate((360 * $rounds) + 207deg);
-		}
-		&.wheel-21 {
-			transform: rotate((360 * $rounds) + 214.285714287deg);
-		}
-		&.wheel-22 {
-			transform: rotate((360 * $rounds) + 220.909090912deg);
-		}
-		&.wheel-23 {
-			transform: rotate((360 * $rounds) + 226.956521739deg);
-		}
-		&.wheel-24 {
-			transform: rotate((360 * $rounds) + 232.5deg);
-		}
-	}
-
-	&-10 {
-		&.wheel-10 {
-			transform: rotate((360 * $rounds) + 18deg);
-		}
-		&.wheel-11 {
-			transform: rotate((360 * $rounds) + 49deg);
-		}
-		&.wheel-12 {
-			transform: rotate((360 * $rounds) + 75deg);
-		}
-		&.wheel-13 {
-			transform: rotate((360 * $rounds) + 96.9230769234deg);
-		}
-		&.wheel-14 {
-			transform: rotate((360 * $rounds) + 115.714285714deg);
-		}
-		&.wheel-15 {
-			transform: rotate((360 * $rounds) + 132deg);
-		}
-		&.wheel-16 {
-			transform: rotate((360 * $rounds) + 146.25deg);
-		}
-		&.wheel-17 {
-			transform: rotate((360 * $rounds) + 158.823529411deg);
-		}
-		&.wheel-18 {
-			transform: rotate((360 * $rounds) + 170deg);
-		}
-		&.wheel-19 {
-			transform: rotate((360 * $rounds) + 180deg);
-		}
-		&.wheel-20 {
-			transform: rotate((360 * $rounds) + 189deg);
-		}
-		&.wheel-21 {
-			transform: rotate((360 * $rounds) + 197.142857144deg);
-		}
-		&.wheel-22 {
-			transform: rotate((360 * $rounds) + 204.545454548deg);
-		}
-		&.wheel-23 {
-			transform: rotate((360 * $rounds) + 211.304347826deg);
-		}
-		&.wheel-24 {
-			transform: rotate((360 * $rounds) + 217.5deg);
-		}
-	}
-	
-	&-11 {
-		&.wheel-11 {
-			transform: rotate((360 * $rounds) + 16.3636363636deg);
-		}
-		&.wheel-12 {
-			transform: rotate((360 * $rounds) + 45deg);
-		}
-		&.wheel-13 {
-			transform: rotate((360 * $rounds) + 69.230769231deg);
-		}
-		&.wheel-14 {
-			transform: rotate((360 * $rounds) + 89.9999999997deg);
-		}
-		&.wheel-15 {
-			transform: rotate((360 * $rounds) + 108deg);
-		}
-		&.wheel-16 {
-			transform: rotate((360 * $rounds) + 123.75deg);
-		}
-		&.wheel-17 {
-			transform: rotate((360 * $rounds) + 137.647058823deg);
-		}
-		&.wheel-18 {
-			transform: rotate((360 * $rounds) + 150deg);
-		}
-		&.wheel-19 {
-			transform: rotate((360 * $rounds) + 161.052631579deg);
-		}
-		&.wheel-20 {
-			transform: rotate((360 * $rounds) + 171deg);
-		}
-		&.wheel-21 {
-			transform: rotate((360 * $rounds) + 180deg);
-		}
-		&.wheel-22 {
-			transform: rotate((360 * $rounds) + 188.181818184deg);
-		}
-		&.wheel-23 {
-			transform: rotate((360 * $rounds) + 195.652173913deg);
-		}
-		&.wheel-24 {
-			transform: rotate((360 * $rounds) + 202.5deg);
-		}
-	}
-	
-	&-12 {
-		&.wheel-12 {
-			transform: rotate((360 * $rounds) + 15deg);
-		}
-		&.wheel-13 {
-			transform: rotate((360 * $rounds) + 41.5384615386deg);
-		}
-		&.wheel-14 {
-			transform: rotate((360 * $rounds) + 64.2857142855deg);
-		}
-		&.wheel-15 {
-			transform: rotate((360 * $rounds) + 84deg);
-		}
-		&.wheel-16 {
-			transform: rotate((360 * $rounds) + 101.25deg);
-		}
-		&.wheel-17 {
-			transform: rotate((360 * $rounds) + 116.470588235deg);
-		}
-		&.wheel-18 {
-			transform: rotate((360 * $rounds) + 130deg);
-		}
-		&.wheel-19 {
-			transform: rotate((360 * $rounds) + 142.105263158deg);
-		}
-		&.wheel-20 {
-			transform: rotate((360 * $rounds) + 153deg);
-		}
-		&.wheel-21 {
-			transform: rotate((360 * $rounds) + 162.857142858deg);
-		}
-		&.wheel-22 {
-			transform: rotate((360 * $rounds) + 171.81818182deg);
-		}
-		&.wheel-23 {
-			transform: rotate((360 * $rounds) + 180deg);
-		}
-		&.wheel-24 {
-			transform: rotate((360 * $rounds) + 187.5deg);
-		}
-	}
-	
-	&-13 {
-		&.wheel-13 {
-			transform: rotate((360 * $rounds) + 13.8461538462deg);
-		}
-		&.wheel-14 {
-			transform: rotate((360 * $rounds) + 38.5714285713deg);
-		}
-		&.wheel-15 {
-			transform: rotate((360 * $rounds) + 60deg);
-		}
-		&.wheel-16 {
-			transform: rotate((360 * $rounds) + 78.75deg);
-		}
-		&.wheel-17 {
-			transform: rotate((360 * $rounds) + 95.2941176469deg);
-		}
-		&.wheel-18 {
-			transform: rotate((360 * $rounds) + 110deg);
-		}
-		&.wheel-19 {
-			transform: rotate((360 * $rounds) + 123.157894737deg);
-		}
-		&.wheel-20 {
-			transform: rotate((360 * $rounds) + 135deg);
-		}
-		&.wheel-21 {
-			transform: rotate((360 * $rounds) + 145.714285715deg);
-		}
-		&.wheel-22 {
-			transform: rotate((360 * $rounds) + 155.454545456deg);
-		}
-		&.wheel-23 {
-			transform: rotate((360 * $rounds) + 164.347826087deg);
-		}
-		&.wheel-24 {
-			transform: rotate((360 * $rounds) + 172.5deg);
-		}
-	}
-	
-	&-14 {
-		&.wheel-14 {
-			transform: rotate((360 * $rounds) + 12.8571428571deg);
-		}
-		&.wheel-15 {
-			transform: rotate((360 * $rounds) + 36deg);
-		}
-		&.wheel-16 {
-			transform: rotate((360 * $rounds) + 56.25deg);
-		}
-		&.wheel-17 {
-			transform: rotate((360 * $rounds) + 74.1176470587deg);
-		}
-		&.wheel-18 {
-			transform: rotate((360 * $rounds) + 90deg);
-		}
-		&.wheel-19 {
-			transform: rotate((360 * $rounds) + 104.210526316deg);
-		}
-		&.wheel-20 {
-			transform: rotate((360 * $rounds) + 117deg);
-		}
-		&.wheel-21 {
-			transform: rotate((360 * $rounds) + 128.571428572deg);
-		}
-		&.wheel-22 {
-			transform: rotate((360 * $rounds) + 139.090909092deg);
-		}
-		&.wheel-23 {
-			transform: rotate((360 * $rounds) + 148.695652174deg);
-		}
-		&.wheel-24 {
-			transform: rotate((360 * $rounds) + 157.5deg);
-		}
-	}
-	
-	&-15 {
-		&.wheel-15 {
-			transform: rotate((360 * $rounds) + 12deg);
-		}
-		&.wheel-16 {
-			transform: rotate((360 * $rounds) + 33.75deg);
-		}
-		&.wheel-17 {
-			transform: rotate((360 * $rounds) + 52.9411764705deg);
-		}
-		&.wheel-18 {
-			transform: rotate((360 * $rounds) + 70deg);
-		}
-		&.wheel-19 {
-			transform: rotate((360 * $rounds) + 85.2631578949deg);
-		}
-		&.wheel-20 {
-			transform: rotate((360 * $rounds) + 99deg);
-		}
-		&.wheel-21 {
-			transform: rotate((360 * $rounds) + 111.428571429deg);
-		}
-		&.wheel-22 {
-			transform: rotate((360 * $rounds) + 122.727272728deg);
-		}
-		&.wheel-23 {
-			transform: rotate((360 * $rounds) + 133.043478261deg);
-		}
-		&.wheel-24 {
-			transform: rotate((360 * $rounds) + 142.5deg);
-		}
-	}
-	
-	&-16 {
-		&.wheel-16 {
-			transform: rotate((360 * $rounds) + 11.25deg);
-		}
-		&.wheel-17 {
-			transform: rotate((360 * $rounds) + 31.7647058823deg);
-		}
-		&.wheel-18 {
-			transform: rotate((360 * $rounds) + 50deg);
-		}
-		&.wheel-19 {
-			transform: rotate((360 * $rounds) + 66.3157894738deg);
-		}
-		&.wheel-20 {
-			transform: rotate((360 * $rounds) + 81deg);
-		}
-		&.wheel-21 {
-			transform: rotate((360 * $rounds) + 94.2857142859deg);
-		}
-		&.wheel-22 {
-			transform: rotate((360 * $rounds) + 106.363636364deg);
-		}
-		&.wheel-23 {
-			transform: rotate((360 * $rounds) + 117.391304348deg);
-		}
-		&.wheel-24 {
-			transform: rotate((360 * $rounds) + 127.5deg);
-		}
-	}
-	
-	&-17 {
-		&.wheel-17 {
-			transform: rotate((360 * $rounds) + 10.5882352941deg);
-		}
-		&.wheel-18 {
-			transform: rotate((360 * $rounds) + 30deg);
-		}
-		&.wheel-19 {
-			transform: rotate((360 * $rounds) + 47.3684210527deg);
-		}
-		&.wheel-20 {
-			transform: rotate((360 * $rounds) + 63deg);
-		}
-		&.wheel-21 {
-			transform: rotate((360 * $rounds) + 77.142857143deg);
-		}
-		&.wheel-22 {
-			transform: rotate((360 * $rounds) + 90deg);
-		}
-		&.wheel-23 {
-			transform: rotate((360 * $rounds) + 101.739130435deg);
-		}
-		&.wheel-24 {
-			transform: rotate((360 * $rounds) + 112.5deg);
-		}
-	}
-	
-	&-18 {
-		&.wheel-18 {
-			transform: rotate((360 * $rounds) + 10deg);
-		}
-		&.wheel-19 {
-			transform: rotate((360 * $rounds) + 28.4210526316deg);
-		}
-		&.wheel-20 {
-			transform: rotate((360 * $rounds) + 45deg);
-		}
-		&.wheel-21 {
-			transform: rotate((360 * $rounds) + 60deg);
-		}
-		&.wheel-22 {
-			transform: rotate((360 * $rounds) + 73.6363636363deg);
-		}
-		&.wheel-23 {
-			transform: rotate((360 * $rounds) + 86.0869565216deg);
-		}
-		&.wheel-24 {
-			transform: rotate((360 * $rounds) + 97.5deg);
-		}
-	}
-	
-	&-19 {
-		&.wheel-19 {
-			transform: rotate((360 * $rounds) + 9.47368421053deg);
-		}
-		&.wheel-20 {
-			transform: rotate((360 * $rounds) + 27deg);
-		}
-		&.wheel-21 {
-			transform: rotate((360 * $rounds) + 42.8571428572deg);
-		}
-		&.wheel-22 {
-			transform: rotate((360 * $rounds) + 57.2727272727deg); //testt
-		}
-		&.wheel-23 {
-			transform: rotate((360 * $rounds) + 70.4347826086deg);
-		}
-		&.wheel-24 {
-			transform: rotate((360 * $rounds) + 82.5deg);
-		}
-	}
-	
-	&-20 {
-		&.wheel-20 {
-			transform: rotate((360 * $rounds) + 9deg);
-		}
-		&.wheel-21 {
-			transform: rotate((360 * $rounds) + 25.7142857143deg);
-		}
-		&.wheel-22 {
-			transform: rotate((360 * $rounds) + 40.9090909091deg);
-		}
-		&.wheel-23 {
-			transform: rotate((360 * $rounds) + 54.7826086956deg);
-		}
-		&.wheel-24 {
-			transform: rotate((360 * $rounds) + 67.5deg);
-		}
-	}
-	
-	&-21 {
-		&.wheel-21 {
-			transform: rotate((360 * $rounds) + 8.57142857143deg);
-		}
-		&.wheel-22 {
-			transform: rotate((360 * $rounds) + 24.5454545455deg);
-		}
-		&.wheel-23 {
-			transform: rotate((360 * $rounds) + 39.1304347826deg);
-		}
-		&.wheel-24 {
-			transform: rotate((360 * $rounds) + 52.5deg);
-		}
-	}
-	
-	&-22 {
-		&.wheel-22 {
-			transform: rotate((360 * $rounds) + 8.18181818182deg);
-		}
-		&.wheel-23 {
-			transform: rotate((360 * $rounds) + 23.4782608696deg);
-		}
-		&.wheel-24 {
-			transform: rotate((360 * $rounds) + 37.5deg);
-		}
-	}
-	
-	&-23 {
-		&.wheel-23 {
-			transform: rotate((360 * $rounds) + 7.82608695652deg);
-		}
-		&.wheel-24 {
-			transform: rotate((360 * $rounds) + 22.5deg);
-		}
-	}
-	
-	&-24 {
-		&.wheel-24 {
-			transform: rotate((360 * $rounds) + 7.5deg);
 		}
 	}
 }
