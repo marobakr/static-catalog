@@ -105,13 +105,13 @@
           left: 0;
           top: 0;
           transform: translate(-50%, -50%);
-          animation: left-top-to-right-down 2s forwards;
+          animation: left-top-to-right-down $animation-delay forwards;
         }
         #{$rtl} & {
           left: 100%;
           top: 0;
           transform: translate(-50%, -50%);
-          animation: right-top-to-left-down 2s forwards;
+          animation: right-top-to-left-down $animation-delay forwards;
         }
       }
 
