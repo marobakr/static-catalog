@@ -1,0 +1,38 @@
+// Imports
+@import "../imports/functions";
+
+/******** START: Challenges Promo - Action ********/
+.acn {
+  &-action {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    
+    &-notification {
+      position: absolute;
+
+      top: 0.75rem;
+      
+      #{$ltr} & {
+        right: 0.75rem;
+      }
+      #{$rtl} & {
+        left: 0.75rem;
+      }
+    }
+
+    &-ball {
+      position: absolute;
+      bottom: -0.5rem;
+      
+      #{$ltr} & {
+        right: -0.5rem;
+      }
+      #{$rtl} & {
+        left: -0.5rem;
+      }
+    }
+  }
+}
+/******** END: Challenges Promo - Action ********/

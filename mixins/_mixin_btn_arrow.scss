@@ -1,0 +1,22 @@
+@mixin btn-arrow($arrow-color) {
+  display: flex;
+  align-items: center;
+
+  &::after {
+    content: "";
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-top: 1px solid $arrow-color;
+    border-right: 1px solid $arrow-color;
+    
+    #{$ltr} & {
+      margin-left: 2px;
+      transform: rotate(45deg);
+    }
+    #{$rtl} & {
+      margin-right: 2px;
+      transform: rotate(-135deg);
+    }
+  }
+}
