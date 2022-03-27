@@ -1,0 +1,20 @@
+// Imports
+@import "../imports/functions";
+
+/******** START: WOW Promo ********/
+
+#{$ng-deep} body {
+  overflow: visible !important;
+}
+
+.wow {
+  // .wow-container
+  &-container {
+    min-height: 100vh;
+    background-color: $color-monochrome-silver;
+    background-repeat: repeat;
+    position: relative;
+    overflow: hidden;
+  }
+}
+/******** END: WOW Promo ********/

@@ -1,0 +1,111 @@
+// Imports
+@import "../imports/functions";
+
+/******** START: Promo - Actions ********/
+.promo {
+  &-action {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    
+    &-notification {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 1.75rem;
+      height: 1.75rem;
+      color: $color-white;
+      background-color: $color-primary-red;
+      position: absolute;
+      bottom: -0.25rem;
+      
+      #{$ltr} & {
+        right: -0.5rem;
+      }
+      #{$rtl} & {
+        left: -0.5rem;
+      }
+    }
+
+    &-subtitle {
+      justify-content: center;
+      @include btn-arrow($color-monochrome-dark-grey);
+    }
+
+    &-failed {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100%;
+      color: $color-primary-red;
+      background-color: $color-monochrome-aluminium;
+    }
+
+    &-border {
+      padding-top: 1rem;
+      border-top: 4px solid $color-primary-red;
+    }
+
+    &-locked {
+      user-select: none;
+      pointer-events: none;
+      
+      * {
+        pointer-events: none;
+      }
+  
+      .card-wrapper {
+        filter: blur(8px);
+      }
+  
+      .card-locked-icon {
+        display: flex;
+      }
+    }
+
+    &-bg {
+      background-repeat: no-repeat;
+      background-position: top;
+      background-size: cover;
+      margin-bottom: 1rem;
+      height: calc(100% - 1rem) !important;
+    }
+  }
+
+  &-card-gift {
+    width: 180px;
+    height: 100%;
+    padding: 1.5rem;
+    background-color: $color-white;
+    position: relative;
+    
+    @include media-breakpoint-up(lg) {
+      width: 100%;
+    }
+
+    .card-wrapper {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+  }
+}
+
+.card-locked-icon {
+  display: none;
+  justify-content: center;
+  align-items: center;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  
+  & > * {
+    width: 60px;
+    height: 60px;
+  }
+}
+/******** END: Promo - Actions ********/
