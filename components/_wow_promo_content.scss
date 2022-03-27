@@ -10,12 +10,14 @@
 .wow {
   &-content {
     position: fixed;
-    bottom: 0;
     width: 100%;
     min-height: 550px;
     padding: 2rem 1rem;
-    transform: translateY(100%);
-    animation:topToBottom 0.5s forwards;
+    bottom: 0;
+    transform: translateY(150%);
+    animation:topToBottom 1s forwards;
+    animation-delay: 1.5s;
+    z-index: 1;
 
     &:after {
       content: "";
