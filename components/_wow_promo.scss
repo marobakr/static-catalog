@@ -16,32 +16,28 @@
     position: relative;
     overflow: hidden;
 
-    &:after {
-      content: "";
-      background: url(/assets/images/wow-promo/Avatar-2.png)  no-repeat center;
+    &-avatar {
+      background-repeat: repeat;
       position: absolute;
       top: 0;
       bottom: 0;
+      z-index: 0;
+      width: 200%;
+      &-1 {
       left: 100%;
-      z-index: 0;
-      width: 200%;
       animation:leftToRight 1s forwards;
-    }
-    &:before {
-      content: "";
-      background: url(/assets/images/wow-promo/Avatar-1.png) no-repeat center;
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      right: 100%;
-      z-index: 0;
-      width: 200%;
-      animation:rightToLeft 1s forwards;
+      }
+
+      &-2 {
+        right: 100%;
+        animation:rightToLeft 1s forwards;
+      }
+
     }
   }
 }
 
-@-webkit-keyframes leftToRight {
+@keyframes leftToRight {
   0% {
     left: 100%;
   }
@@ -50,7 +46,7 @@
   }
 }
 
-@-webkit-keyframes rightToLeft {
+@keyframes rightToLeft {
   0% {
     right: 100%;
   }
