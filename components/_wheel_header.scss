@@ -1,0 +1,23 @@
+// Imports
+@import "../imports/functions";
+
+/******** START: Wheel Header ********/
+.wheel {
+  &-header {
+    position: relative;
+    z-index: 10;
+
+    &-title {
+      font-size: 2rem;
+      margin: 1.5rem 0;
+      text-transform: capitalize;
+    }
+
+    &-dashed {
+      padding: 0.75rem;
+      border: 2px dashed  $color-white;
+      box-shadow: inset 0px 0px 16px #D1C900;
+    }
+  }
+}
+/******** END: Wheel Header ********/

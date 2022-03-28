@@ -1,0 +1,599 @@
+// Imports
+@import "../imports/functions";
+
+%wheel-centering {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+}
+
+/******** START: Wheel Spinner ********/
+.wheel {
+	&-circle {
+		width: 100%;
+		height: 100%;
+		background-repeat: no-repeat;
+		background-size: cover;
+		background-position: center;
+		transition: all 0s;
+	}
+	
+	&-spinner {
+		transition: all 6s ease-in-out;
+		
+		&.transition-0 {
+			transition: all 0s;
+		}
+
+		&-container {
+			position: relative;
+		}
+		
+		width: 300px;
+		height: 300px;
+		margin: 0 auto;
+		position: relative;
+		z-index: 2;
+	
+		@media (min-width: 360px) {
+			width: 340px;
+			height: 340px;
+		}
+	
+		@include media-breakpoint-up(md) {
+			width: 380px;
+			height: 380px;
+		}
+	
+		@include media-breakpoint-up(lg) {
+			width: 440px;
+			height: 440px;
+		}
+	
+		&-btn {
+			@extend %wheel-centering;
+			$btn-dimensions: 70px;
+			width: $btn-dimensions;
+			height: $btn-dimensions;
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			color: $color-primary-red;
+			background-color: $color-secondary-lemon-yellow;
+			border-radius: 50%;
+			z-index: 5;
+			user-select: none;
+			cursor: pointer;
+		}
+		
+		&-mark {
+			width: 30px;
+			position: absolute;
+			width: 30px;
+			top: 26px;
+			left: 50%;
+			transform: translateX(-50%);
+			z-index: 3;
+			
+			@include media-breakpoint-up(lg) {
+				width: 34px;
+				top: 28px;
+			}
+
+			&.rolling {
+				transform-origin: 50% 0;
+				transition: all 0.5s linear;
+				animation-duration: 0.65s;
+				animation-fill-mode: forwards;
+				animation-iteration-count: infinite;
+				animation-name: rolling;
+				animation-timing-function: linear;
+			}
+		}
+	
+		&-flash {
+			width: 160%;
+			height: 160%;
+			@extend %wheel-centering;
+			z-index: 0;
+		}
+	
+		&-bubbles {
+			width: 100%;
+			height: 100%;
+			position: absolute;
+			top: 50%;
+			left: 50%;
+			transform: translate(-50%, -50%) scale(3.5);
+			z-index: 1;
+			
+			@include media-breakpoint-up(lg) {
+				transform: translate(-50%, -50%) scale(1.75);
+			}
+		}
+	
+		&-loader {
+			width: 100%;
+			height: 100%;
+			@extend %wheel-centering;
+			z-index: 5;
+			transition: all 0.25s linear;
+			opacity: 0;
+			pointer-events: none;
+		}
+	}
+}
+
+@for $i from 4 through 24 {
+	.wheel-#{$i} { 
+		& > [class*="slice-"]:not(:nth-child(-n+#{$i})) {
+			display: none;
+		}
+	}
+}
+
+.slice {
+	width: 34px;
+	height: 50%;
+	text-align: center;
+	position: absolute;
+	top: 0;
+	left: 50%;
+	transform: translateX(-50%);
+	transform-origin: bottom;
+}
+
+.gift {
+	&s-wrapper {
+		width: 100%;
+		height: 80%;
+		transform-origin: 50% 0;
+		overflow: hidden;
+
+		@include media-breakpoint-up(lg) {
+			height: 65%;
+		}
+		
+		// Scaling
+		.wheel-4 & {
+			transform: scale(1.55);
+
+			@include media-breakpoint-up(lg) {
+				transform: scale(2.35);
+			}
+		}
+
+		.wheel-5 &,
+		.wheel-6 &,
+		.wheel-7 & {
+			transform: scale(1.5);
+
+			@include media-breakpoint-up(lg) {
+				transform: scale(2.25);
+			}
+		}
+
+		.wheel-8 &,
+		.wheel-9 & {
+			transform: scale(1.45);
+
+			@include media-breakpoint-up(lg) {
+				transform: scale(2.2);
+			}
+		}
+
+		.wheel-10 & {
+			transform: scale(1.45);
+
+			@include media-breakpoint-up(lg) {
+				transform: scale(2.15);
+			}
+		}
+
+		.wheel-11 & {
+			transform: scale(1.4);
+
+			@include media-breakpoint-up(lg) {
+				transform: scale(2.05);
+			}
+		}
+
+		.wheel-12 & {
+			transform: scale(1.4);
+
+			@include media-breakpoint-up(lg) {
+				transform: scale(1.95);
+			}
+		}
+
+		.wheel-13 & {
+			transform: scale(1.4);
+
+			@include media-breakpoint-up(lg) {
+				transform: scale(1.95);
+			}
+		}
+
+		.wheel-14 & {
+			transform: scale(1.3);
+
+			@include media-breakpoint-up(lg) {
+				transform: scale(1.85);
+			}
+		}
+
+		.wheel-15 & {
+			transform: scale(1.25);
+
+			@include media-breakpoint-up(lg) {
+				transform: scale(1.8);
+			}
+		}
+
+		.wheel-16 & {
+			transform: scale(1.25);
+
+			@include media-breakpoint-up(lg) {
+				transform: scale(1.75);
+			}
+		}
+
+		.wheel-17 &,
+		.wheel-18 & {
+			transform: scale(1.2);
+
+			@include media-breakpoint-up(lg) {
+				transform: scale(1.75);
+			}
+		}
+
+		.wheel-19 & {
+			transform: scale(1.13);
+
+			@include media-breakpoint-up(lg) {
+				transform: scale(1.7);
+			}
+		}
+
+		.wheel-20 & {
+			transform: scale(1.1);
+
+			@include media-breakpoint-up(lg) {
+				transform: scale(1.65);
+			}
+		}
+
+		.wheel-21 & {
+			transform: scale(1.1);
+
+			@include media-breakpoint-up(lg) {
+				transform: scale(1.6);
+			}
+		}
+
+		.wheel-22 & {
+			transform: scale(1.05);
+
+			@include media-breakpoint-up(lg) {
+				transform: scale(1.5);
+			}
+		}
+		
+		.wheel-23 & {
+			transform: scale(1.25);
+
+			@include media-breakpoint-up(lg) {
+				transform: scale(1.3);
+			}
+		}
+		
+		.wheel-24 & {
+			@include media-breakpoint-up(lg) {
+				transform: scale(1.25);
+			}
+		}
+		
+		[class*="gift-"] {
+			width: 100%;
+			height: 100%;
+		}
+	}
+	
+	// Mass Gifts
+	&s-mass {
+		.gift-16 {
+			background-position: -8px 0;
+		}
+		
+		.gift-17 {
+			background-position: -78px 0;
+		}
+		
+		.gift-18 {
+			background-position: -148px 0;
+		}
+		
+		.gift-19 {
+			background-position: -218px 0;
+		}
+		
+		.gift-20 {
+			background-position: -288px 0;
+		}
+		
+		.gift-21 {
+			background-position: -358px 0;
+		}
+		
+		.gift-22 {
+			background-position: -428px 0;
+		}
+		
+		.gift-23 {
+			background-position: -498px 0;
+		}
+		
+		.gift-24 {
+			background-position: -568px 0;
+		}
+		
+		.gift-26 {
+			background-position: -638px 0;
+		}
+		
+		.gift-27 {
+			background-position: -708px 0;
+		}
+		
+		.gift-28 {
+			background-position: -778px 0;
+		}
+		
+		.gift-29 {
+			background-position: -8px -150px;
+		}
+		
+		.gift-30 {
+			background-position: -78px -150px;
+		}
+		
+		.gift-31 {
+			background-position: -148px -150px;
+		}
+		
+		.gift-32 {
+			background-position: -218px -150px;
+		}
+		
+		.gift-34 {
+			background-position: -288px -150px;
+		}
+		
+		.gift-35 {
+			background-position: -358px -150px;
+		}
+		
+		.gift-36 {
+			background-position: -428px -150px;
+		}
+		
+		.gift-37 {
+			background-position: -498px -150px;
+		}
+		
+		.gift-38 {
+			background-position: -568px -150px;
+		}
+		
+		.gift-39 {
+			background-position: -638px -150px;
+		}
+		
+		.gift-40 {
+			background-position: -708px -150px;
+		}
+		
+		.gift-41 {
+			background-position: -778px -150px;
+		}
+		
+		.gift-42 {
+			background-position: -8px -300px;
+		}
+		
+		.gift-43 {
+			background-position: -78px -300px;
+		}
+		
+		.gift-47 {
+			background-position: -148px -300px;
+		}
+		
+		.gift-48 {
+			background-position: -218px -300px;
+		}
+		
+		.gift-49 {
+			background-position: -288px -300px;
+		}
+		
+		.gift-50 {
+			background-position: -358px -300px;
+		}
+		
+		.gift-51 {
+			background-position: -428px -300px;
+		}
+		
+		.gift-52 {
+			background-position: -498px -300px;
+		}
+		
+		.gift-53 {
+			background-position: -568px -300px;
+		}
+		
+		.gift-54 {
+			background-position: -638px -300px;
+		}
+		
+		.gift-55 {
+			background-position: -708px -300px;
+		}
+		
+		.gift-56 {
+			background-position: -778px -300px;
+		}
+		
+		.gift-57 {
+			background-position: -8px -450px;
+		}
+		
+		.gift-58 {
+			background-position: -78px -450px;
+		}
+	}
+
+	// Red Gifts
+	&s-red {
+		.gift-54 {
+			background-position: -8px 0;
+		}
+		
+		.gift-55 {
+			background-position: -78px 0;
+		}
+		
+		.gift-56 {
+			background-position: -148px 0;
+		}
+		
+		.gift-57 {
+			background-position: -218px 0;
+		}
+		
+		.gift-58 {
+			background-position: -288px 0;
+		}
+		
+		.gift-59 {
+			background-position: -358px 0;
+		}
+		
+		.gift-60 {
+			background-position: -428px 0;
+		}
+		
+		.gift-61 {
+			background-position: -498px 0;
+		}
+		
+		.gift-62 {
+			background-position: -568px 0;
+		}
+		
+		.gift-63 {
+			background-position: -638px 0;
+		}
+		
+		.gift-64 {
+			background-position: -708px 0;
+		}
+		
+		.gift-65 {
+			background-position: -778px 0;
+		}
+		
+		.gift-66 {
+			background-position: -8px -150px;
+		}
+		
+		.gift-67 {
+			background-position: -78px -150px;
+		}
+		
+		.gift-68 {
+			background-position: -148px -150px;
+		}
+		
+		.gift-69 {
+			background-position: -218px -150px;
+		}
+		
+		.gift-70 {
+			background-position: -288px -150px;
+		}
+		
+		.gift-72 {
+			background-position: -358px -150px;
+		}
+		
+		.gift-72 {
+			background-position: -428px -150px;
+		}
+		
+		.gift-73 {
+			background-position: -498px -150px;
+		}
+		
+		.gift-74 {
+			background-position: -568px -150px;
+		}
+		
+		.gift-75 {
+			background-position: -638px -150px;
+		}
+		
+		.gift-76 {
+			background-position: -708px -150px;
+		}
+		
+		.gift-81 {
+			background-position: -778px -150px;
+		}
+		
+		.gift-82 {
+			background-position: -8px -300px;
+		}
+		
+		.gift-83 {
+			background-position: -78px -300px;
+		}
+		
+		.gift-84 {
+			background-position: -148px -300px;
+		}
+		
+		.gift-85 {
+			background-position: -218px -300px;
+		}
+		
+		.gift-86 {
+			background-position: -288px -300px;
+		}
+		
+		.gift-87 {
+			background-position: -358px -300px;
+		}
+	}
+}
+
+@keyframes rolling {
+  0% {
+    transform: translateX(-50%) rotate(0deg);
+  }
+  25% {
+    transform: translateX(-50%) rotate(20deg);
+  }
+  50% {
+    transform: translateX(-50%) rotate(0deg);
+  }
+  75% {
+    transform: translateX(-50%) rotate(-20deg);
+  }
+  100% {
+    transform: translateX(-50%) rotate(0deg);
+  }
+}
+/******** END: Wheel Spinner ********/

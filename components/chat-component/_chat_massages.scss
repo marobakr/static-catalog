@@ -161,7 +161,7 @@ $sender-icon-width: 55px;
   .message-text {
     background-color: $white;
     padding: 15px;
-    border-radius: $border-radius;
+    border-radius: 6px;
     box-shadow: $box-shadow;
     width: 100%;
 
@@ -475,7 +475,7 @@ $sender-icon-width: 55px;
     align-items: flex-start;
     justify-content: flex-start;
   }
-  
+
   #{$ltr} & {
     margin-right: 0.8rem;
   }
