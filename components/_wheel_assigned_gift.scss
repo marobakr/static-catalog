@@ -35,7 +35,10 @@
   }
 
   &-bubbles {
+    // Spcial handling for Android flicker
+    @include scale-fix();
     width: 100%;
+    height: 100%;
     position: absolute;
     top: 50%;
     left: 50%;
@@ -54,6 +57,10 @@
     z-index: -1;
     transform: translate(-50%, -100%);
     opacity: 0.9;
+    
+    @include media-breakpoint-up(lg) {
+      box-shadow: 0px 10px 50px 170px #fff;
+    }
   }
 }
 /******** END: Wheel Assigned Gift ********/
