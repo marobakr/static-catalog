@@ -156,6 +156,10 @@
 		@include media-breakpoint-up(lg) {
 			height: 65%;
 		}
+
+		& > span {
+			background-position: -778px -450px;
+		}
 		
 		// Scaling
 		.wheel-4 & {
