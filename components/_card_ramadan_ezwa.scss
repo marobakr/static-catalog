@@ -67,7 +67,7 @@ $ezwa-img-height-default: 192px;
 
     &-img {
       position: relative;
-       img {
+       &-hub {
          height: 250px;
        }
       // For iPhone4
