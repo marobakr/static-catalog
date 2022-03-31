@@ -201,16 +201,20 @@ $ezwa-img-height-default: 192px;
 
       &-amount {
         margin-bottom: 10px;
-        #{$ltr} & {
-          text-align: right;
-        }
-        #{$rtl} & {
-          text-align: right;
-        }
+        text-align: right;
+      }
+      &-amount-hub {
+        position: absolute;
+        bottom: 1rem;
+        padding: 1rem 2rem;
+        color: $color-white;
+        margin-bottom: 0;
+        text-align: right;
       }
     }
 
     .card-ramadan-ezwa-title {
+      text-align: left;
       @include media-breakpoint-down(sm) {
         // START: Mobile size
         font-size: 1.4rem;
