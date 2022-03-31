@@ -21,6 +21,15 @@
       background: linear-gradient(90deg, rgba(153,0,0,1) 0%, rgba(153,0,0,1) 0%, rgba(255,0,0,1) 100%);
     }
   }
+
+  &-to-bottom{
+    &-silver-white{
+      background-image: linear-gradient(to bottom, #cccccc, #ffffff);
+    }
+    &-maroon-red{
+      background-image: linear-gradient(to bottom, #990000, #e60000);
+    }
+  }
   
   
   &-black {
@@ -92,5 +101,9 @@
     &-linkedin {
       background: #2967bc;
     }
+  }
+
+  &-none {
+    background: none;
   }
 }

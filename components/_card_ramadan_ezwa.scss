@@ -17,6 +17,7 @@ $ezwa-img-height-default: 192px;
   line-height: 1.25;
   position: relative;
   overflow: hidden;
+  min-height: 140px;
 
   // Card Header
   &-header {
