@@ -20,6 +20,14 @@
       justify-content: center;
     }
 
+    &-text {
+      width: 60vw;
+      
+      @include media-breakpoint-up(md) {
+        width: 100%;
+      }
+    }
+
     &-bg {
       position: fixed;
       bottom: 0;
@@ -31,7 +39,7 @@
       display: none;
     }
 
-    &-notification{
+    &-notification {
       position: fixed;
       bottom: 6rem;
       z-index: 6;
@@ -70,8 +78,13 @@
     &-spin {
       position: fixed;
       z-index: 5;
-      width: 120px;
-      height: 120px;
+      width: 100px;
+      height: 100px;
+
+      @include media-breakpoint-up(md) {
+        width: 120px;
+        height: 120px;
+      }
 
       #{$ltr} & {
         left: calc(100% - 2rem);
@@ -81,7 +94,7 @@
       #{$rtl} & {
         left: 2rem;
         top: calc(100% - 1rem);
-        transform: translate( 0, -100%);
+        transform: translate(0, -100%);
       }
 
       &-img {
