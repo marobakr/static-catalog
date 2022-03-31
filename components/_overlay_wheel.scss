@@ -76,10 +76,10 @@
     }
 
     &-spin {
-      position: fixed;
-      z-index: 5;
       width: 100px;
       height: 100px;
+      position: fixed;
+      z-index: 5;
 
       @include media-breakpoint-up(md) {
         width: 120px;
