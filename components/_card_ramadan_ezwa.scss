@@ -198,6 +198,16 @@ $ezwa-img-height-default: 192px;
           // END: Desktop size
         }
       }
+
+      &-amount {
+        margin-bottom: 10px;
+        #{$ltr} & {
+          text-align: right;
+        }
+        #{$rtl} & {
+          text-align: right;
+        }
+      }
     }
 
     .card-ramadan-ezwa-title {
