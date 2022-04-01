@@ -1,0 +1,103 @@
+// Imports
+@import "../imports/functions";
+
+/******** START: Wheel Home ********/
+.wheel {
+  &-container {
+    min-height: 100vh;
+    color: $color-white;
+    background-color: $color-primary-red;
+    filter: blur(0);
+		transition: all 1s linear;
+    overflow: hidden;
+  }
+
+  &-gifts {
+    padding: 1.5rem 0 0;
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+    background-color: #9D0000;
+    position: relative;
+    z-index: 10;
+
+    
+    @include media-breakpoint-up(lg) {
+      padding: 2rem 0 0;
+      border-radius: 0;
+    }
+
+    &-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 0.75rem;
+      margin-bottom: 1.5rem;
+      border-bottom: 1px solid rgba($color-white, 0.45);
+
+      .btn-redirection {
+        cursor: pointer;
+        position: relative;
+
+        #{$ltr} & {
+          padding-right: 1rem;
+        }
+        
+        #{$rtl} & {
+          padding-left: 1rem;
+        }
+
+        &::after {
+          content: "";
+          width: 10px;
+          height: 10px;
+          border-top: 1px solid ;
+          display: inline-block;
+          position: absolute;
+          top: 50%;
+
+          #{$ltr} & {
+            border-right: 1px solid $color-white;
+            transform: translateY(-50%) rotate(45deg);
+            right: 0;
+          }
+
+          #{$rtl} & {
+            border-left: 1px solid $color-white;
+            transform: translateY(-50%) rotate(-45deg);
+            left: 0;
+          }
+        }
+      }
+    }
+  }
+
+  &-shimmer {
+		width: 300px;
+		height: 300px;
+		border: 8px solid $color-digital-dark-red;
+    border-radius: 50%;
+    margin: 2rem auto;
+    animation-duration: 2s;
+    animation-fill-mode: forwards;
+    animation-iteration-count: infinite;
+    animation-name: shimmer;
+    animation-timing-function: linear;
+    background: linear-gradient(125deg, $color-digital-dark-red 12%, $color-primary-red 25%, $color-digital-dark-red 36%);
+    background-size: 1200px 100%;
+    user-select: none;
+
+    @include media-breakpoint-up(lg) {
+			width: 420px;
+			height: 420px;
+		}
+	}
+}
+
+.promo-gift-shimmer {
+  width: 180px;
+  
+  @include media-breakpoint-up(lg) {
+    width: auto;
+  }
+}
+/******** END: Wheel Home ********/

@@ -1,0 +1,82 @@
+// Imports
+@import "../../imports/functions";
+
+/******** START: Chat Charts ********/
+.charts-container {
+  margin-block: 0.4rem 1rem;
+
+  &-title {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 0;
+    direction: ltr;
+  }
+
+  &-body {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+
+    .contents {
+      &-body {
+        &-month {
+          font-size: 15px;
+        }
+
+        &-money {
+          font-weight: 700;
+          font-size: 1rem;
+          margin-inline-start: 0.2rem;
+        }
+      }
+    }
+
+    .bars {
+      display: flex;
+      justify-content: flex-end;
+      align-items: flex-end;
+
+      .single-column {
+        display: flex;
+        flex-flow: column;
+        align-items: center;
+        justify-content: flex-start;
+        margin-inline-start: 0.5rem;
+
+        &-body {
+          display: flex;
+          max-height: 305px;
+          width: 12px;
+          justify-content: space-around;
+          align-items: flex-end;
+        }
+
+        &-footer {
+          color: $color-secondary-turquoise;
+          font-size: 14px;
+        }
+      }
+
+
+      [class*="chart-bar"] {
+        border-radius: 6px;
+        transition: all 0.8s ease;
+        border-color: transparent;
+        width: 12px;
+        position: relative;
+        height: 0;
+        background-color: $color-secondary-turquoise;
+
+        &:hover {
+          opacity: 0.75;
+        }
+      }
+    }
+  }
+}
+
+.opacity-half {
+  opacity: 0.5;
+}
+
+/******** START: Chat Charts ********/

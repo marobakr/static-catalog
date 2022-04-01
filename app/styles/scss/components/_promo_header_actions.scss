@@ -1,0 +1,28 @@
+// Imports
+@import "../imports/functions";
+
+/******** START: Promo ********/
+
+#{$ng-deep} body {
+  overflow: visible !important;
+}
+
+.promo {
+  // .promo-header
+  &-header {
+    &-wrapper {
+      position: relative;
+    }
+
+    &-content {
+      margin-top: -100px;
+    }
+
+    &-img {
+      min-height: 200px;
+      position: relative;
+      z-index: -1;
+    }
+  }
+}
+/******** END: Promo ********/
