@@ -67,9 +67,11 @@ $ezwa-img-height-default: 192px;
 
     &-img {
       position: relative;
-       &-hub {
-         height: 250px;
-       }
+
+      &-hub {
+        height: 250px;
+      }
+      
       // For iPhone4
       @include screen-device(iphone4, portrait) {
         min-height: 160px;
@@ -207,6 +209,7 @@ $ezwa-img-height-default: 192px;
         margin-bottom: 10px;
         text-align: right;
       }
+      
       &-amount-hub {
         position: absolute;
         bottom: 1.25rem;
