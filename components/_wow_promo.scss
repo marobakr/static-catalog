@@ -1,0 +1,57 @@
+// Imports
+@import "../imports/functions";
+
+/******** START: WOW Promo ********/
+
+#{$ng-deep} body {
+  overflow: visible !important;
+}
+
+.wow {
+  // .wow-container
+  &-container {
+    min-height: 100vh;
+    // background: url(/assets/images/wow-promo/Avatars.png) repeat center;
+    background-color: $color-monochrome-silver;
+    position: relative;
+    overflow: hidden;
+
+    &-avatar {
+      background-repeat: repeat;
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      z-index: 0;
+      width: 200%;
+      &-1 {
+      left: 100%;
+      animation:leftToRight 1s forwards;
+      }
+
+      &-2 {
+        right: 100%;
+        animation:rightToLeft 1s forwards;
+      }
+
+    }
+  }
+}
+
+@keyframes leftToRight {
+  0% {
+    left: 100%;
+  }
+  100% {
+    left: 0;
+  }
+}
+
+@keyframes rightToLeft {
+  0% {
+    right: 100%;
+  }
+  100% {
+    right: -50%; 
+  }
+}
+/******** END: WOW Promo ********/

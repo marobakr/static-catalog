@@ -3,7 +3,15 @@
 .radius {
   border-radius: $font-size-base * .5;
 
-  &-2x { border-radius:  $font-size-base * 1 }
+  &-2x {
+    border-radius:  $font-size-base * 1;
+
+    &-t {
+      border-top-left-radius: $font-size-base * 1;
+      border-top-right-radius: $font-size-base * 1;
+    }
+  }
+
   &-3x { border-radius:  $font-size-base * 1.4 }
   &-circle { border-radius:  $font-size-base * 99 }
 
@@ -38,4 +46,8 @@
       border-bottom-left-radius: $font-size-base * .5;
     }
   }
+}
+
+[class*="radius"] {
+  transform: translateZ(0);
 }

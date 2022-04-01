@@ -1,0 +1,128 @@
+// Imports
+@import "../imports/functions";
+
+%card-young-settings {
+  position: relative;
+  z-index: 1;
+  transition: all 0.25s ease;
+}
+$card-young-hover-space: -1px;
+
+/******** START: Card Young ********/
+.card-young {
+  &-wrapper {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  // width: 110px;
+  height: 150px;
+  text-align: center;
+  background-color: $color-white;
+  position: relative;
+  overflow: hidden;
+  
+  
+  @include media-breakpoint-up(md) {
+    // START: Tablet size
+    // height: 124px;
+    // END: Tablet size
+  }
+  
+  @include media-breakpoint-up(lg) {
+    // START: Desktop size
+    height: 150px;
+    // END: Desktop size
+  }
+
+
+  &-icon {
+    display: inline-flex;
+    justify-content:center;
+    align-items: center;
+    background: $color-white;
+    @extend %card-young-settings;
+    bottom: 1px;
+  }
+  
+  &-title {
+    min-height: 20px;
+    @extend %card-young-settings;
+    margin: 0.75rem 0 0;
+    line-height: 1;
+    position: relative;
+    top: 1px;
+    transition: all 0.2s ease;
+    
+    @include media-breakpoint-up(md) {
+      // START: Tablet size
+      min-height: 28px;
+      // END: Tablet size
+    }
+    
+    @include media-breakpoint-up(lg) {
+      // START: Desktop size
+      min-height: 32px;
+      // END: Desktop size
+    }
+  }
+  
+  &-checked {
+    &::after {
+      content: "";
+      display: block;
+      width: 100%;
+      height: 0;
+      background-color: $color-primary-red;
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      transition: all 0.25s ease-out;
+      opacity: 0;
+    }
+  }
+
+  &-checker {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 2;
+    opacity: 0;
+    cursor: pointer;
+
+    &:checked {
+      & + .card-young-checked {
+        &::after {
+          height: 100%;
+          opacity: 1;
+        }
+      }
+
+      & ~ .card-young-icon {
+        bottom: $card-young-hover-space;
+      }
+    
+      & ~ .card-young-title {
+        top: $card-young-hover-space;
+        color: $color-white;
+      }
+    }
+  }
+
+  &:hover {
+    .card-young-icon {
+      bottom: $card-young-hover-space;
+    }
+  
+    .card-young-title {
+      top: $card-young-hover-space;
+    }
+  }
+}
+/******** END: Card Young ********/

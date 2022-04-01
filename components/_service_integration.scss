@@ -1,0 +1,13 @@
+// Imports
+@import "../imports/functions";
+
+/******** START: Service Integration ********/
+.service-integration-list {
+  list-style: none;
+
+  li {
+    border-bottom: 1px dashed $color-monochrome-silver;
+    text-transform: capitalize;
+  }
+}
+/******** END: Service Integration ********/
