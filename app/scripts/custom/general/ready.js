@@ -25,4 +25,7 @@ $(document).ready(function () {
   setTimeout(() => {
     showStickyBannerOverlay();
   }, 2000);
+
+  // Tracking Buttons handling
+  btnLink();
 });
