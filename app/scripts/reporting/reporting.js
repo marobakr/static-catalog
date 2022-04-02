@@ -42,6 +42,7 @@ const TrackingConfig = {
           }
       },
       ramadan22: {
+        // Main Cards
         miCard: {
           button_name: 'Ramadan22:MI Card',
           button_click: 'click'
@@ -58,12 +59,46 @@ const TrackingConfig = {
           button_name: 'Ramadan22:Mass Card',
           button_click: 'click'
         },
-        miRedirection: {
+        spocCard: {
+          button_name: 'Ramadan22:SPOC Card',
+          button_click: 'click'
+        },
+
+        // Redirect Actions
+        miMobile: {
+          button_name: 'Ramadan22:MI:Redirect to App',
+          button_click: 'click'
+        },
+        miDesktop: {
           button_name: 'Ramadan22:MI:Redirect to MI MGMT',
           button_click: 'click'
         },
-        appRedirection: {
-          button_name: 'Ramadan22:MI:Redirect to App',
+        contentMobile: {
+          button_name: 'Ramadan22:Content:Redirect to App',
+          button_click: 'click'
+        },
+        contentDesktop: {
+          button_name: 'Ramadan22:Content:Redirect to Web Page',
+          button_click: 'click'
+        },
+        massMobile: {
+          button_name: 'Ramadan22:Mass:Redirect to App',
+          button_click: 'click'
+        },
+        massDesktop: {
+          button_name: 'Ramadan22:Mass:Redirection to Recharge Page',
+          button_click: 'click'
+        },
+        redRedirection: {
+          button_name: 'Ramadan22:Red:Redirect to eShop Red',
+          button_click: 'click'
+        },
+        flexRedirection: {
+          button_name: 'Ramadan22:Flex:Redirect to Flex Page',
+          button_click: 'click'
+        },
+        dslRedirection: {
+          button_name: 'Ramadan22:Flex:Redirect to eShop DSL',
           button_click: 'click'
         },
         googlePlayRedirection: {
@@ -72,10 +107,6 @@ const TrackingConfig = {
         },
         appleStoreRedirection: {
           button_name: 'Ramadan22:SPOC:Redirect to Apple Store',
-          button_click: 'click'
-        },
-        tvHits: {
-          button_name: 'Ramadan22:Content:TVHits',
           button_click: 'click'
         }
       }

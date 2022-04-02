@@ -35,11 +35,12 @@ function isMobile() {
 // Buttons link redirection 
 function btnLink() {
   const myBtn = $('.js-tagging-btn');
-  const deviceType = isMobile() ? 'data-href-mobile': 'data-href-desktop';
+  const hrefType = isMobile() ? 'data-href-mobile': 'data-href-desktop';
+  const trackingType = isMobile() ? 'data-tracking-mobile': 'data-tracking-desktop';
     
   myBtn.each( function () {
-    $(this).attr('data-href', $(this).attr(deviceType))
-    $(this).removeAttr('data-href-mobile data-href-desktop');
+    $(this).attr({'data-href': $(this).attr(hrefType), 'data-tracking': $(this).attr(trackingType)})
+    $(this).removeAttr('data-href-mobile data-href-desktop data-tracking-mobile data-tracking-desktop');
   });
 }
 
