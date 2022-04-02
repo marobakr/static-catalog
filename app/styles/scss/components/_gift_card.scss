@@ -1,7 +1,7 @@
 // Imports
 @import "../imports/functions";
 
-//START: Gift card
+/******** START: Gift Card ********/
 .gift-card {
   width: 215px;
   height: 100%;
@@ -17,12 +17,12 @@
   box-shadow: $box-shadow;
   overflow: hidden;
 
-  #{$rtl} & {
-    margin-left: $grid-gutter-width/2;
-  }
-
   #{$ltr} & {
     margin-right: $grid-gutter-width/2;
+  }
+  
+  #{$rtl} & {
+    margin-left: $grid-gutter-width/2;
   }
 
   .look-layer {
@@ -33,6 +33,8 @@
     align-items: center;
     position: absolute;
     background-color: rgba(153,153,153,0.6);
+    margin-top: -15px;
+    z-index: 5;
 
     .icon-look {
       width: 65px;
@@ -48,5 +50,4 @@
     }
   }
 }
-
-//END: Gift card
+/******** END: Gift Card ********/

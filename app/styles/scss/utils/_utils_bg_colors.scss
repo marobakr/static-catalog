@@ -11,7 +11,7 @@
   // Gradient direction Down to Top
   &-down{
     &-silver-white{
-      background: linear-gradient(180deg, rgba(2,0,36,1) 0%, rgba(204,204,204,0.2) 0%, rgba(255,255,255,1) 70%);
+      background: linear-gradient(180deg, rgba(2,0,36,1) 0%, rgba(204,204,204,0.2) 0%, rgba($color-white,1) 70%);
     }
   }
   
@@ -19,6 +19,15 @@
   &-left{
     &-maroon-red{
       background: linear-gradient(90deg, rgba(153,0,0,1) 0%, rgba(153,0,0,1) 0%, rgba(255,0,0,1) 100%);
+    }
+  }
+
+  &-to-bottom{
+    &-silver-white{
+      background-image: linear-gradient(to bottom, $color-monochrome-silver, $color-white);
+    }
+    &-maroon-red{
+      background-image: linear-gradient(to bottom, $color-digital-maroon, $color-primary-red);
     }
   }
   

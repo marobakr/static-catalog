@@ -29,5 +29,37 @@ $('.js-card-collapse .js-collapse-btn').on('click', function() {
 
 // If Smart mobile 
 function isMobile() {
-  return /Android|webOS|iPhone|iPad|iPod|BlackBerry/i.test(navigator.userAgent) ? true : false;
+  return /Android|webOS|iPhone|iPad|iPod|BlackBerry/i.test(navigator.userAgent);
 }
+
+// Buttons link redirection 
+function btnLink() {
+  const myBtn = $('.js-tagging-btn');
+  const deviceType = isMobile() ? 'data-href-mobile': 'data-href-desktop';
+    
+  myBtn.each( function () {
+    $(this).attr('data-href', $(this).attr(deviceType))
+    $(this).removeAttr('data-href-mobile data-href-desktop');
+  });
+}
+
+// Scroll to specific target 
+$(document).on('click', 'a[href^="#"]', function(e) {
+  // target element id
+  var id = $(this).attr('href');
+
+  // target element
+  var $id = $(id);
+  if ($id.length === 0) {
+    return;
+  }
+
+  // prevent standard hash navigation (avoid blinking in IE)
+  e.preventDefault();
+
+  // top position relative to the document
+  var pos = $id.offset().top;
+
+  // animated top scrolling
+  $('body, html').animate({scrollTop: pos});
+});
