@@ -1,0 +1,64 @@
+// Imports
+@import "~src/scss/imports/functions";
+
+#{$ng-deep} {
+  .chat-carousel {
+    .owl-dots {
+      bottom: -32px !important;
+    }
+  }
+}
+
+// Vars
+%card-plan-padding {
+  margin: 1rem;
+}
+
+$card-plan-border-color: $color-monochrome-silver;
+$card-plan-border: 1px solid $card-plan-border-color;
+
+/******** START: Card plan ********/
+.card {
+  &-plan {
+    background: $color-white;
+    margin-bottom: 1rem;
+    border: $card-plan-border;
+    overflow: hidden;
+
+    // Card Header
+    &-header {
+      @extend %card-plan-padding;
+
+      &-type {
+        display: flex;
+        align-items: center;
+        margin-bottom: 0.75rem;
+      }
+
+      &-icon {
+        #{$ltr} & {
+          margin-right: 0.5rem;
+        }
+
+        #{$rtl} & {
+          margin-left: 0.5rem;
+        }
+      }
+    }
+
+    // Card Body
+    &-body {
+      @extend %card-plan-padding;
+      padding-top: 1rem;
+      border-top: $card-plan-border;
+    }
+  }
+
+  &-collapsing {
+    &-list-item-icon {
+      margin-inline-end: 0.5rem;
+    }
+  }
+}
+
+/******** END: Card plan ********/

@@ -21,7 +21,7 @@ $sender-icon-width: 55px;
     left: 0;
     right: 0;
     background-color: $white;
-    z-index: 1;
+    z-index: 2;
     border-radius: $border-radius;
     box-shadow: $box-shadow;
     cursor: pointer;
@@ -484,4 +484,5 @@ $sender-icon-width: 55px;
     margin-left: 0.8rem;
   }
 }
+
 /******** END: Message With Icon ********/
