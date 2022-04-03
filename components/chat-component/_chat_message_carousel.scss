@@ -1,14 +1,6 @@
 // Imports
 @import "~src/scss/imports/functions";
 
-#{$ng-deep} {
-  .chat-carousel {
-    .owl-dots {
-      bottom: -32px !important;
-    }
-  }
-}
-
 // Vars
 %card-plan-padding {
   margin: 1rem;
@@ -61,4 +53,11 @@ $card-plan-border: 1px solid $card-plan-border-color;
   }
 }
 
+#{$ng-deep} {
+  .chat-carousel {
+    .owl-dots {
+      bottom: -32px !important;
+    }
+  }
+}
 /******** END: Card plan ********/
