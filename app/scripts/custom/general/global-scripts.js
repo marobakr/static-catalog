@@ -45,7 +45,7 @@ function btnLink() {
 }
 
 // Scroll to specific target 
-$(document).on('click', 'a[href^="#"]', function(e) {
+$(document).on('click', 'a[href^="#"], [data-href^="#"]', function(e) {
   // target element id
   var id = $(this).attr('href');
 
