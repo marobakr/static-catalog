@@ -59,6 +59,10 @@ const TrackingConfig = {
           button_name: 'Ramadan22:Mass Card',
           button_click: 'click'
         },
+        contentCard: {
+          button_name: 'Ramadan22:Content Card',
+          button_click: 'click'
+        },
         spocCard: {
           button_name: 'Ramadan22:SPOC Card',
           button_click: 'click'
