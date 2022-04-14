@@ -1,0 +1,20 @@
+// Imports
+@import "../imports/functions";
+
+/******** START: Section Visual ********/
+.section-visual {
+
+  &-img {
+    height: 100px;
+    
+    @include media-breakpoint-up(sm) {
+      height: 120px;
+    }
+    
+    @include media-breakpoint-up(md) {
+      width: 100%;
+      height: auto;
+    }
+  }
+}
+/******** END: Section Visual ********/
