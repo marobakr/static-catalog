@@ -160,6 +160,10 @@
 	background-position: -163px -904px;
 }
 
+%sprite-39 {
+	background-position: -303px -904px;
+}
+
 /******** START: Wheel Spinner ********/
 .wheel {
 	&-circle {
@@ -584,6 +588,10 @@
 		
 		.gift-58 {
 			@extend %sprite-38;
+		}
+
+		.gift-100 {
+			@extend %sprite-39;
 		}
 	}
 
