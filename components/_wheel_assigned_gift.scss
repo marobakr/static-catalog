@@ -35,7 +35,10 @@
   }
 
   &-bubbles {
+    // Spcial handling for Android flicker
+    @include scale-fix();
     width: 100%;
+    height: 100%;
     position: absolute;
     top: 50%;
     left: 50%;
@@ -44,16 +47,25 @@
   }
 
   .gift-glow {
-    width: 110px;
-    height: 110px;
+    $glow-dimension: 55vw;
+    $glow-dimension-lg: 255px;
+    width: $glow-dimension;
+    height: $glow-dimension;
     border-radius: 50%;
-    box-shadow: 0px 10px 50px 120px #fff;
+    background-color: $color-white;
+    box-shadow: 0px 10px 50px 160px $color-white;
     position: absolute;
     top: 50%;
     left: 50%;
     z-index: -1;
-    transform: translate(-50%, -100%);
+    transform: translate(-50%, -70%);
     opacity: 0.9;
+    
+    @include media-breakpoint-up(lg) {
+      width: $glow-dimension-lg;
+      height: $glow-dimension-lg;
+      box-shadow: 0px 10px 50px 170px $color-white;
+    }
   }
 }
 /******** END: Wheel Assigned Gift ********/

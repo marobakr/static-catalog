@@ -10,10 +10,10 @@
   box-shadow: $box-shadow-lg;
   overflow: hidden;
 
-  @include media-breakpoint-down(sm){
+  @include media-breakpoint-down(sm) {
     width: 100%;
     height: 100%;
-    top:0;
+    top: 0;
     left: 0;
   }
 
@@ -34,5 +34,4 @@
     position: relative;
   }
 }
-
 /******** END: Chat icon container ********/

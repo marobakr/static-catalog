@@ -10,12 +10,14 @@
 .wow {
   &-content {
     position: fixed;
-    bottom: 0;
     width: 100%;
     min-height: 550px;
     padding: 2rem 1rem;
-    transform: translateY(100%);
-    animation:topToBottom 0.5s forwards;
+    bottom: 0;
+    transform: translateY(150%);
+    animation:topToBottom 1s forwards;
+    animation-delay: 1s;
+    z-index: 1;
 
     &:after {
       content: "";
@@ -104,37 +106,37 @@
           opacity: 1;
           height: auto;
           animation: fadeOut 2s forwards;
-          animation-delay: 2s;
+          animation-delay: 3s;
         }
         &-2 {
           opacity: 0;
           height: 0;
           animation: fadeIn 2s forwards;
-          animation-delay: 3s;
+          animation-delay: 4s;
         }
         &-3 {
           opacity: 0;
           height: 0;
           animation: fadeIn 2s forwards;
-          animation-delay: 5s; // years time + years delay
+          animation-delay: 6s; // years time + years delay
         }
         &-4 {
           opacity: 0;
           height: 0;
           animation: fadeIn 2s forwards;
-          animation-delay: 6s;
+          animation-delay: 7s;
         }
         &-5 {
           opacity: 0;
           height: 0;
           animation: fadeIn 2s forwards;
-          animation-delay: 7s;
+          animation-delay: 8s;
         }
         &-6 {
           opacity: 0;
           height: 0;
           animation: fadeIn 2s forwards;
-          animation-delay: 8s;
+          animation-delay: 9s;
         }
       }
     }

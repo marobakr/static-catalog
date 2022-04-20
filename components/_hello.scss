@@ -10,16 +10,24 @@
     display: flex;
     align-items: center;
     min-height: 160px;
-
+    
+    .hello-lg & {
+      min-height: 320px;
+    }
+    
     @include media-breakpoint-up(sm) {
-      // START: Tablet size
       min-height: 200px;
-      // END: Tablet size
+
+      .hello-lg & {
+        min-height: 450px;
+      }
     }
     @include media-breakpoint-up(lg) {
-      // START: Desktop size
       min-height: 360px;
-      // END: Desktop size
+
+      .hello-lg & {
+        min-height: 600px;
+      }
     }
   }
 
