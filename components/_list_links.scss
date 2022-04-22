@@ -13,6 +13,10 @@
     &:first-child {
       border-top: 1px dotted $color-monochrome-silver;
     }
+
+    .white-list-link & {
+      border: 0;
+    }
   }
 }
 
@@ -28,6 +32,12 @@
     }
     .flex-list-link & {
       padding: 1rem;
+    }
+
+    .white-list-link & {
+      background: $color-white;
+      border-radius: $border-radius-default;
+      margin-bottom: 1rem;
     }
   }
 
