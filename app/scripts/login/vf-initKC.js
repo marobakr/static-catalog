@@ -18,9 +18,9 @@ if(isLogedIn){
 //---------------------------------------------------------------------
 
 var keycloak = new Keycloak({
-    url: 'https://web.vodafone.com.eg/auth',
+    url: 'https://test1.vodafone.com.eg/auth',
     realm: 'vf-realm',
-    clientId: 'website',
+    clientId: 'sherkety',
 
 });
 var deepLink;
@@ -30,7 +30,7 @@ function keycloakInitializer(deepLink) {
 	var lang =  location.pathname.split('/')[1];
 		   lang = lang =='en' || lang =='ar' ? lang : '';
     if(!deepLink){
-        keycloak.redirectUri = lang ?'https://web.vodafone.com.eg/'+lang+'/KClogin':'https://web.vodafone.com.eg/ar/KClogin';
+        keycloak.redirectUri = 'https://www.vodafone.com.eg/sherketyStaging/en/home';
     }
 
     keycloak.init({ 
@@ -52,9 +52,9 @@ function keycloakInitializer(deepLink) {
 		   
     if (window.location.href.indexOf('code') !== -1) {
         keycloak = new Keycloak({
-            url: 'https://web.vodafone.com.eg/auth',
+            url: 'https://test1.vodafone.com.eg/auth',
             realm: 'vf-realm',
-            clientId: window.location.href.indexOf('seamless') !== -1 ? 'website-seamless' : 'website',
+            clientId: window.location.href.indexOf('seamless') !== -1 ? 'website-seamless' : 'sherkety',
 
         });
 
@@ -131,8 +131,10 @@ function keycloakInitializer(deepLink) {
 
 //----------------------------------------------------------
 function logoutKeyCloak() {
-    var logoutLink = 'https://web.vodafone.com.eg/auth/realms/vf-realm/protocol/openid-connect/logout?redirect_uri=https%3A%2F%2Fweb.vodafone.com.eg%2Far%2Fhome';
-    window.location.href =logoutLink;            
+    var url = window.location.href;
+    var curentLang = url.split('/')[3];
+    var logoutLink = 'https://web.vodafone.com.eg/auth/realms/vf-realm/protocol/openid-connect/logout?redirect_uri=https%3A%2F%2Fweb.vodafone.com.eg%2F'+curentLang+'%2Fhome';
+    window.location.href =logoutLink;             
     // keycloak.logout(logoutLink);
     window.localStorage.setItem('isLogedIn' , 'false' );    
     localStorage.clear(); 
@@ -156,25 +158,28 @@ var userRolesObj = {
     function routeToRatePlanPage(roles){
     // var userRoles = window.localStorage.setItem('userRoles', keycloak.tokenParsed.userInfo.authorities.join(','))
 
-        if (roles.includes(userRolesObj.roleSPOC)) {
-           return  window.location.replace('https://web.vodafone.com.eg/business/landing');
-        }
-        else if (roles.includes(userRolesObj.roleRed)) { 
-           if (roles.includes(userRolesObj.roleConverged || userRolesObj.roleredfamily )) {
-              return  window.location.replace('https://web.vodafone.com.eg/spa/redHome');
-           }else{
-              if(window.ngMode == 'systemjs'){
-              AngularAppsLoader.loadingSemaphore++;        
-                }
-              return  window.location.replace('redmanagement');
-            }
-        }
-        else if (roles.includes(userRolesObj.roleFlex ||  userRolesObj.roleFlexCL || userRolesObj.roleFlexfamily)) {
-             return  window.location.replace('https://web.vodafone.com.eg/spa/flexHome');
-        }
-        else{
-             return  window.location.replace('https://web.vodafone.com.eg/spa/myHome');
-        }
+  
+        window.location.replace('https://www.vodafone.com.eg/sherketyStaging/en/home')
+
+        // if (roles.includes(userRolesObj.roleSPOC)) {
+        //    return  window.location.replace('https://web.vodafone.com.eg/business/landing');
+        // }
+        // else if (roles.includes(userRolesObj.roleRed)) { 
+        //    if (roles.includes(userRolesObj.roleConverged || userRolesObj.roleredfamily )) {
+        //       return  window.location.replace('https://web.vodafone.com.eg/spa/redHome');
+        //    }else{
+        //       if(window.ngMode == "systemjs"){
+        //       AngularAppsLoader.loadingSemaphore++;        
+        //         }
+        //       return  window.location.replace('redmanagement');
+        //     }
+        // }
+        // else if (roles.includes(userRolesObj.roleFlex ||  userRolesObj.roleFlexCL || userRolesObj.roleFlexfamily)) {
+        //      return  window.location.replace('https://web.vodafone.com.eg/spa/flexHome');
+        // }
+        // else{
+        //      return  window.location.replace('https://web.vodafone.com.eg/spa/myHome');
+        // }
     }
 
 //----------------------------------------------------------
