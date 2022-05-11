@@ -1,3 +1,7 @@
 // Base
+%mohab {
+  @include font-regular;
+}
+@import "shimmer";
 @import "global";
 @import "typography";

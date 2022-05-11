@@ -73,7 +73,7 @@
     font-size: 1.2rem;
     margin-top: 0.75rem;
     line-height: 1.25;
-    @extend .font-light;
+    @extend %font-light;
 
     @include media-breakpoint-up(md) {
       // START: Tablet size
