@@ -43,7 +43,7 @@
   // .card-balance-title
   &-title {
     margin-bottom: 0.25rem;
-    @extend .font-regular;
+    @extend %font-regular;
   }
 
   // .card-balance-text

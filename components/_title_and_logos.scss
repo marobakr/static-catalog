@@ -16,7 +16,7 @@
   // Start: Title
   .title {
     max-width: 100%;
-    @extend .font-bold;
+    @extend %font-bold;
     @extend .h5-2x;
     margin-bottom: $grid-gutter-width/2;
 

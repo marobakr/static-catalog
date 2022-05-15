@@ -55,7 +55,7 @@ $ezwa-img-height-default: 192px;
     position: relative;
 
     #{$rtl-global} & {
-      @extend .font-light;
+      @extend %font-light;
     }
     
     @include media-breakpoint-up(lg) {
