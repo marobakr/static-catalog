@@ -1,0 +1,17 @@
+// Imports
+@import "../imports/functions";
+
+/******** START: Sustainability ********/
+.section-video-container {
+  overflow: hidden;
+  height: 180px;
+
+  @include media-breakpoint-up(md) {
+    height: 320px;
+  }
+
+  @include media-breakpoint-up(lg) {
+    height: 400px;
+  }
+}
+/******** END: Sustainability ********/
