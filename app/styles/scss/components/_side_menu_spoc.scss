@@ -97,7 +97,7 @@
           &.active {
             position: relative;
             background: $color-monochrome-light-grey;
-            @extend .font-bold;
+            @extend %font-bold;
 
             // Add red line at left
             &:after {
@@ -175,7 +175,7 @@
               font-size: 0.88rem;
               background: $color-secondary-lemon-yellow;
               overflow: visible;
-              // @extend .font-regular;
+              // @extend %font-regular;
 
               #{$ltr} & {
                 left: 53px;

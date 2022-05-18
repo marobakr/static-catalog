@@ -9,18 +9,18 @@
   align-items: center;
   &-type {
     font-size: 1.87rem;
-    @extend .font-bold;
+    @extend %font-bold;
     margin-bottom: 1rem;
   }
 
   &-title {
-    @extend .font-regular;
+    @extend %font-regular;
     font-size: 1.12rem;
     margin-bottom: 0;
   }
 
   &-text {
-    @extend .font-regular;
+    @extend %font-regular;
     font-size: 1.12rem;
     margin-bottom: 2rem;
     max-width:100%;

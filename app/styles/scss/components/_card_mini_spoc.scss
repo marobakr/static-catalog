@@ -47,7 +47,7 @@
     &-title {
       font-size: 1.25rem;
       margin: 0;
-      @extend .font-bold;
+      @extend %font-bold;
     }
 
     &-requests {
@@ -85,7 +85,7 @@
 
     &-amount {
       font-size: 2rem;
-      @extend .font-bold;
+      @extend %font-bold;
       margin: 0;
     }
 
@@ -94,7 +94,7 @@
       color: $color-primary-red;
       padding: 0;
       margin: 1.75rem 0 0;
-      @extend .font-bold;
+      @extend %font-bold;
       font-size: 1rem;
 
       #{$rtl} & {

@@ -22,13 +22,13 @@
 
     //Card Date
     .card-date {
-      @extend .font-bold;
+      @extend %font-bold;
       margin-bottom: 0;
 
       span {
         font-size: 28px;
         display: block;
-        @extend .font-regular;
+        @extend %font-regular;
         color: $color-monochrome-anthracite;
         @include media-breakpoint-up(lg) {
           display: inline-block;

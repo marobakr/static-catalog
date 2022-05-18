@@ -304,7 +304,7 @@ footer {
     font-size: 1.3rem;
     cursor: pointer !important;
     pointer-events: auto;
-    @extend .font-regular;
+    @extend %font-regular;
     @include media-breakpoint-up(md) {
       // START: Tablet size
       @include font-light;
