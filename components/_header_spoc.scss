@@ -315,7 +315,7 @@ header {
     &-name {
       margin-bottom: 5px;
       font-size: 16px;
-      @extend .font-bold;
+      @extend %font-bold;
     }
 
     &-num {

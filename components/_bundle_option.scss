@@ -7,7 +7,7 @@
 .bundle-option {
   background: $color-white;
   padding: 1.5rem;
-  @extend .font-light;
+  @extend %font-light;
   display: flex;
   justify-content: space-between;
   align-items: center;

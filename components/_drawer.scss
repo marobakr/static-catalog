@@ -64,7 +64,7 @@ $drawer-radius: 0.75rem;
 
   &-counter {
     font-size: 2.5rem;
-    @extend .font-light;
+    @extend %font-light;
     line-height: 1;
     margin-top: 4px;
     margin-bottom: 0;

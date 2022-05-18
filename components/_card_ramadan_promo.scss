@@ -85,7 +85,7 @@
     flex: 1 1 auto;
 
     #{$rtl} & {
-      @extend .font-light;
+      @extend %font-light;
     }
     
     @include media-breakpoint-up(lg) {
