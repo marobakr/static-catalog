@@ -152,6 +152,11 @@
       -webkit-line-clamp: 2;
       // END: Tablet size
     }
+
+    &-no-limited-lines {
+      -webkit-line-clamp: initial;
+      overflow: visible;
+    }
   }
 
   &-link {
