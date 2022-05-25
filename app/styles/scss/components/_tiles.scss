@@ -12,6 +12,12 @@
   backface-visibility: hidden;
   transform: translate3d(0, 0, 0);
 
+  &-horizontal {
+    @include media-breakpoint-down(md) {
+      width: 250px;
+    }
+  }
+
   &-content {
     padding: 1.33rem;
     overflow: hidden;
@@ -145,6 +151,11 @@
       // START: Tablet size
       -webkit-line-clamp: 2;
       // END: Tablet size
+    }
+
+    &-no-limited-lines {
+      -webkit-line-clamp: initial;
+      overflow: visible;
     }
   }
 

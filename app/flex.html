@@ -17,7 +17,7 @@
 
   <div id="bodyContainer"></div>
   <!--------- START: Header --------->
-  <header>
+  <header class="header d-none">
     <nav class="nav-switcher font-light d-none d-lg-block" aria-label="nav-switcher">
       <div class="container">
         <div class="d-flex justify-content-between">
@@ -1113,7 +1113,7 @@
 
 
   <!--------- START: Footer --------->
-  <footer class="footer">
+  <footer class="footer d-none">
     <!--START: Main Footer-->
     <div class="footer-main">
       <div class="container">
@@ -1725,6 +1725,20 @@
   </svg>
   <!--------- END: SVG Symbols --------->
 
+ 	<!-- START: Portal Checking -->
+	<script>
+    (function isPortal() {
+      const urlQuery = window.location.search;
+      const hdr = document.querySelector('header.header');
+      const ftr = document.querySelector('footer.footer');
+
+      if (!urlQuery.includes('isPortal')) {
+        hdr.classList.remove('d-none');
+        ftr.classList.remove('d-none');
+      }
+    })()
+  </script>
+	<!-- ED: Portal Checking -->
 
   <!-- build:js scripts/scripts.js -->
 

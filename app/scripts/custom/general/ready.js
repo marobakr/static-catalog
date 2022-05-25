@@ -3,7 +3,6 @@ $(document).ready(function () {
   // Nudge top replacement
   nudgeTopReplacement();
 
-
   // Page lang
   const currentLang = lang();
 

@@ -8,6 +8,162 @@
 	transform: translate(-50%, -50%);
 }
 
+%sprite-1 {
+	background-position: -23px -4px;
+}
+
+%sprite-2 {
+	background-position: -163px -4px;
+}
+
+%sprite-3 {
+	background-position: -303px -4px;
+}
+
+%sprite-4 {
+	background-position: -443px -4px;
+}
+
+%sprite-5 {
+	background-position: -583px -4px;
+}
+
+%sprite-6 {
+	background-position: -723px -4px;
+}
+
+%sprite-7 {
+	background-position: -863px -4px;
+}
+
+%sprite-8 {
+	background-position: -1003px -4px;
+}
+
+%sprite-9 {
+	background-position: -1143px -4px;
+}
+
+%sprite-10 {
+	background-position: -1283px -4px;
+}
+
+%sprite-11 {
+	background-position: -1423px -4px;
+}
+
+%sprite-12 {
+	background-position: -1563px -4px;
+}
+
+%sprite-13 {
+	background-position: -23px -304px;
+}
+
+%sprite-14 {
+	background-position: -163px -304px;
+}
+
+%sprite-15 {
+	background-position: -303px -304px;
+}
+
+%sprite-16 {
+	background-position: -443px -304px;
+}
+
+%sprite-17 {
+	background-position: -583px -304px;
+}
+
+%sprite-18 {
+	background-position: -723px -304px;
+}
+
+%sprite-19 {
+	background-position: -863px -304px;
+}
+
+%sprite-20 {
+	background-position: -1003px -304px;
+}
+
+%sprite-21 {
+	background-position: -1143px -304px;
+}
+
+%sprite-22 {
+	background-position: -1283px -304px;
+}
+
+%sprite-23 {
+	background-position: -1423px -304px;
+}
+
+%sprite-24 {
+	background-position: -1563px -304px;
+}
+
+%sprite-25 {
+	background-position: -23px -604px;
+}
+
+%sprite-26 {
+	background-position: -163px -604px;
+}
+
+%sprite-27 {
+	background-position: -303px -604px;
+}
+
+%sprite-28 {
+	background-position: -443px -604px;
+}
+
+%sprite-29 {
+	background-position: -583px -604px;
+}
+
+%sprite-30 {
+	background-position: -723px -604px;
+}
+
+%sprite-31 {
+	background-position: -863px -604px;
+}
+
+%sprite-32 {
+	background-position: -1003px -604px;
+}
+
+%sprite-33 {
+	background-position: -1143px -604px;
+}
+
+%sprite-34 {
+	background-position: -1283px -604px;
+}
+
+%sprite-35 {
+	background-position: -1423px -604px;
+}
+
+%sprite-36 {
+	background-position: -1563px -604px;
+}
+
+%sprite-37 {
+	background-position: -23px -904px;
+}
+
+%sprite-38 {
+	background-position: -163px -904px;
+}
+
+%sprite-39 {
+	background-position: -303px -904px;
+}
+
 /******** START: Wheel Spinner ********/
 .wheel {
 	&-circle {
@@ -54,6 +210,7 @@
 		&-btn {
 			@extend %wheel-centering;
 			$btn-dimensions: 70px;
+			$btn-dimensions-lg: 80px;
 			width: $btn-dimensions;
 			height: $btn-dimensions;
 			display: flex;
@@ -65,6 +222,11 @@
 			z-index: 5;
 			user-select: none;
 			cursor: pointer;
+			
+			@include media-breakpoint-up(lg) {
+				width: $btn-dimensions-lg;
+				height: $btn-dimensions-lg;
+			}
 		}
 		
 		&-mark {
@@ -136,7 +298,7 @@
 }
 
 .slice {
-	width: 34px;
+	width: 54px;
 	height: 50%;
 	text-align: center;
 	position: absolute;
@@ -149,7 +311,7 @@
 .gift {
 	&s-wrapper {
 		width: 100%;
-		height: 80%;
+		height: 100%;
 		transform-origin: 50% 0;
 		overflow: hidden;
 
@@ -158,145 +320,113 @@
 		}
 
 		& > span {
-			background-position: -778px -450px;
+			background-position: -1563px -904px;
 		}
 		
 		// Scaling
 		.wheel-4 & {
-			transform: scale(1.55);
-
+			transform: scale(0.8);
+	
 			@include media-breakpoint-up(lg) {
-				transform: scale(2.35);
+				transform: scale(1.2);
+			}
+		}
+
+		.wheel-5 & {
+			transform: scale(0.78);
+	
+			@include media-breakpoint-up(lg) {
+				transform: scale(1.15);
 			}
 		}
 
 		.wheel-5 &,
 		.wheel-6 &,
 		.wheel-7 & {
-			transform: scale(1.5);
-
+			transform: scale(0.75);
+	
 			@include media-breakpoint-up(lg) {
-				transform: scale(2.25);
+				transform: scale(1.1);
 			}
 		}
 
 		.wheel-8 &,
 		.wheel-9 & {
-			transform: scale(1.45);
-
+			transform: scale(0.7);
+	
 			@include media-breakpoint-up(lg) {
-				transform: scale(2.2);
+				transform: scale(1);
 			}
 		}
 
 		.wheel-10 & {
-			transform: scale(1.45);
-
+			transform: scale(0.68);
+	
 			@include media-breakpoint-up(lg) {
-				transform: scale(2.15);
+				transform: scale(1);
 			}
 		}
 
-		.wheel-11 & {
-			transform: scale(1.4);
-
-			@include media-breakpoint-up(lg) {
-				transform: scale(2.05);
-			}
-		}
-
+		.wheel-11 &,
 		.wheel-12 & {
-			transform: scale(1.4);
-
+			transform: scale(0.63);
+	
 			@include media-breakpoint-up(lg) {
-				transform: scale(1.95);
+				transform: scale(0.9);
 			}
 		}
 
 		.wheel-13 & {
-			transform: scale(1.4);
-
+			transform: scale(0.62);
+	
 			@include media-breakpoint-up(lg) {
-				transform: scale(1.95);
+				transform: scale(0.88);
 			}
 		}
 
-		.wheel-14 & {
-			transform: scale(1.3);
-
-			@include media-breakpoint-up(lg) {
-				transform: scale(1.85);
-			}
-		}
-
-		.wheel-15 & {
-			transform: scale(1.25);
-
-			@include media-breakpoint-up(lg) {
-				transform: scale(1.8);
-			}
-		}
-
+		.wheel-14 &,
+		.wheel-15 &,
 		.wheel-16 & {
-			transform: scale(1.25);
-
+			transform: scale(0.6);
+	
 			@include media-breakpoint-up(lg) {
-				transform: scale(1.75);
+				transform: scale(0.85);
 			}
 		}
 
-		.wheel-17 &,
-		.wheel-18 & {
-			transform: scale(1.2);
-
+		.wheel-17 & {
+			transform: scale(0.55);
+	
 			@include media-breakpoint-up(lg) {
-				transform: scale(1.75);
+				transform: scale(0.76);
 			}
 		}
 
+		.wheel-18 &,
 		.wheel-19 & {
-			transform: scale(1.13);
-
+			transform: scale(0.51);
+	
 			@include media-breakpoint-up(lg) {
-				transform: scale(1.7);
+				transform: scale(0.72);
 			}
 		}
 
-		.wheel-20 & {
-			transform: scale(1.1);
-
-			@include media-breakpoint-up(lg) {
-				transform: scale(1.65);
-			}
-		}
-
+		.wheel-20 &,
 		.wheel-21 & {
-			transform: scale(1.1);
-
+			transform: scale(0.5);
+	
 			@include media-breakpoint-up(lg) {
-				transform: scale(1.6);
-			}
-		}
-
-		.wheel-22 & {
-			transform: scale(1.05);
-
-			@include media-breakpoint-up(lg) {
-				transform: scale(1.5);
+				transform: scale(0.7);
 			}
 		}
 		
-		.wheel-23 & {
-			transform: scale(1.25);
-
-			@include media-breakpoint-up(lg) {
-				transform: scale(1.3);
-			}
-		}
-		
+		.wheel-22 &,
+		.wheel-23 &,
 		.wheel-24 & {
+			transform: scale(0.48);
+
 			@include media-breakpoint-up(lg) {
-				transform: scale(1.25);
+				transform: scale(0.68);
 			}
 		}
 		
@@ -309,278 +439,282 @@
 	// Mass Gifts
 	&s-mass {
 		.gift-16 {
-			background-position: -8px 0;
+			@extend %sprite-1;
 		}
 		
 		.gift-17 {
-			background-position: -78px 0;
+			@extend %sprite-2;
 		}
 		
 		.gift-18 {
-			background-position: -148px 0;
+			@extend %sprite-3;
 		}
 		
 		.gift-19 {
-			background-position: -218px 0;
+			@extend %sprite-4;
 		}
 		
 		.gift-20 {
-			background-position: -288px 0;
+			@extend %sprite-5;
 		}
 		
 		.gift-21 {
-			background-position: -358px 0;
+			@extend %sprite-6;
 		}
 		
 		.gift-22 {
-			background-position: -428px 0;
+			@extend %sprite-7;
 		}
 		
 		.gift-23 {
-			background-position: -498px 0;
+			@extend %sprite-8;
 		}
 		
 		.gift-24 {
-			background-position: -568px 0;
+			@extend %sprite-9;
 		}
 		
 		.gift-26 {
-			background-position: -638px 0;
+			@extend %sprite-10;
 		}
 		
 		.gift-27 {
-			background-position: -708px 0;
+			@extend %sprite-11;
 		}
 		
 		.gift-28 {
-			background-position: -778px 0;
+			@extend %sprite-12;
 		}
 		
 		.gift-29 {
-			background-position: -8px -150px;
+			@extend %sprite-13;
 		}
 		
 		.gift-30 {
-			background-position: -78px -150px;
+			@extend %sprite-14;
 		}
 		
 		.gift-31 {
-			background-position: -148px -150px;
+			@extend %sprite-15;
 		}
 		
 		.gift-32 {
-			background-position: -218px -150px;
+			@extend %sprite-16;
 		}
 		
 		.gift-34 {
-			background-position: -288px -150px;
+			@extend %sprite-17;
 		}
 		
 		.gift-35 {
-			background-position: -358px -150px;
+			@extend %sprite-18;
 		}
 		
 		.gift-36 {
-			background-position: -428px -150px;
+			@extend %sprite-19;
 		}
 		
 		.gift-37 {
-			background-position: -498px -150px;
+			@extend %sprite-20;
 		}
 		
 		.gift-38 {
-			background-position: -568px -150px;
+			@extend %sprite-21;
 		}
 		
 		.gift-39 {
-			background-position: -638px -150px;
+			@extend %sprite-22;
 		}
 		
 		.gift-40 {
-			background-position: -708px -150px;
+			@extend %sprite-23;
 		}
 		
 		.gift-41 {
-			background-position: -778px -150px;
+			@extend %sprite-24;
 		}
 		
 		.gift-42 {
-			background-position: -8px -300px;
+			@extend %sprite-25;
 		}
 		
 		.gift-43 {
-			background-position: -78px -300px;
+			@extend %sprite-26;
 		}
 		
 		.gift-47 {
-			background-position: -148px -300px;
+			@extend %sprite-27;
 		}
 		
 		.gift-48 {
-			background-position: -218px -300px;
+			@extend %sprite-28;
 		}
 		
 		.gift-49 {
-			background-position: -288px -300px;
+			@extend %sprite-29;
 		}
 		
 		.gift-50 {
-			background-position: -358px -300px;
+			@extend %sprite-30;
 		}
 		
 		.gift-51 {
-			background-position: -428px -300px;
+			@extend %sprite-31;
 		}
 		
 		.gift-52 {
-			background-position: -498px -300px;
+			@extend %sprite-32;
 		}
 		
 		.gift-53 {
-			background-position: -568px -300px;
+			@extend %sprite-33;
 		}
 		
 		.gift-54 {
-			background-position: -638px -300px;
+			@extend %sprite-34;
 		}
 		
 		.gift-55 {
-			background-position: -708px -300px;
+			@extend %sprite-35;
 		}
 		
 		.gift-56 {
-			background-position: -778px -300px;
+			@extend %sprite-36;
 		}
 		
 		.gift-57 {
-			background-position: -8px -450px;
+			@extend %sprite-37;
 		}
 		
 		.gift-58 {
-			background-position: -78px -450px;
+			@extend %sprite-38;
+		}
+
+		.gift-100 {
+			@extend %sprite-39;
 		}
 	}
 
 	// Red Gifts
 	&s-red {
 		.gift-54 {
-			background-position: -8px 0;
+			@extend %sprite-1;
 		}
 		
 		.gift-55 {
-			background-position: -78px 0;
+			@extend %sprite-2;
 		}
 		
 		.gift-56 {
-			background-position: -148px 0;
+			@extend %sprite-3;
 		}
 		
 		.gift-57 {
-			background-position: -218px 0;
+			@extend %sprite-4;
 		}
 		
 		.gift-58 {
-			background-position: -288px 0;
+			@extend %sprite-5;
 		}
 		
 		.gift-59 {
-			background-position: -358px 0;
+			@extend %sprite-6;
 		}
 		
 		.gift-60 {
-			background-position: -428px 0;
+			@extend %sprite-7;
 		}
 		
 		.gift-61 {
-			background-position: -498px 0;
+			@extend %sprite-8;
 		}
 		
 		.gift-62 {
-			background-position: -568px 0;
+			@extend %sprite-9;
 		}
 		
 		.gift-63 {
-			background-position: -638px 0;
+			@extend %sprite-10;
 		}
 		
 		.gift-64 {
-			background-position: -708px 0;
+			@extend %sprite-11;
 		}
 		
 		.gift-65 {
-			background-position: -778px 0;
+			@extend %sprite-12;
 		}
 		
 		.gift-66 {
-			background-position: -8px -150px;
+			@extend %sprite-13;
 		}
 		
 		.gift-67 {
-			background-position: -78px -150px;
+			@extend %sprite-14;
 		}
 		
 		.gift-68 {
-			background-position: -148px -150px;
+			@extend %sprite-15;
 		}
 		
 		.gift-69 {
-			background-position: -218px -150px;
+			@extend %sprite-16;
 		}
 		
 		.gift-70 {
-			background-position: -288px -150px;
+			@extend %sprite-17;
 		}
 		
 		.gift-71 {
-			background-position: -358px -150px;
+			@extend %sprite-18;
 		}
 		
 		.gift-72 {
-			background-position: -428px -150px;
+			@extend %sprite-19;
 		}
 		
 		.gift-73 {
-			background-position: -498px -150px;
+			@extend %sprite-20;
 		}
 		
 		.gift-74 {
-			background-position: -568px -150px;
+			@extend %sprite-21;
 		}
 		
 		.gift-75 {
-			background-position: -638px -150px;
+			@extend %sprite-22;
 		}
 		
 		.gift-76 {
-			background-position: -708px -150px;
+			@extend %sprite-23;
 		}
 		
 		.gift-81 {
-			background-position: -778px -150px;
+			@extend %sprite-24;
 		}
 		
 		.gift-82 {
-			background-position: -8px -300px;
+			@extend %sprite-25;
 		}
 		
 		.gift-83 {
-			background-position: -78px -300px;
+			@extend %sprite-26;
 		}
 		
 		.gift-84 {
-			background-position: -148px -300px;
+			@extend %sprite-27;
 		}
 		
 		.gift-85 {
-			background-position: -218px -300px;
+			@extend %sprite-28;
 		}
 		
 		.gift-86 {
-			background-position: -288px -300px;
+			@extend %sprite-29;
 		}
 		
 		.gift-87 {
-			background-position: -358px -300px;
+			@extend %sprite-30;
 		}
 	}
 }
