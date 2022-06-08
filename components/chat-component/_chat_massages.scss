@@ -497,7 +497,7 @@ $sender-icon-width: 55px;
   margin-block-start: 0.5rem;
 
   .maximize-btn {
-    box-shadow: 0 4px 10px rgb(0 0 0 / 32%);
+    box-shadow: 0 4px 10px rgba($color-black, 0.3);
     display: flex;
     justify-content: space-between;
     align-items: center;
