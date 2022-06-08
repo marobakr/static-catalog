@@ -486,3 +486,41 @@ $sender-icon-width: 55px;
 }
 
 /******** END: Message With Icon ********/
+
+/******** START: Message Image ********/
+.chat-image-container {
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  height: 200px;
+  position: relative;
+  margin-block-start: 0.5rem;
+
+  .maximize-btn {
+    box-shadow: 0 4px 10px rgb(0 0 0 / 32%);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: absolute;
+    top: 0.5rem;
+
+    #{$ltr} & {
+      right: 0.5rem;
+    }
+
+    #{$rtl} & {
+      left: 0.5rem;
+    }
+
+    .content {
+      margin-inline-end: 0.5rem;
+    }
+  }
+}
+
+.chat-modal-image {
+  object-fit: contain;
+  width: 100%;
+  height: 100%;
+}
+/******** START: Message Image ********/
