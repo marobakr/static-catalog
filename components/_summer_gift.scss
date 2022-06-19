@@ -197,10 +197,10 @@
         display: flex;
         justify-content: center;
         align-items: center;
-        color: $white;
+        color: $color-monochrome-dark-grey;
         font-family: $font-bold;
         padding: 0 10px;
-        background-color: $color-secondary-fresh-orange;
+        background-color: $color-secondary-lemon-yellow;
         border-radius: 50%;
         z-index: 1;
       }
@@ -212,12 +212,6 @@
     &-sperated{
       margin-top: 0;
       color: $color-monochrome-dark-grey;
-
-      .or-separator{
-        background-color: $color-transparent;
-        margin: 0;
-        padding: 0;
-      }
     }
 
     &-sperated-or {
@@ -225,6 +219,10 @@
       box-shadow: none;
       padding: 0;
       margin: 0;
+
+      .or-separator:after {
+        content: none;
+      }
     }
 
   }
