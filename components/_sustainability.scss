@@ -1,0 +1,34 @@
+// Imports
+@import "../imports/functions";
+
+/******** START: Sustainability ********/
+.section-video-container {
+  overflow: hidden;
+  height: 180px;
+
+  @include media-breakpoint-up(md) {
+    height: 320px;
+  }
+
+  @include media-breakpoint-up(lg) {
+    height: 400px;
+  }
+}
+
+.sustainability {
+  &-point {
+    width: 160px;
+    border-top: 2px solid $color-primary-red;
+    
+    @include media-breakpoint-up(sm) {
+      width: 180px;
+    }
+    @include media-breakpoint-up(md) {
+      width: 240px;
+    }
+    @include media-breakpoint-up(lg) {
+      width: auto;
+    }
+  }
+}
+/******** END: Sustainability ********/
