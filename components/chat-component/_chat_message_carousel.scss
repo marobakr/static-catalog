@@ -43,6 +43,11 @@ $card-plan-border: 1px solid $card-plan-border-color;
       @extend %card-plan-padding;
       padding-top: 1rem;
       border-top: $card-plan-border;
+
+      &.no-border {
+        border-top-color: transparent;
+        padding-top: 0;
+      }
     }
   }
 
