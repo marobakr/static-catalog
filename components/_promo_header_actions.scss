@@ -24,5 +24,19 @@
       z-index: -1;
     }
   }
+  //.promo-full-height
+  &-full-height {
+    display: flex;
+    flex-flow: column;
+    height: 100vh;
+
+    .promo-header-wrapper {
+      flex: 0 1 auto;
+    }
+
+    .promo-header-content {
+      flex: 1 1 auto;
+    }
+  }
 }
 /******** END: Promo ********/

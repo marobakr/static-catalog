@@ -49,7 +49,7 @@
   &-how-win {
     width: 100%;
     position: relative;
-    padding: $grid-gutter-width $grid-gutter-width/2 $grid-gutter-width/2 $grid-gutter-width/2;
+    padding: $grid-gutter-width/2;
     margin-top: -70px;
     background-color: $white;
     border-radius: 2*$border-radius-lg;
@@ -163,11 +163,13 @@
     // END: Content container
 
     h2 {
-      font-size: $h4-size;
+      font-size: $body-size-2x;
       font-family: $font-bold;
+      margin-bottom: 0.5rem;
     }
 
     P {
+      font-size: $body-size-2x;
       margin: 0;
     }
 
@@ -205,6 +207,25 @@
     }
 
     // END: OR separator
+
+    // Speacial for card sperated
+    &-sperated{
+      margin-top: 0;
+      color: $color-monochrome-dark-grey;
+
+      .or-separator{
+        background-color: $color-transparent;
+        margin: 0;
+        padding: 0;
+      }
+    }
+
+    &-sperated-or {
+      background: $color-transparent;
+      box-shadow: none;
+      padding: 0;
+      margin: 0;
+    }
 
   }
 
