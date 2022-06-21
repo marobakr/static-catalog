@@ -48,6 +48,13 @@ $card-plan-border: 1px solid $card-plan-border-color;
         border-top-color: transparent;
         padding-top: 0;
       }
+
+      &.fixed-height {
+        height: 198px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
     }
   }
 
