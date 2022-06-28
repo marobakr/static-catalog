@@ -85,6 +85,17 @@
           }
         }
       }
+      &-iot {
+        width: auto;
+        #{$ltr} & {
+          right: 0;
+          left: 58%;
+        }
+        #{$rtl} & {
+          right: 58%;
+          left: 0;
+        }
+      }
     }
   }
 
