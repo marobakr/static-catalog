@@ -136,6 +136,16 @@
     }
   }
 
+  &-iot {
+    @media (min-width: 480px) {
+      max-width: 42% !important;
+    }
+  }
+
+  &-iot-pb{
+    padding-bottom: 5.5rem !important;
+  }
+
   // Overlay close icon
   &-close {
     position: absolute;
