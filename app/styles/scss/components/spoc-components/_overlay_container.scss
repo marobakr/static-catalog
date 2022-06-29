@@ -85,6 +85,17 @@
           }
         }
       }
+      &-iot {
+        width: auto;
+        #{$ltr} & {
+          right: 0;
+          left: 58%;
+        }
+        #{$rtl} & {
+          right: 58%;
+          left: 0;
+        }
+      }
     }
   }
 
@@ -123,6 +134,16 @@
         left: 0;
       }
     }
+  }
+
+  &-iot {
+    @media (min-width: 480px) {
+      max-width: 42% !important;
+    }
+  }
+
+  &-iot-pb{
+    padding-bottom: 5.5rem !important;
   }
 
   // Overlay close icon
