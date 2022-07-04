@@ -1,0 +1,12 @@
+// Imports
+@import "../../..//imports/functions";
+
+
+/******** START: Card Counter ********/
+.twoInOneTitle {
+  //EN style
+  #{$ltr} & {
+    display: none;
+  }
+}
+/******** END: Card Counter ********/
