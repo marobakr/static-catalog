@@ -22,7 +22,7 @@ $(document).ready(function () {
     searchInput.prop('disabled', 'disabled');
   }
   // make the input enabled on select change by the user
-  categoryDropdown.change(function () {
+  categoryDropdown.on('change', function () {
     // value from select
     let value = $(this).find('option:selected').text();
     // check the value of the select as the default value is undifned
@@ -31,7 +31,7 @@ $(document).ready(function () {
     }
   })
 // detect the value while the user write in the input
-  searchInput.change(function () {
+  searchInput.on('change', function () {
     let value = $(this).val()
     console.log('value =', value)
     if (value) {
@@ -47,7 +47,7 @@ $(document).ready(function () {
     console.log($(this).val())
   })
 
-  submitBTn.click(function (e) {
+  submitBTn.on('click', function (e) {
     e.preventDefault();
 
     let searchInputValue = searchInput.val().toLowerCase().replace(/\s+/g, '');
