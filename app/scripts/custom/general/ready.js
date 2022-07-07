@@ -25,6 +25,9 @@ $(document).ready(function () {
     showStickyBannerOverlay();
   }, 2000);
 
+  // If Portal
+  isPortal();
+
   // Tracking Buttons handling
   btnLink();
 });
