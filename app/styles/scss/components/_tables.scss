@@ -24,6 +24,24 @@
   tbody + tbody {
     border-top: (2 * $table-border-width) dashed $table-border-color;
   }
+
+  tr {
+    &.tr-disabled {
+      color: $color-monochrome-aluminium !important;
+      cursor: default;
+      user-select: none;
+
+      &:hover {
+        background-color: $color-transparent !important;
+      }
+
+      .action {
+        cursor: default;
+        color: $color-monochrome-aluminium !important;
+        pointer-events: none;
+      }
+    }
+  }
 }
 
 
@@ -98,7 +116,7 @@
         }
       }
     }
-    
+
     &:hover {
       .show-onhover{
         .action {

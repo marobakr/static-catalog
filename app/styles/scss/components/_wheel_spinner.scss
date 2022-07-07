@@ -320,7 +320,7 @@
 		}
 
 		& > span {
-			background-position: -1563px -904px;
+			@extend %sprite-1;
 		}
 		
 		// Scaling
@@ -438,10 +438,6 @@
 	
 	// Mass Gifts
 	&s-mass {
-		.gift-16 {
-			@extend %sprite-1;
-		}
-		
 		.gift-17 {
 			@extend %sprite-2;
 		}
@@ -502,219 +498,143 @@
 			@extend %sprite-16;
 		}
 		
-		.gift-34 {
+		.gift-56 {
 			@extend %sprite-17;
 		}
 		
-		.gift-35 {
+		.gift-57 {
 			@extend %sprite-18;
 		}
 		
-		.gift-36 {
+		.gift-58 {
 			@extend %sprite-19;
 		}
 		
-		.gift-37 {
+		.gift-59 {
 			@extend %sprite-20;
-		}
-		
-		.gift-38 {
-			@extend %sprite-21;
-		}
-		
-		.gift-39 {
-			@extend %sprite-22;
-		}
-		
-		.gift-40 {
-			@extend %sprite-23;
-		}
-		
-		.gift-41 {
-			@extend %sprite-24;
-		}
-		
-		.gift-42 {
-			@extend %sprite-25;
-		}
-		
-		.gift-43 {
-			@extend %sprite-26;
-		}
-		
-		.gift-47 {
-			@extend %sprite-27;
-		}
-		
-		.gift-48 {
-			@extend %sprite-28;
-		}
-		
-		.gift-49 {
-			@extend %sprite-29;
-		}
-		
-		.gift-50 {
-			@extend %sprite-30;
-		}
-		
-		.gift-51 {
-			@extend %sprite-31;
-		}
-		
-		.gift-52 {
-			@extend %sprite-32;
-		}
-		
-		.gift-53 {
-			@extend %sprite-33;
-		}
-		
-		.gift-54 {
-			@extend %sprite-34;
-		}
-		
-		.gift-55 {
-			@extend %sprite-35;
-		}
-		
-		.gift-56 {
-			@extend %sprite-36;
-		}
-		
-		.gift-57 {
-			@extend %sprite-37;
-		}
-		
-		.gift-58 {
-			@extend %sprite-38;
-		}
-
-		.gift-100 {
-			@extend %sprite-39;
 		}
 	}
 
 	// Red Gifts
 	&s-red {
 		.gift-54 {
-			@extend %sprite-1;
-		}
-		
-		.gift-55 {
 			@extend %sprite-2;
 		}
 		
-		.gift-56 {
+		.gift-55 {
 			@extend %sprite-3;
 		}
 		
-		.gift-57 {
+		.gift-56 {
 			@extend %sprite-4;
 		}
 		
-		.gift-58 {
+		.gift-57 {
 			@extend %sprite-5;
 		}
 		
-		.gift-59 {
+		.gift-58 {
 			@extend %sprite-6;
 		}
 		
-		.gift-60 {
+		.gift-59 {
 			@extend %sprite-7;
 		}
 		
-		.gift-61 {
+		.gift-60 {
 			@extend %sprite-8;
 		}
 		
-		.gift-62 {
+		.gift-61 {
 			@extend %sprite-9;
 		}
 		
-		.gift-63 {
+		.gift-62 {
 			@extend %sprite-10;
 		}
 		
-		.gift-64 {
+		.gift-63 {
 			@extend %sprite-11;
 		}
 		
-		.gift-65 {
+		.gift-64 {
 			@extend %sprite-12;
 		}
 		
-		.gift-66 {
+		.gift-65 {
 			@extend %sprite-13;
 		}
 		
-		.gift-67 {
+		.gift-66 {
 			@extend %sprite-14;
 		}
 		
-		.gift-68 {
+		.gift-67 {
 			@extend %sprite-15;
 		}
 		
-		.gift-69 {
+		.gift-68 {
 			@extend %sprite-16;
 		}
 		
-		.gift-70 {
+		.gift-69 {
 			@extend %sprite-17;
 		}
 		
-		.gift-71 {
+		.gift-70 {
 			@extend %sprite-18;
 		}
 		
-		.gift-72 {
+		.gift-71 {
 			@extend %sprite-19;
 		}
 		
-		.gift-73 {
+		.gift-72 {
 			@extend %sprite-20;
 		}
 		
-		.gift-74 {
+		.gift-73 {
 			@extend %sprite-21;
 		}
 		
-		.gift-75 {
+		.gift-74 {
 			@extend %sprite-22;
 		}
 		
-		.gift-76 {
+		.gift-75 {
 			@extend %sprite-23;
 		}
 		
-		.gift-81 {
+		.gift-76 {
 			@extend %sprite-24;
 		}
 		
-		.gift-82 {
+		.gift-81 {
 			@extend %sprite-25;
 		}
 		
-		.gift-83 {
+		.gift-82 {
 			@extend %sprite-26;
 		}
 		
-		.gift-84 {
+		.gift-83 {
 			@extend %sprite-27;
 		}
 		
-		.gift-85 {
+		.gift-84 {
 			@extend %sprite-28;
 		}
 		
-		.gift-86 {
+		.gift-85 {
 			@extend %sprite-29;
 		}
 		
-		.gift-87 {
+		.gift-86 {
 			@extend %sprite-30;
+		}
+		
+		.gift-87 {
+			@extend %sprite-31;
 		}
 	}
 }

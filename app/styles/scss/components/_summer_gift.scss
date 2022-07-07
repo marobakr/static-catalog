@@ -49,7 +49,7 @@
   &-how-win {
     width: 100%;
     position: relative;
-    padding: $grid-gutter-width $grid-gutter-width/2 $grid-gutter-width/2 $grid-gutter-width/2;
+    padding: $grid-gutter-width/2;
     margin-top: -70px;
     background-color: $white;
     border-radius: 2*$border-radius-lg;
@@ -163,11 +163,13 @@
     // END: Content container
 
     h2 {
-      font-size: $h4-size;
+      font-size: $body-size-2x;
       font-family: $font-bold;
+      margin-bottom: 0.5rem;
     }
 
     P {
+      font-size: $body-size-2x;
       margin: 0;
     }
 
@@ -195,16 +197,33 @@
         display: flex;
         justify-content: center;
         align-items: center;
-        color: $white;
+        color: $color-monochrome-dark-grey;
         font-family: $font-bold;
         padding: 0 10px;
-        background-color: $color-secondary-fresh-orange;
+        background-color: $color-secondary-lemon-yellow;
         border-radius: 50%;
         z-index: 1;
       }
     }
 
     // END: OR separator
+
+    // Speacial for card sperated
+    &-sperated{
+      margin-top: 0;
+      color: $color-monochrome-dark-grey;
+    }
+
+    &-sperated-or {
+      background: $color-transparent;
+      box-shadow: none;
+      padding: 0;
+      margin: 0;
+
+      .or-separator:after {
+        content: none;
+      }
+    }
 
   }
 
