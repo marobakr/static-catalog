@@ -172,11 +172,11 @@ label {
   margin-bottom: 0;
   color: $color-primary-red;
 
-  #{$ltr} & {
+  #{$ltr-global} & {
     right: 0.5rem;
   }
 
-  #{$rtl} & {
+  #{$rtl-global} & {
     left: 1.5rem;
   }
 }

@@ -268,6 +268,40 @@ $sender-icon-width: 55px;
   }
 }
 
+.custom-small-btn {
+  padding: 0.5rem 0.6rem;
+  text-align: start;
+  font-size: 0.9rem;
+}
+
+#{$ng-deep} {
+  .btn-outline {
+    &.custom-red-user-btn {
+      border-color: $color-monochrome-silver !important;
+      box-shadow: $button-shadow;
+    }
+
+    &:hover {
+      color: $color-white;
+      background-color: $color-primary-red;
+    }
+  }
+
+  .deep-link {
+    svg {
+      margin-inline-start: 0.5rem;
+
+      #{$ltr} & {
+        transform: rotate(360deg);
+      }
+
+      #{$rtl} & {
+        transform: rotate(180deg);
+      }
+    }
+  }
+}
+
 @keyframes blink {
   50% {
     opacity: 1;
@@ -486,3 +520,42 @@ $sender-icon-width: 55px;
 }
 
 /******** END: Message With Icon ********/
+
+/******** START: Message Image ********/
+.chat-image-container {
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  height: 200px;
+  position: relative;
+  margin-block-start: 0.5rem;
+
+  .maximize-btn {
+    box-shadow: 0 4px 10px rgba($color-black, 0.3);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: absolute;
+    top: 0.5rem;
+
+    #{$ltr} & {
+      right: 0.5rem;
+    }
+
+    #{$rtl} & {
+      left: 0.5rem;
+    }
+
+    .content {
+      margin-inline-end: 0.5rem;
+    }
+  }
+}
+
+.chat-modal-image {
+  object-fit: contain;
+  width: 100%;
+  height: 100%;
+}
+
+/******** START: Message Image ********/

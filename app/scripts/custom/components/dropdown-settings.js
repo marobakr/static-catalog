@@ -13,7 +13,7 @@ $('.dropdown-item').on('click', function () {
 
   dropdownSelected.text(myTxt);
 
-  $(`.nav-item > [href="${myBtnLink}"]`).click();
+  $(`.nav-item > [href="${myBtnLink}"]`).trigger('click');
 });
 
 $('.js-sub-tabs-controllers [data-toggle="tab"]').on('click', function (){

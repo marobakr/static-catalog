@@ -18,7 +18,7 @@ jQuery(function () {
     searchInput.prop('disabled', 'disabled');
   }
 
-  categoryDropdown.change(function () {
+  categoryDropdown.on('change', function () {
     let value = $(this).find('option:selected').text();
     if (value) {
       return searchInput.prop('disabled', '')
@@ -33,7 +33,7 @@ jQuery(function () {
     }
   })
 
-  submitBTn.click(function (e) {
+  submitBTn.on('click', function (e) {
     e.preventDefault();
 
     let searchInputValue = searchInput.val().toLowerCase().replace(/\s+/g, '');
