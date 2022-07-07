@@ -1725,21 +1725,6 @@
   </svg>
   <!--------- END: SVG Symbols --------->
 
- 	<!-- START: Portal Checking -->
-	<script>
-    (function isPortal() {
-      const urlQuery = window.location.search;
-      const hdr = document.querySelector('header.header');
-      const ftr = document.querySelector('footer.footer');
-
-      if (!urlQuery.includes('isPortal')) {
-        hdr.classList.remove('d-none');
-        ftr.classList.remove('d-none');
-      }
-    })()
-  </script>
-	<!-- ED: Portal Checking -->
-
   <!-- build:js scripts/scripts.js -->
 
   <!-- Login & Integration -->
