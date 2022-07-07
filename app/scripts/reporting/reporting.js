@@ -22,98 +22,135 @@ function getTrackingObject({ trackingId, trackingObject }) {
   let data = {};
   if (trackingId) {
     const parts = trackingId.split('_');
-    data =  TrackingConfig[parts[0]][parts[1]][parts[2]];
+    data =  trackingConfig[parts[0]][parts[1]][parts[2]];
   }
   if (trackingObject) {
      data =  Object.assign(data, trackingObject);
   }
   return data;
 }
-const TrackingConfig = {  
+const trackingConfig = {  
   home: {
-      watchitPage: {
-          bundle15: {
-              button_name: 'WatchIT:Bundle:15',
-              button_click: 'click',
-          },
-          bundle50: {
-              button_name: 'WatchIT:Bundle:50',
-              button_click: 'click',
-          }
+    watchitPage: {
+      bundle15: {
+        button_name: 'WatchIT:Bundle:15',
+        button_click: 'click',
       },
-      ramadan22: {
-        // Main Cards
-        miCard: {
-          button_name: 'Ramadan22:MI Card',
-          button_click: 'click'
-        },
-        redCard: {
-          button_name: 'Ramadan22:RED Card',
-          button_click: 'click'
-        },
-        flexCard: {
-          button_name: 'Ramadan22:Flex Card',
-          button_click: 'click'
-        },
-        massCard: {
-          button_name: 'Ramadan22:Mass Card',
-          button_click: 'click'
-        },
-        contentCard: {
-          button_name: 'Ramadan22:Content Card',
-          button_click: 'click'
-        },
-        spocCard: {
-          button_name: 'Ramadan22:SPOC Card',
-          button_click: 'click'
-        },
-
-        // Redirect Actions
-        miMobile: {
-          button_name: 'Ramadan22:MI:Redirect to App',
-          button_click: 'click'
-        },
-        miDesktop: {
-          button_name: 'Ramadan22:MI:Redirect to MI MGMT',
-          button_click: 'click'
-        },
-        contentMobile: {
-          button_name: 'Ramadan22:Content:Redirect to App',
-          button_click: 'click'
-        },
-        contentDesktop: {
-          button_name: 'Ramadan22:Content:Redirect to Web Page',
-          button_click: 'click'
-        },
-        massMobile: {
-          button_name: 'Ramadan22:Mass:Redirect to App',
-          button_click: 'click'
-        },
-        massDesktop: {
-          button_name: 'Ramadan22:Mass:Redirection to Recharge Page',
-          button_click: 'click'
-        },
-        redRedirection: {
-          button_name: 'Ramadan22:Red:Redirect to eShop Red',
-          button_click: 'click'
-        },
-        flexRedirection: {
-          button_name: 'Ramadan22:Flex:Redirect to Flex Page',
-          button_click: 'click'
-        },
-        dslRedirection: {
-          button_name: 'Ramadan22:Flex:Redirect to eShop DSL',
-          button_click: 'click'
-        },
-        googlePlayRedirection: {
-          button_name: 'Ramadan22:SPOC:Redirect to Google Play',
-          button_click: 'click'
-        },
-        appleStoreRedirection: {
-          button_name: 'Ramadan22:SPOC:Redirect to Apple Store',
-          button_click: 'click'
-        }
+      bundle50: {
+        button_name: 'WatchIT:Bundle:50',
+        button_click: 'click',
       }
+    },
+    ramadan22: {
+      // Main Cards
+      miCard: {
+        button_name: 'Ramadan22:MI Card',
+        button_click: 'click'
+      },
+      redCard: {
+        button_name: 'Ramadan22:RED Card',
+        button_click: 'click'
+      },
+      flexCard: {
+        button_name: 'Ramadan22:Flex Card',
+        button_click: 'click'
+      },
+      massCard: {
+        button_name: 'Ramadan22:Mass Card',
+        button_click: 'click'
+      },
+      contentCard: {
+        button_name: 'Ramadan22:Content Card',
+        button_click: 'click'
+      },
+      spocCard: {
+        button_name: 'Ramadan22:SPOC Card',
+        button_click: 'click'
+      },
+
+      // Redirect Actions
+      miMobile: {
+        button_name: 'Ramadan22:MI:Redirect to App',
+        button_click: 'click'
+      },
+      miDesktop: {
+        button_name: 'Ramadan22:MI:Redirect to MI MGMT',
+        button_click: 'click'
+      },
+      contentMobile: {
+        button_name: 'Ramadan22:Content:Redirect to App',
+        button_click: 'click'
+      },
+      contentDesktop: {
+        button_name: 'Ramadan22:Content:Redirect to Web Page',
+        button_click: 'click'
+      },
+      massMobile: {
+        button_name: 'Ramadan22:Mass:Redirect to App',
+        button_click: 'click'
+      },
+      massDesktop: {
+        button_name: 'Ramadan22:Mass:Redirection to Recharge Page',
+        button_click: 'click'
+      },
+      redRedirection: {
+        button_name: 'Ramadan22:Red:Redirect to eShop Red',
+        button_click: 'click'
+      },
+      flexRedirection: {
+        button_name: 'Ramadan22:Flex:Redirect to Flex Page',
+        button_click: 'click'
+      },
+      dslRedirection: {
+        button_name: 'Ramadan22:Flex:Redirect to eShop DSL',
+        button_click: 'click'
+      },
+      googlePlayRedirection: {
+        button_name: 'Ramadan22:SPOC:Redirect to Google Play',
+        button_click: 'click'
+      },
+      appleStoreRedirection: {
+        button_name: 'Ramadan22:SPOC:Redirect to Apple Store',
+        button_click: 'click'
+      }
+    },
+    summerPromo22: {
+      // Main Cards
+      cardRecharge: {
+        button_name: 'SummerPromos2022:Recharge',
+        button_click: 'click'
+      },
+      cardNetwork: {
+        button_name: 'SummerPromos2022:Network Promo',
+        button_click: 'click'
+      },
+
+      // Redirect Actions
+      rechargeMobile: {
+        button_name: 'SummerPromos2022:Recharge:Redirection to App',
+        button_click: 'click'
+      },
+      rechargeDesktop: {
+        button_name: 'SummerPromos2022:Recharge:Redirection to Web Page',
+        button_click: 'click'
+      },
+      networkMobile: {
+        button_name: 'SummerPromos2022:NetworkPromo:Redirect to App',
+        button_click: 'click'
+      },
+      networkDesktop: {
+        button_name: 'SummerPromos2022:NetworkPromo:Redirect to Web Page',
+        button_click: 'click'
+      },
+      plusMobile: {
+        button_name: 'SummerPromos2022:PlusPromo:Redirect to App',
+        button_click: 'click'
+      },
+      plusDesktop: {
+        button_name: 'SummerPromos2022:PlusPromo:Redirect to Web Page',
+        button_click: 'click'
+      }
+    }
   }
 }
 const fixedParamtersForAllTaggig={
