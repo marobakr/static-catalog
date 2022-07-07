@@ -32,6 +32,17 @@ function isMobile() {
   return /Android|webOS|iPhone|iPad|iPod|BlackBerry/i.test(navigator.userAgent);
 }
 
+// If Portal 
+function isPortal() {
+  const urlQuery = window.location.search;
+  const notPortal = $('[data-portal="notportal"]');
+
+  if (!urlQuery.includes('isPortal')) {
+    // Remove Note Portal Elements
+    notPortal.addClass('d-block');
+  }
+};
+
 // Buttons link redirection 
 function btnLink() {
   const myBtn = $('.js-tagging-btn');
@@ -45,7 +56,7 @@ function btnLink() {
 }
 
 // Scroll to specific target 
-$(document).on('click', 'a[href^="#"], [data-href^="#"]', function(e) {
+$(document).on('click', '[href^="#"]:not([role="tab"]), [data-href^="#"]:not([role="tab"])', function(e) {
   // target element id
   var id = $(this).attr('href');
 

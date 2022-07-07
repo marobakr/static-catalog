@@ -1,5 +1,4 @@
-$(document).ready(function () {
-
+$(function () {
   // Nudge top replacement
   nudgeTopReplacement();
 
@@ -24,6 +23,9 @@ $(document).ready(function () {
   setTimeout(() => {
     showStickyBannerOverlay();
   }, 2000);
+
+  // If Portal
+  isPortal();
 
   // Tracking Buttons handling
   btnLink();
