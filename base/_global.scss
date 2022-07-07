@@ -253,3 +253,7 @@ a {
 .blur {
   filter: blur(7px) !important;
 }
+
+[data-portal="notportal"] {
+  display: none;
+}
