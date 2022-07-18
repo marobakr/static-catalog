@@ -66,6 +66,7 @@
       z-index: 0;
       overflow: hidden;
       border-radius: 50%;
+      pointer-events: none;
 
       #{$ltr} & {
         right: -50%;
