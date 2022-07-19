@@ -9,7 +9,7 @@
     align-items: flex-end;
     background: $color-white;
     color: $color-monochrome-dark-grey;
-    padding: $grid-gutter-width/2;
+    padding: calc($grid-gutter-width/2);
 
     &.shimmer {
       .icon-space{
@@ -18,11 +18,11 @@
         border-radius: 50%;
 
         #{$ltr} &{
-          margin-right: $grid-gutter-width/2;
+          margin-right: calc($grid-gutter-width/2);
         }
 
         #{$rtl} &{
-          margin-right: $grid-gutter-width/2;
+          margin-right: calc($grid-gutter-width/2);
         }
       }
 
@@ -52,17 +52,17 @@
     background: $color-monochrome-light-grey;
 
     #{$ltr} &{
-      margin-right: $grid-gutter-width/2;
+      margin-right: calc($grid-gutter-width/2);
     }
 
     #{$rtl} &{
-      margin-right: $grid-gutter-width/2;
+      margin-right: calc($grid-gutter-width/2);
     }
   }
 
   &-text {
     p {
-      margin-bottom: $grid-gutter-width/6;
+      margin-bottom: calc($grid-gutter-width/6);
 
       &:last-child {
         margin-bottom: 0;

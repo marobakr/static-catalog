@@ -18,7 +18,7 @@
     max-width: 100%;
     @extend %font-bold;
     @extend .h5-2x;
-    margin-bottom: $grid-gutter-width/2;
+    margin-bottom: calc($grid-gutter-width/2);
 
     @include media-breakpoint-up(lg) {
       margin-bottom: 0;

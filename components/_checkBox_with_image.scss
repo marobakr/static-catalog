@@ -14,21 +14,21 @@
 
   &:nth-child(2n+1) {
     #{$ltr} & {
-      padding-right: (15px/2);
+      padding-right: calc(15px/2);
     }
 
     #{$rtl} & {
-      padding-left: (15px/2);
+      padding-left: calc(15px/2);
     }
   }
 
   &:nth-child(2n) {
     #{$ltr} & {
-      padding-left: (15px/2);
+      padding-left: calc(15px/2);
     }
 
     #{$rtl} & {
-      padding-right: (15px/2);
+      padding-right: calc(15px/2);
     }
   }
 

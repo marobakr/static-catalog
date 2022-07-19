@@ -6,7 +6,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 5px $grid-gutter-width/2;
+  padding: 5px calc($grid-gutter-width/2);
   background-color: $white;
   border-radius: $border-radius;
   box-shadow: $box-shadow;
@@ -22,11 +22,11 @@
       height: 40px;
 
       #{$ltr} & {
-        margin-right: $grid-gutter-width/2;
+        margin-right: calc($grid-gutter-width/2);
       }
 
       #{$rtl} & {
-        margin-left: $grid-gutter-width/2;
+        margin-left: calc($grid-gutter-width/2);
       }
 
       svg {

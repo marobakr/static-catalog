@@ -49,7 +49,7 @@
   &-how-win {
     width: 100%;
     position: relative;
-    padding: $grid-gutter-width/2;
+    padding: calc($grid-gutter-width/2);
     margin-top: -70px;
     background-color: $white;
     border-radius: 2*$border-radius-lg;
@@ -61,11 +61,11 @@
       top: -95px;
 
       #{$ltr} & {
-        right: $grid-gutter-width/2;
+        right: calc($grid-gutter-width/2);
       }
 
       #{$rtl} & {
-        left: $grid-gutter-width/2;
+        left: calc($grid-gutter-width/2);
         transform: scaleX(-1);
       }
     }
@@ -113,11 +113,11 @@
 
           @include media-breakpoint-up(md) {
             #{$ltr} & {
-              margin-right: $grid-gutter-width/2;
+              margin-right: calc($grid-gutter-width/2);
             }
 
             #{$rtl} & {
-              margin-left: $grid-gutter-width/2;
+              margin-left: calc($grid-gutter-width/2);
             }
           }
         }
@@ -177,7 +177,7 @@
     .or-separator {
       display: flex;
       justify-content: center;
-      padding: $grid-gutter-width/2;
+      padding: calc($grid-gutter-width/2);
       position: relative;
 
       &:after {
