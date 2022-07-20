@@ -1,4 +1,5 @@
 // Imports
+@use "sass:math";
 @import "../imports/functions";
 @import "../utils/utils_font";
 
@@ -14,21 +15,21 @@
 
   &:nth-child(2n+1) {
     #{$ltr} & {
-      padding-right: calc(15px/2);
+      padding-right: math.div(15px, 2);
     }
 
     #{$rtl} & {
-      padding-left: calc(15px/2);
+      padding-left: math.div(15px , 2);
     }
   }
 
   &:nth-child(2n) {
     #{$ltr} & {
-      padding-left: calc(15px/2);
+      padding-left: math.div(15px , 2);
     }
 
     #{$rtl} & {
-      padding-right: calc(15px/2);
+      padding-right: math.div(15px , 2);
     }
   }
 

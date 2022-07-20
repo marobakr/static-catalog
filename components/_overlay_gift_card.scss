@@ -1,3 +1,4 @@
+@use "sass:math";
 @import "../imports/functions";
 
 // START: card gift
@@ -6,7 +7,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: calc($grid-gutter-width/2);
+  padding: math.div($grid-gutter-width, 2);
   border-radius: $border-radius*2;
   border: 1px solid $border-color;
   cursor: pointer;
@@ -19,7 +20,7 @@
       width: 55px;
       height: 55px;
       background-color: $color-primary-red;
-      padding: calc($grid-gutter-width/2);
+      padding: math.div($grid-gutter-width, 2);
       border-radius: 50%;
 
       svg {

@@ -1,4 +1,5 @@
 // Imports
+@use "sass:math";
 @import "../imports/functions";
 
 /******** Start: Custom Controls ********/
@@ -98,7 +99,7 @@
   // Background-color and (when enabled) gradient
   &::before {
     position: absolute;
-    top: calc(($font-size-base * $line-height-base - $custom-control-indicator-size) / 2);
+    top: math.div(($font-size-base * $line-height-base - $custom-control-indicator-size) , 2);
     left: -($custom-control-gutter + $custom-control-indicator-size);
     display: block;
     width: $custom-control-indicator-size;
@@ -117,7 +118,7 @@
   // Foreground (icon)
   &::after {
     position: absolute;
-    top: calc(($font-size-base * $line-height-base - $custom-control-indicator-size) / 2);
+    top: math.div(($font-size-base * $line-height-base - $custom-control-indicator-size) , 2);
     left: -($custom-control-gutter + $custom-control-indicator-size);
     display: block;
     width: $custom-control-indicator-size;
@@ -305,7 +306,7 @@
     &::after {
       top: calc(
         #{(
-            calc(($font-size-base * $line-height-base - $custom-control-indicator-size) / 2))} + #{$custom-control-indicator-border-width * 2}
+          math.div(($font-size-base * $line-height-base - $custom-control-indicator-size) , 2))} + #{$custom-control-indicator-border-width * 2}
       );
       left: calc(
         #{- ($custom-switch-width + $custom-control-gutter)} + #{$custom-control-indicator-border-width *2}

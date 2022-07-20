@@ -1,3 +1,4 @@
+@use "sass:math";
 @import "../imports/functions";
 @import "../utils/utils_font";
 
@@ -18,7 +19,7 @@
     max-width: 100%;
     @extend %font-bold;
     @extend .h5-2x;
-    margin-bottom: calc($grid-gutter-width/2);
+    margin-bottom: math.div($grid-gutter-width, 2);
 
     @include media-breakpoint-up(lg) {
       margin-bottom: 0;

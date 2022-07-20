@@ -1,4 +1,5 @@
 // Imports
+@use "sass:math";
 @import "../imports/functions";
 
 /******** START: Progressbar ********/
@@ -17,7 +18,7 @@
 
 .progress {
   display: flex;
-  height: calc($progress-height / 2.4);
+  height: math.div($progress-height , 2.4);
   overflow: hidden; // force rounded corners by cropping it
   @include font-size($progress-font-size);
   background-color: $progress-bg;
@@ -27,7 +28,7 @@
 
   @include media-breakpoint-up(md) {
     // START: Tablet size
-    height: calc($progress-height / 2);
+    height: math.div($progress-height , 2);
   }
   // END: Tablet size
 }

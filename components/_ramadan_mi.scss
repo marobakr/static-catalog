@@ -1,4 +1,5 @@
 // START: Imports
+@use "sass:math";
 @import "../imports/functions";
 // END: Imports
 
@@ -172,11 +173,11 @@
 
           @include media-breakpoint-up(md) {
             #{$ltr} & {
-              margin-right: calc($grid-gutter-width/2);
+              margin-right: math.div($grid-gutter-width, 2);
             }
 
             #{$rtl} & {
-              margin-left: calc($grid-gutter-width/2);
+              margin-left: math.div($grid-gutter-width, 2);
             }
           }
         }

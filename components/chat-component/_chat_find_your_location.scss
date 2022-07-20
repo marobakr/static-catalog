@@ -1,3 +1,4 @@
+@use "sass:math";
 @import "../../imports/functions";
 
 // START: MAP
@@ -30,7 +31,7 @@
     // START: ACTION Box container
     &-container {
       width: 100%;
-      padding: $grid-gutter-width/2 $grid-gutter-width/2 $grid-gutter-width calc($grid-gutter-width/2);
+      padding: $grid-gutter-width/2 $grid-gutter-width/2 $grid-gutter-width math.div($grid-gutter-width,2);
       position: absolute;
       bottom: 0;
     }
@@ -38,12 +39,12 @@
     .form-container {
       display: flex;
       flex-direction: column;
-      padding: calc($grid-gutter-width/2);
+      padding: math.div($grid-gutter-width,2);
 
       .or-separator {
         display: flex;
         justify-content: center;
-        padding: calc($grid-gutter-width/2);
+        padding: math.div($grid-gutter-width,2);
         position: relative;
 
         &:after {
@@ -81,11 +82,11 @@
         .form-control {
 
           #{$rtl} & {
-            margin-left: calc($grid-gutter-width/2);
+            margin-left: math.div($grid-gutter-width,2);
           }
 
           #{$ltr} & {
-            margin-right: calc($grid-gutter-width/2);
+            margin-right: math.div($grid-gutter-width,2);
           }
         }
       }
@@ -96,7 +97,7 @@
         display: flex;
         justify-content: space-between;
         align-items: center;
-        padding: calc($grid-gutter-width/2);
+        padding: math.div($grid-gutter-width,2);
         background-color: $color-monochrome-aluminium;
         font-family: $font-family-bold;
         cursor: pointer;
@@ -117,7 +118,7 @@
         overflow-y: auto;
 
         .result {
-          padding: calc($grid-gutter-width/2);
+          padding: math.div($grid-gutter-width,2);
           border-bottom: 1px solid $color-monochrome-aluminium;
           cursor: pointer;
 

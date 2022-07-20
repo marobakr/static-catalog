@@ -1,3 +1,4 @@
+@use "sass:math";
 @import "../imports/functions";
 
 $widget-width: 200px;
@@ -7,11 +8,11 @@ $widget-width: 200px;
   display: inline-flex;
 
   #{$ltr} & {
-    margin-right: calc($grid-gutter-width/2);
+    margin-right: math.div($grid-gutter-width, 2);
   }
 
   #{$rtl} & {
-    margin-left: calc($grid-gutter-width/2);
+    margin-left: math.div($grid-gutter-width, 2);
   }
 
   & > * {
@@ -54,16 +55,16 @@ $widget-width: 200px;
 
 
       #{$ltr} & {
-        margin-right: calc($grid-gutter-width/2);
+        margin-right: math.div($grid-gutter-width, 2);
       }
 
       #{$rtl} & {
-        margin-left: calc($grid-gutter-width/2);
+        margin-left: math.div($grid-gutter-width, 2);
       }
 
       &:first-child {
         width: 100%;
-        margin-bottom: calc($grid-gutter-width/2);
+        margin-bottom: math.div($grid-gutter-width, 2);
         flex-grow: 1;
 
         #{$ltr} & {
@@ -97,16 +98,16 @@ $widget-width: 200px;
 
 
         #{$ltr} & {
-          margin-right: calc($grid-gutter-width/2);
+          margin-right: math.div($grid-gutter-width, 2);
         }
 
         #{$rtl} & {
-          margin-left: calc($grid-gutter-width/2);
+          margin-left: math.div($grid-gutter-width, 2);
         }
 
         &:last-child {
           width: 100%;
-          margin-top: calc($grid-gutter-width/2);
+          margin-top: math.div($grid-gutter-width, 2);
           flex-grow: 1;
 
           #{$ltr} & {
