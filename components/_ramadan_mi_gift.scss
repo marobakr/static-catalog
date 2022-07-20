@@ -1,5 +1,4 @@
 // Imports
-@use "sass:math";
 @import "../imports/functions";
 
 //START: Gift card
@@ -11,17 +10,17 @@
   width: 215px;
   height: 100%;
   background-color: $white;
-  padding: math.div($grid-gutter-width, 2);
+  padding: calc(#{$grid-gutter-width}/2);
   text-align: center;
   position: relative;
   overflow: hidden;
 
   #{$ltr} & {
-    margin-right: math.div($grid-gutter-width, 2);
+    margin-right: calc(#{$grid-gutter-width}/2);
   }
 
   #{$rtl} & {
-    margin-left: math.div($grid-gutter-width, 2);
+    margin-left: calc(#{$grid-gutter-width}/2);
   }
 
   .look-layer {
@@ -38,7 +37,7 @@
       height: 65px;
       background: $white;
       border-radius: 50%;
-      padding: math.div($grid-gutter-width, 2);
+      padding: calc(#{$grid-gutter-width}/2);
 
       svg {
         width: 100%;

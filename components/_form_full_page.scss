@@ -1,5 +1,4 @@
 // Imports
-@use "sass:math";
 @import "../imports/functions";
 @import "../utils/utils_font";
 
@@ -20,11 +19,11 @@
         padding: 0;
 
         #{$ltr} & {
-          margin-left: math.div(15px, 2);
+          margin-left: calc(15px/2);
         }
 
         #{$rtl} & {
-          margin-right: math.div(15px, 2);
+          margin-right: calc(15px/2);
         }
       }
 
@@ -32,11 +31,11 @@
         padding: 0;
 
         #{$ltr} & {
-          margin-right: math.div(15px, 2);
+          margin-right: calc(15px/2);
         }
 
         #{$rtl} & {
-          margin-left: math.div(15px, 2);
+          margin-left: calc(15px/2);
         }
       }
 
@@ -44,11 +43,11 @@
         padding: 0;
 
         #{$ltr} & {
-          padding-right: math.div(15px, 2);
+          padding-right: calc(15px/2);
         }
 
         #{$rtl} & {
-          padding-left: math.div(15px, 2);
+          padding-left: calc(15px/2);
         }
       }
 

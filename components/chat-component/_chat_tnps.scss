@@ -1,4 +1,3 @@
-@use "sass:math";
 @import "../../imports/functions";
 
 // START: Chat TNPS
@@ -18,8 +17,8 @@
     width: 100%;
     display: flex;
     flex-direction: column;
-    padding: 0 math.div($grid-gutter-width, 2);
-    margin-top: math.div($grid-gutter-width, 2);
+    padding: 0 calc(#{$grid-gutter-width}/2);
+    margin-top: calc(#{$grid-gutter-width}/2);
   }
 
   &-question-rate {
@@ -31,14 +30,14 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: math.div($grid-gutter-width, 2);
+    padding: calc(#{$grid-gutter-width}/2);
     background: $color-monochrome-aluminium;
 
     @include media-breakpoint-down(sm) {
       overflow-x: auto;
       align-items: start;
       &:after {
-        width: math.div($grid-gutter-width, 2);
+        width: calc(#{$grid-gutter-width}/2);
         content: '';
         position: absolute;
         top: 0;

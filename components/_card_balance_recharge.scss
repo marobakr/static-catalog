@@ -1,4 +1,3 @@
-@use "sass:math";
 @import "../imports/functions";
 
 /******** START: Card Balance Recharge ********/
@@ -10,7 +9,7 @@
     align-items: flex-end;
     background: $color-white;
     color: $color-monochrome-dark-grey;
-    padding: math.div($grid-gutter-width , 2);
+    padding: calc(#{$grid-gutter-width} /2);
 
     &.shimmer {
       .icon-space{
@@ -19,11 +18,11 @@
         border-radius: 50%;
 
         #{$ltr} &{
-          margin-right: math.div($grid-gutter-width , 2);
+          margin-right: calc(#{$grid-gutter-width}/2);
         }
 
         #{$rtl} &{
-          margin-right: math.div($grid-gutter-width , 2);
+          margin-right: calc(#{$grid-gutter-width}/2);
         }
       }
 
@@ -53,17 +52,17 @@
     background: $color-monochrome-light-grey;
 
     #{$ltr} &{
-      margin-right: math.div($grid-gutter-width , 2);
+      margin-right: calc(#{$grid-gutter-width}/2);
     }
 
     #{$rtl} &{
-      margin-right: math.div($grid-gutter-width , 2);
+      margin-right: calc(#{$grid-gutter-width}/2);
     }
   }
 
   &-text {
     p {
-      margin-bottom: math.div($grid-gutter-width , 6);
+      margin-bottom: calc(#{$grid-gutter-width}/6);
 
       &:last-child {
         margin-bottom: 0;

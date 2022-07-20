@@ -1,5 +1,4 @@
 // Imports
-@use "sass:math";
 @import "../imports/functions";
 @import "./dropdown";
 
@@ -130,8 +129,8 @@
   }
 
   .nav-link {
-    padding-left: math.div($nav-link-padding-x , 2);
-    padding-right: math.div($nav-link-padding-x , 2);
+    padding-left: calc(#{$nav-link-padding-x} / 2);
+    padding-right: calc(#{$nav-link-padding-x} / 2);
     border-bottom: 3px solid $color-transparent;
     transition: all 0.2s;
 
