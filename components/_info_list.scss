@@ -3,6 +3,10 @@
 
 /******** START: Info List ********/
 .info-list {
+  border-bottom: 2px solid $color-primary-red;
+  padding-bottom: 1rem;
+  margin-bottom: 1rem;
+
   &-item {
     display: flex;
     justify-content: space-between;
