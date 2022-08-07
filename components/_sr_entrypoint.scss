@@ -1,0 +1,10 @@
+.sr {
+  &-gradient {
+    &-red {
+      background: linear-gradient(315deg, #990000 0%, #e60000 100%);
+    }
+    &-blue {
+      background: linear-gradient(315deg, #007c92 0%, #00b0ca 100%);
+    }
+  }
+}
