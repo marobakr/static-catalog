@@ -12,6 +12,14 @@
   background: darken($color-monochrome-dark-grey, 11%);
   background-size: cover;
   overflow-y: auto;
+
+  &.flex-center-bg {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    background-position: center;
+  }
+
   // If container have background
   &.with-bg-image {
     padding-top: calc(calc(106px / 2) + 30px);
