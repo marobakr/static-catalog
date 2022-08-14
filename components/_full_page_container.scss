@@ -20,6 +20,23 @@
     background-position: center;
   }
 
+  &-fixed-bottom {
+    position: fixed;
+    bottom: 0;
+    padding: 1rem;
+    background: $color-black;
+    left: 0;
+    right: 0;
+  }
+
+  &-content-bottom {
+    height: 500px;
+    overflow: hidden;
+    overflow-y: scroll;
+    padding: 1rem;
+    border-radius: 10px;
+  }
+
   // If container have background
   &.with-bg-image {
     padding-top: calc(calc(106px / 2) + 30px);
