@@ -1,0 +1,24 @@
+// Imports
+@import "../imports/functions";
+
+/******** START: Store Locator Modal ********/
+.capacity {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  
+  i {
+    display: inline-block;
+    width: 0.75rem;
+    height: 0.75rem;
+    border-radius: 50%;
+    
+    #{$ltr} & {
+      margin-right: 0.5rem;
+    }
+    #{$rtl} & {
+      margin-left: 0.5rem;
+    }
+  }
+} 
+/******** END: Store Locator Modal ********/
