@@ -6,6 +6,7 @@ const del = require('del');
 const autoprefixer = require('autoprefixer');
 const cssnano = require('cssnano');
 const { argv } = require('yargs');
+var sass = require('gulp-dart-sass');
 
 const $ = gulpLoadPlugins();
 const server = browserSync.create();
@@ -21,13 +22,13 @@ function styles() {
         .pipe($.plumber())
         .pipe($.if(!isProd, $.sourcemaps.init()))
         .pipe(
-            $.sass
+            sass
             .sync({
                 outputStyle: 'expanded',
                 precision: 10,
                 includePaths: ['.']
             })
-            .on('error', $.sass.logError)
+            .on('error', sass.logError)
         )
         .pipe($.postcss([autoprefixer()]))
         .pipe($.if(!isProd, $.sourcemaps.write('./map')))

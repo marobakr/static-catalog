@@ -8,8 +8,8 @@
   align-items: center;
   position: relative;
   text-align: center;
-  padding: $grid-gutter-width/2;
-  margin: 0 0.5rem $grid-gutter-width/2 0.5rem;
+  padding: calc(#{$grid-gutter-width}/2);
+  margin: 0 0.5rem calc($grid-gutter-width/2) 0.5rem;
   color:$white;
   background: $color-monochrome-dark-grey;
   border-radius: 50%;
@@ -34,7 +34,7 @@
   .order{
     width: 40px;
     height: 40px;
-    padding: $grid-gutter-width/3;
+    padding: calc(#{$grid-gutter-width}/3);
     position: absolute;
     background-color: $color-primary-red;
     top: 0px;
