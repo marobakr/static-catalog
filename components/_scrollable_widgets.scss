@@ -27,7 +27,7 @@ $widget-width: 200px;
 
   &-single {
     width: $widget-width;
-    min-height: ($widget-width * 2) + ($grid-gutter-width/2);
+    min-height: ($widget-width * 2) + calc($grid-gutter-width/2);
   }
 
   &-double {
@@ -44,7 +44,7 @@ $widget-width: 200px;
   }
 
   &-trible {
-    width: ($widget-width * 2) + ($grid-gutter-width/2);
+    width: ($widget-width * 2) + calc($grid-gutter-width/2);
     flex-wrap: wrap;
 
     & > * {
@@ -87,7 +87,7 @@ $widget-width: 200px;
     }
 
     &-reverse {
-      width: ($widget-width * 2) + ($grid-gutter-width/2);
+      width: ($widget-width * 2) + calc($grid-gutter-width/2);
       flex-wrap: wrap;
 
       & > * {
