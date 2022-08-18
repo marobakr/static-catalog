@@ -5,7 +5,7 @@
 // Local Variables
 $alert-arrow-size: 18px;
 $alert-arrow-radius: 4px;
-$alert-arrow-space: ($alert-arrow-size / 2) + 2;
+$alert-arrow-space: calc($alert-arrow-size / 2) + 2;
 $alert-arrow-corner-space: 40px;
 
 /******** START: Alert ********/
