@@ -1,0 +1,21 @@
+// Imports
+@import "../imports/functions";
+
+/******** START: Top Reports ********/
+.dropdown {
+  &-toggle:not(.icon-monospaced) {
+    background-color: $color-white;
+    border: 1.5px solid $color-monochrome-light-grey;
+  }
+
+  &-menu {
+    overflow-y: hidden;
+  }
+}
+
+.btn-group {
+  .icon-down-arrow{
+    border-left: 1px solid $color-white;
+  }
+}
+/******** END: Top Reports ********/
