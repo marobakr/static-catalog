@@ -39,6 +39,13 @@
     padding-bottom: 6rem;
   }
 
+  &-fixed-title{
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 2rem;
+  }
+
   // If container have background
   &.with-bg-image {
     padding-top: calc(calc(106px / 2) + 30px);
