@@ -1,19 +1,5 @@
 // Font style
 
-@mixin font-regular() {
-  
-}
-
-@mixin font-bold($important: "") {
-}
-
-@mixin font-light($important: "") {
-}
-
-// Another option for Edge Support
-
-// Font style
-
 @mixin font-regular($important: "") {
   font-family: $font-family-regular-en, sans-serif;
   // @if $important == true {
