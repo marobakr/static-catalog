@@ -30,6 +30,12 @@
       background-image: linear-gradient(to bottom, $color-digital-maroon, $color-primary-red);
     }
   }
+
+  &-to-top{
+    &-maroon-red{
+      background-image: linear-gradient(to bottom, $color-primary-red, $color-digital-maroon);
+    }
+  }
   
   
   &-black {

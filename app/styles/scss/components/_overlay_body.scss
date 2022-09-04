@@ -13,6 +13,23 @@
     margin-bottom: 1rem;
   }
 
+  &-bg {
+    position: absolute;
+    bottom: 0;
+
+    #{$ltr} & {
+      right: 0;
+    }
+
+    #{$rtl} & {
+      left: 0;
+    }
+
+    svg {
+      width: 100px;
+    }
+  }
+
   &-title {
     @extend %font-regular;
     font-size: 1.12rem;
