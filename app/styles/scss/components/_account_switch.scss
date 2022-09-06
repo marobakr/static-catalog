@@ -27,6 +27,10 @@
 
 /******** START: Service Selector ********/
 .account-switch {
+  height: calc(100% - 1rem);
+  margin-top: 0;
+  margin-bottom: 1rem;
+
   &-btn {
     @extend %account-switch-btn;
     background: $color-transparent;
