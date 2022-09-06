@@ -1,7 +1,7 @@
 // Font style
 
 @mixin font-regular($important: "") {
-  font-family: $font-family-regular-en, sans-serif;
+  font-family: $font-family-regular-en, $font-family-regular-ar, sans-serif;
   // @if $important == true {
   //   $important: !important;
   // } @else {
@@ -27,7 +27,7 @@
 }
 
 @mixin font-bold($important: "") {
-  font-family: $font-family-bold-en, sans-serif;
+  font-family: $font-family-bold-en, $font-family-bold-ar, sans-serif;
   // @if $important == true {
   //   $important: !important;
   // } @else {
@@ -53,7 +53,7 @@
 }
 
 @mixin font-light($important: "") {
-  font-family: $font-family-light-en, sans-serif;
+  font-family: $font-family-light-en, $font-family-light-ar, sans-serif;
   // @if $important == true {
   //   $important: !important;
   // } @else {
