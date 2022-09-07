@@ -14,13 +14,13 @@
 
 // Changed English font to ttf only
 @mixin font-face-en($font-name) {
-  $font-path: $project-path + "/fonts/splitted-fonts/en/" + $font-name + ".ttf";
+  $font-path: $project-path + "/fonts/splitted-fonts/en/" + $font-name + ".woff";
   font-family: $font-name;
-  src: url($font-path);
+  src: url($font-path) format("woff");
 }
 
 @mixin font-face-ar($font-name) {
-  $font-path: $project-path + "/fonts/splitted-fonts/ar/" + $font-name + ".ttf";
+  $font-path: $project-path + "/fonts/splitted-fonts/ar/" + $font-name + ".woff";
   font-family: $font-name;
-  src: url($font-path);
+  src: url($font-path) format("woff");
 }
