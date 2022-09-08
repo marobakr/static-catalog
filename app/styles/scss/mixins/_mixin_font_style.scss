@@ -1,7 +1,19 @@
 // Font style
 
 @mixin font-regular($important: "") {
-  font-family: $font-family-regular-en, $font-family-regular-ar, sans-serif;
+  #{$ltr} & {
+    font-family: $font-family-regular-en, sans-serif unquote($important);
+  }
+  #{$rtl} & {
+    font-family: $font-family-regular-ar, sans-serif unquote($important);
+  }
+
+  #{$ltr-global} & {
+    font-family: $font-family-regular-en, sans-serif unquote($important);
+  }
+  #{$rtl-global} & {
+    font-family: $font-family-regular-ar, sans-serif unquote($important);
+  }
   // @if $important == true {
   //   $important: !important;
   // } @else {
@@ -27,7 +39,19 @@
 }
 
 @mixin font-bold($important: "") {
-  font-family: $font-family-bold-en, $font-family-bold-ar, sans-serif;
+  #{$ltr} & {
+    font-family: $font-family-bold-en, sans-serif unquote($important);
+  }
+  #{$rtl} & {
+    font-family: $font-family-bold-ar, sans-serif unquote($important);
+  }
+
+  #{$ltr-global} & {
+    font-family: $font-family-bold-en, sans-serif unquote($important);
+  }
+  #{$rtl-global} & {
+    font-family: $font-family-bold-ar, sans-serif unquote($important);
+  }
   // @if $important == true {
   //   $important: !important;
   // } @else {
@@ -53,7 +77,18 @@
 }
 
 @mixin font-light($important: "") {
-  font-family: $font-family-light-en, $font-family-light-ar, sans-serif;
+  #{$ltr} & {
+    font-family: $font-family-light-en, sans-serif unquote($important);
+  }
+  #{$rtl} & {
+    font-family: $font-family-light-ar, sans-serif unquote($important);
+  }
+  #{$ltr-global} & {
+    font-family: $font-family-light-en, sans-serif unquote($important);
+  }
+  #{$rtl-global} & {
+    font-family: $font-family-light-ar, sans-serif unquote($important);
+  }
   // @if $important == true {
   //   $important: !important;
   // } @else {
@@ -77,3 +112,11 @@
   //   font-family: $font-light unquote($important);
   // }
 }
+
+// Another option for Edge Support
+
+// @charset "&lt;Any Modern Browser but MSIE 10- or FF 18- &gt;";
+// _:-ms-lang(x),
+// & {
+//   property: value;
+// }

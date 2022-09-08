@@ -1,3 +1,12 @@
+%font-handling {
+  &#{$ltr-global} {
+    font-family: $font-family-regular-en, sans-serif;
+  }
+  &#{$rtl-global} {
+    font-family: $font-family-regular-ar, sans-serif;
+  }
+}
+
 html,
 body {
   overflow-x: hidden;
@@ -7,6 +16,7 @@ body {
   // padding-top: 50px;
   color: $color-body;
   background-color: $color-monochrome-light-grey;
+  @extend %font-handling;
 
   &:before {
     content: "";
@@ -24,10 +34,11 @@ body {
     padding-top: 0;
   }
   // END: Desktop size
+}
 
-  #bodyContainer {
-    height: 100%;
-  }
+#bodyContainer {
+  height: 100%;
+  @extend %font-handling;
 }
 
 // border blue in focus on items
