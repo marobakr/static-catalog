@@ -47,22 +47,22 @@
 
       &:last-child {
         #{$ltr} & {
-          margin-right: 0px;
+          margin-right: 0;
         }
 
         #{$rtl} & {
-          margin-left: 0px;
+          margin-left: 0;
         }
       }
 
       @include media-breakpoint-up(md) {
 
         #{$ltr} & {
-          margin-right: 0px;
+          margin-right: 0;
         }
 
         #{$rtl} & {
-          margin-left: 0px;
+          margin-left: 0;
         }
 
         &:last-child {

@@ -276,7 +276,7 @@
 
 .nav-horizontal {
   @include remove-scroll-bar;
-  
+
   @include media-breakpoint-down(md) {
     // START: To Tablet size
     overflow-x: auto;
@@ -327,7 +327,7 @@
     border-radius: $btn-border-radius;
     text-align: center;
     box-shadow: 0 0 6px rgba($black, .175);
-    
+
     @include media-breakpoint-up(md) {
       // START: Tablet size
       min-width: 130px;
@@ -339,7 +339,7 @@
     max-height: 38px;
   }
 
-  
+
   .nav-link.active,
   .show > .nav-link {
     border-color: $color-primary-red;
