@@ -4,7 +4,7 @@ if (window.localStorage.getItem('loggedUser')) {
 	window.isSignedIn = true;
 }
 
-//---------------------------header----------------------------------------
+//--------------------------- Header ----------------------------------------
 var isLogedIn = localStorage.getItem('isLogedIn');
 var parentUl = document.getElementById('parentUl');
 var SignedItem = document.getElementById('SignedItem');
@@ -43,9 +43,10 @@ function keycloakInitializer(deepLink) {
 	}).catch(function () {
 		//console.log('failed to initialize outer');
 	});
-
 }
-// to get token from keycloak
+// checkTokenExpiration(localStorage.getItem('bearer'));
+tokenExp();
+// To get token from keycloak
 (function () {
 	var lang = location.pathname.split('/')[1];
 	lang = lang == 'en' || lang == 'ar' ? lang : '';
@@ -114,9 +115,9 @@ function keycloakInitializer(deepLink) {
 				//window.document.cookie = "vf-eg-NG-https=" + btoa(encodeURIComponent(data)) + ";domain=" + window.location.host + ";path=/";
 				// this.authenticateWithServer(keycloak.tokenParsed.userInfo.authorities);
 				// }, 300);
-				avatarIconSwitch(keycloak.token);
+				avatarIconSwitch();
 			}
-
+			
 		}).catch(function (e) {
 			//console.log('error', e);
 		});
@@ -133,7 +134,7 @@ function logoutKeyCloak() {
 	window.localStorage.setItem('isLogedIn', 'false');
 	localStorage.clear();
 }
-//new Routing no liferay auth 
+// New Routing no liferay auth 
 var userRoles = window.localStorage.getItem('userRoles');
 
 var userRolesObj = {
@@ -159,7 +160,7 @@ function routeToRatePlanPage(roles) {
 		if (roles.includes(userRolesObj.roleConverged || userRolesObj.roleredfamily)) {
 			return window.location.replace('https://web.vodafone.com.eg/spa/redHome');
 		} else {
-			if (window.ngMode == "systemjs") {
+			if (window.ngMode == 'systemjs') {
 				AngularAppsLoader.loadingSemaphore++;
 			}
 			return window.location.replace('redmanagement');
@@ -186,9 +187,7 @@ if (document.getElementById('loginIcon') || document.getElementById('InnerloginB
 //     });
 // }
 
-function avatarIconSwitch(token) {
-	checkTokenExpiration(token);
-
+function avatarIconSwitch() {
 	if (!isLogedIn) {
 		$(SignedItem).hide();
 	} else {
@@ -222,29 +221,47 @@ function avatarIconSwitch(token) {
 }
 
 function checkTokenExpiration(token) {
-	let expTime;
-	let currentTime;
-
-	// JWT Decoding
-	let base64Url = token.split('.')[1];
-	let base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
-	let jsonPayload = decodeURIComponent(window.atob(base64).split('').map(function(c) {
-		return '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2);
-	}).join(''));
-	
-	expTime = new Date(JSON.parse(jsonPayload).exp * 1000).getTime();
-	currentTime = new Date().getTime();
-
-	if (expTime <= currentTime) {
-		clearLocalStorage();
-	} else {
-		setTimeout(() => {
+	if (token) {
+		let expTime;
+		let currentTime;
+		
+		// JWT Decoding
+		let base64Url = token.split('.')[1];
+		let base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+		let jsonPayload = decodeURIComponent(window.atob(base64).split('').map(function(c) {
+			return '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2);
+		}).join(''));
+		
+		expTime = new Date(JSON.parse(jsonPayload).exp * 1000).getTime();
+		currentTime = new Date().getTime();
+		
+		if (expTime <= currentTime) {
 			clearLocalStorage();
-		}, (currentTime - expTime));
+		} else {
+			setTimeout(() => {
+				clearLocalStorage();
+			}, (currentTime - expTime));
+		}
+	} else if (!token && localStorage.getItem('isLogedIn')) {
+		clearLocalStorage();
 	}
 };
 
 function clearLocalStorage() {
 	localStorage.clear();
 	location.reload();
+}
+
+function tokenExp() {
+	// Current time in milliseconds
+	let currentTime = new Date().getTime();
+	
+	// Expiry time in milliseconds
+	let expTime = (parseInt(window.localStorage.getItem('tokenExpDate') ) * 1000);
+	
+	// In case the token has already expired
+	if(currentTime > expTime) {
+		logoutKeyCloak();              
+		location.reload();
+	}
 }
