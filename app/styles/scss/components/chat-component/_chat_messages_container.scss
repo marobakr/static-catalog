@@ -2,17 +2,15 @@
 @import "../../imports/functions";
 
 /******** START: Chat icon container ********/
-.chat-messages-container {
+.chat-messages-container-internal {
   display: flex;
   flex-direction: column;
-  position: fixed;
-  background: $color-monochrome-aluminium;
-  box-shadow: $box-shadow-lg;
-  overflow: hidden;
+  align-items: center;
+  position: relative;
 
   @include media-breakpoint-down(sm) {
     width: 100%;
-    height: 100%;
+    height: calc(100vh - 56px);
     top: 0;
     left: 0;
   }
@@ -20,18 +18,18 @@
   @include media-breakpoint-up(md) {
     position: relative;
     width: 400px;
-    height: 75vh;
+    height: calc(75vh - 60px);
     max-height: 764px;
     margin-bottom: 15px;
-    border-radius: $border-radius;
-  }
-
-
-  .chat-messages {
-    padding: 0 15px;
-    flex: 1;
-    overflow-y: auto;
-    position: relative;
   }
 }
+
+.chat-messages {
+  padding: 0 15px;
+  flex: 1;
+  overflow-y: auto;
+  position: relative;
+  width: 100%;
+}
+
 /******** END: Chat icon container ********/
