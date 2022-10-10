@@ -19,7 +19,7 @@
   /* Opera doesn't support this in the shorthand */
   background-attachment: local, local, scroll, scroll;
 
-  
+
 
   // For iPhone4
   @include screen-device(iphone4, portrait) {
@@ -57,11 +57,11 @@
   &:hover {
     cursor: pointer;
   }
-  
+
   & > div {
     background-color: $color-monochrome-aluminium;
   }
-  
+
   &.active-share {
     border-color: $color-digital-green;
     & > div {

@@ -14,9 +14,9 @@
       $color-monochrome-dark-grey
     );
   }
-  
+
   @include remove-scroll-bar;
-  
+
   .d-table-cell {
     width: auto;
   }
@@ -53,8 +53,8 @@
   &-flex {
     text-align: center;
     overflow-x: auto;
-  
-  
+
+
     &::-webkit-scrollbar {
       display: none;
     }
@@ -79,8 +79,8 @@
   &-flex {
     text-align: center;
     overflow-x: auto;
-  
-  
+
+
     &::-webkit-scrollbar {
       display: none;
     }

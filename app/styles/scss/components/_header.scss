@@ -390,16 +390,16 @@ header {
   }
 
   &-list {
-    
+
     & > li {
       display: inline-block;
-      
+
       &:last-child {
         .nav-link {
           #{$ltr} & {
             padding-right: 0;
           }
-          
+
           #{$rtl} & {
             padding-left: 0;
           }
@@ -504,7 +504,7 @@ header {
 
     @include media-breakpoint-up(lg) {
       min-width: 137px;
-      
+
       // START: Desktop size
       .nav-step-three {
         width: 260px;
@@ -772,7 +772,7 @@ header {
     padding: $startup-space;
     position: absolute;
     @extend .nav-radius-down;
-    
+
 
     opacity: 0;
     display: none;
@@ -793,7 +793,7 @@ header {
         border-bottom-right-radius: $card-border-radius * 2;
       }
       // END: Mobile (Landscape) size
-    } 
+    }
 
     @include media-breakpoint-up(sm) {
       // START: Mobile (Landscape) size
