@@ -44,8 +44,10 @@ function keycloakInitializer(deepLink) {
 		//console.log('failed to initialize outer');
 	});
 }
-// checkTokenExpiration(localStorage.getItem('bearer'));
+
 tokenExp();
+// checkTokenExpiration(localStorage.getItem('bearer'));
+
 // To get token from keycloak
 (function () {
 	var lang = location.pathname.split('/')[1];
@@ -220,37 +222,37 @@ function avatarIconSwitch() {
 	}
 }
 
-function checkTokenExpiration(token) {
-	if (token) {
-		let expTime;
-		let currentTime;
+// function checkTokenExpiration(token) {
+// 	if (token) {
+// 		let expTime;
+// 		let currentTime;
 		
-		// JWT Decoding
-		let base64Url = token.split('.')[1];
-		let base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
-		let jsonPayload = decodeURIComponent(window.atob(base64).split('').map(function(c) {
-			return '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2);
-		}).join(''));
+// 		// JWT Decoding
+// 		let base64Url = token.split('.')[1];
+// 		let base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+// 		let jsonPayload = decodeURIComponent(window.atob(base64).split('').map(function(c) {
+// 			return '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2);
+// 		}).join(''));
 		
-		expTime = new Date(JSON.parse(jsonPayload).exp * 1000).getTime();
-		currentTime = new Date().getTime();
+// 		expTime = new Date(JSON.parse(jsonPayload).exp * 1000).getTime();
+// 		currentTime = new Date().getTime();
 		
-		if (expTime <= currentTime) {
-			clearLocalStorage();
-		} else {
-			setTimeout(() => {
-				clearLocalStorage();
-			}, (currentTime - expTime));
-		}
-	} else if (!token && localStorage.getItem('isLogedIn')) {
-		clearLocalStorage();
-	}
-};
+// 		if (expTime <= currentTime) {
+// 			clearLocalStorage();
+// 		} else {
+// 			setTimeout(() => {
+// 				clearLocalStorage();
+// 			}, (currentTime - expTime));
+// 		}
+// 	} else if (!token && localStorage.getItem('isLogedIn')) {
+// 		clearLocalStorage();
+// 	}
+// };
 
-function clearLocalStorage() {
-	localStorage.clear();
-	location.reload();
-}
+// function clearLocalStorage() {
+// 	localStorage.clear();
+// 	location.reload();
+// }
 
 function tokenExp() {
 	// Current time in milliseconds
