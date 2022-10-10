@@ -5,8 +5,8 @@
       width: 100%;
     }
   }
-  
-  
+
+
   &-fluid {
     padding: 0 15px;
     // Container padding handling
@@ -18,22 +18,22 @@
             padding-right: calc(((100% - #{map-get($container-max-widths, #{$container})}) / 2) + 15px);
             padding-left: 0;
           }
-          
+
           //  RTL
           #{$rtl-global} & {
             padding-left: calc(((100% - #{map-get($container-max-widths, #{$container})}) / 2) + 15px);
             padding-right: 0;
           }
         }
-        
-        
+
+
         &-end {
           //  LTR
           #{$ltr-global} & {
             padding-left: calc(((100% - #{map-get($container-max-widths, #{$container})}) / 2) + 15px);
             padding-right: 0;
           }
-          
+
           //  RTL
           #{$rtl-global} & {
             padding-right: calc(((100% - #{map-get($container-max-widths, #{$container})}) / 2) + 15px);
@@ -51,7 +51,7 @@
       }
     }
   }
-  
+
   // &-fluid-end {
     //     padding: 0 15px;
     //   // Container padding handling
@@ -62,7 +62,7 @@
           //         padding-left: calc(((100% - #{map-get($container-max-widths, #{$container})}) / 2) + 15px);
           //         padding-right: 0;
           //       }
-          
+
           //       //  RTL
           //       #{$rtl-global} & {
             //         padding-right: calc(((100% - #{map-get($container-max-widths, #{$container})}) / 2) + 15px);
@@ -72,5 +72,5 @@
             //   }
             // }
           }
-          
+
 /******** END: Container utilities ********/
