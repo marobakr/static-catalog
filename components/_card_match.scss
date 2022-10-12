@@ -1,0 +1,15 @@
+// Imports
+@import "../imports/functions";
+
+/******** START: Card Match ********/
+.card-match {
+  $flag-diminsion: 56px;
+
+  &-team {
+    width: $flag-diminsion;
+    height: $flag-diminsion;
+    overflow: hidden;
+    border: 2px solid $color-monochrome-light-grey;
+  }
+}
+/******** END: Card Match ********/
