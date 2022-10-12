@@ -3,20 +3,52 @@
 
 /******** START: RED World Cup - Header ********/
 .red-world-cup {
+  $line-space: 1.5rem;
+
   &-header {
     width: 100%;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    padding: 0.5rem 0;
     background-color: $color-dark;
     position: fixed;
     top: 0;
     left: 0;
     z-index: 1;
+    
+    
+    .header-label {
+      position: relative;
 
-    .vertical-line {
-      width: 2px;
-      height: 100%;
+      #{$ltr} & {
+        margin-left: $line-space;
+      }
+      #{$rtl} & {
+        margin-right: $line-space;
+      }
+      
+      &.vertical-line {
+        &::before {
+          content: "";
+          display: block;
+          width: 2px;
+          height: 85%;
+          background-color: $color-white;
+          border-radius: 30px;
+          position: absolute;
+          top: 50%;
+          transform: translateY(-50%);
+          
+          #{$ltr} & {
+            left: calc($line-space / -2);
+          }
+          #{$rtl} & {
+            right: calc($line-space / -2);
+          }
+        }
+      }
+
     }
   }
 }

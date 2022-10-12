@@ -3,13 +3,33 @@
 
 /******** START: Card Match ********/
 .card-match {
-  $flag-diminsion: 56px;
+  $flag-diminsion: 54px;
+  background-color: $color-dark-semi;
+  user-select: none;
 
   &-team {
     width: $flag-diminsion;
     height: $flag-diminsion;
     overflow: hidden;
-    border: 2px solid $color-monochrome-light-grey;
+    // border: 2px solid $color-monochrome-light-grey;
+  }
+
+  &-time {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: $color-dark;
+    padding: 0.5rem;
+    border-radius: 0.65rem;
+  }
+
+  .disable {
+    pointer-events: none;
+    filter: grayscale(1);
+
+    .card-match-arrow {
+      display: none;
+    }
   }
 }
 /******** END: Card Match ********/
