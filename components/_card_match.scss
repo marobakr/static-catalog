@@ -2,6 +2,10 @@
 @import "../imports/functions";
 
 /******** START: Card Match ********/
+:host {
+  display: block;
+}
+
 .card-match {
   $flag-diminsion: 54px;
   background-color: $color-dark-semi;
