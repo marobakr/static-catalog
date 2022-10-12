@@ -25,10 +25,9 @@
 
   .disable {
     pointer-events: none;
-    filter: grayscale(1);
-
-    .card-match-arrow {
-      display: none;
+    
+    .card-match-cup {
+      filter: grayscale(1);
     }
   }
 }
