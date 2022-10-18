@@ -1,0 +1,38 @@
+// Imports
+@import "../imports/functions";
+
+/******** START: Card Match ********/
+:host {
+  display: block;
+}
+
+.card-match {
+  $flag-diminsion: 54px;
+  background-color: $color-dark-semi;
+  user-select: none;
+
+  &-team {
+    width: $flag-diminsion;
+    height: $flag-diminsion;
+    overflow: hidden;
+    // border: 2px solid $color-monochrome-light-grey;
+  }
+
+  &-time {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: $color-dark;
+    padding: 0.5rem;
+    border-radius: 0.65rem;
+  }
+
+  .disable {
+    pointer-events: none;
+    
+    .card-match-cup {
+      filter: grayscale(1);
+    }
+  }
+}
+/******** END: Card Match ********/
