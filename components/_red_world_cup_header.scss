@@ -16,7 +16,7 @@
     top: 0;
     left: 0;
     z-index: 1;
-    
+
     .header-label {
       position: relative;
 
@@ -26,7 +26,7 @@
       #{$rtl} & {
         margin-right: $line-space;
       }
-      
+
       &.vertical-line {
         &::before {
           content: "";
@@ -38,7 +38,7 @@
           position: absolute;
           top: 50%;
           transform: translateY(-50%);
-          
+
           #{$ltr} & {
             left: calc($line-space / -2);
           }
