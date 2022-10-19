@@ -112,7 +112,7 @@
     overflow: auto;
 
     &-dark{
-      background: $dark;
+      background: $color-dark;
     }
 
     @include media-breakpoint-up(md) {
