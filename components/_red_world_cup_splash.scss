@@ -1,0 +1,48 @@
+// Imports
+@import "../imports/functions";
+
+/******** START: RED World Cup - Splash ********/
+.wc-splash {
+  &-bg{
+    height: 100vh;
+    width: 100%;
+    position: relative;
+    top: 0;
+    left: 0;
+    overflow-y: hidden;
+    z-index: 1;
+    background-position: top ;
+    background-repeat: no-repeat;
+    background-size: cover;
+  }
+  &-cup{
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 120px;
+    transform: translate(-50%,-50%);
+    z-index: 2;
+  }
+  &-ball{
+    position: absolute;
+    top: 58%;
+    left: 55%;
+    width: 65px;
+    height: 65px;
+    z-index: 3;
+  }
+  &-label{
+    position: absolute;
+    color:white;
+    z-index: 3;
+    bottom: 5%;
+    width: 100%;
+    text-align: center;
+  }
+}
+/******** END: RED World Cup - Splash ********/
+
+
+
+
+
