@@ -6,6 +6,10 @@
   $line-space: 1.5rem;
 
   &-header {
+    &-wrapper {
+      padding-top: 62px;
+    }
+
     width: 100%;
     display: flex;
     justify-content: space-between;
