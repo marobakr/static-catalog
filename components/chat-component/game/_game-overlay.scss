@@ -1,0 +1,37 @@
+@import "src/scss/imports/functions";
+
+.game-overlay-container {
+  height: 0;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: $color-monochrome-light-grey;
+  border-radius: 6px 6px 0 0;
+  padding: 2rem 1rem;
+  animation: animateOverlayEnter 1s ease 0s 1 normal forwards;
+}
+
+.game-celebration {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  top: 0;
+  z-index: 99;
+}
+
+@keyframes animateOverlayEnter {
+  0% {
+    height: 0;
+  }
+  100% {
+    height: 90%;
+  }
+}
+
+app-chat-loader {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.8)
+}
