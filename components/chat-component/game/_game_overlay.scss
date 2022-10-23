@@ -1,14 +1,16 @@
+// Imports
 @import "src/scss/imports/functions";
 
+/******** START: Game Overlay ********/
 .game-overlay-container {
   height: 0;
+  background: $color-monochrome-light-grey;
+  border-radius: 6px 6px 0 0;
+  padding: 2rem 1rem;
   position: absolute;
   left: 0;
   right: 0;
   bottom: 0;
-  background: $color-monochrome-light-grey;
-  border-radius: 6px 6px 0 0;
-  padding: 2rem 1rem;
   animation: animateOverlayEnter 1s ease 0s 1 normal forwards;
 }
 
@@ -33,5 +35,6 @@
 app-chat-loader {
   position: absolute;
   inset: 0;
-  background: rgba(0, 0, 0, 0.8)
+  background: rgba($color-black, 0.8);
 }
+/******** END Game Overlay ********/

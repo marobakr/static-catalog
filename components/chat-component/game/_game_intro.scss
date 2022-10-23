@@ -1,17 +1,19 @@
+// Imports
 @import "src/scss/imports/functions";
 
-@mixin animate($time,$delay) {
+/******** START: Game Intro ********/
+@mixin animate($time, $delay) {
   animation: animateEnter $time ease $delay 1 normal forwards;
 }
 
 .game-intro-container {
   .tobi-image {
+    width: 250px;
+    height: 250px;
     position: absolute;
     top: 0;
     left: 50%;
     transform: translate(-50%, 0);
-    width: 250px;
-    height: 250px;
     animation: scale-down-center 2s forwards 1s;
 
     svg {
@@ -20,15 +22,13 @@
     }
   }
 
-  .chat-container {
-    gap: 1rem;
-    padding-inline: 1rem;
-    flex: 1;
-
-    .chat-content {
+  .chat {
+    &-container {
       gap: 1rem;
+      padding-inline: 1rem;
+      flex: 1;
 
-      .chat-container-icon {
+      &-icon {
         width: 50px;
         height: 50px;
 
@@ -39,6 +39,10 @@
           @include animate(0.5s, 3s);
         }
       }
+    }
+
+    &-content {
+      gap: 1rem;
 
       .messages {
         gap: 1rem;
@@ -113,3 +117,4 @@
     display: none;
   }
 }
+/******** END: Game Intro ********/
