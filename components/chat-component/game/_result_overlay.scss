@@ -1,0 +1,42 @@
+@import "src/scss/imports/functions";
+
+.result-container {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, .5);
+  opacity: 0;
+  animation: opacityEntering 0.2s ease 0s 1 normal forwards;
+}
+
+.result-container-body {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: $color-white;
+  border-radius: 6px 6px 0 0;
+  transform: translateY(100%);
+  padding: 2rem 1rem;
+  animation: transformEntering 0.2s ease 0.2s 1 normal forwards;
+}
+
+@keyframes opacityEntering {
+  0% {
+    opacity: 0;
+  }
+
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes transformEntering {
+  0% {
+    transform: translateY(100%);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}

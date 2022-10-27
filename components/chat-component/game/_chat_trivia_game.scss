@@ -1,0 +1,19 @@
+// Imports
+@import "src/scss/imports/functions";
+
+/******** START: Game Container ********/
+.game-container {
+  background: linear-gradient(
+    315deg,
+    $color-digital-maroon 0%,
+    $color-primary-red 100%
+  );
+  padding: 1rem;
+  position: fixed;
+}
+
+app-chat-loader {
+  inset: 0;
+  background: rgba($color-black, 0.8);
+}
+/******** END: Game Container ********/

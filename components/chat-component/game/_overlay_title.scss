@@ -1,0 +1,43 @@
+@import "src/scss/imports/functions";
+
+.overlay-title-container {
+  .title {
+    p {
+      margin-bottom: 0;
+      font-weight: 700;
+      font-size: 18px;
+      line-height: 24px;
+      color: $color-monochrome-anthracite;
+    }
+  }
+
+  .action {
+    button {
+      border: 0;
+      background: transparent;
+      gap: 0.5rem;
+
+      .content {
+        font-weight: 500;
+        font-size: 16px;
+        line-height: 20px;
+        color: $color-primary-red;
+      }
+
+      .action-icon {
+        svg {
+          width: 24px;
+          height: 24px;
+        }
+      }
+    }
+
+    &.btnDisabled {
+      cursor: not-allowed;
+
+      button {
+        pointer-events: none;
+      }
+    }
+  }
+}
