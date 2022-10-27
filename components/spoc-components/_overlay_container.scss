@@ -111,6 +111,10 @@
     box-shadow: $box-shadow;
     overflow: auto;
 
+    &-dark{
+      background: $color-dark;
+    }
+
     @include media-breakpoint-up(md) {
       max-width: 367px;
       border-radius: $border-radius;
