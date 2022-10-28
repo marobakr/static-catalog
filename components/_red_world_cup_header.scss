@@ -44,13 +44,30 @@
           transform: translateY(-50%);
 
           #{$ltr} & {
-            left: calc($line-space / -2);
+            left: calc(#{$line-space} / -2);
           }
           #{$rtl} & {
-            right: calc($line-space / -2);
+            right: calc(#{$line-space} / -2);
           }
         }
       }
+    }
+
+    .notifications {
+      $icon-size: 14px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: $icon-size;
+      height: $icon-size;
+      font-size: 10px;
+      border-radius: 50%;
+      color: $color-white;
+      background-color: $color-primary-red;
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      transform: translate(-30%, 30%);
     }
   }
 }

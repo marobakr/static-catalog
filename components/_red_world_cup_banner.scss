@@ -1,25 +1,25 @@
 // Imports
 @import "../imports/functions";
 
-/******** START: RED World Cup - Video ********/
+/******** START: RED World Cup - Banner ********/
 :host {
   display: block;
 }
 
-.wc-video {
-  height: 180px;
+.wc-banner {
   overflow: hidden;
 
   &-body {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
     height: 100%;
     background-color: rgba($color-black, 0.25);
+
+    & > :first-child {
+      width: 80%;
+    }
   }
 
   &-logo {
     width: 48px;
   }
 }
-/******** END: RED World Cup - Video ********/
+/******** END: RED World Cup - Banner ********/

@@ -4,6 +4,9 @@
 /******** START: RED World Cup - Points ********/
 .wc {
   &-points {
+    &-number {
+      transform: translateY(1px);
+    }
   }
 
   &-progressbar {
