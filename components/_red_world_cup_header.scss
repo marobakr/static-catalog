@@ -65,9 +65,16 @@
       color: $color-white;
       background-color: $color-primary-red;
       position: absolute;
-      left: 0;
       bottom: 0;
-      transform: translate(-30%, 30%);
+
+      #{$ltr} & {
+        left: 0;
+        transform: translate(-30%, 30%);
+      }
+      #{$rtl} & {
+        right: 0;
+        transform: translate(30%, 30%);
+      }
     }
   }
 }
