@@ -1,0 +1,27 @@
+// Imports
+@import "../imports/functions";
+
+/******** START: RED World Cup - Modal Vote ********/
+.btn {
+  &-vote-disabled {
+    color: $color-monochrome-platinum;
+    opacity: 50%;
+    cursor: not-allowed;
+  }
+
+  &-no-focus {
+    &:hover,
+    &:focus {
+      color: $color-primary-red !important;
+      background-color: $color-transparent !important;
+      border-color: $color-primary-red !important;
+    }
+  }
+
+  &-facebook {
+    color: $color-white;
+    background-color: $color-facebook;
+  }
+}
+
+/******** END: RED World Cup - Modal Vote ********/

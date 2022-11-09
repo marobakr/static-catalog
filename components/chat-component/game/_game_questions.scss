@@ -66,28 +66,29 @@
           transition: all 0.5s ease-in-out;
         }
 
-        &:hover {
-          button {
-            background: $color-monochrome-silver;
-          }
-        }
-
-        &.selected {
-          button {
-            border: 2px solid $color-secondary-turquoise;
-            font-weight: 700;
-          }
-        }
-
-        &.disabled {
-          pointer-events: none;
-
-          button {
-            cursor: not-allowed;
-          }
-        }
+        //&:hover {
+        //  button {
+        //    background: $color-monochrome-silver;
+        //  }
+        //}
+        //
+        //&.selected {
+        //  button {
+        //    border: 2px solid $color-secondary-turquoise;
+        //    font-weight: 700;
+        //  }
+        //}
+        //
+        //&.disabled {
+        //  pointer-events: none;
+        //
+        //  button {
+        //    cursor: not-allowed;
+        //  }
+        //}
       }
     }
   }
 }
+
 /******** END: Game Question ********/
