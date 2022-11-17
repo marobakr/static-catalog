@@ -4,7 +4,9 @@
 /******** START: RED World Cup - Modal Vote ********/
 .btn {
   &-vote-disabled {
-    color: $color-monochrome-platinum;
+    color: $color-monochrome-mid-grey;
+    background-color: $color-monochrome-anthracite;
+    border-color: $color-monochrome-anthracite;
     opacity: 50%;
     cursor: not-allowed;
   }

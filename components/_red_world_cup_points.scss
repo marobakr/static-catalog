@@ -5,7 +5,13 @@
 .wc {
   &-points {
     &-number {
-      transform: translateY(1px);
+      #{$ltr} & {
+        transform: translateY(1px);
+      }
+
+      #{$rtl} & {
+        transform: translateY(3px);
+      }
     }
   }
 
@@ -28,4 +34,5 @@
     }
   }
 }
+
 /******** END: RED World Cup - Points ********/

@@ -9,6 +9,7 @@
 
 .card-match {
   $flag-diminsion: 54px;
+  $color-dark-time: #1d2229;
   background-color: $color-dark-semi;
   user-select: none;
 
@@ -159,9 +160,13 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background-color: $color-dark;
+    background-color: $color-dark-time;
     padding: 0.5rem;
     border-radius: 0.65rem;
+  }
+
+  &-btn {
+    background-color: $color-dark-time;
   }
 
   .disable {
@@ -172,4 +177,5 @@
     }
   }
 }
+
 /******** END: Card Match ********/
