@@ -9,10 +9,25 @@
     background: linear-gradient(125deg, #f0f0f5 4%, #e9e9ed 25%, #f0f0f5 36%);
     background-size: 1200px 100%;
     user-select: none;
-    
+
     &-red {
       @extend .shimmer-bg;
       background: linear-gradient(125deg, $color-primary-red 4%, $color-primary-light-red 25%, $color-primary-red 36%);
+    }
+
+    &-dark {
+      position: relative;
+      background: #3a3a3a;
+      background-image: linear-gradient(to right, #3a3a3a 0%, #3f3f3f 10%, #4a4a4a 20%, #3f3f3f 30%, #3a3a3a 50%, #3a3a3a 100%);
+      background-repeat: no-repeat;
+      background-size: 800px 200px;
+
+      /* Animantion */
+      -webkit-animation-duration: 1s;
+      -webkit-animation-fill-mode: forwards;
+      -webkit-animation-iteration-count: infinite;
+      -webkit-animation-name: shimmer-dark;
+      -webkit-animation-timing-function: linear;
     }
   }
 
@@ -56,5 +71,23 @@
   }
   100% {
     background-position: 1200px 0;
+  }
+}
+
+@-webkit-keyframes shimmer-dark {
+  0% {
+    background-position: -400px 0;
+  }
+  100% {
+    background-position: 400px 0;
+  }
+}
+
+@keyframes shimmer-dark {
+  0% {
+    background-position: -400px 0;
+  }
+  100% {
+    background-position: 400px 0;
   }
 }
