@@ -84,10 +84,17 @@
   }
 
   .actions {
+    opacity: 0;
+    @include animate(0.5s, 5s);
+
+    .intro-disclaimer {
+      color: $color-monochrome-black;
+      text-align: center;
+      font-size: 0.5rem;
+    }
+
     button {
       color: $main-color;
-      opacity: 0;
-      @include animate(0.5s, 5s);
     }
   }
 }
@@ -117,4 +124,5 @@
     display: none;
   }
 }
+
 /******** END: Game Intro ********/
