@@ -1,0 +1,113 @@
+// Imports
+@import "../imports/functions";
+
+/******** START: RED World Cup ********/
+.red-world-cup {
+  min-height: 100vh;
+}
+
+
+
+
+
+.wc-crown {
+  transform: translateY(-2px);
+}
+
+
+.world-cup-ranking-board {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+.board {
+  $board-size: 100px;
+  $board-size-sm: 76px;
+
+  width: $board-size;
+  height: $board-size;
+  border: 2px solid $color-transparent;
+
+  @media (max-width: 389px) {
+    width: $board-size-sm + 8;
+    height: $board-size-sm + 8;
+  }
+  @media (max-width: 359px) {
+    width: $board-size-sm;
+    height: $board-size-sm;
+  }
+
+  .board-hero & {
+    width: $board-size * 1.25;
+    height: $board-size * 1.25;
+    border: 3px solid $color-primary-red;
+
+    @media (max-width: 389px) {
+      width: calc($board-size-sm * 1.4);
+      height: calc($board-size-sm * 1.4);
+    }
+    @media (max-width: 359px) {
+      width: $board-size-sm * 1.25;
+      height: $board-size-sm * 1.25;
+    }
+  }
+
+  .board-2 & {
+    border-color: $color-secondary-aqua-blue;
+  }
+
+  .board-3 & {
+    border-color: $color-secondary-fresh-orange;
+  }
+
+  &-label {
+    $label-size: 24px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: $label-size;
+    height: $label-size;
+    border: 1px solid $color-white;
+    position: absolute;
+
+    .board-hero & {
+      bottom: 0;
+      left: 50%;
+      transform: translate(-50%, 50%);
+    }
+
+    .board-2 & {
+      bottom: 20%;
+
+      #{$ltr} & {
+        left: 20%;
+        transform: translate(-50%, 80%);
+      }
+      #{$rtl} & {
+        right: 20%;
+        transform: translate(50%, 80%);
+      }
+    }
+
+    .board-3 & {
+      bottom: 20%;
+
+      #{$ltr} & {
+        right: 20%;
+        transform: translate(50%, 80%);
+      }
+      #{$rtl} & {
+        left: 20%;
+        transform: translate(-50%, 80%);
+      }
+    }
+  }
+}
+
+
+.rank-number {
+  min-width: 50px;
+}
+
+/******** END: RED World Cup ********/
