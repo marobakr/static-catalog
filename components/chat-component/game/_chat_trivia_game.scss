@@ -4,13 +4,13 @@
 /******** START: Game Container ********/
 .game-container {
   background: linear-gradient(
-    315deg,
-    $color-digital-maroon 0%,
-    $color-primary-red 100%
+      315deg,
+      $color-digital-maroon 0%,
+      $color-primary-red 100%
   );
   padding: 1rem;
   position: fixed;
-  height: calc(100vh - 57px);
+  height: calc(100vh - 56px);
 }
 
 app-chat-loader {
@@ -46,4 +46,5 @@ app-chat-loader {
     }
   }
 }
+
 /******** END: Game Container ********/
