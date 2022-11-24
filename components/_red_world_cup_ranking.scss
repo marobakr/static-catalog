@@ -2,23 +2,43 @@
 @import "../imports/functions";
 
 /******** START: RED World Cup ********/
-.red-world-cup {
+.world-cup {
   min-height: 100vh;
-}
 
+  &-confetti {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    overflow: hidden;
+    z-index: 5;
 
+    .confetti-item > div {
+      #{$ng-deep} & {
+        transform: scale(4.2);
+      }
+    }
+  }
 
+  &-ranking-board {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
 
+  .rank-number {
+    min-width: 54px;
+  }
+  .rank-crown {
+    transform: translateY(-2px);
+  }
 
-.wc-crown {
-  transform: translateY(-2px);
-}
-
-
-.world-cup-ranking-board {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
+  &-board-avatar {
+    $board-avatar-size: 40px;
+    width: $board-avatar-size;
+    height: $board-avatar-size;
+  }
 }
 
 .board {
@@ -105,9 +125,7 @@
   }
 }
 
-
-.rank-number {
-  min-width: 50px;
+.shimmer-border {
+  border: 4px solid rgba($color-black, 0.4);
 }
-
 /******** END: RED World Cup ********/
