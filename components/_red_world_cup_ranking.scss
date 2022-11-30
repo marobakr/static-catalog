@@ -1,7 +1,7 @@
 // Imports
 @import "../imports/functions";
 
-/******** START: RED World Cup ********/
+/******** START: RED World Cup - Ranking ********/
 .world-cup {
   min-height: 100vh;
 
@@ -91,6 +91,15 @@
     border: 1px solid $color-white;
     position: absolute;
 
+    strong {
+      #{$ltr} & {
+        transform: translateY(1px);
+      }
+      #{$rtl} & {
+        transform: translateY(2px);
+      }
+    }
+
     .board-hero & {
       bottom: 0;
       left: 50%;
@@ -128,4 +137,4 @@
 .shimmer-border {
   border: 4px solid rgba($color-black, 0.4);
 }
-/******** END: RED World Cup ********/
+/******** END: RED World Cup - Ranking ********/
