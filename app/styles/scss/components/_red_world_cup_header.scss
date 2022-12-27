@@ -1,0 +1,85 @@
+// Imports
+@import "../imports/functions";
+
+/******** START: RED World Cup - Header ********/
+.wc {
+  $line-space: 1.65rem;
+
+  &-header {
+    &-wrapper {
+      padding-top: 70px;
+    }
+
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 0;
+    background-color: $color-dark;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1;
+
+    .header-label {
+      position: relative;
+
+      #{$ltr} & {
+        margin-left: $line-space;
+      }
+
+      #{$rtl} & {
+        margin-right: $line-space;
+      }
+
+      &.vertical-line {
+        &::before {
+          content: "";
+          display: block;
+          width: 2px;
+          height: 95%;
+          background-color: $color-primary-red;
+          border-radius: 30px;
+          position: absolute;
+          top: 50%;
+          transform: translateY(-50%);
+
+          #{$ltr} & {
+            left: calc(#{$line-space} / -2);
+          }
+
+          #{$rtl} & {
+            right: calc(#{$line-space} / -2);
+          }
+        }
+      }
+    }
+
+    .notifications {
+      $icon-size: 14px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: $icon-size;
+      height: $icon-size;
+      font-size: 10px;
+      border-radius: 50%;
+      color: $color-white;
+      background-color: $color-primary-red;
+      position: absolute;
+      bottom: 0;
+
+      #{$ltr} & {
+        left: 0;
+        transform: translate(-30%, 30%);
+      }
+
+      #{$rtl} & {
+        right: 0;
+        transform: translate(30%, 30%);
+      }
+    }
+  }
+}
+
+/******** END: RED World Cup - Header ********/

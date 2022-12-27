@@ -1,0 +1,94 @@
+// Imports
+@import "src/scss/imports/functions";
+
+/******** START: Game Question ********/
+.questions-container {
+  .question {
+    gap: 1.5rem;
+
+    .top {
+      gap: 1rem;
+
+      .top-icon {
+        svg {
+          width: 36px;
+          height: 36px;
+        }
+      }
+
+      p {
+        font-weight: 700;
+        font-size: 18px;
+        line-height: 24px;
+        display: flex;
+        align-items: center;
+        text-align: center;
+        color: $color-secondary-turquoise;
+        margin-bottom: 0;
+      }
+    }
+
+    .bottom {
+      color: $color-monochrome-dark-grey;
+      text-align: center;
+      font-size: 16px;
+      line-height: 22px;
+
+      p {
+        margin-bottom: 0;
+      }
+
+      .content {
+        font-weight: 700;
+      }
+    }
+  }
+
+  .answers {
+    flex: 1;
+    gap: 1.5rem;
+    padding-block: 1.5rem;
+
+    .answers-container {
+      gap: 1.5rem;
+
+      .answer {
+        button {
+          width: 100%;
+          color: $color-monochrome-dark-grey;
+          padding: 12px 16px;
+          background: $color-primary-white;
+          border: 1px solid $color-monochrome-anthracite;
+          border-radius: 6px;
+          font-weight: 400;
+          font-size: 18px;
+          line-height: 24px;
+          transition: all 0.5s ease-in-out;
+        }
+
+        //&:hover {
+        //  button {
+        //    background: $color-monochrome-silver;
+        //  }
+        //}
+        //
+        //&.selected {
+        //  button {
+        //    border: 2px solid $color-secondary-turquoise;
+        //    font-weight: 700;
+        //  }
+        //}
+        //
+        //&.disabled {
+        //  pointer-events: none;
+        //
+        //  button {
+        //    cursor: not-allowed;
+        //  }
+        //}
+      }
+    }
+  }
+}
+
+/******** END: Game Question ********/

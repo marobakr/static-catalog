@@ -122,5 +122,8 @@
       overflow: hidden;
       display: block;
     }
+    &.overlay-wc{
+      background: $color-dark;
+    }
   }
 }
