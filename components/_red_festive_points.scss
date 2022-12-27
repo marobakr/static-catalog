@@ -1,0 +1,25 @@
+// Imports
+@import "../imports/functions";
+@import "../components/alert";
+
+/******** START: RED Festive - Points ********/
+.festive-points {
+  width: 90%;
+  &-border {
+    border: 2px $color-white dashed;
+  }
+  &-icon{
+    width: 20%;
+  }
+  &-description{
+    width: 80%;
+  }
+
+  &-hotline-icon{
+    width: 10%;
+  }
+  &-hotline-description{
+    width: 90%;
+  }
+}
+/******** End: RED Festive - Points ********/
