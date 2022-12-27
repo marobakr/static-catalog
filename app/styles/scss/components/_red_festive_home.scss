@@ -1,0 +1,58 @@
+// Imports
+@import "../imports/functions";
+@import "../components/alert";
+
+/******** START: RED Festive - Home ********/
+.festive-home {
+
+  &-banner {
+    width: 90%;
+    position: relative;
+    z-index:10;
+    &-img {
+      width: 100%;
+    }
+  }
+
+  &-tree {
+    &.festive-redeemed {
+      filter: grayscale(1);
+    }
+    position: relative;
+    height: 60%;
+    &-circle {
+      $circle-dimension: 24vw;
+      width: $circle-dimension;
+      height: $circle-dimension;
+      border-radius: 50%;
+      background: $color-white;
+      position: absolute;
+      top: 34%;
+      left: 52%;
+      transform: translateX(-50%);
+
+      &-inside{
+        $inside-dimension: 22vw;
+        width: $inside-dimension;
+        height: $inside-dimension;
+        border-radius: 50%;
+        border: 2px $color-primary-red dashed;
+        position: center;
+      }
+
+      &-date{
+        $date-dimension: 10vw;
+        width: $date-dimension;
+        height: $date-dimension;
+        border-radius: 50%;
+        position: absolute;
+        top: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 2;
+      }
+    }
+  }
+}
+/******** END: RED Festive - Home ********/
+

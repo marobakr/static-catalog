@@ -1,0 +1,51 @@
+// Imports
+@import "../imports/functions";
+@import "../components/alert";
+
+/******** START: RED Festive - Gift ********/
+.festive-gift {
+  width: 90%;
+  &-icon{
+    width: 14%;
+  }
+  &-description{
+    width: 90%;
+  }
+  &-img{
+    background-repeat: no-repeat;
+  }
+
+  &-megaDesc{
+    position: relative;
+    z-index: 8;
+  }
+
+  &-btn{
+    position: relative;
+    z-index: 6;
+    &-facebook {
+      position: relative;
+      color: $color-white;
+      background-color: $color-facebook;
+      z-index: 7;
+    }
+  }
+
+  &-confetti {
+    width: 100%;
+    height: 50%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    overflow: hidden;
+    z-index: 5;
+
+    .confetti-item > div {
+      #{$ng-deep} & {
+        transform: scale(2.2);
+        @include scale-fix();
+      }
+    }
+  }
+}
+/******** End: RED Festive - Gift ********/

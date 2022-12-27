@@ -1,0 +1,60 @@
+// Imports
+@import "../imports/functions";
+@import "../components/alert";
+
+/******** START : RED Festive - WalkThrough ********/
+.festive-walkThrough {
+  &-lights {
+    z-index: 1;
+    &-wrapper{
+      transform: scale(1.2);
+    }
+    animation-duration: 3s;
+    animation-fill-mode: forwards;
+    animation-iteration-count: infinite;
+    animation-name: lights-rotation;
+    animation-timing-function: linear;
+  }
+
+  &-logo {
+    position: absolute;
+    width: 68%;
+    left: 50%;
+    transform: translate(-50%, -24%);
+    z-index: 2;
+  }
+  &-intro {
+    position: relative;
+    margin-bottom: 10rem;
+    z-index: 3;
+
+    // For iPhone 4
+    @include screen-device(iphone4, portrait) {
+      margin-top: -10rem;
+    }
+    // For iPhone 5
+    @include screen-device(iphone5, portrait) {
+      margin-top: -5rem;
+    }
+  }
+}
+
+
+@-webkit-keyframes lights-rotation {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes lights-rotation {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+/******** END: RED Festive - WalkThrough ********/
