@@ -18,7 +18,7 @@ $(window).on('resize', function () {
   navResize();
 });
 
-$('.nav-list > .header-avatar').on('click', function (event) {
+$('.nav-list > .js-login-avatar').on('click', function (event) {
   toggleLoginMenu(this);
   event.stopPropagation();
 });
