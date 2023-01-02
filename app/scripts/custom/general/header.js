@@ -78,7 +78,7 @@ function navUserToggling() {
 
 // To remove Welcome list
 function removeloginMenu() {
-  const loginMenu = $('.nav-list > .header-avatar');
+  const loginMenu = $('.nav-list > .js-login-avatar');
   loginMenu.removeClass('active');
 }
 
