@@ -15,7 +15,9 @@ if(isLogedIn){
 }else{
   $(SignedItem).remove();
 }
-//---------------------------------------------------------------------
+
+//---------------------------header----------------------------------------
+
 
 var keycloak = new Keycloak({
   url: 'https://web.vodafone.com.eg/auth',
@@ -23,24 +25,18 @@ var keycloak = new Keycloak({
   clientId: 'website',
 
 });
-var deepLink;
-
-function keycloakInitializer(deepLink) {
-  var urlParams = new URLSearchParams(window.location.search);
+function keycloakInitializer() {
   var lang =  location.pathname.split('/')[1];
   lang = lang =='en' || lang =='ar' ? lang : '';
-  if(!deepLink){
-    keycloak.redirectUri = lang ?'https://web.vodafone.com.eg/'+lang+'/KClogin':'https://web.vodafone.com.eg/ar/KClogin';
-  }
+  window.localStorage.setItem('pageName', 'home');
+  keycloak.redirectUri = 'https://web.vodafone.com.eg/spa/myHome';
 
   keycloak.init({
     onLoad: 'login-required',
     checkLoginIframe: false,
     kcLocale: lang,
     responseMode: 'query'}).then(function(authenticated) {
-    // console.log('test' + authenticated);
   }).catch(function() {
-    //console.log('failed to initialize outer');
   });
 
 }
@@ -64,7 +60,7 @@ function keycloakInitializer(deepLink) {
       kcLocale: lang,
       responseMode: 'query'
     }).then(function (authenticated) {
-      //console.log('test' + authenticated);
+
       if (authenticated) {
         var loggedUser = keycloak.tokenParsed.userInfo;
         var logindate = keycloak.tokenParsed.iat;
@@ -114,16 +110,11 @@ function keycloakInitializer(deepLink) {
         }
         window['Liferay']['ThemeDisplay']['isSignedIn'] = function () { return true; }
         let data = Object.assign({}, window.localStorage);
-        //setTimeout(() => {
-        // window.document.cookie = "vf-eg-NG-http=" + btoa(encodeURIComponent(data)) + ";domain=" + window.location.host + ";path=/";
-        //window.document.cookie = "vf-eg-NG-https=" + btoa(encodeURIComponent(data)) + ";domain=" + window.location.host + ";path=/";
-        // this.authenticateWithServer(keycloak.tokenParsed.userInfo.authorities);
-        // }, 300);
+
         avatarIconSwitch();
       }
 
     }).catch(function (e) {
-      //console.log('error', e);
     });
 
   }
@@ -135,11 +126,10 @@ function logoutKeyCloak() {
   var curentLang = url.split('/')[3];
   var logoutLink = 'https://web.vodafone.com.eg/auth/realms/vf-realm/protocol/openid-connect/logout?redirect_uri=https%3A%2F%2Fweb.vodafone.com.eg%2F'+curentLang+'%2Fhome';
   window.location.href =logoutLink;
-  // keycloak.logout(logoutLink);
   window.localStorage.setItem('isLogedIn' , 'false' );
   localStorage.clear();
 }
-//new Routing no liferay auth
+//new Routing functions for other links in home page
 var userRoles = window.localStorage.getItem('userRoles');
 
 var userRolesObj = {
@@ -156,8 +146,6 @@ var userRolesObj = {
 };
 
 function routeToRatePlanPage(roles){
-  // var userRoles = window.localStorage.setItem('userRoles', keycloak.tokenParsed.userInfo.authorities.join(','))
-
   if (roles.includes(userRolesObj.roleSPOC)) {
     return  window.location.replace('https://web.vodafone.com.eg/business/landing');
   }
@@ -179,8 +167,7 @@ function routeToRatePlanPage(roles){
   }
 }
 
-//----------------------------------------------------------
-
+//---------------------------------------------------------------------
 const loginIcon = document.getElementById('loginIcon'),
       innerloginBtn = document.getElementById('InnerloginBtn');
 
@@ -189,12 +176,6 @@ if (loginIcon) {
 } else if (innerloginBtn) {
   innerloginBtn.addEventListener('click', keycloakInitializer);
 }
-
-// if (document.getElementById("InnerloginBtn") ) {
-//     document.getElementById("InnerloginBtn").addEventListener("click", function () {
-//         keycloakInitializer();
-//     });
-// }
 
 function avatarIconSwitch(){
   if(!isLogedIn){$(SignedItem).hide();
@@ -206,7 +187,6 @@ function avatarIconSwitch(){
     parentUl.removeChild(itemId);
   }
   if(isLogedIn){
-    // console.log('isLogedI---fromHeader',isLogedIn);
     if(typeof(SignedItem) != 'undefined' && SignedItem != null){
       removeItem(notSignedItem);
     }else{
@@ -223,3 +203,4 @@ function avatarIconSwitch(){
     }
   }
 }
+
