@@ -8,9 +8,9 @@
       $color-digital-maroon 0%,
       $color-primary-red 100%
   );
-  padding: 1rem;
-  position: fixed;
-  height: calc(100vh - 56px);
+  position: absolute;
+  top: 0;
+  bottom: 0;
 }
 
 app-chat-loader {
@@ -48,3 +48,4 @@ app-chat-loader {
 }
 
 /******** END: Game Container ********/
+

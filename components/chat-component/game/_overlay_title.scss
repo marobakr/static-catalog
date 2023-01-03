@@ -15,7 +15,6 @@
     button {
       border: 0;
       background: transparent;
-      gap: 0.5rem;
 
       .content {
         font-weight: 500;
@@ -24,11 +23,9 @@
         color: $color-primary-red;
       }
 
-      .action-icon {
-        svg {
-          width: 24px;
-          height: 24px;
-        }
+      svg {
+        width: 24px;
+        height: 24px;
       }
     }
 
