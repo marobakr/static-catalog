@@ -72,6 +72,7 @@ header {
     }
   }
 }
+
 /***** END: Switcher Header *****/
 
 /***** START: Main Header *****/
@@ -106,7 +107,8 @@ header {
     @include media-breakpoint-up(lg) {
       // START: Desktop size
       top: 27px;
-    } // END: Desktop size
+    }
+    // END: Desktop size
   }
 
   //Logo
@@ -132,7 +134,8 @@ header {
       @include media-breakpoint-up(md) {
         // START: Tablet size
         display: inline-block;
-      } // END: Tablet size
+      }
+      // END: Tablet size
     }
   }
 
@@ -145,7 +148,8 @@ header {
       position: relative;
       display: flex;
       flex-direction: row-reverse;
-    } // END: Tablet size
+    }
+    // END: Tablet size
   }
 
   //Nav - item
@@ -176,7 +180,8 @@ header {
         margin-right: 1rem;
         margin-left: 0;
       }
-    } // END: Tablet size
+    }
+    // END: Tablet size
   }
 
   // Nav - link
@@ -194,6 +199,7 @@ header {
     }
   }
 }
+
 /******** END: Main Header ********/
 
 /******** START: Accordion ********/
@@ -206,7 +212,7 @@ header {
   width: 100%;
   display: none !important;
   background: $color-primary-white;
-  overflow-x: scroll;
+  overflow-x: auto;
 
   @include media-breakpoint-up(md) {
     // START: Tablet size
@@ -224,7 +230,8 @@ header {
     #{$rtl} & {
       right: auto;
     }
-  } // END: Tablet size
+  }
+  // END: Tablet size
 
   &.open {
     display: block !important;
@@ -257,7 +264,8 @@ header {
     @include media-breakpoint-up(md) {
       // START: Tablet size
       background: $color-primary-white;
-    } // END: Tablet size
+    }
+    // END: Tablet size
 
     &-body {
       display: flex;
@@ -274,7 +282,8 @@ header {
           // START: Tablet size
           border-color: $color-primary-white;
           padding-bottom: 0;
-        } // END: Tablet size
+        }
+        // END: Tablet size
       }
 
       .panel:last-child & {
@@ -284,7 +293,8 @@ header {
       @include media-breakpoint-up(md) {
         // START: Tablet size
         border-color: $color-monochrome-aluminium;
-      } // END: Tablet size
+      }
+      // END: Tablet size
     }
 
     &-img {
@@ -373,7 +383,8 @@ header {
     @include media-breakpoint-up(md) {
       // START: Tablet size
       border-bottom-color: $color-white;
-    } // END: Tablet size
+    }
+    // END: Tablet size
   }
 
   &:before {
@@ -384,7 +395,8 @@ header {
     @include media-breakpoint-up(md) {
       // START: Tablet size
       border-bottom-color: $color-monochrome-silver;
-    } // END: Tablet size
+    }
+    // END: Tablet size
   }
 
   .panel-group.open ~ & {
@@ -407,7 +419,8 @@ header {
         @include media-breakpoint-up(md) {
           // START: Tablet size
           border-bottom: 1px dashed $color-monochrome-aluminium;
-        } // END: Tablet size
+        }
+        // END: Tablet size
       }
     }
   }
@@ -456,14 +469,15 @@ header {
     @include media-breakpoint-up(md) {
       // START: Tablet size
       border-color: $color-monochrome-aluminium;
-    } // END: Tablet size
+    }
+    // END: Tablet size
   }
 }
 
 //Bank List
 .bank-list {
   display: flex;
-  overflow-x: scroll;
+  overflow-x: auto;
 
   &-item {
     display: inline-block;
@@ -512,6 +526,7 @@ header {
     padding-right: 1rem;
   }
 }
+
 /******** End: Accordion ********/
 
 /******** START: Custom Scroll bar ********/
@@ -535,6 +550,7 @@ header {
 ::-webkit-scrollbar-thumb:hover {
   background: $color-monochrome-anthracite;
 }
+
 /******** END: Custom Scroll bar ********/
 /******** END: Header Spoc ********/
 
@@ -546,12 +562,15 @@ header {
     #{$ltr} & {
       margin-right: 1rem;
     }
+
     #{$rtl} & {
       margin-left: 1rem;
     }
   }
+
   &-content {
     width: 60%;
   }
 }
+
 /******** END: Header Spoc Shimmer ********/
