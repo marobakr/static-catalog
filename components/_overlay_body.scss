@@ -14,19 +14,17 @@
   }
 
   &-bg {
-    position: absolute;
-    bottom: 0;
+    background-position: top center;
+    background-repeat: no-repeat;
+    background-size: contain;
 
-    #{$ltr} & {
-      right: 0;
-    }
-
-    #{$rtl} & {
-      left: 0;
-    }
-
-    svg {
-      width: 100px;
+    &-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: $color-primary-red;
+      margin: 0 auto 1.5rem;
+      border-radius: 50%
     }
   }
 
