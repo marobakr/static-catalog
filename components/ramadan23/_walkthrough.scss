@@ -16,9 +16,11 @@
     background-size: cover;
     color: $color-white;
 
-    &-btn {
+    &-bottom {
         position: absolute;
         bottom: 1rem;
+        margin-bottom: 0;
+        z-index: 1;
 
         #{$ltr} & {
             right: 1rem;
@@ -27,4 +29,70 @@
             left: 1rem;
           }
     }
+
+    &-img {
+      position: absolute;
+      left: 50%;
+      transform: translate(-50%, 0);
+      width: 100%;
+      text-align: center;
+      bottom: -100%;
+      animation: 1s bottom linear forwards;
+      animation-delay: 2s;
+    }
+}
+
+.walkthrough {
+
+  &-animate {
+    position: relative;
+    min-height: 200px;
+    width: 100%;
+
+    :nth-child(2) {
+      position: relative;
+       animation: 1s center linear forwards;
+       right: -110%;
+       text-align: center;
+    }
+
+    :nth-child(3) {
+      position: relative;
+       animation: 1s left linear forwards;
+       animation-delay: 1s;
+       right: -110%;
+    }
+  }
+}
+
+@keyframes center {
+  0% {
+    right: 0;
+    transform: translateX(100%);
+  }
+  100% {
+    right: 50%;
+    transform: translateX(50%);
+  }
+}
+
+
+@keyframes left {
+  0% {
+    right: 0;
+    transform: translateX(100%);
+  }
+  100% {
+    right: 50%;
+    transform: translateX(50%);
+  }
+}
+
+@keyframes bottom {
+  0% {
+    bottom: -100%;
+  }
+  100% {
+    bottom: 0;
+  }
 }
