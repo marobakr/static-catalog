@@ -32,7 +32,7 @@
     }
 
     &-img {
-      position: absolute;
+      position: fixed;
       left: 50%;
       transform: translate(-50%, 0);
       width: 100%;
@@ -42,7 +42,6 @@
 }
 
 .walkthrough {
-
   &-animate {
     position: relative;
     min-height: 200px;
