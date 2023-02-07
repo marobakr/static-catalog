@@ -16,7 +16,12 @@
   &-bg {
     background-position: top center;
     background-repeat: no-repeat;
-    background-size: 100% 150px;
+    background-size: 100% 180px;
+    min-height: 180px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
   }
 
   &-title {
