@@ -13,11 +13,11 @@ $btn-space: 1.5rem;
   font-size: 0;
   position: relative;
   transition: all 0.2s ease;
-  
+
   &:hover {
     background-color: $color-primary-red;
   }
-  
+
   &::before {
     content: "";
     display: block;
@@ -28,7 +28,7 @@ $btn-space: 1.5rem;
     top: 50%;
     left: 50%;
     transform: translate(-70%, -50%) rotate(45deg);
-    
+
     #{$ltr} & {
       border-right: 1px solid $color-white;
       transform: translate(-70%, -50%) rotate(45deg);
@@ -51,15 +51,15 @@ $btn-space: 1.5rem;
   left: 0;
   right: 0;
   bottom: 0;
-  z-index: 10;
+  z-index: 100;
   transition: all 1.25s ease-out;
-  
+
   &-inside {
     background-color: $color-white;
     width: 100%;
     height: 100%;
     position: relative;
-    
+
     @include media-breakpoint-up(lg) {
       // START: Desktop size
       max-width: 700px;
@@ -82,11 +82,11 @@ $btn-space: 1.5rem;
   &-body {
     height: 100%;
   }
-  
+
   &-skip {
     cursor: pointer;
     margin-top: 1.25rem;
-    
+
     #{$ltr} & {
       margin-right: 1.25rem;
     }
@@ -107,7 +107,7 @@ $btn-space: 1.5rem;
     position: absolute;
     bottom: $btn-space;
     z-index: 3;
-    
+
     #{$ltr} & {
       right: $btn-space;
     }
@@ -131,18 +131,18 @@ $btn-space: 1.5rem;
         display: flex;
         align-items: center;
       }
-      
+
       &-nav {
         position: absolute;
         bottom: $btn-space;
-        
+
         #{$ltr} & {
           right: $btn-space;
         }
         #{$rtl} & {
           left: $btn-space;
         }
-  
+
         .owl-prev {
           display: none;
         }
@@ -151,7 +151,7 @@ $btn-space: 1.5rem;
           @extend %tut-btn-style;
         }
       }
-  
+
       &-dot {
         &s {
           display: inline-flex;
@@ -166,13 +166,13 @@ $btn-space: 1.5rem;
             right: $btn-space;
           }
         }
-        
+
         width: 14px;
         height: 14px;
         background-color: lighten($color-primary-red, 40%);
         border-radius: 50%;
         margin: 0 5px;
-        
+
         @include media-breakpoint-up(lg) {
           // START: Desktop size
           margin: 0 3px;
@@ -196,7 +196,7 @@ $btn-space: 1.5rem;
             margin-left: 0;
           }
         }
-        
+
         &.active {
           background-color: $color-primary-red;
         }
