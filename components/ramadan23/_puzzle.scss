@@ -2,8 +2,36 @@
 @import "../../imports/functions";
 
 .puzzle {
-  position: relative;
-  border-radius: 1rem;
+  &-label {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+
+    &-text {
+      margin-bottom: 0;
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      color: $color-white;
+    }
+  }
+
+  &-card {
+    padding: 0.5rem;
+    border-radius: 1rem;
+    background: $color-white;
+    margin-top: -2.5rem;
+  }
+
+  &-content {
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+    border-top-right-radius: $border-radius-default;
+    border-top-left-radius: $border-radius-default;
+  }
 
   &-img {
     z-index: 0;
@@ -49,7 +77,17 @@
 
     &.active {
       background: transparent;
-      border-color: transparent;
     }
+  }
+
+  &-info {
+    padding: 0.5rem;
+    background: $color-secondary-turquoise;
+    text-align: center;
+    border-bottom-right-radius: $border-radius-default;
+    border-bottom-left-radius: $border-radius-default;
+    color: $color-white;
+    z-index: 2;
+    position: relative;
   }
 }
