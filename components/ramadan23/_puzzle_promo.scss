@@ -7,31 +7,6 @@
     background-size: 200px 200px;
     background-position: center;
   }
-
-  &-banner {
-    margin-bottom: 2rem;
-    position: relative;
-
-    &-content{
-      position: absolute;
-      top: 2rem;
-      left: 2rem;
-      right: 2rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-
-      &-item {
-        margin-bottom: 0;
-        background: $color-white;
-        border-radius: $border-radius-default;
-        overflow: hidden;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-      }
-    }
-  }
 }
 
 
