@@ -3,9 +3,8 @@
 
 .puzzle {
     &-banner {
-        margin-bottom: 2rem;
         position: relative;
-    
+
         &-content{
           position: absolute;
           top: 1rem;
@@ -14,7 +13,7 @@
           display: flex;
           align-items: center;
           justify-content: space-between;
-    
+
           &-item {
             margin-bottom: 0;
             background: $color-white;
@@ -24,14 +23,14 @@
             align-items: center;
             height: 2.5rem;
           }
-    
+
           &-icon {
             &.icon-info {
               width: 7px;
               height: 18px;
               background-position: -22px -22px;
             }
-    
+
             &.icon-hint {
               width: 11px;
               height: 16px;

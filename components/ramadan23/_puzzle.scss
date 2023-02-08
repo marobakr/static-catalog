@@ -97,5 +97,7 @@
     color: $color-white;
     z-index: 2;
     position: relative;
+    display: flex;
+    justify-content: space-between;
   }
 }
