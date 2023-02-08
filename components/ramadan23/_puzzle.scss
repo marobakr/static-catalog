@@ -78,6 +78,14 @@
     &.active {
       background: transparent;
     }
+
+    &.new {
+      border-color: $color-secondary-go-green;
+    }
+
+    &.dublicate {
+      border-color: $color-primary-red;
+    }
   }
 
   &-info {
