@@ -90,10 +90,11 @@
       left: 50%;
       transform: translate(-50%, -50%);
       @extend %font-bold;
-      display: none;
+      opacity: 0;
 
       .newDublicate & {
-        display: inline-block;
+        opacity: 1;
+        animation: display 3s linear forwards;
       }
     }
   }
@@ -109,6 +110,16 @@
     position: relative;
     display: flex;
     justify-content: space-between;
-    @extend %font-bold
+    @extend %font-bold;
+  }
+}
+
+
+@keyframes display {
+  0%, 50%, 70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
   }
 }
