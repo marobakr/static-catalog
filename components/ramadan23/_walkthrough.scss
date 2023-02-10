@@ -16,19 +16,15 @@
     background-size: cover;
     color: $color-white;
     background-color: $color-primary-red;
+    padding: 1rem;
 
     &-bottom {
         position: absolute;
-        bottom: 1rem;
+        bottom: 0;
         margin-bottom: 0;
         z-index: 1;
-
-        #{$ltr} & {
-            right: 1rem;
-          }
-          #{$rtl} & {
-            left: 1rem;
-          }
+        width: 100%;
+        padding: 1rem;
     }
 
     &-img {
