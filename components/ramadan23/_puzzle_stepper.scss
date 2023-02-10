@@ -19,6 +19,7 @@
       top: -1rem;
       border: 2px solid $color-monochrome-silver;
       border-radius: $border-radius-default;
+      @extend %font-bold;
 
       #{$ltr} & {
         right: 1rem;
