@@ -46,6 +46,7 @@
         display: block;
         text-align: center;
         border-radius: $border-radius-default;
+        position: relative;
 
         .tomorrow-gifts-title {
             justify-content: center;
@@ -59,5 +60,113 @@
     &-normal-row {
         position: initial;
         border-radius: $border-radius-default;
+    }
+
+    &-animate {
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba($color-black, 0.7);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 1;
+        animation: 2s bgFadeOut linear forwards;
+
+        img {
+            position: absolute;
+            bottom: 50%;
+            right: 50%;
+            transform: translate(50%, 50%);
+            z-index: 2;
+            animation: 1s linear forwards;
+            animation-delay: 2s;
+            opacity: 1;
+        }
+
+        &-fixed {
+            position: fixed;
+    
+            img {
+                animation-name: fixedPosition;
+                height: 50px;
+            }
+        }
+
+        &-card {
+            position: absolute;
+    
+            img {
+                animation-name: cardPosition;
+                height: 80%;
+            }
+        }
+    }
+}
+
+
+@keyframes bgFadeOut{
+    0% { 
+        background: rgba($color-black, 0.5);
+    }
+
+    50% { 
+        background: rgba($color-black, 0.5);
+    }
+
+    100% { 
+        background: rgba($color-black, 0);
+    }
+}
+
+@keyframes fixedPosition{
+    0% { 
+        opacity: 1;
+        bottom: 50%;
+        right: 50%;
+        transform: translate(50%, 50%);
+    }
+
+    90% {
+        opacity: 1;
+        bottom: 0;
+        right: 0;
+        transform: translate(-1rem, -1rem);
+    }
+
+
+
+    100% {
+        opacity: 0;
+        bottom: 0;
+        right: 0;
+        transform: translate(-1rem, -1rem);
+    }
+}
+
+@keyframes cardPosition{
+    0% { 
+        height: 80%;
+        opacity: 1;
+        bottom: 50%;
+        right: 50%;
+        transform: translate(50%, 50%);
+    }
+
+    90% {
+        height: 50px;
+        opacity: 1;
+        bottom: 0;
+        right: 50%;
+        transform: translate(50%, -1rem);
+    }
+
+    100% {
+        height: 50px;
+        opacity: 0;
+        bottom: 0;
+        right: 50%;
+        transform: translate(50%, -1rem);
     }
 }
