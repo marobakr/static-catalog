@@ -1,0 +1,118 @@
+// Imports
+@import "../../imports/functions";
+
+.puzzle {
+  &-question {
+    background: $color-monochrome-aluminium;
+    border-radius: $border-radius-default;
+    overflow: hidden;
+
+    &-content {
+      padding: 1rem;
+    }
+
+    &-item {
+      background: $color-white;
+      padding: 1rem;
+      margin-bottom: 1rem;
+      border-radius: $border-radius-default;
+      position: relative;
+      text-align: center;
+      position: relative;
+
+      &::before {
+        content: "";
+        width: 0px;
+        height: 0px;
+        position: absolute;
+        bottom: -0.75rem;
+        left: 0;
+        border-left: 1rem solid transparent;
+        border-right: 1rem solid transparent;
+        border-top: 1rem solid $color-white;
+      }
+    }
+
+    &-list {
+      list-style: none;
+
+      li {
+        margin-bottom: 1rem;
+        position: relative;
+
+        #{$ltr} & {
+          padding-left: 25px;
+        }
+        #{$rtl} & {
+          padding-right: 25px;
+        }
+
+        &::before {
+          content: "";
+          position: absolute;
+          width: 8px;
+          height: 8px;
+          background: $color-white;
+          border-radius: 50%;
+          border: 6px solid $color-monochrome-mid-grey;
+          top: 50%;
+
+          transform: translate(0, -50%);
+          box-sizing: initial;
+
+          #{$ltr} & {
+            left: 0;
+          }
+          #{$rtl} & {
+            right: 0;
+          }
+        }
+
+        &:last-child {
+          margin-bottom: 0;
+        }
+
+        &.disabled {
+            &::before {
+                opacity: 0.5;
+              }
+        }
+
+        &.wrong {
+          &::before {
+            border-color: $color-primary-red;
+          }
+        }
+
+        &.active {
+            &::before {
+              border-color: $color-digital-green;
+            }
+          }
+      }
+    }
+
+    &-answer {
+        background: $color-white;
+        border-radius: $border-radius-default;
+        padding: 1rem 0.5rem;
+        box-shadow: 0px 3px 0px rgba($color-monochrome-mid-grey, 0.25);
+        @extend %font-bold;
+        margin-bottom: 0;
+
+        .disabled & {
+            background: $color-monochrome-light-grey;
+        }
+
+        .wrong & {
+            background: $color-primary-red;
+            color: $color-white;
+        }
+
+        .active & {
+            background: $color-digital-green;
+            color: $color-white;
+        }
+    }
+  }
+}
