@@ -171,19 +171,7 @@
       stroke-width: 3px;
       stroke: $color-primary-red;
       fill: none;
-      animation: countdown 20s linear infinite forwards;
+      stroke-dashoffset: 113px,
     }
   }
 }
-
-
-
-@keyframes countdown {
-  from {
-    stroke-dashoffset: 0px;
-  }
-  to {
-    stroke-dashoffset: 113px;
-  }
-}
-
