@@ -11,6 +11,24 @@
       padding: 1rem;
     }
 
+    &-img {
+      position: relative;
+
+      &-content {
+        position: absolute;
+        bottom: 1rem;
+        left: 0;
+        width: 100%;
+
+        p{
+          @extend %font-bold;
+          color: $color-white;
+          text-align: center;
+          font-size: 1.25rem;
+        }
+      }
+    }
+
     &-item {
       background: $color-white;
       padding: 1rem;
