@@ -8,3 +8,51 @@
     background-position: center;
   }
 }
+
+.btn {
+  &-puzzle {
+    @extend %font-bold;
+    font-size: 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    &-active {
+      color: $color-primary-red;
+      background: $color-white;
+      box-shadow: 0px 3px 0px $color-digital-maroon;
+    }
+
+    &-primary {
+      color: $color-white;
+      background: $color-primary-red;
+      box-shadow: 0px 3px 0px $color-digital-maroon;
+    }
+
+    &-outline-red {
+      color: $color-primary-red;
+      background: $color-white;
+      box-shadow: 0px 3px 0px rgba($color-digital-maroon, 0.16);
+      border: 1px solid $color-digital-maroon;
+    }
+
+    &-disabled {
+      color: $color-body;
+      background: $color-monochrome-aluminium;
+      box-shadow: 0px 3px 0px rgba($color-monochrome-silver, 0.9);
+
+      .btn-icon {
+        width: 16px;
+        height: 18px;
+        background-position: -367px -19px;
+
+        #{$ltr} & {
+          margin-right: 0.5rem;
+        }
+        #{$rtl} & {
+          margin-left: 0.5rem;
+        }
+      }
+    }
+  }
+}
