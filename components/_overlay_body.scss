@@ -14,20 +14,14 @@
   }
 
   &-bg {
-    position: absolute;
-    bottom: 0;
-
-    #{$ltr} & {
-      right: 0;
-    }
-
-    #{$rtl} & {
-      left: 0;
-    }
-
-    svg {
-      width: 100px;
-    }
+    background-position: top center;
+    background-repeat: no-repeat;
+    background-size: 100% 180px;
+    min-height: 180px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
   }
 
   &-title {

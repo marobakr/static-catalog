@@ -1,0 +1,110 @@
+// Imports
+@import "../../imports/functions";
+
+.puzzle {
+  &-promo {
+    background-repeat: repeat;
+    background-size: 200px 200px;
+    background-position: center;
+    height: 100vh;
+    overflow: hidden;
+
+    &-content {
+      overflow: scroll;
+      height: 100%;
+      padding-bottom: 70px;
+    }
+  }
+
+  &-label {
+    position: absolute;
+    z-index: 2;
+    text-align: center;
+    margin-top: -2.3rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+
+    &-text {
+      margin-bottom: 0;
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      color: $color-white;
+      padding: 0.5rem;
+    }
+
+    .icon-cup {
+      background-position: -35px -17px;
+      width: 20px;
+      height: 20px;
+    }
+
+    .icon-gift {
+      background-position: -103px -17px;
+	width: 24px;
+	height: 20px;
+    }
+  }
+
+  &-questions-label {
+    border: 4px solid $color-monochrome-aluminium;
+    box-shadow: 0px 2px 0px rgba($color-black, 0.16);
+    background: $color-primary-white;
+    border-radius: 2.5rem;
+    padding: 0.5rem;
+  }
+}
+
+.btn {
+  &-puzzle {
+    @extend %font-bold;
+    font-size: 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    &-active {
+      color: $color-primary-red;
+      background: $color-white;
+      box-shadow: 0px 3px 0px $color-digital-maroon;
+    }
+
+    &-primary {
+      color: $color-white;
+      background: $color-primary-red;
+      box-shadow: 0px 3px 0px $color-digital-maroon;
+    }
+
+    &-outline-red {
+      color: $color-primary-red;
+      background: $color-white;
+      box-shadow: 0px 3px 0px rgba($color-digital-maroon, 0.16);
+      border: 1px solid $color-digital-maroon;
+    }
+
+    &-disabled {
+      color: $color-body;
+      background: $color-monochrome-aluminium;
+      box-shadow: 0px 3px 0px rgba($color-monochrome-silver, 0.9);
+
+      .btn-icon {
+        width: 16px;
+        height: 18px;
+        background-position: -367px -19px;
+
+        #{$ltr} & {
+          margin-right: 0.5rem;
+        }
+        #{$rtl} & {
+          margin-left: 0.5rem;
+        }
+      }
+    }
+  }
+}

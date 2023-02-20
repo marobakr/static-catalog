@@ -270,3 +270,17 @@
     }
   }
 }
+
+.stickyColumn {
+  background-color:$color-primary-white;
+  position:sticky;
+  z-index:1;
+
+  #{$ltr} & {
+    left: 0;
+  }
+
+  #{$rtl} & {
+    right: 0;
+  }
+}

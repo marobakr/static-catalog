@@ -1,0 +1,65 @@
+// Imports
+@import "../../imports/functions";
+
+.tutorial {
+    height: 100vh;
+    width: 100%;
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    right: 0;
+    left: 0;
+    z-index: 21;
+
+    &-content {
+        height: 100%;
+        background: rgba($color-primary-red, 0.85); //ea2526
+        position: relative;
+    }
+
+    &-img {
+        object-fit: contain;
+        object-position: center;
+    }
+
+    &-controls {
+        position: absolute;
+        bottom: 0;
+        width: 100%;
+        padding: 1rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+
+        .btn {
+            border-radius: 50%;
+            background-color: $color-white;
+            margin-bottom: 0;
+            padding: 0;
+        }
+    }
+
+    &-circles {
+        display: flex;
+
+        &-item {
+            width: 0.75rem;
+            height: 0.75rem;
+            background-color: $color-white;
+            border-radius: 50%;
+
+            #{$ltr} & {
+                margin-right: 0.75rem;
+            }
+
+            #{$rtl} & {
+                margin-left: 0.75rem;
+            }
+
+            &.active {
+                background-color: $color-digital-maroon;
+            }
+
+        }
+    }
+}
