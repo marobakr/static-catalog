@@ -76,10 +76,18 @@
         img {
             position: absolute;
             bottom: 50%;
-            right: 50%;
-            transform: translate(50%, 50%);
+            
             z-index: 2;
             opacity: 0;
+
+            #{$ltr} & {
+                right: 50%;
+                transform: translate(50%, 50%);
+              }
+              #{$rtl} & {
+                left: 50%;
+                transform: translate(-50%, -50%);
+              }
         }
 
         &-fixed {
