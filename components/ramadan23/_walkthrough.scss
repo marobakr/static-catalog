@@ -38,9 +38,29 @@
 }
 
 .walkthrough {
-  &-animate {
-    position: relative;
-    min-height: 200px;
-    width: 100%;
+  &-puzzle {
+    &-animate {
+      position: relative;
+      min-height: 200px;
+      width: 100%;
+    }
+
+    &-item {
+      min-height: 180px;
+      position: relative;
+    }
+
+    &-text {
+      @extend %font-bold;
+      text-align: center;
+      font-size: 3rem;
+      text-shadow: 5px 2px $color-black;
+      padding: 2rem;
+      margin-bottom: 0;
+      position: absolute;
+      top: 3rem;
+      left: 0;
+      right: 0;
+    }
   }
 }
