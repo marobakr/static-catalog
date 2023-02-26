@@ -39,7 +39,7 @@
     padding-bottom: 6rem;
   }
 
-  &-fixed-title{
+  &-fixed-title {
     position: absolute;
     left: 0;
     right: 0;
@@ -81,7 +81,7 @@
     border-radius: $border-radius-lg;
   }
 
-  &-anghami-voucher{
+  &-anghami-voucher {
     background: $color-monochrome-light-grey;
     // background-repeat: no-repeat;
     // background-size: contain;
@@ -95,7 +95,10 @@
       // height: 260px;
     }
   }
-
+  &-tutorial {
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+  }
 }
 /******** END: Full page container ********/
-
