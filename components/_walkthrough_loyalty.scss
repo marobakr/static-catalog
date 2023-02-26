@@ -1,0 +1,216 @@
+// Imports
+@import '../imports/functions';
+
+.walkthrough-loyality {
+  height: 100vh;
+  width: 100%;
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  left: 0;
+  z-index: 21;
+
+  &-content {
+    height: 100%;
+    background: $color-primary-red; //ea2526
+    position: relative;
+  }
+
+  &-carousel-content {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: fixed;
+    width: 100%;
+    text-align: center;
+    overflow: hidden;
+  }
+
+  .img-logos {
+    position: relative;
+    background-repeat: repeat;
+    height: 70px;
+    width: 400%;
+    left: 400%;
+  }
+
+  &-finish-btn {
+    position: absolute;
+    bottom: 0;
+    padding: 1rem;
+    width: auto;
+    z-index: 3;
+
+    #{$ltr} & {
+      left: 0;
+    }
+
+    #{$rtl} & {
+      right: 0;
+    }
+  }
+
+  #{$ng-deep} {
+    .owl {
+      &-carousel {
+        height: 100%;
+      }
+
+      &-stage-outer {
+        height: 100%;
+        display: flex;
+        // justify-content: center;
+        // align-items: center;
+        color: $color-white;
+        background-color: $color-primary-red;
+      }
+
+      &-nav {
+        position: absolute;
+        bottom: 0;
+        padding: 1rem;
+
+        #{$ltr} & {
+          right: 0;
+        }
+
+        #{$rtl} & {
+          left: 0;
+        }
+
+        .owl-prev {
+          display: none;
+        }
+
+        & > * {
+          // @extend %tut-btn-style;
+          color: $color-primary-red;
+          background-color: $color-white;
+          font-size: 1rem;
+          box-shadow: 0 0.125rem 0.25rem rgb($color-black, 8%);
+          border-radius: 50%;
+          width: 3.5rem;
+          height: 3.5rem;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+      }
+
+      &-dot {
+        &s {
+          display: inline-flex;
+          pointer-events: none;
+          position: absolute;
+          bottom: 1rem;
+          padding: 1rem;
+          #{$ltr} & {
+            left: 50%;
+            transform: translateX(-50%);
+          }
+
+          #{$rtl} & {
+            right: 50%;
+            transform: translateX(50%);
+          }
+        }
+
+        width: 14px;
+        height: 14px;
+        background-color: $color-white;
+        border-radius: 50%;
+        margin: 0 5px;
+
+        @include media-breakpoint-up(lg) {
+          // START: Desktop size
+          margin: 0 3px;
+          // END: Desktop size
+        }
+
+        &:first-child {
+          #{$ltr} & {
+            margin-left: 0;
+          }
+          #{$rtl} & {
+            margin-right: 0;
+          }
+        }
+
+        &:last-child {
+          #{$ltr} & {
+            margin-right: 0;
+          }
+          #{$rtl} & {
+            margin-left: 0;
+          }
+        }
+
+        &.active {
+          background-color: $color-primary-red;
+        }
+      }
+    }
+  }
+
+  .intro {
+    .intro-item {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+
+      &:last-child {
+        .intro-content {
+          top: 50%;
+          transform: translateY(-50%);
+        }
+      }
+    }
+
+    .intro-content {
+      position: absolute;
+      left: 0;
+      width: 100%;
+      z-index: 1;
+    }
+
+    .intro-item-animate1 {
+      animation: animate1 4s linear forwards;
+
+      .intro-content {
+        top: -100% !important;
+        transform: translateY(100%) !important;
+      }
+    }
+
+    .intro-item-animate2 {
+      top: 130%;
+      transform: translateY(-50%);
+      animation: animate2 2s linear forwards;
+      animation-delay: 4s;
+    }
+  }
+}
+
+@keyframes animate1 {
+  0% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes animate2 {
+  0% {
+    top: 130%;
+  }
+  100% {
+    top: 50%;
+  }
+}
