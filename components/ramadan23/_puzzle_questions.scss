@@ -20,7 +20,7 @@
         left: 0;
         width: 100%;
 
-        p{
+        p {
           @extend %font-bold;
           color: $color-white;
           text-align: center;
@@ -42,16 +42,16 @@
         width: 0px;
         height: 0px;
         position: absolute;
-        bottom: -0.5rem;
+        bottom: -0.75rem;
         border-left: 1rem solid transparent;
         border-right: 1rem solid transparent;
         border-top: 1rem solid $color-white;
 
         #{$ltr} & {
-          left: 0;
+          left: 3px;
         }
         #{$rtl} & {
-          right: 0;
+          right: 3px;
         }
       }
     }
@@ -91,14 +91,14 @@
       list-style: none;
 
       li {
-        margin-bottom: 1rem;
         position: relative;
+        padding: 0.5rem 0;
 
         #{$ltr} & {
-          padding-left: 25px;
+          padding-left: 30px;
         }
         #{$rtl} & {
-          padding-right: 25px;
+          padding-right: 30px;
         }
 
         &::before {
@@ -113,12 +113,30 @@
 
           transform: translate(0, -50%);
           box-sizing: initial;
+          z-index: 2;
 
           #{$ltr} & {
-            left: 0;
+            left: 5px;
           }
           #{$rtl} & {
-            right: 0;
+            right: 5px;
+          }
+        }
+
+        &::after {
+          content: "";
+          position: absolute;
+          top: 0;
+          bottom: 0;
+          width: 1px;
+          border: 1px dashed $color-white;
+          z-index: 1;
+
+          #{$ltr} & {
+            left: 15px;
+          }
+          #{$rtl} & {
+            right: 14px;
           }
         }
 
@@ -127,7 +145,7 @@
         }
 
         &.disabled {
-            opacity: 0.5;
+          opacity: 0.5;
         }
 
         &.wrong {
@@ -137,30 +155,30 @@
         }
 
         &.active {
-            &::before {
-              border-color: $color-digital-green;
-            }
+          &::before {
+            border-color: $color-digital-green;
           }
+        }
       }
     }
 
     &-answer {
-        background: $color-white;
-        border-radius: $border-radius-default;
-        padding: 1rem 0.5rem;
-        box-shadow: 0px 3px 0px rgba($color-monochrome-mid-grey, 0.25);
-        @extend %font-bold;
-        margin-bottom: 0;
+      background: $color-white;
+      border-radius: $border-radius-default;
+      padding: 1rem 0.5rem;
+      box-shadow: 0px 3px 0px rgba($color-monochrome-mid-grey, 0.25);
+      @extend %font-bold;
+      margin-bottom: 0;
 
-        .wrong & {
-            background: $color-primary-red;
-            color: $color-white;
-        }
+      .wrong & {
+        background: $color-primary-red;
+        color: $color-white;
+      }
 
-        .active & {
-            background: $color-digital-green;
-            color: $color-white;
-        }
+      .active & {
+        background: $color-digital-green;
+        color: $color-white;
+      }
     }
   }
 }
@@ -189,7 +207,7 @@
       stroke-width: 3px;
       stroke: $color-primary-red;
       fill: none;
-      stroke-dashoffset: 113px,
+      stroke-dashoffset: 113px;
     }
   }
 }
