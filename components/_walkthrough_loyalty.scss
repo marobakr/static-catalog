@@ -2,7 +2,7 @@
 @import "../imports/functions";
 
 .walkthrough-loyality {
-  height: 100vh;
+  height: 100%;
   width: 100%;
   position: fixed;
   top: 0;
@@ -61,9 +61,11 @@
       }
 
       &-nav {
-        position: absolute;
+        position: fixed;
         bottom: 0;
         padding: 1rem;
+        width: auto;
+        z-index: 3;
 
         #{$ltr} & {
           right: 0;
@@ -96,9 +98,12 @@
         &s {
           display: inline-flex;
           pointer-events: none;
-          position: absolute;
-          bottom: 1rem;
+          position: fixed;
+          bottom: 1.5rem;
           padding: 1rem;
+          width: auto;
+          z-index: 3;
+
           #{$ltr} & {
             left: 50%;
             transform: translateX(-50%);
@@ -150,7 +155,7 @@
   .img-logos {
     position: relative;
     background-repeat: repeat;
-    height: 70px;
+    // height: 70px;
     width: 400%;
     left: 400%;
   }
