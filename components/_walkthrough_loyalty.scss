@@ -1,5 +1,5 @@
 // Imports
-@import '../imports/functions';
+@import "../imports/functions";
 
 .walkthrough-loyality {
   height: 100vh;
@@ -17,26 +17,6 @@
     position: relative;
   }
 
-  &-carousel-content {
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    position: fixed;
-    width: 100%;
-    text-align: center;
-    overflow: hidden;
-  }
-
-  .img-logos {
-    position: relative;
-    background-repeat: repeat;
-    height: 70px;
-    width: 400%;
-    left: 400%;
-  }
-
   &-finish-btn {
     position: absolute;
     bottom: 0;
@@ -51,6 +31,18 @@
     #{$rtl} & {
       right: 0;
     }
+  }
+
+  &-carousel-content {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: fixed;
+    width: 100%;
+    text-align: center;
+    overflow: hidden;
   }
 
   #{$ng-deep} {
@@ -155,46 +147,85 @@
     }
   }
 
-  .intro {
-    .intro-item {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
+  .img-logos {
+    position: relative;
+    background-repeat: repeat;
+    height: 70px;
+    width: 400%;
+    left: 400%;
+  }
 
-      &:last-child {
-        .intro-content {
+  .animate1 {
+    .item-content {
+      left: 50% !important;
+    }
+
+    .item {
+      &:first-child {
+        animation: fadeOut 3s linear forwards;
+
+        .item-content {
+          position: fixed;
+          width: 100%;
+          top: 0;
+          left: 50%;
+          transform: translateX(-50%);
+        }
+
+        .lottie {
+          position: fixed;
+          width: 100%;
           top: 50%;
-          transform: translateY(-50%);
+          left: 50%;
+          transform: translateX(-50%) translateY(-50%);
+          animation: bottomToCenter 1s linear forwards;
+        }
+      }
+      &:last-child {
+        .item-content {
+          h2 {
+            position: fixed;
+            width: 100%;
+            top: -100%;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: topToCenter 1s linear forwards;
+            animation-delay: 3s;
+          }
+
+          p {
+            position: fixed;
+            width: 100%;
+            top: 150%;
+            left: 50%;
+            transform: translateX(-50%) translateY(-50%);
+            animation: bottomToCenter 1s linear forwards;
+            animation-delay: 3s;
+          }
+        }
+
+        .lottie {
+          position: fixed;
+          width: 100%;
+          top: 150%;
+          left: 50%;
+          transform: translateX(-50%) translateY(-50%);
+          animation: bottomToCenter 1s linear forwards;
+          animation-delay: 3s;
         }
       }
     }
+  }
 
-    .intro-content {
-      position: absolute;
-      left: 0;
-      width: 100%;
-      z-index: 1;
-    }
-
-    .intro-item-animate1 {
-      animation: animate1 4s linear forwards;
-
-      .intro-content {
-        top: -100% !important;
-        transform: translateY(100%) !important;
-      }
-    }
-
-    .intro-item-animate2 {
-      top: 130%;
-      transform: translateY(-50%);
-      animation: animate2 2s linear forwards;
-      animation-delay: 4s;
+  .animate2 {
+    .item-content {
+      position: relative;
+      left: 150%;
     }
   }
 }
 
-@keyframes animate1 {
+@keyframes fadeOut {
   0% {
     opacity: 1;
   }
@@ -206,7 +237,25 @@
   }
 }
 
-@keyframes animate2 {
+@keyframes bottomToCenter {
+  0% {
+    top: 150%;
+  }
+  100% {
+    top: 50%;
+  }
+}
+
+@keyframes topToCenter {
+  0% {
+    top: 0;
+  }
+  100% {
+    top: 40%;
+  }
+}
+
+@keyframes animate3 {
   0% {
     top: 130%;
   }
