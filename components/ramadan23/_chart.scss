@@ -1,17 +1,38 @@
 // Imports
 @import "../../imports/functions";
 
+.chart {
+  min-height: 140px;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: end;
 
-.marker {
+  &-img {
+    background-repeat: no-repeat;
+    background-size: contain;
+    background-position: center center;
     position: absolute;
-    bottom: 0;
-    height: 4px;
-    width: 50%;
-    background: $color-primary-red;
-    border-radius: 4px;
-    transform: rotate(0deg);
+    width: 100%;
+    height: 100%;
+    top: 0;
+  }
 
-    #{$ltr} & {
+  &-marker {
+    background: rgba($color-black, 0);
+    width: 216px;
+    height: 100px;
+    position: relative;
+
+    &-img {
+      position: absolute;
+      bottom: 0;
+      height: 32px;
+      width: 108px;
+      border-radius: 4px;
+      transform: rotate(0deg);
+
+      #{$ltr} & {
         left: 0;
         transform-origin: bottom right;
       }
@@ -19,4 +40,6 @@
         right: 0;
         transform-origin: bottom left;
       }
+    }
+  }
 }
