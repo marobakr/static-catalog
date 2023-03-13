@@ -1,42 +1,53 @@
 // Imports
-@import "../../imports/functions";
+@import '../../imports/functions';
 
 .puzzle {
-    &-banner {
-        position: relative;
+  &-banner {
+    position: relative;
 
-        &-content{
-          position: absolute;
-          top: 1rem;
-          left: 1rem;
-          right: 1rem;
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
+    &-content {
+      position: absolute;
+      top: 1rem;
+      left: 1rem;
+      right: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
 
-          &-item {
-            margin-bottom: 0;
-            background: $color-white;
-            border-radius: $border-radius-default;
-            overflow: hidden;
-            display: flex;
-            align-items: center;
-            height: 2.5rem;
-          }
+      &-item {
+        margin-bottom: 0;
+        background: $color-white;
+        border-radius: 10px;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        height: 2.5rem;
+        min-width: 5rem;
+        justify-content: space-between;
+      }
 
-          &-icon {
-            &.icon-info {
-              width: 7px;
-              height: 18px;
-              background-position: -22px -22px;
-            }
+      &-icon {
+        &.icon-info {
+          width: 7px;
+          height: 18px;
+          background-position: -22px -22px;
+        }
 
-            &.icon-hint {
-              width: 11px;
-              height: 16px;
-              background-position: -90px -22px;
-            }
-          }
+        &.icon-hint {
+          width: 11px;
+          height: 16px;
+          background-position: -90px -22px;
         }
       }
+      &-svg {
+        display: flex;
+        align-items: center;
+        background-color: $color-monochrome-dark-grey;
+        height: 100%;
+        padding: 0 2px;
+        justify-content: center;
+        width: 2rem;
+      }
+    }
+  }
 }
