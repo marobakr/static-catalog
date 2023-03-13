@@ -1,5 +1,5 @@
 // Imports
-@import "../../imports/functions";
+@import '../../imports/functions';
 
 .tomorrow-gifts {
   display: flex;
@@ -44,7 +44,7 @@
 
     &:after {
       background: $color-white;
-      content: "";
+      content: '';
       height: 155px;
       left: -75px;
       opacity: 0.2;
