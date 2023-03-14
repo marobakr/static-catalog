@@ -41,18 +41,19 @@
     overflow: hidden;
     display: inline-flex;
     align-items: center;
+    justify-content: center;
 
     &:after {
       background: $color-white;
       content: '';
-      height: 155px;
+      height: 300px;
       left: -75px;
       opacity: 0.2;
       position: absolute;
       top: -50px;
       width: 50px;
       transform: rotate(35deg);
-      z-index: 2;
+      z-index: 0;
       animation: glassEffect 2s cubic-bezier(0.19, 1, 0.22, 1) 2s infinite;
     }
   }
@@ -63,13 +64,17 @@
     text-align: center;
     border-radius: $border-radius-default;
     position: relative;
-
+    padding: 2rem 0;
     .tomorrow-gifts-title {
       justify-content: center;
     }
 
     .tomorrow-gifts-counter {
       margin-top: 0.5rem;
+    }
+
+    .tomorrow-gifts-animate {
+      border-radius: $border-radius-default;
     }
   }
 
@@ -114,7 +119,8 @@
       position: absolute;
 
       .tomorrow-gifts-counter {
-        height: 50%;
+        height: 80%;
+        width: 80%;
       }
     }
   }
