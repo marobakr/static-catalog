@@ -1,0 +1,136 @@
+// Imports
+@import '../../imports/functions';
+
+.tomorrow-gifts {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: $color-white;
+  padding: 1rem;
+  background-color: $color-monochrome-dark-grey;
+  border-top-left-radius: $border-radius-default;
+  border-top-right-radius: $border-radius-default;
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  left: 0;
+  z-index: 4;
+  // background-position: center;
+  background-size: contain;
+  background-repeat: no-repeat;
+
+  &-title {
+    display: flex;
+    align-items: center;
+    margin-bottom: 0.5rem;
+    font-size: 1.5rem;
+  }
+
+  &-desc {
+    margin-bottom: 0;
+  }
+
+  &-counter {
+    box-shadow: 0px 0px 0px 3px $color-primary-red;
+    background: #4c5870;
+    border: 2px solid #3d3d3b;
+    color: $color-white;
+    border-radius: $border-radius-default;
+    padding: 0.5rem;
+    position: relative;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    &:after {
+      background: $color-white;
+      content: '';
+      height: 300px;
+      left: -75px;
+      opacity: 0.2;
+      position: absolute;
+      top: -50px;
+      width: 50px;
+      transform: rotate(35deg);
+      z-index: 0;
+      animation: glassEffect 2s cubic-bezier(0.19, 1, 0.22, 1) 2s infinite;
+    }
+  }
+
+  &-normal {
+    position: initial;
+    display: block;
+    text-align: center;
+    border-radius: $border-radius-default;
+    position: relative;
+    padding: 2rem 0;
+    .tomorrow-gifts-title {
+      justify-content: center;
+    }
+
+    .tomorrow-gifts-counter {
+      margin-top: 0.5rem;
+    }
+
+    .tomorrow-gifts-animate {
+      border-radius: $border-radius-default;
+    }
+  }
+
+  &-normal-row {
+    position: initial;
+    border-radius: $border-radius-default;
+  }
+
+  &-animate {
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba($color-black, 0);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1;
+
+    .tomorrow-gifts-counter {
+      position: absolute;
+      bottom: 50%;
+
+      z-index: 2;
+      opacity: 0;
+
+      #{$ltr} & {
+        right: 50%;
+        transform: translate(50%, 50%);
+      }
+      #{$rtl} & {
+        left: 50%;
+        transform: translate(-50%, -50%);
+      }
+    }
+
+    &-fixed {
+      position: fixed;
+    }
+
+    &-card {
+      position: absolute;
+
+      .tomorrow-gifts-counter {
+        height: 80%;
+        width: 80%;
+      }
+    }
+  }
+}
+
+@keyframes glassEffect {
+  0% {
+    left: -75px;
+  }
+  100% {
+    left: 120%;
+  }
+}
