@@ -1,5 +1,5 @@
 // Imports
-@import '../../imports/functions';
+@import "../../imports/functions";
 
 .puzzle {
   // .puzzle-card
@@ -35,7 +35,7 @@
       bottom: 1rem;
       display: flex;
       justify-content: space-between;
-      align-items: end;
+      align-items: flex-end;
       width: 100%;
       padding: 0 1rem;
     }
