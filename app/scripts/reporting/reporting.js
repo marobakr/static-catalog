@@ -18,13 +18,12 @@ function clickTagging(trackingId) {
 }
 
 function getTrackingObject({ trackingId, trackingObject }) {
-
   let data = {};
 
   if (trackingConfig) {
     if (trackingId) {
       const parts = trackingId.split('_');
-      data =  trackingConfig[parts[0]][parts[1]][parts[2]];
+      data = trackingConfig[parts[0]][parts[1]][parts[2]];
     }
     if (trackingObject) {
       data =  Object.assign(data, trackingObject);

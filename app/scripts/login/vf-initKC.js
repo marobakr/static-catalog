@@ -162,14 +162,14 @@ function routeToRatePlanPage(roles){
   else if (roles.includes(userRolesObj.roleFlex ||  userRolesObj.roleFlexCL || userRolesObj.roleFlexfamily)) {
     return  window.location.replace('https://web.vodafone.com.eg/spa/flexHome');
   }
-  else{
+  else {
     return  window.location.replace('https://web.vodafone.com.eg/spa/myHome');
   }
 }
 
 //---------------------------------------------------------------------
 const loginIcon = document.getElementById('loginIcon'),
-      innerloginBtn = document.getElementById('InnerloginBtn');
+  innerloginBtn = document.getElementById('InnerloginBtn');
 
 if (loginIcon) {
   loginIcon.addEventListener('click', keycloakInitializer);
