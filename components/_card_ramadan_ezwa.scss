@@ -1,7 +1,7 @@
 // Imports
-@import "../imports/functions";
-@import "../utils/utils_font";
-@import "../utils/utils_icon";
+@import '../imports/functions';
+@import '../utils/utils_font';
+@import '../utils/utils_icon';
 
 $ezwa-img-height-default: 192px;
 
@@ -12,7 +12,7 @@ $ezwa-img-height-default: 192px;
   justify-content: space-between;
   align-items: center;
   height: 100%;
-  background-color: $color-white;
+  // background-color: $color-white;
   padding: 1rem;
   line-height: 1.25;
   position: relative;
@@ -24,11 +24,11 @@ $ezwa-img-height-default: 192px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 0.75rem; 
+    margin-bottom: 0.75rem;
 
     &-info {
       font-size: 1.25rem;
-      
+
       @include media-breakpoint-up(md) {
         // START: Tablet size
         font-size: 1rem;
@@ -48,7 +48,7 @@ $ezwa-img-height-default: 192px;
       }
     }
   }
-  
+
   // Card Body
   &-body {
     overflow: hidden;
@@ -57,7 +57,7 @@ $ezwa-img-height-default: 192px;
     #{$rtl-global} & {
       @extend %font-light;
     }
-    
+
     @include media-breakpoint-up(lg) {
       // START: Desktop size
       text-align: center;
@@ -71,7 +71,7 @@ $ezwa-img-height-default: 192px;
       &-hub {
         height: 250px;
       }
-      
+
       // For iPhone4
       @include screen-device(iphone4, portrait) {
         min-height: 160px;
@@ -97,19 +97,17 @@ $ezwa-img-height-default: 192px;
       width: 62%;
       padding: 1rem;
       position: absolute;
-      top: 0;
-      bottom: 0;
       left: 0;
       right: 0;
       transform: translate(0);
-      
+
       #{$ltr-global} & {
         text-align: left;
       }
       #{$rtl-global} & {
         text-align: right;
       }
-      
+
       @include media-breakpoint-up(md) {
         // START: Tablet size
         width: 70%;
@@ -197,7 +195,7 @@ $ezwa-img-height-default: 192px;
 
       .card-shared & {
         width: 64%;
-        
+
         @include media-breakpoint-up(lg) {
           // START: Desktop size
           width: 68%;
@@ -209,7 +207,7 @@ $ezwa-img-height-default: 192px;
         margin-bottom: 10px;
         text-align: right;
       }
-      
+
       &-amount-hub {
         position: absolute;
         bottom: 1.25rem;
@@ -227,15 +225,15 @@ $ezwa-img-height-default: 192px;
       text-align: left;
       @include media-breakpoint-down(sm) {
         // START: Mobile size
-        font-size: 1.4rem;
+        // font-size: 1.4rem;
         // END: Mobile size
       }
-      
+
       // For iPhone4
       @include screen-device(iphone4, portrait) {
         font-size: 1.11rem;
       }
-        
+
       // For iPhone5
       @include screen-device(iphone5, portrait) {
         font-size: 1.11rem;
@@ -248,12 +246,12 @@ $ezwa-img-height-default: 192px;
         font-size: 1.15rem;
         // END: Mobile size
       }
-      
+
       // For iPhone4
       @include screen-device(iphone4, portrait) {
         font-size: 1rem;
       }
-        
+
       // For iPhone5
       @include screen-device(iphone5, portrait) {
         font-size: 1rem;
@@ -272,11 +270,11 @@ $ezwa-img-height-default: 192px;
       display: none;
     }
   }
-  
+
   &.card-locked {
     user-select: none;
     pointer-events: none;
-    
+
     * {
       pointer-events: none;
     }
@@ -308,7 +306,7 @@ $ezwa-img-height-default: 192px;
   bottom: 0;
   left: 0;
   right: 0;
-  
+
   & > * {
     width: 60px;
     height: 60px;
@@ -318,7 +316,7 @@ $ezwa-img-height-default: 192px;
 .collected-list {
   list-style: none;
   display: inline-flex;
-  
+
   #{$ltr-global} & {
     flex-direction: row-reverse;
   }
@@ -346,20 +344,20 @@ $ezwa-img-height-default: 192px;
   &-icon {
     margin-top: 0.75em;
     @extend .icon-6;
-  
+
     // For iPhone4
     @include screen-device(iphone4, portrait) {
       width: 2.5rem;
       height: 2.5rem;
     }
-  
+
     // For iPhone5
     @include screen-device(iphone5, portrait) {
       width: 2.5rem;
       height: 2.5rem;
     }
   }
-  
+
   &-units {
     @include media-breakpoint-down(sm) {
       // START: Mobile size
@@ -397,5 +395,13 @@ $ezwa-img-height-default: 192px;
       transform: scale(1.1);
     }
   }
+}
+
+.promo-page {
+  top: 0;
+  bottom: 0;
+}
+.hub {
+  top: 10rem;
 }
 /***** END: Card Ramadan Ezwa *****/
