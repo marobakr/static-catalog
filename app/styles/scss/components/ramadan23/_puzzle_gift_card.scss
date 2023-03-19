@@ -1,0 +1,91 @@
+@import "../../imports/functions";
+// @import "../../variables/vars_shared";
+
+.shop-card{
+  position: relative;
+  text-align: center;
+  @extend %font-bold;
+  border: 6px solid $color-monochrome-aluminium;
+  border-radius: 16px;
+  padding: 0;
+  box-shadow: 0px 3px 0px rgba($color-black, 0.16);
+  margin-bottom: 2.5rem !important;
+
+  &-icons{
+    position: absolute;
+    margin: 0;
+    left: 50%;
+    top: -20px;
+    transform: translateX(-50%);
+    .icon-questionmark {
+      background-position: -102px -16px;
+      width: 57px;
+      height: 58px;
+    }
+    .icon-gift {
+      background-position: -206px -34px;
+      width: 48px;
+      height: 40px;
+    }
+
+    .icon-tv {
+      background-position: -22px -16px;
+      width: 57px;
+      height: 58px;
+    }
+    .icon-cup {
+      background-position: -204px -32px;
+      width: 113px;
+      height: 116px;
+    }
+    }
+
+    // card-gifts btn
+    .btn {
+      width: 100%;
+      margin-top: 1rem;
+    }
+
+    .gift-card-img {
+      display: none;
+    }
+}
+
+.gift-card {
+  // d-flex align-items-center text-start
+  display: flex;
+  align-items: center;
+  text-align: start;
+  justify-content: space-between;
+
+  // card-gift-btn
+.btn {
+    height: 100%;
+    width: auto;
+    margin: 0;
+    padding: 0.5rem;
+    font-size: 1rem;
+  }
+
+  .gift-card-img {
+    display: block;
+  }
+}
+
+.card-lock {
+  background: rgba($color-black, 0.5);
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+
+
+  .icon-lock {
+    width: 16px;
+    height: 16px;
+    background-position: -367px -19px;
+  }
+}

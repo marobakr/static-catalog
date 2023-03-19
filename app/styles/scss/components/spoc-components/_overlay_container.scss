@@ -105,7 +105,7 @@
     max-height: 80%;
     position: relative;
     background: $white;
-    padding: $grid-gutter-width / 2;
+    padding: calc($grid-gutter-width / 2);
     margin: 0;
     border-radius: $border-radius $border-radius 0 0;
     box-shadow: $box-shadow;
@@ -157,17 +157,17 @@
   // Overlay close icon
   &-close {
     position: absolute;
-    top: $grid-gutter-width / 2;
+    top: calc($grid-gutter-width / 2);
     cursor: pointer;
 
     // EN style
     #{$ltr} & {
-      right: $grid-gutter-width / 2;
+      right: calc($grid-gutter-width / 2);
     }
 
     // AR style
     #{$rtl} & {
-      left: $grid-gutter-width / 2;
+      left: calc($grid-gutter-width / 2);
     }
 
   }

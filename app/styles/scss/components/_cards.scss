@@ -82,8 +82,19 @@
     }
   }
 
-  &-visible{
+  &-visible {
     overflow: visible !important;
+  }
+
+  &-bg {
+    background-repeat: no-repeat;
+
+    #{$ltr} & {
+      background-position: top right;
+    }
+    #{$rtl} & {
+      background-position: top left;
+    }
   }
 }
 /******** START: Card ********/

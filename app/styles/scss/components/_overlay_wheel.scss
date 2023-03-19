@@ -18,11 +18,16 @@
       display: flex;
       flex-direction: column;
       justify-content: center;
+      &-icon {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+      }
     }
 
     &-text {
-      width: 60vw;
-      
+      width: 58vw;
+
       @include media-breakpoint-up(md) {
         width: 100%;
       }
@@ -59,7 +64,7 @@
         left: 2rem;
       }
     }
-    
+
     &-wow {
       position: fixed;
       bottom: -5rem;
