@@ -6,15 +6,15 @@
       <span class="d-flex flex-column h-100 cursor-pointer tiles-link">
         <div class="tiles-content p-0">
           <div class="tiles-img tiles-img-md">
-            <!-- card image -->
+            <!-- (lazyload) card image -->
             <img src="card.image" />
           </div>
         </div>
 
         <div class="tiles-content">
           <h3 class="tiles-title mb-0 font-light h4-3x mb-3">
-            <!-- card title span -->
-            <span></span>
+            <!--[translate] card title span -->
+            <span id="cardName_{{i}}"></span>
             <span class="tiles-chevron">
               <svg
                 aria-hidden="true"
@@ -25,7 +25,7 @@
               </svg>
             </span>
           </h3>
-          <!-- card description -->
+          <!--[translate] card description -->
           <p class="tiles-text mb-0" id="cardDesc_{{i}}"></p>
         </div>
       </span>
