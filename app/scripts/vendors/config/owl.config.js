@@ -9,11 +9,16 @@ function owlInit(lang) {
     let items = carouselContainer[i].getAttribute('items');
     let itemsMd = items;
     let itemsSm = items;
+    let startPosition = 0;
+
     if (carouselContainer[i].hasAttribute('items-md')) {
       itemsMd = carouselContainer[i].getAttribute('items-md')
     }
     if (carouselContainer[i].hasAttribute('items-sm')) {
       itemsSm = carouselContainer[i].getAttribute('items-sm')
+    }
+    if (carouselContainer[i].hasAttribute('start-position-sm')) {
+      startPosition = carouselContainer[i].getAttribute('start-position-sm')
     }
 
     // Carousel autoplay Timeout
@@ -139,7 +144,9 @@ function owlInit(lang) {
         0: {
           items: itemsSm,
           nav: navSm,
-          dots: dotsSm
+          dots: dotsSm,
+          startPosition: startPosition
+
         },
         576: {
           items: itemsMd,
