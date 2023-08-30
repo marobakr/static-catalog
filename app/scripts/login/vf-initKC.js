@@ -16,9 +16,9 @@ if (!isExpiredToken && isLogedIn) {
   $(notSignedItem).remove()
 } else {
   // Guest Case
+  $(SignedItem).remove();
   localStorage.clear();
   localStorage.setItem('isLogedIn', 'false');
-  $(SignedItem).remove();
 }
 //--------------------------- Header ----------------------------------------
 
