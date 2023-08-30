@@ -68,7 +68,7 @@ function keycloakInitializer() {
         loggedUser['roles'] = keycloak.tokenParsed.userInfo.authorities.join(',');
         window.localStorage.setItem('loggedUser', JSON.stringify(loggedUser));
         window.localStorage.setItem('MSISDNX', keycloak.tokenParsed.userInfo.encryptedMsisdn);
-        window.localStorage.setItem('userRoles', keycloak.tokenParsed.userInfo.authorities.join(','))
+        window.localStorage.setItem('userRoles', keycloak.tokenParsed.userInfo.authorities.join(','));
         window.localStorage.setItem('bearer', keycloak.token);
         window.localStorage.setItem('authorities', keycloak.tokenParsed.userInfo.authorities.join(','));
         window.localStorage.setItem('contractSubType', keycloak.tokenParsed.userInfo.contractSubType);
