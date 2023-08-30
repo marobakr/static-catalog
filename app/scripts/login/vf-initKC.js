@@ -4,15 +4,23 @@ if(window.localStorage.getItem('loggedUser')){
   window.isSignedIn = true;
 }
 
-//---------------------------header----------------------------------------
+//--------------------------- Header ----------------------------------------
 const isLogedIn = JSON.parse(localStorage.getItem('isLogedIn'));
 const parentUl = document.getElementById('parentUl');
 const SignedItem = document.getElementById('SignedItem');
 const notSignedItem = document.getElementById('notSignedItem');
 const isExpiredToken =  new Date(localStorage.getItem('tokenExpiryDate') * 1000) <= new Date();
 
-!isExpiredToken && isLogedIn ? $(notSignedItem).remove() : $(SignedItem).remove();
-//---------------------------header----------------------------------------
+if (!isExpiredToken && isLogedIn) {
+  // Logged In Case
+  $(notSignedItem).remove()
+} else {
+  // Guest Case
+  localStorage.clear();
+  localStorage.setItem('isLogedIn', 'false');
+  $(SignedItem).remove();
+}
+//--------------------------- Header ----------------------------------------
 
 
 var keycloak = new Keycloak({
@@ -111,7 +119,7 @@ function logoutKeyCloak() {
   var curentLang = url.split('/')[3];
   var logoutLink = 'https://web.vodafone.com.eg/auth/realms/vf-realm/protocol/openid-connect/logout?redirect_uri=https%3A%2F%2Fweb.vodafone.com.eg%2F'+curentLang+'%2Fhome';
   window.location.href = logoutLink;
-  window.localStorage.setItem('isLogedIn' , 'false' );
+  window.localStorage.setItem('isLogedIn', 'false');
   localStorage.clear();
 }
 //new Routing functions for other links in home page
