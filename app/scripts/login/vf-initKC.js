@@ -5,7 +5,7 @@ if(window.localStorage.getItem('loggedUser')){
 }
 
 //---------------------------header----------------------------------------
-const isLogedIn = localStorage.getItem('isLogedIn');
+const isLogedIn = JSON.parse(localStorage.getItem('isLogedIn'));
 const parentUl = document.getElementById('parentUl');
 const SignedItem = document.getElementById('SignedItem');
 const notSignedItem = document.getElementById('notSignedItem');
