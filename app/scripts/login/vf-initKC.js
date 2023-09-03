@@ -5,11 +5,11 @@ if(window.localStorage.getItem('loggedUser')){
 }
 
 //--------------------------- Header ----------------------------------------
-const isLogedIn = JSON.parse(localStorage.getItem('isLogedIn'));
-const parentUl = document.getElementById('parentUl');
-const SignedItem = document.getElementById('SignedItem');
-const notSignedItem = document.getElementById('notSignedItem');
-const isExpiredToken =  new Date(localStorage.getItem('tokenExpiryDate') * 1000) <= new Date();
+var isLogedIn = JSON.parse(localStorage.getItem('isLogedIn'));
+var parentUl = document.getElementById('parentUl');
+var SignedItem = document.getElementById('SignedItem');
+var notSignedItem = document.getElementById('notSignedItem');
+var isExpiredToken =  new Date(localStorage.getItem('tokenExpiryDate') * 1000) <= new Date();
 
 if (!isExpiredToken && isLogedIn) {
   // Logged In Case
@@ -60,9 +60,9 @@ function keycloakInitializer() {
     }).then(function (authenticated) {
 
       if (authenticated) {
-        const loggedUser = keycloak.tokenParsed.userInfo;
-        const logindate = keycloak.tokenParsed.iat;
-        const lastLoginDate = new Date(logindate * 1000);
+        var loggedUser = keycloak.tokenParsed.userInfo;
+        var logindate = keycloak.tokenParsed.iat;
+        var lastLoginDate = new Date(logindate * 1000);
 
         let isVPN = false, isBusinessUse = false;
         loggedUser['roles'] = keycloak.tokenParsed.userInfo.authorities.join(',');
@@ -161,7 +161,7 @@ function routeToRatePlanPage(roles){
 }
 
 //---------------------------------------------------------------------
-const loginIcon = document.getElementById('loginIcon'),
+var loginIcon = document.getElementById('loginIcon'),
   innerloginBtn = document.getElementById('InnerloginBtn');
 
 if (loginIcon) {
