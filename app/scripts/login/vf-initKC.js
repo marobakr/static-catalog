@@ -1,4 +1,4 @@
-window.localStorage.setItem('language',  location.pathname.split('/')[1] == 'en' ? 'en_US' : 'ar_SA');
+window.localStorage.setItem('language',  location.pathname.split('/')[1] === 'en' ? 'en_US' : 'ar_SA');
 
 if(window.localStorage.getItem('loggedUser')){
   window.isSignedIn = true;
@@ -6,6 +6,7 @@ if(window.localStorage.getItem('loggedUser')){
 
 //--------------------------- Header ----------------------------------------
 var isLogedIn = JSON.parse(localStorage.getItem('isLogedIn'));
+var currentLang = JSON.parse(localStorage.getItem('language'));
 var parentUl = document.getElementById('parentUl');
 var SignedItem = document.getElementById('SignedItem');
 var notSignedItem = document.getElementById('notSignedItem');
@@ -19,6 +20,7 @@ if (!isExpiredToken && isLogedIn) {
   $(SignedItem).remove();
   localStorage.clear();
   localStorage.setItem('isLogedIn', 'false');
+  localStorage.setItem('language', currentLang);
 }
 //--------------------------- Header ----------------------------------------
 
