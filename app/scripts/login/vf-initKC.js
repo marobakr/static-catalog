@@ -1,4 +1,4 @@
-window.localStorage.setItem('language',  location.pathname.split('/')[1] === 'en' ? 'en_US' : 'ar_SA');
+window.localStorage.setItem('language',  location.pathname.split('/')[1] == 'en' ? 'en_US' : 'ar_SA');
 
 if(window.localStorage.getItem('loggedUser')){
   window.isSignedIn = true;
