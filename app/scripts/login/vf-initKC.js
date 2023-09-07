@@ -6,7 +6,7 @@ if(localStorage.getItem('loggedUser')){
 
 //--------------------------- Header ----------------------------------------
 var isLogedIn = JSON.parse(localStorage.getItem('isLogedIn'));
-var currentLang = JSON.parse(localStorage.getItem('language'));
+var currentLang = localStorage.getItem('language');
 var parentUl = document.getElementById('parentUl');
 var SignedItem = document.getElementById('SignedItem');
 var notSignedItem = document.getElementById('notSignedItem');
