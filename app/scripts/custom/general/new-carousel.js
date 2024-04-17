@@ -51,6 +51,11 @@ function showSlides(n) {
   if(dots[slideIndex - 1]) {
     dots[slideIndex - 1].className += ' new-carousel-dots-item-active';
   }
+
+  if(slides.length == 1) {
+    document.getElementById('new-carousel-arrow').style.display = 'none'
+    document.getElementById('new-carousel-dots').style.display = 'none'
+  }
 }
 
 if(document.getElementById('new-carousel-container')) {

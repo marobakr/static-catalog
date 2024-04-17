@@ -276,3 +276,16 @@ a {
 .select-none {
   user-select: none;
 }
+
+.img {
+  &-desktop {
+    @include media-breakpoint-down(md) {
+      display: none;
+    }
+  }
+  &-mob {
+    @include media-breakpoint-up(lg) {
+      display: none;
+    }
+  }
+}
