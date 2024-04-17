@@ -1,0 +1,238 @@
+// Imports
+@import "../imports/functions";
+
+.new-carousel-container {
+  .new-carousel {
+    overflow: hidden;
+    &-container {
+      position: relative;
+      background: $color-white;
+  
+      @include media-breakpoint-down(md) {
+        padding-bottom: 2rem;
+      }
+    }
+  
+    &-img {
+      position: relative;
+  
+      & > img {
+        object-fit: contain;
+  
+        #{$ltr} & {
+          object-position: right;
+        }
+  
+        #{$rtl} & {
+          object-position: left;
+        }
+      }
+  
+      &:after {
+        position: absolute;
+        background: $color-monochrome-light-grey;
+        content: "";
+        width: 100%;
+        height: 100%;
+        top: 0;
+        z-index: -1;
+      }
+  
+      @media screen and (max-width: 320px) {
+        min-height: 201px;
+      }
+  
+      @media only screen and (max-width: 375px) and (min-width: 321px) {
+        min-height: 235px;
+      }
+  
+      @media only screen and (max-width: 425px) and (min-width: 376px){
+        min-height: 267px;
+      }
+  
+      @include media-breakpoint-up(md) {
+        min-height: 482px;
+      }
+  
+      @include media-breakpoint-up(lg) {
+        height: 310px;
+        min-height: auto;
+      }
+  
+      @media only screen and (min-width: 1280px) {
+        height: 388px;
+      }
+  
+      @media only screen and (min-width: 1360px) {
+        height: 414px;
+      }
+  
+      @media only screen and (min-width: 1440px) {
+        height: 438px;
+      }
+  
+      @media only screen and (min-width: 1536px) {
+        height: 450px;
+      }
+  
+      @media only screen and (min-width: 1600px) {
+        height: 488px;
+      }
+  
+      @media only screen and (min-width: 1920px) {
+        height: 586px;
+      }
+  
+      @media only screen and (min-width: 2560px) {
+        height: 790px;
+      }
+  
+      @include screen-device(iphone6, portrait) {
+        min-height: 235px;
+      }
+      @include screen-device(iphone7, portrait) {
+        min-height: 235px;
+      }
+      @include screen-device(iphone8, portrait) {
+        min-height: 235px;
+      }
+    }
+  
+    &-content {
+      padding: 1.5rem 1rem;
+      text-align: center;
+  
+      &-title {
+        font-size: 3.55rem;
+        @include media-breakpoint-down(lg) {
+          font-size: 1.5rem;
+        }
+      }
+  
+      .btn {
+        appearance: none;
+        background-color: transparent;
+        padding: 0.75rem 1.25rem;
+        margin-bottom: 0;
+        font-size: 1rem;
+        white-space: nowrap;
+        vertical-align: middle;
+        line-height: 1;
+        border: 1px solid transparent;
+        border-radius: 6px;
+        box-shadow: 0 3px 6px rgb(0 0 0 / 10%);
+        transition: all 0.15s ease-in-out;
+        user-select: none;
+        color: $color-white;
+        background-color: $color-primary-red;
+        border-color: $color-primary-red;
+        text-align: center;
+  
+        @include media-breakpoint-down(md) {
+          width: 100%;
+        }
+      }
+  
+      @include media-breakpoint-up(lg) {
+        padding: 0 5rem;
+        text-align: start;
+      }
+    }
+  
+    &-arrow {
+      &-prev,
+      &-next {
+        cursor: pointer;
+        position: absolute;
+        top: 50%;
+        width: auto;
+        padding: 16px;
+        color: $color-white;
+        background-color: $color-monochrome-platinum;
+        font-size: 18px;
+        transition: 0.6s ease;
+        user-select: none;
+      }
+  
+      &-next {
+        #{$ltr} & {
+          right: 0;
+        }
+        #{$rtl} & {
+          left: 0;
+        }
+      }
+  
+      &-prev:hover,
+      &-next:hover {
+        background-color: $color-primary-red;
+      }
+  
+      @include media-breakpoint-down(md) {
+        display: none;
+      }
+    }
+  
+    &-dots {
+      position: absolute;
+      bottom: 1rem;
+      left: 50%;
+      transform: translate(-50%, 0);
+      padding: 0;
+  
+      @include media-breakpoint-up(lg) {
+        display: none;
+        padding: 0 5rem;
+        transform: initial;
+        #{$ltr} & {
+          left: 0;
+        }
+        #{$rtl} & {
+          right: 0;
+        }
+      }
+  
+      &-item {
+        cursor: pointer;
+        height: 10px;
+        width: 10px;
+        margin: 0 0.5rem;
+        background-color: $color-monochrome-platinum;
+        border-radius: 50%;
+        display: inline-block;
+        transition: background-color 0.6s ease;
+  
+        &-active,
+        &:hover {
+          background-color: $color-primary-red;
+        }
+      }
+    }
+  }
+  
+  /* Fading animation */
+  .fade {
+    animation-name: fade;
+    animation-duration: 1.5s;
+  }
+  
+  @keyframes fade {
+    from {
+      opacity: .4
+    }
+  
+    to {
+      opacity: 1
+    }
+  }
+  
+  /* On smaller screens, decrease text size */
+  @media only screen and (max-width: 300px) {
+  
+    .prev,
+    .next,
+    .text {
+      font-size: 11px
+    }
+  }
+}
