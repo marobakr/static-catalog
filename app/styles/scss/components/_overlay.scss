@@ -1,5 +1,5 @@
-@import "../variables/vars_colors";
-@import "../variables/vars_lang_dir";
+@import '../variables/vars_colors';
+@import '../variables/vars_lang_dir';
 
 .modal-open {
   // Kill the scroll on the body
@@ -50,7 +50,7 @@
 }
 
 .modal {
-  &:not([class*="yui3"]) {
+  &:not([class*='yui3']) {
     display: none;
   }
 }
@@ -63,7 +63,7 @@
   justify-content: flex-end;
   height: 100%;
 
-  @include media-breakpoint-up(md){
+  @include media-breakpoint-up(md) {
     justify-content: center;
   }
 
@@ -121,6 +121,17 @@
     .overlay-slider-container {
       overflow: hidden;
       display: block;
+    }
+    &.overlay-wc {
+      background: $color-dark;
+    }
+
+    &.overlay-transparent {
+      background: rgba($color-black, 0.7);
+      color: $color-primary-white;
+      .overlay-body-text {
+        color: $color-primary-white;
+      }
     }
   }
 }

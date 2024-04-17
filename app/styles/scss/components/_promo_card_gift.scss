@@ -1,5 +1,5 @@
 // Imports
-@import "../imports/functions";
+@import '../imports/functions';
 
 /******** START: Promo - Actions ********/
 .promo {
@@ -8,7 +8,7 @@
     justify-content: center;
     align-items: center;
     position: relative;
-    
+
     &-notification {
       display: flex;
       justify-content: center;
@@ -19,7 +19,7 @@
       background-color: $color-primary-red;
       position: absolute;
       bottom: -0.25rem;
-      
+
       #{$ltr} & {
         right: -0.5rem;
       }
@@ -50,15 +50,15 @@
     &-locked {
       user-select: none;
       pointer-events: none;
-      
+
       * {
         pointer-events: none;
       }
-  
+
       .card-wrapper {
         filter: blur(8px);
       }
-  
+
       .card-locked-icon {
         display: flex;
       }
@@ -79,9 +79,17 @@
     padding: 1.5rem;
     background-color: $color-white;
     position: relative;
-    
+
     @include media-breakpoint-up(lg) {
       width: 100%;
+    }
+
+    &-medium-width {
+      width: 230px;
+    }
+
+    &-full-width {
+      width: 280px;
     }
 
     .card-wrapper {
@@ -102,7 +110,7 @@
   bottom: 0;
   left: 0;
   right: 0;
-  
+
   & > * {
     width: 60px;
     height: 60px;

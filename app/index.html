@@ -204,7 +204,7 @@
                 </svg>
               </span>
           </li>
-          <li class="active">
+          <li id="notSignedItem" class="js-login-avatar">
               <span class="nav-link">
                 <svg focusable="false" aria-hidden="true" class="nav-link-svg">
                   <use xlink:href="#icon-vodafone-profile"></use>
@@ -231,7 +231,7 @@
           </li>
 
           <!-- START: This it if account is logged in -->
-          <li>
+          <li id="SignedItem">
             <input type="checkbox" name="" id="user-options" class="nav-flag d-lg-none"/>
             <label for="user-options" class="__nav-item-link" onclick="navUserToggling(event)">
                 <span class="nav-link nav-big">

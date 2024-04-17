@@ -64,6 +64,8 @@ $nav-nested-color: rgba(255, 255, 255, 0.92);
 
 /******** START: Header ********/
 header {
+  user-select: none;
+
   * {
     outline: none !important;
 

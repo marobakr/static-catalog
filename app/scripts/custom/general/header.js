@@ -4,18 +4,23 @@ let windowWidth;
 let navIsOpened;
 
 $(document).on('click', function () {
-  removeNavActive();
+  removeloginMenu();
   // navUserToggling();
 });
 
 $(window).on('scroll', function () {
-  removeNavActive();
+  removeloginMenu();
   fixedHeader();
 });
 
 $(window).on('resize', function () {
-  removeNavActive();
+  removeloginMenu();
   navResize();
+});
+
+$('.nav-list > .js-login-avatar').on('click', function (event) {
+  toggleLoginMenu(this);
+  event.stopPropagation();
 });
 
 $('#bodyContainer').on('click', function () {
@@ -37,12 +42,12 @@ function navToggling(){
 
   let headerPosition = document.getElementById('header-fixed-handling').offsetTop;
   let nudge = $('.nudge.nudge-top');
-  
+
   if ( nudge.length > 0) {
     if (window.pageYOffset < headerPosition) {
       $('html, body').animate({
         scrollTop: $('#header-fixed-handling').offset().top
-      }, 850);  
+      }, 850);
     }
   }
 
@@ -72,9 +77,15 @@ function navUserToggling() {
 }
 
 // To remove Welcome list
-function removeNavActive() {
-  const WelcomeLogin = $('.nav-list > li');
-  WelcomeLogin.removeClass('active');
+function removeloginMenu() {
+  const loginMenu = $('.nav-list > .js-login-avatar');
+  loginMenu.removeClass('active');
+}
+
+function toggleLoginMenu(element) {
+  if (element) {
+    element.classList.toggle('active');
+  }
 }
 
 function navFlagFunc(disabled, checked) {
@@ -90,12 +101,12 @@ function hideNav() {
 // Handling navigation on page resize
 function navResize() {
   windowWidth = document.body.offsetWidth;
-  
+
   if (windowWidth > 991) {
     // Desktop Size
     let burgerCheck = $('.js-burger-toggle [type="checkbox"]');
     burgerCheck.prop('checked', false);
-    
+
     navFlagFunc(true, false);
 
     $('body').removeClass('overflow-hidden');

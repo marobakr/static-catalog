@@ -1,0 +1,58 @@
+.puzzle-info {
+  &-list {
+    list-style: none;
+  }
+
+  &-img {
+    background-repeat: no-repeat;
+    width: 41px;
+    height: 43px;
+    display: block;
+    background-position-y: -17px;
+  }
+
+  &-item {
+    font-size: 1.25rem;
+    margin-bottom: 1rem;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+
+    &:nth-child(1) {
+      .puzzle-info-img {
+        background-position-x: -5px;
+      }
+    }
+
+    &:nth-child(2) {
+      .puzzle-info-img {
+        background-position-x: -75px;
+      }
+    }
+    &:nth-child(3) {
+      .puzzle-info-img {
+        background-position-x: -145px;
+      }
+    }
+    &:nth-child(4) {
+      .puzzle-info-img {
+        background-position-x: -215px;
+      }
+    }
+    &:nth-child(5) {
+      .puzzle-info-img {
+        background-position-x: -285px;
+      }
+    }
+    &:nth-child(6) {
+      .puzzle-info-img {
+        background-position-x: -355px;
+      }
+    }
+    &:nth-child(7) {
+      .puzzle-info-img {
+        background-position-x: -425px;
+      }
+    }
+  }
+}

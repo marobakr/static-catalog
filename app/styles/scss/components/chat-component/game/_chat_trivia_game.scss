@@ -1,0 +1,51 @@
+// Imports
+@import "src/scss/imports/functions";
+
+/******** START: Game Container ********/
+.game-container {
+  background: linear-gradient(
+      315deg,
+      $color-digital-maroon 0%,
+      $color-primary-red 100%
+  );
+  position: absolute;
+  top: 0;
+  bottom: 0;
+}
+
+app-chat-loader {
+  inset: 0;
+  background: rgba($color-black, 0.8);
+}
+
+.error {
+  &-container {
+    position: fixed;
+    padding: 1rem;
+    inset: 0;
+    background: linear-gradient(
+        315deg,
+        $color-digital-maroon 0%,
+        $color-primary-red 100%
+    );
+
+    .content {
+      .title {
+        text-align: center;
+        font-weight: 600;
+        font-size: 20px;
+        line-height: 24px;
+        color: $color-white;
+      }
+    }
+
+    .actions {
+      button {
+        color: $main-color;
+      }
+    }
+  }
+}
+
+/******** END: Game Container ********/
+
