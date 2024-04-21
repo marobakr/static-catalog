@@ -1,0 +1,55 @@
+@import "../imports/functions";
+
+.icon {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  stroke-width: 0;
+  stroke: currentColor;
+  font-size: 1.2rem;
+  &.arrow-circle-icon {
+    margin-top: -0.3rem;
+  }
+}
+
+.card {
+  box-shadow: 0px 2px 8px 0px #00000029;
+
+  .card-img {
+    border-block-end: 4px solid $color-primary-red;
+  }
+  &.horizontal {
+    display: flex;
+    flex-direction: row;
+    .card-img {
+      width: 50%;
+      border-inline-end: 4px solid $color-primary-red;
+      border-block-end: 0;
+    }
+    @media (max-width: 767px) {
+      flex-direction: column;
+      .card-img {
+        width: 100%;
+        border: 0;
+        border-block-end: 4px solid $color-primary-red;
+      }
+    }
+  }
+
+  &-body-tags {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    list-style: none;
+    li {
+        margin-top: 0.5rem;
+        margin-inline-end: 0.3rem;
+        color: $color-monochrome-anthracite;
+        padding: 0.1rem 0.3rem;
+        border-radius: 1rem;
+        border: 0.5px solid $color-monochrome-anthracite;
+        font-size: 0.9rem;
+        text-transform: capitalize;
+    }
+  }
+}
