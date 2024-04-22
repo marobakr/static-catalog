@@ -4,6 +4,8 @@
 .new-carousel-container {
   overflow: hidden;
   position: relative;
+  background: $color-white;
+  border-bottom: 4px solid $color-primary-red;
 
   .new-carousel {
     &-container {
