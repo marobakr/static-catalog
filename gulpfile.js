@@ -128,7 +128,7 @@ const build = series(
     parallel(
         lint,
         series(parallel(styles, scripts), html),
-        images,
+        // images,
         fonts,
         extras
     ),
