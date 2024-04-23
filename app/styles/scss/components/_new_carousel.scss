@@ -112,6 +112,18 @@
           font-size: 1.5rem;
         }
       }
+
+      &-text {
+        #{$ltr} & {
+          border-left: 1rem solid $color-primary-red;
+          padding-left: 2rem;
+        }
+  
+        #{$rtl} & {
+          border-right: 1rem solid $color-primary-red;
+          padding-right: 2rem;
+        }
+      }
   
       .btn {
         appearance: none;
