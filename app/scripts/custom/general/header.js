@@ -90,8 +90,10 @@ function toggleLoginMenu(element) {
 
 function navFlagFunc(disabled, checked) {
   const navFlagCheckbox = document.querySelector('.nav-flag');
-  navFlagCheckbox.disabled = disabled;
-  navFlagCheckbox.checked = checked;
+  if(navFlagCheckbox) {
+    navFlagCheckbox.disabled = disabled;
+    navFlagCheckbox.checked = checked;
+  }
 }
 
 function hideNav() {
