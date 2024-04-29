@@ -13,6 +13,294 @@
   </head>
 
   <body dir="ltr">
+    <!-- START: Top nudge -------->
+<div class="nudge nudge-top nudge-temp" id="js-nudge-top-header">
+</div>
+<!-- END: Top nudge -------->
+
+<!--------- START: Header --------->
+<header id="header">
+  <nav class="nav-switcher font-light d-none d-lg-block" aria-label="nav-switcher">
+    <div class="container">
+      <div class="d-flex justify-content-between">
+        <ul class="switcher-list">
+          <li class="switcher-active">
+            <a href="" class="switcher-link">Personal</a>
+          </li>
+          <li><a href="" class="switcher-link">Business</a></li>
+        </ul>
+        <span class="switcher-link switcher-lang text-end">
+            العربيه
+          </span>
+      </div>
+    </div>
+  </nav>
+  <!-- /.nav-switcher -->
+
+  <div id="header-fixed-handling" class="d-block"></div>
+
+  <nav id="nav-header" class="nav-header shadow-sm" aria-label="nav-header">
+    <div class="container">
+      <div class="d-flex justify-content-between">
+        <div class="flex-fill">
+          <div class="header-wrapper">
+            <a href="" class="nav-link nav-logo">
+              <svg focusable="false" aria-hidden="true" class="nav-logo-item">
+                <use xlink:href="#icon-vodafone-logo"></use>
+              </svg>
+            </a>
+
+            <ul class="nav-list-items nav-step-one">
+              <li class="d-lg-none">
+                  <span class="nav-item-link nav-lang font-light" onclick="navToggling()">
+                    العربيه
+                  </span>
+              </li>
+
+              <li>
+                <input type="checkbox" name="" id="shop" class="nav-flag d-lg-none"/>
+
+                <!-- For Mobile / Tablet -->
+                <label for="shop" class="nav-item-link d-lg-none">
+                  Shop
+                  <svg focusable="false" aria-hidden="true" class="icon nav-chevron">
+                    <use xlink:href="#icon-chevron-down"></use>
+                  </svg>
+                </label>
+
+                <!-- For Desktop -->
+                <a href="" class="nav-item-link d-none d-lg-block">Shop</a>
+
+                <div class="nav-step-two">
+                  <ul>
+                    <li>
+                      <a href="" class="nav-item-link d-lg-none">
+                        Go to Shop
+                        <svg focusable="false" aria-hidden="true"
+                             class="icon nav-chevron nav-chevron-direction d-lg-none">
+                          <use xlink:href="#icon-chevron-right"></use>
+                        </svg>
+                      </a>
+                    </li>
+                    <li>
+                      <input type="checkbox" name="" id="shop2-1" class="nav-flag d-lg-none"/>
+
+                      <!-- For Mobile / Tablet -->
+                      <label for="shop2-1" class="nav-item-link d-lg-none">
+                        label 2
+                        <svg focusable="false" aria-hidden="true" class="icon nav-chevron">
+                          <use xlink:href="#icon-chevron-down"></use>
+                        </svg>
+                      </label>
+
+                      <!-- For Desktop -->
+                      <a href="" class="nav-item-link d-none d-lg-block">Label 2</a>
+
+                      <div class="nav-step-three">
+                        <ul>
+                          <li>
+                            <a href="" class="nav-item-link d-lg-none">
+                              Go to Label 2
+                            </a>
+                          </li>
+                          <li>
+                            <a href="" class="nav-item-link">
+                              Link 3
+                            </a>
+                          </li>
+                          <li>
+                            <a href="" class="nav-item-link">
+                              Link 3
+                            </a>
+                          </li>
+                        </ul>
+                      </div>
+                    </li>
+                    <li>
+                      <a href="" class="nav-item-link">
+                        Text 2
+                        <svg focusable="false" aria-hidden="true"
+                             class="icon nav-chevron nav-chevron-direction d-lg-none">
+                          <use xlink:href="#icon-chevron-right"></use>
+                        </svg>
+                      </a>
+                    </li>
+
+                    <li>
+                      <input type="checkbox" name="" id="shop2-2" class="nav-flag d-lg-none"/>
+                      <label for="shop2-2" class="nav-item-link">
+                        label 2
+                        <svg focusable="false" aria-hidden="true" class="icon nav-chevron">
+                          <use xlink:href="#icon-chevron-down"></use>
+                        </svg>
+                      </label>
+
+                      <div class="nav-step-three">
+                        <ul>
+                          <li>
+                            <a href="" class="nav-item-link">
+                              Link 3
+                            </a>
+                          </li>
+                          <li>
+                            <a href="" class="nav-item-link">
+                              Link 3
+                            </a>
+                          </li>
+                        </ul>
+                      </div>
+                    </li>
+                  </ul>
+                </div>
+              </li>
+
+              <li>
+                <input type="checkbox" name="" id="services" class="nav-flag d-lg-none"/>
+                <label for="services" class="nav-item-link">
+                  Services
+                  <svg focusable="false" aria-hidden="true" class="icon nav-chevron d-lg-none">
+                    <use xlink:href="#icon-chevron-down"></use>
+                  </svg>
+                </label>
+              </li>
+
+              <li>
+                <input type="checkbox" name="" id="promotions" class="nav-flag d-lg-none"/>
+                <label for="promotions" class="nav-item-link">
+                  Promotions
+                  <svg focusable="false" aria-hidden="true" class="icon nav-chevron d-lg-none">
+                    <use xlink:href="#icon-chevron-down"></use>
+                  </svg>
+                </label>
+              </li>
+
+              <li class="d-lg-none">
+                <div class="mt-3">
+                  <a href="" class="btn btn-secondary btn-icon btn-lg mb-4 w-100">
+                    <span>
+                      <span>Business</span>
+                      <span>
+                        <svg class="icon">
+                          <use xlink:href="#icon-chevron-right" xmlns:xlink="http://www.w3.org/1999/xlink"></use>
+                        </svg>
+                      </span>
+                    </span>
+                  </a>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <ul class="nav-list">
+          <li>
+              <span class="nav-link">
+                <svg focusable="false" aria-hidden="true" class="nav-link-svg rtl-flip-v">
+                  <use xlink:href="#icon-search"></use>
+                </svg>
+              </span>
+          </li>
+          <li id="notSignedItem" class="js-login-avatar">
+              <span class="nav-link">
+                <svg focusable="false" aria-hidden="true" class="nav-link-svg">
+                  <use xlink:href="#icon-vodafone-profile"></use>
+                </svg>
+              </span>
+
+            <div class="nav-startup shadow-sm">
+              <div class="font-light">
+                <h4 class="h4-3x mb-0">Welcome</h4>
+                <h5 class="text-transform-none">Want to log in ?</h5>
+              </div>
+
+              <ul class="nav-startup-list">
+                <li>
+                  <button class="btn btn-primary w-100">
+                    Yes, Log me in
+                  </button>
+                </li>
+                <li>
+                  <button class="btn btn-secondary w-100">No thanks</button>
+                </li>
+              </ul>
+            </div>
+          </li>
+
+          <!-- START: This it if account is logged in -->
+          <li id="SignedItem">
+            <input type="checkbox" name="" id="user-options" class="nav-flag d-lg-none"/>
+            <label for="user-options" class="__nav-item-link" onclick="navUserToggling(event)">
+                <span class="nav-link nav-big">
+                  <svg focusable="false" aria-hidden="true" class="avatar-item">
+                    <use xlink:href="#icon-avatar-user"></use>
+                  </svg>
+                  <span class="nav-close">
+                    <svg focusable="false" aria-hidden="true" class="icon icon-2">
+                      <use xlink:href="#icon-close"></use>
+                    </svg>
+                  </span>
+                </span>
+            </label>
+
+            <div class="nav-step-three nav-radius-down shadow-sm">
+              <ul class="nav-user-list">
+                <li>
+                  <a href="" class="nav-item-link">
+                    my profile
+                  </a>
+                </li>
+                <li>
+                  <a href="" class="nav-item-link">
+                    my vodafone
+                  </a>
+                </li>
+                <li>
+                  <a href="" class="nav-item-link">
+                    logout
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </li>
+          <!-- END: This it if account is logged in -->
+
+          <li class="d-lg-none">
+            <span class="nav-link" onclick="navToggling()" id="nav-toggle">
+              <div class="burger-toggle js-burger-toggle nav-link-svg">
+                <input type="checkbox" class="checker">
+                <span></span>
+              </div>
+            </span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+  <!-- /.nav-header -->
+</header>
+<!--------- END: Header --------->
+
+ <!-- START: Top nudge -------->
+ <div class="d-none" id="js-nudge-topp">
+  <div class="nudge-top-close-icon" onclick="nudgeClose(this)">
+    <svg focusable="false" aria-hidden="true" class="icon icon-2">
+      <use xlink:href="#icon-close"></use>
+    </svg>
+  </div>
+  <div class="container">
+    <div class="row justify-content-between">
+
+      <div class="col-auto nudge-content">
+        <p> Enjoy 400 MBs for free when you download Ana Vodafone app </p>
+        <a class="btn btn-outline-dark" href="#"> Download now </a>
+      </div>
+      <div class="col-auto nudge-image text-center">
+        <img src="./images/home/nudge.png" title="" alt=""/>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- END: Top nudge -------->
     <!--------- START: New Carousel --------->
     <!-- <div id="new-carousel-container" class="new-carousel-container d-none">
       <div class="new-carousel-item new-carousel-mySlides fade">
@@ -309,6 +597,291 @@
         </div>
       </div>
     </section>
+
+    <!--------- START: Footer --------->
+<footer class="footer">
+  <!--START: Main Footer-->
+  <div class="footer-main">
+    <div class="container">
+      <!--Start Footer Social and Ask community-->
+      <div class="row">
+        <div class="col-md-6">
+          <ul class="footer-social">
+            <li class="footer-social-item">
+              <a href="">
+                <svg class="icon-4 icon-lg-6">
+                  <use xlink:href="#icon-facebook" xmlns:xlink="http://www.w3.org/1999/xlink"></use>
+                </svg>
+              </a>
+            </li>
+            <li class="footer-social-item">
+              <a href="">
+                <svg class="icon-4 icon-lg-6">
+                  <use xlink:href="#icon-twitter" xmlns:xlink="http://www.w3.org/1999/xlink"></use>
+                </svg>
+              </a>
+            </li>
+            <li class="footer-social-item">
+              <a href="">
+                <svg class="icon-4 icon-lg-6">
+                  <use xlink:href="#icon-youtub" xmlns:xlink="http://www.w3.org/1999/xlink"></use>
+                </svg>
+              </a>
+            </li>
+          </ul>
+        </div>
+        <div class="col-md-6">
+          <a class="footer-ask-community" href="">
+            <span>Ask our community</span>
+            <span>
+                <svg class="icon-4 icon-lg-6">
+                  <use xlink:href="#icon-community" xmlns:xlink="http://www.w3.org/1999/xlink"></use>
+                </svg>
+              </span>
+          </a>
+        </div>
+      </div>
+      <!--End Footer Social and Ask community-->
+      <!--Start Footer Accordion-->
+      <div class="row">
+        <div class="col-12">
+          <div id="accordion" class="footer-accordion">
+            <div class="row">
+              <div class="col-lg-3">
+                <div class="footerList p-0">
+                  <div class="accordion-heading-toggle" id="headingSecurity" accordion-heading>
+                    <a href="#" data-toggle="collapse" data-target="#security" aria-expanded="false"
+                       aria-controls="security" class="btn-accordion js-btn-accordion">
+                      Ready Security
+                      <span class="accordion-arrow accordion-arrow-down">
+                          <svg class="account-switch-icon icon icon-2" viewBox="0 0 144 76">
+                            <polyline id="chevron-down-00134c7b-b10c-486b-af1b-ea0801b1e1c2" data-name="<Pfad>"
+                                      points="140 4 72 72 4 4" stroke-linecap="round"
+                                      stroke-linejoin="round"></polyline>
+                          </svg>
+                        </span>
+                    </a>
+                  </div>
+                  <div id="security" class="collapse panel-body card-block card-body"
+                       aria-labelledby="headingSecurity" data-parent="#accordion">
+                    <ul class="footer-list">
+                      <li class="footer-list-item">
+                        <a class="footer-list-link" href="">V Tracker</a>
+                      </li>
+                      <li class="footer-list-item">
+                        <a class="footer-list-link" href="">V Fleet</a>
+                      </li>
+                      <li class="footer-list-item">
+                        <a class="footer-list-link" href="">V Secure</a>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+              <!--------->
+              <div class="col-lg-3">
+                <div class="footerList p-0">
+                  <div class="accordion-heading-toggle" id="headingConnectivity" accordion-heading>
+                    <a href="#" data-toggle="collapse" data-target="#connectivity" aria-expanded="false"
+                       aria-controls="connectivity" class="btn-accordion js-btn-accordion">
+                      Ready Connectivity
+                      <span class="accordion-arrow accordion-arrow-down">
+                          <svg class="account-switch-icon icon icon-2" viewBox="0 0 144 76">
+                            <polyline id="chevron-down-00134c7b-b10c-486b-af1b-ea0801b1e1c2" data-name="<Pfad>"
+                                      points="140 4 72 72 4 4" stroke-linecap="round"
+                                      stroke-linejoin="round"></polyline>
+                          </svg>
+                        </span>
+                    </a>
+                  </div>
+                  <div id="connectivity" class="collapse panel-body card-block card-body"
+                       aria-labelledby="headingConnectivity" data-parent="#accordion">
+                    <ul class="footer-list">
+                      <li class="footer-list-item">
+                        <a class="footer-list-link" href="">Voice Flex</a>
+                      </li>
+                      <li class="footer-list-item"><a class="footer-list-link" href="">Voice RED</a></li>
+                      <li class="footer-list-item"><a class="footer-list-link" href="">Business Bundle</a></li>
+                      <li class="footer-list-item"><a class="footer-list-link" href="">International &amp; Roming</a>
+                      </li>
+                      <li class="footer-list-item"><a class="footer-list-link" href="">Internet Bundles</a></li>
+                      <li class="footer-list-item"><a class="footer-list-link" href="">Data Wallets</a></li>
+                      <li class="footer-list-item"><a class="footer-list-link" href="">Business ADSL</a></li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+              <!--------->
+              <div class="col-lg-3">
+                <div class="footerList p-0">
+                  <div class="accordion-heading-toggle" id="headingCloud" accordion-heading>
+                    <a href="#" data-toggle="collapse" data-target="#cloud" aria-expanded="false"
+                       aria-controls="cloud" class="btn-accordion js-btn-accordion">
+                      Cloud & Hosting
+                      <span class="accordion-arrow accordion-arrow-down">
+                          <svg class="account-switch-icon icon icon-2" viewBox="0 0 144 76">
+                            <polyline id="chevron-down-00134c7b-b10c-486b-af1b-ea0801b1e1c2" data-name="<Pfad>"
+                                      points="140 4 72 72 4 4" stroke-linecap="round"
+                                      stroke-linejoin="round"></polyline>
+                          </svg>
+                        </span>
+                    </a>
+                  </div>
+                  <div id="cloud" class="collapse panel-body card-block card-body" aria-labelledby="headingCloud"
+                       data-parent="#accordion">
+                    <ul class="footer-list">
+                      <li class="footer-list-item"><a class="footer-list-link" href="">AppHub</a></li>
+                      <li class="footer-list-item"><a class="footer-list-link" href="">Public Cloud</a></li>
+                      <li class="footer-list-item"><a class="footer-list-link" href="">Private Cloud</a></li>
+                      <li class="footer-list-item"><a class="footer-list-link" href="">Azure Stack</a></li>
+                      <li class="footer-list-item"><a class="footer-list-link" href="">Managed Cloud</a></li>
+                      <li class="footer-list-item"><a class="footer-list-link" href="">Co-location</a></li>
+                      <li class="footer-list-item"><a class="footer-list-link" href="">Cloud Professional</a></li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+              <!--------->
+              <div class="col-lg-3">
+                <div class="footerList p-0">
+                  <div class="accordion-heading-toggle" id="headingDigital" accordion-heading>
+                    <a href="#" data-toggle="collapse" data-target="#digital" aria-expanded="false"
+                       aria-controls="digital" class="btn-accordion js-btn-accordion">
+                      Ready Digital
+                      <span class="accordion-arrow accordion-arrow-down">
+                          <svg class="account-switch-icon icon icon-2" viewBox="0 0 144 76">
+                            <polyline id="chevron-down-00134c7b-b10c-486b-af1b-ea0801b1e1c2" data-name="<Pfad>"
+                                      points="140 4 72 72 4 4" stroke-linecap="round"
+                                      stroke-linejoin="round"></polyline>
+                          </svg>
+                        </span>
+                    </a>
+                  </div>
+                  <div id="digital" class="collapse panel-body card-block card-body" aria-labelledby="headingDigital"
+                       data-parent="#accordion">
+                    <ul class="footer-list">
+                      <li class="footer-list-item"><a class="footer-list-link" href="">Digital Advertising</a></li>
+                      <li class="footer-list-item"><a class="footer-list-link" href="">Digital SMS</a></li>
+                      <li class="footer-list-item"><a class="footer-list-link" href="">Payment Methods</a></li>
+                      <li class="footer-list-item"><a class="footer-list-link" href="">Advertising</a></li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!--End Footer Accordion-->
+      <!--Start Footer Contact, Find and Switch-->
+      <div class="row">
+        <div class="col-12">
+          <div class="footer-accordion m-0">
+            <div class="row">
+              <div class="col-lg-3">
+                <a class="btn-accordion js-btn-accordion footer-list-link" href="#">
+                  <span>Contact Us</span>
+                  <span class="accordion-arrow">
+                      <svg class="account-switch-icon icon icon-2">
+                        <use xlink:href="#icon-chevron-right" xmlns:xlink="http://www.w3.org/1999/xlink"></use>
+                      </svg>
+                    </span>
+                </a>
+              </div>
+              <div class="col-lg-3">
+                <a class="btn-accordion js-btn-accordion footer-list-link" href="#">
+                  <span>Find a store</span>
+                  <span class="accordion-arrow">
+                      <svg class="account-switch-icon icon icon-2">
+                        <use xlink:href="#icon-chevron-right" xmlns:xlink="http://www.w3.org/1999/xlink"></use>
+                      </svg>
+                    </span>
+                </a>
+              </div>
+              <div class="col-lg-3">
+                <a class="btn-accordion js-btn-accordion footer-list-link" href="#">
+                  <span>Switch to Personal</span>
+                  <span class="accordion-arrow">
+                      <svg class="account-switch-icon icon icon-2">
+                        <use xlink:href="#icon-chevron-right" xmlns:xlink="http://www.w3.org/1999/xlink"></use>
+                      </svg>
+                    </span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!--End Footer Contact, Find and Switch-->
+    </div>
+  </div>
+  <!--END: Main Footer-->
+  <!--Start Footer Mini-->
+  <div class="container">
+    <div class="row">
+      <div class="col-md-8">
+        <ul class="footer-contracts">
+          <li class="footer-list-item">
+            <a class="footer-list-link" href="sitemap">Site map</a>
+          </li>
+          <li class="footer-list-item">
+            <a class="footer-list-link" href="website-terms-conditions">Terms &amp; conditions</a>
+          </li>
+          <li class="footer-list-item">
+            <a class="footer-list-link" href="privacy-policy-of-vodafone-egypt">Privacy policy</a>
+          </li>
+        </ul>
+      </div>
+      <div class="col-md-4">
+        <p class="footer-copyright mb-0">© <span class="js-year"></span> Vodafone Egypt</p>
+      </div>
+    </div>
+  </div>
+  <!--End Footer Mini-->
+</footer>
+<!--------- END: Footer --------->
+
+
+<!--------- START: Sticky Bottom Banner --------->
+<div class="sticky-bottom-banner">
+
+  <!-- Sticky Banner Overlay -->
+  <div class="overlay-container js-sticky-bottom-banner-overlay d-none">
+    <div class="close-icon js-close-sticky-banner">
+      <svg class="icon icon-2 color-dark-grey">
+        <use xlink:href="#icon-close" xmlns:xlink="http://www.w3.org/1999/xlink"></use>
+      </svg>
+    </div>
+    <div class="sticky-banner-overlay-body">
+      <div class="sticky-banner-overlay-img radius-2x">
+        <img data-src="/images/banner-upgrade-spoc.png" class="lazy" alt="Download Ana Vodafone App"/>
+      </div>
+      <h4 class="bold color-red">Download ana Vodafone App</h4>
+      <p class="text-2x font-light mb-0">Recharge your balance now from Ana Vodafone app Download it now and enjoy</p>
+    </div>
+  </div>
+
+  <!-- Sticky Banner Bar -->
+  <div class="sticky-banner-bar">
+
+    <div class="sticky-banner-bar-logo">
+      <svg focusable="false" aria-hidden="true" class="icon-6">
+        <use xlink:href="#icon-vodafone-logo"></use>
+      </svg>
+    </div>
+
+    <div class="sticky-banner-bar-text">
+      <p class="mb-0 small-2x">Continue using</p>
+      <p class="mb-0 bold">Ana Vodafone App</p>
+      <p class="mb-0 small-2x">Or download it from your store</p>
+    </div>
+
+    <button class="sticky-banner-bar-btn text-2x">Download now</button>
+  </div>
+
+  <div class="sticky-bottom-banner-backdrop js-sticky-bottom-banner-backdrop d-none"></div>
+</div>
+<!--------- END: Sticky Bottom Banner --------->
 
     <!--------- START: SVG Symbols --------->
     <svg class="d-none">
