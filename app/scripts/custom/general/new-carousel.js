@@ -23,7 +23,7 @@ function currentSlide(n) {
 
 function showSlides(n) {
   var i;
-  var slides = document.getElementsByClassName('mySlides');
+  var slides = document.getElementsByClassName('new-carousel-mySlides');
   var dots = document.getElementsByClassName('new-carousel-dots-item');
 
   if (n > slides.length) {
