@@ -1,16 +1,12 @@
-.about-header{
-
-overflow: auto;
-flex: 1;
-
-
-
-  &-list{
-    :last-child{
+.about-header {
+  overflow: auto;
+  flex: 1;
+  &-list {
+    :last-child {
       border: none;
       padding-inline-end: 0px !important;
     }
-    :first-child{
+    :first-child {
       padding-inline-start: 0px !important;
     }
     @media (max-width: 768px) {
@@ -19,9 +15,9 @@ flex: 1;
       justify-content: start !important;
     }
   }
-  &-item-link{
+  &-item-link {
     letter-spacing: 1px;
-    border-right: 2px solid white ;
+    border-inline-end: 2px solid white;
     font-weight: 700;
     cursor: pointer;
     color: white;
@@ -30,15 +26,14 @@ flex: 1;
     min-height: min-content;
     padding-inline-start: 50px;
     padding-inline-end: 50px;
+    flex-shrink: 0;
     @media (max-width: 768px) {
       padding-inline-start: 20px;
-    padding-inline-end: 20px;
+      padding-inline-end: 20px;
     }
-
   }
-
-
-
-
 }
 
+.btn-pr-learn-more{
+  border-bottom: 1px solid  $color-primary-red;
+}
