@@ -4,6 +4,12 @@
 
   &-list {
 
+    & > * {
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+
     :last-child {
       border: none;
       padding-inline-end: 0;
