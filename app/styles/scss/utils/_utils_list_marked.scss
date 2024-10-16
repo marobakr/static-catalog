@@ -52,4 +52,16 @@
   &.list-marked-column {
     flex-direction: column;
   }
+
+  &-dots {
+    li::before {
+      content: "";
+      height: 5px;
+      width: 5px;
+      border-radius: 60%;
+      border: 0;
+      background: black;
+      top: 4px;
+    }
+  }
 }
