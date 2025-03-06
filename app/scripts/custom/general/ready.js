@@ -6,7 +6,7 @@ $(function () {
   const currentLang = lang();
 
   // Handling Footer through Desktop window
-  footerHandler();
+  // footerHandler();
 
   // Init home carousel
   owlInit(currentLang);

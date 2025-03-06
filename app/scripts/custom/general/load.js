@@ -1,4 +1,5 @@
 $(window).on('load', function () {
+  footerLoad();
   // Nudge top - Initialize 
   let nudgeComponent = $('.nudge.nudge-top');
   if (nudgeComponent.hasClass('nudge-top')) {
