@@ -1,0 +1,75 @@
+@import "../variables/_variables";
+
+.menu {
+  position: relative;
+
+  .site-area-link {
+    display: grid;
+    grid-template-columns: 180px auto;
+
+    .menu-column {
+      // border-right: 1px solid $color-aluminium;
+      border-right: 1px solid #eee;
+      &:last-child {
+        border-right: none;
+      }
+    }
+
+    .page-groups,
+    .subgroup {
+      min-width: 100%;
+      position: absolute;
+      left: 22%;
+      top: 0rem;
+      padding: 1rem 0;
+      display: none;
+
+      .page-group-item {
+        display: grid;
+        grid-template-columns: 200px 1fr;
+        margin-inline-end: 1rem;
+        &.active {
+          .subgroup {
+            display: block;
+          }
+        }
+      }
+    }
+
+    &.active {
+      & > span.menu-column a,
+      .sub-menu.active span.menu-column a {
+        // color:$color-primary;
+        color:red;
+        font-weight: bold;
+      }
+
+      .page-groups {
+        display: block;
+      }
+
+    }
+  }
+}
+
+ul li {
+  list-style: none;
+  max-height: fit-content;
+}
+
+/* Mobile Accordion */
+@media (max-width: 768px) {
+  .menu {
+    flex-direction: column;
+  }
+
+  .menu-column {
+    border-right: none;
+    padding: 10px 20px;
+    border-bottom: 1px solid #ccc;
+  }
+
+  .menu-column:last-of-type {
+    border-bottom: none;
+  }
+}

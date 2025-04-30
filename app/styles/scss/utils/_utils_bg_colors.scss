@@ -20,6 +20,13 @@
     &-maroon-red{
       background: linear-gradient(90deg, rgba(153,0,0,1) 0%, rgba(153,0,0,1) 0%, rgba(255,0,0,1) 100%);
     }
+
+  }
+
+  &-right{
+    &-maroon-red{
+      background: linear-gradient(315deg, #990000 0%, #E60000 100%);
+    }
   }
 
   &-to-bottom{
