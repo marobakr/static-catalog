@@ -608,6 +608,52 @@
   </nav>
   <!--------- END: Quick Links --------->
 
+
+  <!--------- START: Sitemap --------->
+  <section class="bg-aluminium py-5 section sitemap-list">
+    <div class="container">
+      <div class="card radius shadow-sm">
+        <div class="row">
+          <!-- Column 1: Parent -->
+           <div class="col-4">
+             <ul class="column-1 d-block">
+               <li data-target="group1"><a href="#">Parent 1</a></li>
+               <li data-target="group2"><a href="#">Parent 2</a></li>
+               <li><a href="/page1.html">Link Page 1</a></li>
+             </ul>
+           </div>
+  
+          <!-- Column 2: Child -->
+          <div class="col-4">
+            <ul class="column-2" data-parent="group1">
+              <li data-target="subgroup1"><a href="#">Parent 1 Subgroup 1</a></li>
+              <li data-target="subgroup2"><a href="#">Parent 1 Subgroup 2</a></li>
+              <li data-target="subgroup3"><a href="#">Parent 1 Subgroup 3</a></li>
+              <li><a href="/page2.html">Link Page 2</a></li>
+            </ul>
+            <ul class="column-2" data-parent="group2">
+              <li><a href="/page222.html">Go to Page 222</a></li>
+            </ul>
+          </div>
+  
+          <!-- Column 3: Sub-child -->
+          <div class="col-4">
+            <ul class="column-3" data-parent="subgroup1">
+              <li><a href="/details.html">Parent 1 Subgroup 1 Details</a></li>
+            </ul>
+            <ul class="column-3" data-parent="subgroup2">
+              <li><a href="/details.html">Parent 1 Subgroup 2 Details</a></li>
+            </ul>
+            <ul class="column-3" data-parent="subgroup3">
+              <li><a href="/details.html">Parent 1 Subgroup 3 Details</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  
   <section class="section bg-aluminium">
     <div class="container">
 
@@ -1292,6 +1338,7 @@
   <script src="scripts/custom/components/dropdown-settings.js"></script>
   <script src="scripts/custom/general/global-scripts.js"></script>
   <script src="scripts/custom/general/new-carousel.js"></script>
+  <script src="scripts/custom/components/sitemap.js"></script>
 
   <!-- Caching -->
   <!-- <script src="scripts/custom/general/service-workers.js"></script> -->
