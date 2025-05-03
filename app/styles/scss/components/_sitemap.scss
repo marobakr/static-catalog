@@ -1,11 +1,42 @@
 .sitemap-list {
   ul {
     list-style: none;
+
+    li {
+      margin-bottom: 24px;
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
   }
-  
-  li.has-submenu > a::after {
-    content: " ▶";
-    font-size: 0.8em;
-    color: #999;
+
+  .column-1 {
+    a {
+      font-weight: 700;
+      font-size: 28px;
+    }
+  }
+
+  .column-2 {
+    a {
+      font-weight: 400;
+      font-size: 20px;
+
+      svg {
+        display: none;
+      }
+    }
+
+    li.has-submenu > a svg {
+      display: inline-block;
+    }
+  }
+
+  .column-3 {
+    a {
+      font-weight: 400;
+      font-size: 18px;
+    }
   }
 }
