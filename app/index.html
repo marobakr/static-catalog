@@ -736,104 +736,85 @@
   <section class="bg-aluminium py-5 section sitemap-list">
     <div class="container">
       <div class="card radius shadow-sm">
-        <div class="row"> <!-- Column 1: Parent -->
+        <div class="row">
+  
+          <!-- Column 1 -->
           <div class="col-4 column-1 d-block">
-            <ul class="">
-              <li data-target="personalMenu"
-                class="has-submenu"> <a href="#personal"> Personal </a> </li>
-              <li data-target="businessMenu"
-                class="has-submenu"> <a href="#business"> Business </a> </li>
-              <li data-target=""> <a href="#contactUs"> Contact Us </a> </li>
-            </ul>
-          </div> <!-- Content for each parent item --> <!-- Column 2: Child -->
-          <div class="col-4 column-2 d-none"
-            data-parent="personalMenu">
             <ul>
-              <li data-target=""> <a href="#"
-                  class="align-items-center d-flex"> Home <svg focusable="false"
-                    aria-hidden="true"
-                    class="icon icon-2 rtl-flip-v">
-                    <use xlink:href="#icon-chevron-right"></use>
-                  </svg> </a> </li>
-              <li data-target=""> <a href="#"
-                  class="align-items-center d-flex"> Ramadan <svg focusable="false"
-                    aria-hidden="true"
-                    class="icon icon-2 rtl-flip-v">
-                    <use xlink:href="#icon-chevron-right"></use>
-                  </svg> </a> </li>
-              <li data-target="shopMenu"
-                class="has-submenu"> <a href="#"
-                  class="align-items-center d-flex"> Shop <svg focusable="false"
-                    aria-hidden="true"
-                    class="icon icon-2 rtl-flip-v">
-                    <use xlink:href="#icon-chevron-right"></use>
-                  </svg> </a> </li>
-              <li data-target="servicesMenu"
-                class="has-submenu"> <a href="#"
-                  class="align-items-center d-flex"> Services <svg focusable="false"
-                    aria-hidden="true"
-                    class="icon icon-2 rtl-flip-v">
-                    <use xlink:href="#icon-chevron-right"></use>
-                  </svg> </a> </li>
-            </ul>
-          </div> <!-- Column 3: Sub-child -->
-          <div class="col-4 column-3 d-none"
-            data-parent="shopMenu">
-            <ul>
-              <li><a href="/details.html"> Vodafone Rate Plans_RD </a></li>
-              <li><a href="/details.html"> Vodafone Rate Plans_RD 2 </a></li>
+              <li data-target="personalMenu" class="has-submenu active">
+                <a href="#personal">Personal</a>
+              </li>
+              <li data-target="businessMenu" class="has-submenu">
+                <a href="#business">Business</a>
+              </li>
+              <li data-target="">
+                <a href="#contactUs">Contact Us</a>
+              </li>
             </ul>
           </div>
-          <div class="col-4 column-3 d-none"
-            data-parent="servicesMenu">
+  
+          <!-- Column 2: Personal -->
+          <div class="col-4 column-2 d-block" data-parent="personalMenu">
             <ul>
-              <li><a href="/details.html"> Services Details </a></li>
-              <li><a href="/details.html"> Services Details </a></li>
+              <li data-target=""><a href="#" class="align-items-center d-flex">Home</a></li>
+              <li data-target=""><a href="#" class="align-items-center d-flex">Ramadan</a></li>
+              <li data-target="shopMenu" class="has-submenu active">
+                <a href="#" class="align-items-center d-flex">Shop
+                  <svg class="icon"><use xlink:href="#icon-chevron-right"></use></svg>
+                </a>
+              </li>
+              <li data-target="servicesMenu" class="has-submenu">
+                <a href="#" class="align-items-center d-flex">Services
+                  <svg class="icon"><use xlink:href="#icon-chevron-right"></use></svg>
+                </a>
+              </li>
             </ul>
-          </div> <svg class="d-none">
-            <symbol id="icon-chevron-right"
-              viewBox="0 0 76 144">
+          </div>
+  
+          <!-- Column 3: Shop -->
+          <div class="col-4 column-3 d-block" data-parent="shopMenu">
+            <ul>
+              <li><a href="/details.html">Vodafone Rate Plans_RD</a></li>
+              <li><a href="/details.html">Vodafone Rate Plans_RD 2</a></li>
+            </ul>
+          </div>
+  
+          <!-- Column 3: Services -->
+          <div class="col-4 column-3 d-none" data-parent="servicesMenu">
+            <ul>
+              <li><a href="/details.html">Services Details</a></li>
+              <li><a href="/details.html">Services Details</a></li>
+            </ul>
+          </div>
+  
+          <!-- Column 2: Business -->
+          <div class="col-4 column-2 d-none" data-parent="businessMenu">
+            <ul>
+              <li data-target="subBusiness" class="has-submenu">
+                <a href="#" class="align-items-center d-flex">Sub-Business
+                  <svg class="icon"><use xlink:href="#icon-chevron-right"></use></svg>
+                </a>
+              </li>
+              <li data-target=""><a href="#" class="align-items-center d-flex">Mobile Service</a></li>
+            </ul>
+          </div>
+  
+          <!-- Column 3: subBusiness -->
+          <div class="col-4 column-3 d-none" data-parent="subBusiness">
+            <ul>
+              <li><a href="/details.html">Cloud 1</a></li>
+              <li><a href="/details.html">Cloud 2</a></li>
+            </ul>
+          </div>
+  
+          <!-- SVG ICON -->
+          <svg class="d-none">
+            <symbol id="icon-chevron-right" viewBox="0 0 76 144">
               <title>main_icn_Chevron_right</title>
-              <path data-name="<Pfad>"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                d="M4 4l68 68-68 68"></path>
-            </symbol>
-          </svg> <!-- Column 2: Child -->
-          <div class="col-4 column-2 d-block"
-            data-parent="businessMenu">
-            <ul>
-              <li data-target="subBusiness"
-                class="has-submenu"> <a href="#"
-                  class="align-items-center d-flex"> Sub-Business <svg focusable="false"
-                    aria-hidden="true"
-                    class="icon icon-2 rtl-flip-v">
-                    <use xlink:href="#icon-chevron-right"></use>
-                  </svg> </a> </li>
-              <li data-target=""> <a href="#"
-                  class="align-items-center d-flex"> Mobile Service <svg focusable="false"
-                    aria-hidden="true"
-                    class="icon icon-2 rtl-flip-v">
-                    <use xlink:href="#icon-chevron-right"></use>
-                  </svg> </a> </li>
-            </ul>
-          </div> <!-- Column 3: Sub-child -->
-          <div class="col-4 column-3 d-block"
-            data-parent="subBusiness">
-            <ul>
-              <li><a href="/details.html"> cloud 1 </a></li>
-              <li><a href="/details.html"> cloude 2 </a></li>
-            </ul>
-          </div> <svg class="d-none">
-            <symbol id="icon-chevron-right"
-              viewBox="0 0 76 144">
-              <title>main_icn_Chevron_right</title>
-              <path data-name="<Pfad>"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                d="M4 4l68 68-68 68"></path>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4l68 68-68 68"></path>
             </symbol>
           </svg>
+  
         </div>
       </div>
     </div>
@@ -1775,6 +1756,7 @@
   <script src="scripts/custom/general/sticky-bottom-banner.js"></script>
   <script src="scripts/custom/components/nudge.js"></script>
   <script src="scripts/custom/components/dropdown-settings.js"></script>
+  <script src="scripts/custom/components/sitemap.js"></script>
   <script src="scripts/custom/general/global-scripts.js"></script>
   <script src="scripts/custom/general/new-carousel.js"></script>
 

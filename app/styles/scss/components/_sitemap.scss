@@ -1,28 +1,39 @@
 .sitemap-list {
   ul {
     list-style: none;
-
+    padding: 0;
+  
     li {
       margin-bottom: 24px;
 
       &:last-child {
         margin-bottom: 0;
       }
+
+      &.active > a {
+        color: red;
+      }
     }
   }
 
-  .column-1 {
-    a {
-      font-weight: 700;
-      font-size: 28px;
-    }
+  .column-1 a {
+    font-weight: 700;
+    font-size: 28px;
+    text-decoration: none;
   }
 
   .column-2 {
     a {
       font-weight: 400;
       font-size: 20px;
-
+      text-decoration: none;
+  
+      .icon {
+        width: 1em;
+        height: 1em;
+        margin-left: 5px;
+      }
+  
       svg {
         display: none;
       }
@@ -33,10 +44,9 @@
     }
   }
 
-  .column-3 {
-    a {
-      font-weight: 400;
-      font-size: 18px;
-    }
+  .column-3 a {
+    font-weight: 400;
+    font-size: 18px;
+    text-decoration: none;
   }
 }
