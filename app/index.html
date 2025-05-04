@@ -732,98 +732,214 @@
   <!--------- END: Quick Links --------->
 
 
-  <!--------- START: Sitemap --------->
-  <section class="bg-aluminium py-5 section sitemap-list">
+  <!--------- START: Desktop Sitemap --------->
+  <section class="bg-aluminium py-5 section sitemap-list d-none d-lg-block">
     <div class="container">
       <div class="card radius shadow-sm">
-        <div class="row">
-  
-          <!-- Column 1 -->
+        <div class="row"> <!-- Column 1: Parent -->
           <div class="col-4 column-1 d-block">
+            <ul class="">
+              <li data-target="personalMenu"
+                class="has-submenu"> <a href="#personal"> Personal </a> </li>
+              <li data-target="businessMenu"
+                class="has-submenu"> <a href="#business"> Business </a> </li>
+              <li data-target="vodafoneEgyptMenu"
+                class="has-submenu active"> <a href="#VodafoneEgypt"> Vodafone Egypt </a> </li>
+              <li data-target=""> <a href="#contactUs"> Contact Us </a> </li>
+              <li data-target=""> <a href="#switchToBusiness"> Switch to Business </a> </li>
+            </ul>
+          </div> <!-- Content for each parent item -->
+          <div class="col-4 column-2 d-none"
+            data-parent="personalMenu">
             <ul>
-              <li data-target="personalMenu" class="has-submenu active">
-                <a href="#personal">Personal</a>
-              </li>
-              <li data-target="businessMenu" class="has-submenu">
-                <a href="#business">Business</a>
-              </li>
-              <li data-target="">
-                <a href="#contactUs">Contact Us</a>
-              </li>
+              <li data-target=""> <a href="#home"
+                  class="align-items-center d-flex"> Home <svg focusable="false"
+                    aria-hidden="true"
+                    class="icon icon-2 rtl-flip-v">
+                    <use xlink:href="#icon-chevron-right"></use>
+                  </svg> </a> </li>
+              <li data-target=""> <a href="#ramadan"
+                  class="align-items-center d-flex"> Ramadan <svg focusable="false"
+                    aria-hidden="true"
+                    class="icon icon-2 rtl-flip-v">
+                    <use xlink:href="#icon-chevron-right"></use>
+                  </svg> </a> </li>
+              <li data-target="shopMenu"
+                class="has-submenu"> <a href="#shop"
+                  class="align-items-center d-flex"> Shop <svg focusable="false"
+                    aria-hidden="true"
+                    class="icon icon-2 rtl-flip-v">
+                    <use xlink:href="#icon-chevron-right"></use>
+                  </svg> </a> </li>
+              <li data-target="servicesMenu"
+                class="has-submenu"> <a href="#services"
+                  class="align-items-center d-flex"> Services <svg focusable="false"
+                    aria-hidden="true"
+                    class="icon icon-2 rtl-flip-v">
+                    <use xlink:href="#icon-chevron-right"></use>
+                  </svg> </a> </li>
+            </ul>
+          </div> <!-- Column 3: Sub-child -->
+          <div class="col-4 column-3 d-none"
+            data-parent="shopMenu">
+            <ul>
+              <li><a href="#shop1"> shop1 </a></li>
+              <li><a href="shop2"> shop2 </a></li>
             </ul>
           </div>
-  
-          <!-- Column 2: Personal -->
-          <div class="col-4 column-2 d-block" data-parent="personalMenu">
+          <div class="col-4 column-3 d-none"
+            data-parent="servicesMenu">
             <ul>
-              <li data-target=""><a href="#" class="align-items-center d-flex">Home</a></li>
-              <li data-target=""><a href="#" class="align-items-center d-flex">Ramadan</a></li>
-              <li data-target="shopMenu" class="has-submenu active">
-                <a href="#" class="align-items-center d-flex">Shop
-                  <svg class="icon"><use xlink:href="#icon-chevron-right"></use></svg>
-                </a>
-              </li>
-              <li data-target="servicesMenu" class="has-submenu">
-                <a href="#" class="align-items-center d-flex">Services
-                  <svg class="icon"><use xlink:href="#icon-chevron-right"></use></svg>
-                </a>
-              </li>
+              <li><a href="#services1"> Service1 </a></li>
             </ul>
-          </div>
-  
-          <!-- Column 3: Shop -->
-          <div class="col-4 column-3 d-block" data-parent="shopMenu">
-            <ul>
-              <li><a href="/details.html">Vodafone Rate Plans_RD</a></li>
-              <li><a href="/details.html">Vodafone Rate Plans_RD 2</a></li>
-            </ul>
-          </div>
-  
-          <!-- Column 3: Services -->
-          <div class="col-4 column-3 d-none" data-parent="servicesMenu">
-            <ul>
-              <li><a href="/details.html">Services Details</a></li>
-              <li><a href="/details.html">Services Details</a></li>
-            </ul>
-          </div>
-  
-          <!-- Column 2: Business -->
-          <div class="col-4 column-2 d-none" data-parent="businessMenu">
-            <ul>
-              <li data-target="subBusiness" class="has-submenu">
-                <a href="#" class="align-items-center d-flex">Sub-Business
-                  <svg class="icon"><use xlink:href="#icon-chevron-right"></use></svg>
-                </a>
-              </li>
-              <li data-target=""><a href="#" class="align-items-center d-flex">Mobile Service</a></li>
-            </ul>
-          </div>
-  
-          <!-- Column 3: subBusiness -->
-          <div class="col-4 column-3 d-none" data-parent="subBusiness">
-            <ul>
-              <li><a href="/details.html">Cloud 1</a></li>
-              <li><a href="/details.html">Cloud 2</a></li>
-            </ul>
-          </div>
-  
-          <!-- SVG ICON -->
-          <svg class="d-none">
-            <symbol id="icon-chevron-right" viewBox="0 0 76 144">
+          </div> <svg class="d-none">
+            <symbol id="icon-chevron-right"
+              viewBox="0 0 76 144">
               <title>main_icn_Chevron_right</title>
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4l68 68-68 68"></path>
+              <path data-name="<Pfad>"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M4 4l68 68-68 68"></path>
             </symbol>
           </svg>
-  
+          <div class="col-4 column-2 d-none"
+            data-parent="businessMenu">
+            <ul>
+              <li data-target=""> <a href="#businesshome"
+                  class="align-items-center d-flex"> business home <svg focusable="false"
+                    aria-hidden="true"
+                    class="icon icon-2 rtl-flip-v">
+                    <use xlink:href="#icon-chevron-right"></use>
+                  </svg> </a> </li>
+              <li data-target=""> <a href="#businesshome2"
+                  class="align-items-center d-flex"> business home2 <svg focusable="false"
+                    aria-hidden="true"
+                    class="icon icon-2 rtl-flip-v">
+                    <use xlink:href="#icon-chevron-right"></use>
+                  </svg> </a> </li>
+            </ul>
+          </div> <!-- Column 3: Sub-child -->
+          <div class="col-4 column-3 d-none"
+            data-parent="">
+            <ul>
+              <li><a href=""> </a></li>
+            </ul>
+          </div> <svg class="d-none">
+            <symbol id="icon-chevron-right"
+              viewBox="0 0 76 144">
+              <title>main_icn_Chevron_right</title>
+              <path data-name="<Pfad>"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M4 4l68 68-68 68"></path>
+            </symbol>
+          </svg>
+          <div class="col-4 column-2 d-block"
+            data-parent="vodafoneEgyptMenu">
+            <ul>
+              <li data-target="ve1Menu"
+                class="has-submenu"> <a href="#ve1"
+                  class="align-items-center d-flex"> VE1 <svg focusable="false"
+                    aria-hidden="true"
+                    class="icon icon-2 rtl-flip-v">
+                    <use xlink:href="#icon-chevron-right"></use>
+                  </svg> </a> </li>
+              <li data-target=""> <a href="#ve2"
+                  class="align-items-center d-flex"> VE2 <svg focusable="false"
+                    aria-hidden="true"
+                    class="icon icon-2 rtl-flip-v">
+                    <use xlink:href="#icon-chevron-right"></use>
+                  </svg> </a> </li>
+              <li data-target="ve3Menu"
+                class="has-submenu active"> <a href="#ve3"
+                  class="align-items-center d-flex"> VE3 <svg focusable="false"
+                    aria-hidden="true"
+                    class="icon icon-2 rtl-flip-v">
+                    <use xlink:href="#icon-chevron-right"></use>
+                  </svg> </a> </li>
+            </ul>
+          </div> <!-- Column 3: Sub-child -->
+          <div class="col-4 column-3 d-none"
+            data-parent="ve1Menu">
+            <ul>
+              <li><a href="#"> lnk ve 1 </a></li>
+              <li><a href="#"> lnk ve 2 </a></li>
+            </ul>
+          </div>
+          <div class="col-4 column-3 d-block"
+            data-parent="ve3Menu">
+            <ul>
+              <li><a href="#tesr"> test </a></li>
+            </ul>
+          </div> <svg class="d-none">
+            <symbol id="icon-chevron-right"
+              viewBox="0 0 76 144">
+              <title>main_icn_Chevron_right</title>
+              <path data-name="<Pfad>"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M4 4l68 68-68 68"></path>
+            </symbol>
+          </svg>
         </div>
       </div>
     </div>
   </section>
-  <!--------- END: Sitemap --------->
+  <!--------- END: Desktop Sitemap --------->
+
+  <!--------- START: Mobile Sitemap --------->
+  <section class="sitemap-mobile d-block d-lg-none">
+    <ul class="accordion-list">
+      <li>
+        <button class="accordion-toggle">Personal</button>
+        <ul class="submenu">
+          <li>
+            <button class="accordion-toggle">Services</button>
+            <ul class="submenu">
+              <li><a href="#services1">Service1</a></li>
+            </ul>
+          </li>
+          <li>
+            <button class="accordion-toggle">Shop</button>
+            <ul class="submenu">
+              <li><a href="#shop1">shop1</a></li>
+              <li><a href="#shop2">shop2</a></li>
+            </ul>
+          </li>
+        </ul>
+      </li>
+      <li>
+        <button class="accordion-toggle">Business</button>
+        <ul class="submenu">
+          <li><a href="#businesshome">business home</a></li>
+          <li><a href="#businesshome2">business home2</a></li>
+        </ul>
+      </li>
+      <li>
+        <button class="accordion-toggle">Vodafone Egypt</button>
+        <ul class="submenu">
+          <li>
+            <button class="accordion-toggle">VE1</button>
+            <ul class="submenu">
+              <li><a href="#">lnk ve 1</a></li>
+              <li><a href="#">lnk ve 2</a></li>
+            </ul>
+          </li>
+          <li><a href="#ve2">VE2</a></li>
+          <li>
+            <button class="accordion-toggle">VE3</button>
+            <ul class="submenu">
+              <li><a href="#tesr">test</a></li>
+            </ul>
+          </li>
+        </ul>
+      </li>
+    </ul>
+  </section>  
+  <!--------- END: Mobile Sitemap --------->
 
   <section class="section bg-aluminium">
     <div class="container">
-
       <div class="row">
         <div class="col-md-6 col-mb">
           <!--------- START: Tiles --------->

@@ -88,3 +88,31 @@ function sitemap() {
   const defaultParent = document.querySelector('.sitemap-list .column-1 li[data-target="personalMenu"]');
   if (defaultParent) defaultParent.click();
 }
+
+
+function sitemapMobileAccordion() {
+  const toggles = document.querySelectorAll('.sitemap-mobile .accordion-toggle');
+
+  toggles.forEach(toggle => {
+    toggle.addEventListener('click', function (e) {
+      e.stopPropagation(); // يمنع التداخل في الأحداث
+
+      const isOpen = toggle.classList.contains('active');
+      const submenu = toggle.nextElementSibling;
+
+      // لو كان مفتوح، اقفله
+      if (isOpen) {
+        toggle.classList.remove('active');
+        if (submenu && submenu.classList.contains('submenu')) {
+          submenu.style.display = 'none';
+        }
+      } else {
+        // افتح الحالي فقط بدون ما تقفل الباقي
+        toggle.classList.add('active');
+        if (submenu && submenu.classList.contains('submenu')) {
+          submenu.style.display = 'block';
+        }
+      }
+    });
+  });
+}
