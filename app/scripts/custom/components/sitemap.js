@@ -1,118 +1,136 @@
-function sitemap() {
-  const col1Links = document.querySelectorAll('.sitemap-list .column-1 li');
-  const col2Lists = document.querySelectorAll('.sitemap-list .column-2');
-  const col3Lists = document.querySelectorAll('.sitemap-list .column-3');
+function sitemapAccordion() {
+  const headers = document.querySelectorAll('.sitemap-accordion-header');
+  const allContents = document.querySelectorAll('.sitemap-accordion-content');
 
-  // add arrow if data target not empty
-  document.querySelectorAll('.sitemap-list li[data-target]').forEach(li => {
-    const target = li.dataset.target;
-    if (target && target.trim() !== '') {
-      li.classList.add('has-submenu');
+  // عند الضغط على منيو رئيسية
+  headers.forEach(header => {
+    header.addEventListener('click', function (e) {
+      const next = this.nextElementSibling;
+
+      // لو مفيش منيو وراه (يعني مجرد لينك)، نخرج
+      if (!next || !next.classList.contains('sitemap-accordion-content')) {
+        return;
+      }
+
+      e.preventDefault(); // إلغاء تنقل الرابط اللي بيفتح منيو
+
+      // اقفل كل القوائم المفتوحة الأخرى
+      allContents.forEach(content => {
+        content.style.display = 'none';
+        const nestedOpen = content.querySelectorAll('.nested-content');
+        nestedOpen.forEach(nested => nested.style.display = 'none');
+
+        // شيل اللون الأحمر من كل روابط الفرعية
+        const subLinks = content.querySelectorAll('.sub-link a');
+        subLinks.forEach(a => a.classList.remove('active-link'));
+      });
+
+      // شيل اللون الأحمر من جميع روابط العناوين الرئيسية
+      headers.forEach(h => {
+        const a = h.querySelector('a');
+        if (a) a.classList.remove('active-link');
+      });
+
+      // افتح القائمة اللي اتضغط عليها
+      next.style.display = 'block';
+
+      // ✅ افتح أول قائمة فرعية تلقائيًا لو موجودة
+      const firstToggleNested = next.querySelector('.toggle-nested');
+      if (firstToggleNested) {
+        const firstNested = firstToggleNested.nextElementSibling;
+        if (firstNested && firstNested.classList.contains('nested-content')) {
+          const allNested = next.querySelectorAll('.nested-content');
+          allNested.forEach(n => n.style.display = 'none');
+
+          // شيل اللون الأحمر من كل روابط الفرعية
+          const allSubLinks = next.querySelectorAll('.toggle-nested a');
+          allSubLinks.forEach(a => a.classList.remove('active-link'));
+
+          firstNested.style.display = 'block';
+
+          // ✅ لون الرابط الخاص بها بالأحمر
+          const nestedLink = firstToggleNested.querySelector('a');
+          if (nestedLink) nestedLink.classList.add('active-link');
+        }
+      }
+
+      // ✅ تمييز رابط العنوان المفتوح بالأحمر
+      const link = header.querySelector('a');
+      if (link) {
+        link.classList.add('active-link');
+      }
+    });
+  });
+
+  // منيو الفرعية (nested)
+  const nestedToggles = document.querySelectorAll('.toggle-nested');
+  nestedToggles.forEach(el => {
+    el.addEventListener('click', function (e) {
+      e.stopPropagation();
+      e.preventDefault(); // إلغاء تنقل الرابط
+
+      const nested = this.nextElementSibling;
+      if (!nested || !nested.classList.contains('nested-content')) {
+        return;
+      }
+
+      const parentContent = this.closest('.sitemap-accordion-content');
+      if (parentContent) {
+        const otherNested = parentContent.querySelectorAll('.nested-content');
+        otherNested.forEach(n => n.style.display = 'none');
+
+        // شيل اللون الأحمر من روابط الفروع الأخرى
+        const allSubLinks = parentContent.querySelectorAll('.toggle-nested a');
+        allSubLinks.forEach(a => a.classList.remove('active-link'));
+      }
+
+      nested.style.display = 'block';
+
+      const link = this.querySelector('a');
+      if (link) {
+        link.classList.add('active-link');
+      }
+    });
+  });
+
+  // تمييز العناوين اللي عندها منيو رئيسية بخط عريض
+  document.querySelectorAll('.sitemap-accordion-header').forEach(header => {
+    const next = header.nextElementSibling;
+    if (next && next.classList.contains('sitemap-accordion-content')) {
+      header.classList.add('has-content');
     }
   });
 
-  function clearColumnLists(lists) {
-    lists.forEach(list => {
-      list.classList.add('d-none');
-      list.classList.remove('d-block');
-    });
-  }
-
-  function showListByParent(lists, parentAttr, target) {
-    lists.forEach(list => {
-      if (list.dataset[parentAttr] === target) {
-        list.classList.remove('d-none');
-        list.classList.add('d-block');
-      }
-    });
-  }
-
-  function clearActive() {
-    document.querySelectorAll('.sitemap-list li').forEach(li => li.classList.remove('active'));
-  }
-
-  // Column 1
-  col1Links.forEach(item => {
-    item.addEventListener('click', (e) => {
-      const target = item.dataset.target;
-      if (target && target.trim() !== '') {
-        e.preventDefault();
-        clearColumnLists(col2Lists);
-        clearColumnLists(col3Lists);
-        clearActive();
-
-        item.classList.add('active');
-        showListByParent(col2Lists, 'parent', target);
-
-        const targetCol2 = document.querySelector(`.sitemap-list .column-2[data-parent="${target}"]`);
-        if (targetCol2) {
-          const firstChildWithTarget = targetCol2.querySelector('.sitemap-list li[data-target]:not([data-target=""])');
-          if (firstChildWithTarget) {
-            firstChildWithTarget.classList.add('active');
-            const childTarget = firstChildWithTarget.dataset.target;
-            if (childTarget) {
-              showListByParent(col3Lists, 'parent', childTarget);
-            }
-          }
-        }
-      }
-    });
+  // تمييز الروابط اللي عندها منيو فرعية بخط عريض
+  document.querySelectorAll('.toggle-nested').forEach(el => {
+    const nested = el.nextElementSibling;
+    if (nested && nested.classList.contains('nested-content')) {
+      el.classList.add('has-nested');
+    }
   });
 
-  // Column 2
-  col2Lists.forEach(list => {
-    list.querySelectorAll('li').forEach(li => {
-      li.addEventListener('click', (e) => {
-        const target = li.dataset.target;
-        if (target && target.trim() !== '') {
-          e.preventDefault();
-          clearColumnLists(col3Lists);
-          clearActive();
-          li.classList.add('active');
+  // ✅ افتح أول منيو رئيسية تلقائيًا عند تحميل الصفحة
+  const firstHeader = document.querySelector('.sitemap-accordion-header');
+  if (firstHeader) {
+    const firstContent = firstHeader.nextElementSibling;
+    if (firstContent && firstContent.classList.contains('sitemap-accordion-content')) {
+      firstContent.style.display = 'block';
 
-          // active column 1
-          const parentList = list.dataset.parent;
-          document.querySelector(`.sitemap-list .column-1 li[data-target="${parentList}"]`).classList.add('active');
+      const firstToggleNested = firstContent.querySelector('.toggle-nested');
+      if (firstToggleNested) {
+        const firstNested = firstToggleNested.nextElementSibling;
+        if (firstNested && firstNested.classList.contains('nested-content')) {
+          firstNested.style.display = 'block';
 
-          showListByParent(col3Lists, 'parent', target);
-        }
-      });
-    });
-  });
-
-  // hide column by default
-  clearColumnLists(col2Lists);
-  clearColumnLists(col3Lists);
-
-  // active personal link and menu
-  const defaultParent = document.querySelector('.sitemap-list .column-1 li[data-target="personalMenu"]');
-  if (defaultParent) defaultParent.click();
-}
-
-
-function sitemapMobileAccordion() {
-  const toggles = document.querySelectorAll('.sitemap-mobile .accordion-toggle');
-
-  toggles.forEach(toggle => {
-    toggle.addEventListener('click', function (e) {
-      e.stopPropagation(); // يمنع التداخل في الأحداث
-
-      const isOpen = toggle.classList.contains('active');
-      const submenu = toggle.nextElementSibling;
-
-      // لو كان مفتوح، اقفله
-      if (isOpen) {
-        toggle.classList.remove('active');
-        if (submenu && submenu.classList.contains('submenu')) {
-          submenu.style.display = 'none';
-        }
-      } else {
-        // افتح الحالي فقط بدون ما تقفل الباقي
-        toggle.classList.add('active');
-        if (submenu && submenu.classList.contains('submenu')) {
-          submenu.style.display = 'block';
+          const nestedLink = firstToggleNested.querySelector('a');
+          if (nestedLink) nestedLink.classList.add('active-link');
         }
       }
-    });
-  });
+
+      const firstLink = firstHeader.querySelector('a');
+      if (firstLink) {
+        firstLink.classList.add('active-link');
+      }
+    }
+  }
 }

@@ -1,7 +1,6 @@
 $(window).on('load', function () {
   footerLoad();
-  sitemap()
-  sitemapMobileAccordion();
+  sitemapAccordion();
   // Nudge top - Initialize 
   let nudgeComponent = $('.nudge.nudge-top');
   if (nudgeComponent.hasClass('nudge-top')) {
