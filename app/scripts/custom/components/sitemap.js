@@ -26,13 +26,13 @@ function sitemapAccordion() {
 
       next.style.display = 'block';
 
-      const firstToggleNested = next.querySelector('.toggle-nested.has-nested');
+      const firstToggleNested = next.querySelector('.toggle-nested');
       if (firstToggleNested) {
         const firstNested = firstToggleNested.nextElementSibling;
         if (firstNested && firstNested.classList.contains('nested-content')) {
           const allNested = next.querySelectorAll('.nested-content');
           allNested.forEach(n => n.style.display = 'none');
-          const allSubLinks = next.querySelectorAll('.toggle-nested.has-nested a');
+          const allSubLinks = next.querySelectorAll('.toggle-nested a');
           allSubLinks.forEach(a => a.classList.remove('active-link'));
           firstNested.style.display = 'block';
           const nestedLink = firstToggleNested.querySelector('a');
@@ -47,7 +47,7 @@ function sitemapAccordion() {
     });
   });
 
-  const nestedToggles = document.querySelectorAll('.toggle-nested.has-nested');
+  const nestedToggles = document.querySelectorAll('.toggle-nested');
   nestedToggles.forEach(el => {
     el.addEventListener('click', function (e) {
       e.stopPropagation();
@@ -63,7 +63,7 @@ function sitemapAccordion() {
         const otherNested = parentContent.querySelectorAll('.nested-content');
         otherNested.forEach(n => n.style.display = 'none');
 
-        const allSubLinks = parentContent.querySelectorAll('.toggle-nested.has-nested a');
+        const allSubLinks = parentContent.querySelectorAll('.toggle-nested a');
         allSubLinks.forEach(a => a.classList.remove('active-link'));
       }
 
@@ -83,7 +83,7 @@ function sitemapAccordion() {
     }
   });
 
-  document.querySelectorAll('.toggle-nested.has-nested').forEach(el => {
+  document.querySelectorAll('.toggle-nested').forEach(el => {
     const nested = el.nextElementSibling;
     if (nested && nested.classList.contains('nested-content')) {
       el.classList.add('has-nested');
@@ -104,7 +104,7 @@ function sitemapAccordion() {
         firstLink.classList.add('active-link');
       }
 
-      const firstToggleNested = firstContent.querySelector('.toggle-nested.has-nested');
+      const firstToggleNested = firstContent.querySelector('.toggle-nested');
       if (firstToggleNested) {
         const firstNested = firstToggleNested.nextElementSibling;
 
