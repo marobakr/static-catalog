@@ -1,25 +1,23 @@
 .sitemap-accordion {
   border-radius: 6px;
-  overflow: hidden;
   color: #333;
   position: relative;
+  background: white;
+  padding: 2rem;
 
   .sitemap-accordion-header {
     background: #fff;
     color: #333;
-    padding: 12px;
     cursor: pointer;
   }
 
   .sitemap-accordion-content {
     display: none;
-    padding: 10px;
     background: #fff;
   }
 
   .sub-link {
     display: block;
-    padding: 6px 12px;
     color: #333;
     cursor: pointer;
   }
@@ -30,7 +28,6 @@
 
   .nested-content {
     display: none;
-    padding-right: 15px;
   }
 
   .sitemap-accordion-header.has-content,
@@ -52,7 +49,7 @@
     .sitemap-accordion-content {
       width: 60%;
       position: absolute;
-      top: 0;
+      top: 2rem;
       left: 30%;
 
       .sub-link {
