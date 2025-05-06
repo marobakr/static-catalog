@@ -5,7 +5,6 @@ function sitemapAccordion() {
   headers.forEach(header => {
     header.addEventListener('click', function (e) {
       const next = this.nextElementSibling;
-
       if (!next || !next.classList.contains('sitemap-accordion-content')) {
         return;
       }
@@ -16,7 +15,6 @@ function sitemapAccordion() {
         content.style.display = 'none';
         const nestedOpen = content.querySelectorAll('.nested-content');
         nestedOpen.forEach(nested => nested.style.display = 'none');
-
         const subLinks = content.querySelectorAll('.sub-link a');
         subLinks.forEach(a => a.classList.remove('active-link'));
       });
@@ -28,18 +26,15 @@ function sitemapAccordion() {
 
       next.style.display = 'block';
 
-      const firstToggleNested = next.querySelector('.toggle-nested');
+      const firstToggleNested = next.querySelector('.toggle-nested.has-nested');
       if (firstToggleNested) {
         const firstNested = firstToggleNested.nextElementSibling;
         if (firstNested && firstNested.classList.contains('nested-content')) {
           const allNested = next.querySelectorAll('.nested-content');
           allNested.forEach(n => n.style.display = 'none');
-
-          const allSubLinks = next.querySelectorAll('.toggle-nested a');
+          const allSubLinks = next.querySelectorAll('.toggle-nested.has-nested a');
           allSubLinks.forEach(a => a.classList.remove('active-link'));
-
           firstNested.style.display = 'block';
-
           const nestedLink = firstToggleNested.querySelector('a');
           if (nestedLink) nestedLink.classList.add('active-link');
         }
