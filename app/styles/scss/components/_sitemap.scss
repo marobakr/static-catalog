@@ -44,13 +44,21 @@ $arrow-icon-red: "data:image/svg+xml;utf8,<svg viewBox='0 0 24 24' xmlns='http:/
   }
 
   &::before {
-    #{$ltr} & { left: 27.5%; }
-    #{$rtl} & { right: 27.5%; }
+    #{$ltr} & {
+      left: 27.5%;
+    }
+    #{$rtl} & {
+      right: 27.5%;
+    }
   }
 
   &::after {
-    #{$ltr} & { left: 57.5%; }
-    #{$rtl} & { right: 57.5%; }
+    #{$ltr} & {
+      left: 57.5%;
+    }
+    #{$rtl} & {
+      right: 57.5%;
+    }
   }
 
   a {
@@ -58,9 +66,9 @@ $arrow-icon-red: "data:image/svg+xml;utf8,<svg viewBox='0 0 24 24' xmlns='http:/
   }
 
   &-header {
-      a {
-        font-size: 1.4rem;
-      }
+    a {
+      font-size: 1.4rem;
+    }
   }
 
   &-content,
@@ -87,7 +95,6 @@ $arrow-icon-red: "data:image/svg+xml;utf8,<svg viewBox='0 0 24 24' xmlns='http:/
     }
   }
 
-
   @include media-breakpoint-up(lg) {
     &-header {
       width: 30%;
@@ -98,8 +105,12 @@ $arrow-icon-red: "data:image/svg+xml;utf8,<svg viewBox='0 0 24 24' xmlns='http:/
       position: absolute;
       top: 3rem;
 
-      #{$ltr} & { left: 30%; }
-      #{$rtl} & { right: 30%; }
+      #{$ltr} & {
+        left: 30%;
+      }
+      #{$rtl} & {
+        right: 30%;
+      }
 
       .sub-link {
         width: 50%;
@@ -110,8 +121,12 @@ $arrow-icon-red: "data:image/svg+xml;utf8,<svg viewBox='0 0 24 24' xmlns='http:/
         top: 0;
         width: 50%;
 
-        #{$ltr} & { right: 0; }
-        #{$rtl} & { left: 0; }
+        #{$ltr} & {
+          right: 0;
+        }
+        #{$rtl} & {
+          left: 0;
+        }
       }
     }
   }
@@ -146,10 +161,12 @@ $arrow-icon-red: "data:image/svg+xml;utf8,<svg viewBox='0 0 24 24' xmlns='http:/
       }
 
       > .sub-link {
-        border-bottom: 0.2px solid #eee;
-        margin-bottom: 0.5rem;
-        &:last-of-type {
-          border-bottom: none;
+        border-top: 0.2px solid #eee;
+        padding-top: 0.5rem;
+        &:first-of-type {
+          border-top: none;
+          padding-top: 0;
+
         }
       }
     }
