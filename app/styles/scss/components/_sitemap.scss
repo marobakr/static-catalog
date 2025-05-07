@@ -1,68 +1,137 @@
+@import "../variables/_variables";
+
 .sitemap-accordion {
-  border-radius: 6px;
-  color: #333;
   position: relative;
-  background: white;
+  background: $color-white;
   padding: 2rem;
   min-height: 100vh;
 
-  .sitemap-accordion-header {
-    background: #fff;
-    color: #333;
-    cursor: pointer;
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    z-index: 3;
+    display: block;
+    width: 0.5px;
+    height: 95%;
+    max-height: 100%;
+    top: 4%;
+    background-color: #bebebe;
   }
 
-  .sitemap-accordion-content {
+  &::before {
+    left: 27%;
+  }
+
+  &::after {
+    left: 57%;
+  }
+
+  &-content {
     display: none;
-    background: #fff;
   }
 
   .sub-link {
     display: block;
-    color: #333;
-    cursor: pointer;
-  }
-
-  .sub-link:hover {
-    background: #ddd;
   }
 
   .nested-content {
     display: none;
   }
 
-  .sitemap-accordion-header.has-content,
-  .sub-link.has-nested {
-    font-weight: bold;
+  &-header.has-content a {
+    font-size: 1.16rem;
+    margin-bottom: 0.3rem;
   }
 
-  .sitemap-accordion-header a.active-link,
-  .sub-link a.active-link {
-    color: red;
+  &-header.has-content,
+  .sub-link.has-nested {
     font-weight: bold;
+    a.active-link {
+      color: $color-primary-red;
+      font-weight: bold;
+
+      &::after {
+        content: ">";
+      }
+    }
   }
 
   @include media-breakpoint-up(lg) {
-    .sitemap-accordion-header {
-      width: 30%;
+    .sitemap-accordion {
+      &-header {
+        width: 30%;
+      }
+
+      &-content {
+        width: 60%;
+        position: absolute;
+        top: 2rem;
+        left: 30%;
+
+        .nested-content {
+          position: absolute;
+          right: 0;
+          top: 0;
+          width: 50%;
+        }
+
+        .sub-link {
+          width: 50%;
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 992px) {
+  .sitemap-accordion {
+
+
+    &-content {
+      border:1px solid #eee;
+      padding: 0.5rem;
+      > .sub-link{
+        &.has-nested{
+          // border-bottom: 0;
+        }
+        border-bottom:1px solid #eee;
+        margin-bottom: .5rem;
+      }
+      
     }
 
-    .sitemap-accordion-content {
-      width: 60%;
-      position: absolute;
-      top: 2rem;
-      left: 30%;
 
-      .sub-link {
-        width: 50%;
+    &-header.has-content,
+    .sub-link.has-nested {
+
+      position: relative;
+
+      a{
+        &.active-link {
+          color: $color-primary-red;
+          font-weight: bold;
+          &::after {
+            content: "^";
+            vertical-align: text-top;
+            position: absolute;
+            left: 97%;
+          }
+        }
+  
+        &::after {
+          content: ">";
+          position: absolute;
+          left: 97%;
+        }
       }
     }
 
-    .nested-content {
-      position: absolute;
-      right: 0;
-      top: 0;
-      width: 50%;
+
+    &::before,
+    &::after {
+      width: 0;
+      height: 0;
     }
   }
 }
