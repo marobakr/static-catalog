@@ -2,19 +2,16 @@ function sitemapAccordion() {
   const headers = document.querySelectorAll('.sitemap-accordion-header');
   const allContents = document.querySelectorAll('.sitemap-accordion-content');
 
-  // عند الضغط على العنصر الرئيسي
   headers.forEach(header => {
     header.addEventListener('click', function (e) {
       const next = this.nextElementSibling;
 
-      // لو مفيش submenu يبقى لينك مباشر
       if (!next || !next.classList.contains('sitemap-accordion-content')) {
         return;
       }
 
       e.preventDefault();
 
-      // إغلاق باقي العناصر المفتوحة
       allContents.forEach(content => {
         content.style.display = 'none';
         const nestedOpen = content.querySelectorAll('.nested-content');
@@ -29,10 +26,8 @@ function sitemapAccordion() {
         if (a) a.classList.remove('active-link');
       });
 
-      // فتح القسم الحالي
       next.style.display = 'block';
 
-      // فتح أول قائمة فرعية تلقائيًا
       const firstToggleNested = next.querySelector('.toggle-nested.has-nested');
       if (firstToggleNested) {
         const firstNested = firstToggleNested.nextElementSibling;
@@ -57,18 +52,17 @@ function sitemapAccordion() {
     });
   });
 
-  // عند الضغط على sub-link فرعي
   const nestedToggles = document.querySelectorAll('.toggle-nested');
   nestedToggles.forEach(el => {
     el.addEventListener('click', function (e) {
-      e.stopPropagation();
-      e.preventDefault();
-
       const nested = this.nextElementSibling;
       if (!nested || !nested.classList.contains('nested-content')) {
         return;
       }
-
+      
+      e.stopPropagation();
+      e.preventDefault();
+      
       const parentContent = this.closest('.sitemap-accordion-content');
       if (parentContent) {
         const otherNested = parentContent.querySelectorAll('.nested-content');
@@ -87,7 +81,6 @@ function sitemapAccordion() {
     });
   });
 
-  // إضافة class has-content حسب وجود sub-content
   document.querySelectorAll('.sitemap-accordion-header').forEach(header => {
     const next = header.nextElementSibling;
     if (next && next.classList.contains('sitemap-accordion-content')) {
@@ -95,7 +88,6 @@ function sitemapAccordion() {
     }
   });
 
-  // إضافة has-nested إذا فيه عناصر nested
   document.querySelectorAll('.toggle-nested').forEach(el => {
     const nested = el.nextElementSibling;
     if (nested && nested.classList.contains('nested-content')) {
@@ -103,7 +95,6 @@ function sitemapAccordion() {
     }
   });
 
-  // فتح أول عنصر تلقائيًا
   const allHeaders = document.querySelectorAll('.sitemap-accordion-header');
   if (allHeaders.length > 0) {
     const firstHeader = allHeaders[0];
