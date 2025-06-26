@@ -23,3 +23,16 @@ $('.js-sub-tabs-controllers [data-toggle="tab"]').on('click', function (){
   
   myDropdown.text(myBtn);
 });
+
+   $('.js-dropdown-tab').on('click', function (e) {
+      e.preventDefault();
+
+      // تحديث اسم الزر
+      const tabText = $(this).text();
+      $('#currentTabText').text(tabText);
+
+      // إظهار التاب المختار
+      const targetTab = $(this).attr('href');
+      $('.tab-pane').removeClass('show active');
+      $(targetTab).addClass('show active');
+    });
