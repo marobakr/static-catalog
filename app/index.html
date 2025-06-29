@@ -828,14 +828,15 @@
           
           
  <!-- Dropdown menu acting as tab controller -->
-    <div class="btn-group">
+    <div class="btn-group mt-2">
       <button type="button"
-              class="btn btn-primary dropdown-toggle"
+              class="dropdown-toggle bg-white"
               data-toggle="dropdown"
               id="dropdownTabButton">
-        <span id="currentTabText">التب 1</span>
+        <span class="js-dropdown-item-selected" id="currentTabText">التب 1</span>
+        <span class="icon-down-arrow"> <svg class="h-100 icon-3"> <use xlink:href="#icon-next" xmlns:xlink="http://www.w3.org/1999/xlink"></use> </svg> </span>
       </button>
-      <div class="dropdown-menu">
+      <div class="dropdown-menu bg-white">
         <a class="dropdown-item js-dropdown-tab" href="#tab1" data-tab="tab1">التب 1</a>
         <a class="dropdown-item js-dropdown-tab" href="#tab2" data-tab="tab2">التب 2</a>
       </div>
