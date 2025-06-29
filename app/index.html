@@ -830,13 +830,13 @@
  <!-- Dropdown menu acting as tab controller -->
     <div class="btn-group mt-2">
       <button type="button"
-              class="dropdown-toggle bg-white"
+              class="dropdown-toggle bg-white border-color-aluminium"
               data-toggle="dropdown"
               id="dropdownTabButton">
         <span class="js-dropdown-item-selected" id="currentTabText">التب 1</span>
-        <span class="icon-down-arrow"> <svg class="h-100 icon-3"> <use xlink:href="#icon-next" xmlns:xlink="http://www.w3.org/1999/xlink"></use> </svg> </span>
+        <span class="icon-down-arrow border-start"> <svg class="h-100 icon-3 "> <use xlink:href="#icon-arrow-down-red" xmlns:xlink="http://www.w3.org/1999/xlink"></use> </svg> </span>
       </button>
-      <div class="dropdown-menu bg-white">
+      <div class="dropdown-menu bg-white border-color-aluminium border-top-0">
         <a class="dropdown-item js-dropdown-tab" href="#tab1" data-tab="tab1">التب 1</a>
         <a class="dropdown-item js-dropdown-tab" href="#tab2" data-tab="tab2">التب 2</a>
       </div>
@@ -1743,6 +1743,12 @@
 
   <!--------- START: SVG Symbols --------->
   <svg class="d-none">
+    <symbol id="icon-arrow-down-red" viewBox="0 0 17.399 9.687" xmlns="http://www.w3.org/2000/svg">
+      <path
+        d="M.501 1.01a.517.517 0 0 1 .88-.357l7.284 7.284 7.3-7.284a.514.514 0 0 1 .727.727L9.038 9.034a.508.508 0 0 1-.727 0L.654 1.38a.556.556 0 0 1-.153-.37z"
+        fill="#e60000" stroke="#e60000"/>
+    </symbol>
+
     <symbol id="icon-next"
       viewBox="0 0 477.175 477.175"
       xmlns="http://www.w3.org/2000/svg"
