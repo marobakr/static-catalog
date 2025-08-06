@@ -825,34 +825,44 @@
     <div class="container">
       <div class="row">
         <div class="col-12">
-          
-          
- <!-- Dropdown menu acting as tab controller -->
-    <div class="btn-group mt-2">
-      <button type="button"
+
+
+          <!-- Dropdown menu acting as tab controller -->
+          <div class="btn-group mt-2">
+            <button type="button"
               class="dropdown-toggle bg-white border-color-aluminium"
               data-toggle="dropdown"
               id="dropdownTabButton">
-        <span class="js-dropdown-item-selected" id="currentTabText">التب 1</span>
-        <span class="icon-down-arrow border-start"> <svg class="h-100 icon-3 "> <use xlink:href="#icon-arrow-down-red" xmlns:xlink="http://www.w3.org/1999/xlink"></use> </svg> </span>
-      </button>
-      <div class="dropdown-menu bg-white border-color-aluminium border-top-0">
-        <a class="dropdown-item js-dropdown-tab" href="#tab1" data-tab="tab1">التب 1</a>
-        <a class="dropdown-item js-dropdown-tab" href="#tab2" data-tab="tab2">التب 2</a>
-      </div>
-    </div>
+              <span class="js-dropdown-item-selected"
+                id="currentTabText">التب 1</span>
+              <span class="icon-down-arrow border-start"> <svg class="h-100 icon-3 ">
+                  <use xlink:href="#icon-arrow-down-red"
+                    xmlns:xlink="http://www.w3.org/1999/xlink"></use>
+                </svg> </span>
+            </button>
+            <div class="dropdown-menu bg-white border-color-aluminium border-top-0">
+              <a class="dropdown-item js-dropdown-tab"
+                href="#tab1"
+                data-tab="tab1">التب 1</a>
+              <a class="dropdown-item js-dropdown-tab"
+                href="#tab2"
+                data-tab="tab2">التب 2</a>
+            </div>
+          </div>
 
-    <!-- Tab content -->
-    <div class="tab-content">
-      <div class="tab-pane fade show active" id="tab1">
-        <h5>محتوى التب 1</h5>
-        <p>هذا هو محتوى التب الأول.</p>
-      </div>
-      <div class="tab-pane fade" id="tab2">
-        <h5>محتوى التب 2</h5>
-        <p>هذا هو محتوى التب الثاني.</p>
-      </div>
-    </div>
+          <!-- Tab content -->
+          <div class="tab-content">
+            <div class="tab-pane fade show active"
+              id="tab1">
+              <h5>محتوى التب 1</h5>
+              <p>هذا هو محتوى التب الأول.</p>
+            </div>
+            <div class="tab-pane fade"
+              id="tab2">
+              <h5>محتوى التب 2</h5>
+              <p>هذا هو محتوى التب الثاني.</p>
+            </div>
+          </div>
 
 
 
@@ -961,69 +971,207 @@
         <div class="col-12">
           <div class="sitemap-accordion">
             <div class="sitemap-accordion-item">
-              <div class="sitemap-accordion-header"> <a href="#personal"
-                  class=""> Personal </a> </div>
-              <div class="sitemap-accordion-content">
-                <div class="sub-link toggle-nested"> <a href="#Home"> Home </a> </div>
-                <div class="sub-link toggle-nested"> <a href="#ramadan"> Ramadan </a> </div>
-                <div class="sub-link toggle-nested"> <a href="#shop"
-                    class=""> Shop </a> </div>
-                <div class="nested-content">
-                  <div class="sub-link"><a href="#voda1"> Vodafone Rate Plans_RD </a></div>
-                  <div class="sub-link"><a href="#voda2"> Vodafone Rate Plans_RD 2 </a></div>
-
-                  <div class="sub-link toggle-nested">
-                    <a href="#vodafone">Vodafone Rate Plans33</a>
+              <div class="sitemap-accordion-header has-content"> <a href="#personal"
+                  class="active-link"> Personal </a> </div> <!-- Content for each parent item -->
+              <div class="sitemap-accordion-content"
+                style="display: block;">
+                <div class="sub-link toggle-nested"> <a href="https://web.vodafone.com.eg/en/home"> Home </a> </div>
+                <div class="sub-link toggle-nested has-nested"> <a
+                    href="https://eshop.vodafone.com.eg/en/?channelId=INT&amp;c_id=DACS0367&amp;c_medium=INT&amp;c_name=ShopHome&amp;c_source=Website&amp;c_term=ShopHome&amp;c_type=Anonymous"
+                    class="active-link"> Shop </a> </div>
+                <div class="nested-content"
+                  style="display: block;">
+                  <div class="sub-link toggle-nested has-nested"><a
+                      href="https://eshop.vodafone.com.eg/en/lines/red/numbers?channelId=INT&amp;c_id=DACS0367&amp;c_medium=INT&amp;c_name=ShopHome&amp;c_source=Website&amp;c_term=ShopHome&amp;c_type=Anonymous">
+                      Red Lines </a></div>
+                  <div class="nested-content"
+                    style="display: none;">
+                    <div class="sub-link toggle-nested"> <a href="RedLines1url"> Red Lines1 Red Lines1 Red Lines1 Red Lines1 Red Lines1 Red Lines1 Red Lines1 Red Lines1 Red Lines1 </a></div>
+                    <div class="sub-link toggle-nested"> <a href="RedLines2url"> Red Lines2 </a></div>
                   </div>
-                  <div class="nested-content">
-                    <!-- Level 4 -->
-                    <div class="sub-link"><a href="#deep1">Deep Sub Link 1</a></div>
-                    <div class="sub-link"><a href="#deep2">Deep Sub Link 2</a></div>
+                  <div class="sub-link toggle-nested"><a
+                      href="https://eshop.vodafone.com.eg/en/list?categoryUrls=*phones-accessories"> Phones &amp;
+                      Accessories</a></div>
+                  <div class="sub-link toggle-nested"><a
+                      href="https://eshop.vodafone.com.eg/en/list?channelId=INT&amp;c_id=DACS0367&amp;c_medium=INT&amp;c_name=ShopHome&amp;c_source=Website&amp;c_term=ShopHome&amp;c_type=Anonymous&amp;categoryUrls=%2Fsmart-phones">
+                      Smart Phones </a></div>
+                  <div class="sub-link toggle-nested has-nested"><a
+                      href="https://eshop.vodafone.com.eg/en/list?channelId=INT&amp;c_id=DACS0367&amp;c_medium=INT&amp;c_name=ShopHome&amp;c_source=Website&amp;c_term=ShopHome&amp;c_type=Anonymous&amp;categoryUrls=%2Ftv"
+                      class=""> TVs TVs TVs TVs TVs TVs TVs TVs TVs TVs TVs </a></div>
+                  <div class="nested-content"
+                    style="display: none;">
+                    <div class="sub-link toggle-nested"> <a href="TVs1url"> TVs1 </a></div>
                   </div>
-
-                  <div class="sub-link toggle-nested">
-                    <a href="#vodafone">Vodafone Rate Plans44</a>
-                  </div>
-                  <div class="nested-content">
-                    <!-- Level 4 -->
-                    <div class="sub-link"><a href="#deep1">Deep Sub Link 11</a></div>
-                    <div class="sub-link"><a href="#deep2">Deep Sub Link 22</a></div>
-                  </div>
-
+                  <div class="sub-link toggle-nested"><a
+                      href="https://eshop.vodafone.com.eg/en/list?channelId=INT&amp;c_id=DACS0367&amp;c_medium=INT&amp;c_name=ShopHome&amp;c_source=Website&amp;c_term=ShopHome&amp;c_type=Anonymous&amp;categoryUrls=%2Fgaming">
+                      Gaming </a></div>
+                  <div class="sub-link toggle-nested"><a
+                      href="https://eshop.vodafone.com.eg/en/list?channelId=INT&amp;c_id=DACS0367&amp;c_medium=INT&amp;c_name=ShopHome&amp;c_source=Website&amp;c_term=ShopHome&amp;c_type=Anonymous&amp;categoryUrls=%2Fsmart-home">
+                      Smart Homes </a></div>
                 </div>
-                <div class="sub-link toggle-nested"> <a href="#shop2"> shop2 </a> </div>
-                <div class="nested-content">
-                  <div class="sub-link"><a href="#sub1"> sub1 </a></div>
-                  <div class="sub-link"><a href="#sub2"> sub2 </a></div>
-
-                  <div class="sub-link toggle-nested">
-                    <a href="#vodafone">Vodafone Rate Plans66</a>
+                <div class="sub-link toggle-nested has-nested"> <a
+                    href="https://web.vodafone.com.eg/en/vodafone-rate-plans"
+                    class=""> Rate Planes Rate Planes Rate Planes Rate Planes Rate Planes </a> </div>
+                <div class="nested-content"
+                  style="display: none;">
+                  <div class="sub-link toggle-nested"><a href="https://web.vodafone.com.eg/en/vodafone-red1"> RED </a>
                   </div>
-                  <div class="nested-content">
-                    <!-- Level 4 -->
-                    <div class="sub-link"><a href="#deep1">Deep Sub Link 66</a></div>
-                    <div class="sub-link"><a href="#deep2">Deep Sub Link 66</a></div>
+                  <div class="sub-link toggle-nested"><a href="https://web.vodafone.com.eg/en/vodafone-flex"> Flex </a>
                   </div>
+                  <div class="sub-link toggle-nested"><a href="https://web.vodafone.com.eg/en/kart-el-korout"> Kart
+                      El-Korout </a></div>
                 </div>
-
+                <div class="sub-link toggle-nested"> <a href="https://web.vodafone.com.eg/en/services"> Services </a>
+                </div>
+                <div class="sub-link toggle-nested"> <a href="https://web.vodafone.com.eg/en/vodafone-cash"> Vodafone
+                    Cash </a> </div>
+                <div class="sub-link toggle-nested has-nested"> <a href=""> Internet </a> </div>
+                <div class="nested-content"
+                  style="display: none;">
+                  <div class="sub-link toggle-nested"><a href="https://web.vodafone.com.eg/en/mobile-internet-bundles">
+                      Internet Bundles </a></div>
+                  <div class="sub-link toggle-nested"><a
+                      href="https://eshop.vodafone.com.eg/en/internetServices/dsl/dsl-landline"> DSL </a></div>
+                  <div class="sub-link toggle-nested"><a href="https://web.vodafone.com.eg/en/wireless-net"> Home
+                      Wireless </a></div>
+                </div>
+                <div class="sub-link toggle-nested"> <a href="https://web.vodafone.com.eg/en/promotions"> Promotions
+                  </a> </div>
+                <div class="sub-link toggle-nested"> <a href=""> My Account </a> </div>
+                <div class="sub-link toggle-nested"> <a href="https://web.vodafone.com.eg/spa/storeLocator"> Store
+                    Locator </a> </div>
               </div>
             </div>
             <div class="sitemap-accordion-item">
-              <div class="sitemap-accordion-header"> <a href="#business"
-                  class=""> Business </a> </div>
-              <div class="sitemap-accordion-content">
-                <div class="sub-link toggle-nested"> <a href="#bussiness1"> Business1 </a> </div>
-                <div class="sub-link toggle-nested"> <a href="#Business2"> Business2 </a> </div>
-                <div class="sub-link toggle-nested"> <a href="#Business3"
-                    class=""> Business3 </a> </div>
-                <div class="nested-content">
-                  <div class="sub-link"><a href="#bus1"> bus1 </a></div>
-                  <div class="sub-link"><a href="#bus2"> bus2 </a></div>
+              <div class="sitemap-accordion-header has-content"> <a href="#business"
+                  class=""> Business </a> </div> <!-- Content for each parent item -->
+              <div class="sitemap-accordion-content"
+                style="display: none;">
+                <div class="sub-link toggle-nested"> <a href="#bus1"> Mobile Services </a> </div>
+                <div class="sub-link toggle-nested has-nested"> <a href="#bus2"
+                    class=""> bus2 </a> </div>
+                <div class="nested-content"
+                  style="display: none;">
+                  <div class="sub-link toggle-nested"><a href="#bb1"> bb1 </a></div>
+                  <div class="sub-link toggle-nested"><a href=""> bb2 </a></div>
+                  <div class="sub-link toggle-nested"><a href=""> bb3 </a></div>
+                  <div class="sub-link toggle-nested"><a href=""> bb4 </a></div>
+                  <div class="sub-link toggle-nested"><a href=""> 5 </a></div>
                 </div>
               </div>
             </div>
             <div class="sitemap-accordion-item">
-              <div class="sitemap-accordion-header"> <a href="#contactUs"> Contact us </a> </div>
+              <div class="sitemap-accordion-header has-content"> <a href="vodafone"
+                  class=""> vodafone Eygpt </a> </div> <!-- Content for each parent item -->
+              <div class="sitemap-accordion-content"
+                style="display: none;">
+                <div class="sub-link toggle-nested has-nested"> <a href="https://web.vodafone.com.eg/en/newsroom"
+                    class=""> News Room </a> </div>
+                <div class="nested-content"
+                  style="display: none;">
+                  <div class="sub-link toggle-nested"><a href="https://web.vodafone.com.eg/en/about-us."> About Vodafone
+                    </a></div>
+                  <div class="sub-link toggle-nested"><a href="https://web.vodafone.com.eg/en/executive-team"> Executive
+                      Team </a></div>
+                </div>
+                <div class="sub-link toggle-nested has-nested"> <a
+                    href="https://web.vodafone.com.eg/en/sustainable-business"> Sustainable Business </a> </div>
+                <div class="nested-content"
+                  style="display: none;">
+                  <div class="sub-link toggle-nested"><a href="https://web.vodafone.com.eg/en/our-purpose-pillars">
+                      Sustainability at Vodafone </a></div>
+                  <div class="sub-link toggle-nested"><a href="https://web.vodafone.com.eg/en/history"> Our History </a>
+                  </div>
+                  <div class="sub-link toggle-nested"><a href="https://web.vodafone.com.eg/en/sustainability-report-24">
+                      Sustainability Reports </a></div>
+                </div>
+                <div class="sub-link toggle-nested"> <a href="https://web.vodafone.com.eg/en/join-vodafone"> Careers
+                  </a> </div>
+              </div>
+            </div>
+            <div class="sitemap-accordion-item">
+              <div class="sitemap-accordion-header"> <a href="https://web.vodafone.com.eg/spa/contact-us"> Contact us
+                </a> </div> <!-- Content for each parent item -->
+            </div>
+            <div class="sitemap-accordion-item">
+              <div class="sitemap-accordion-header"> <a href="https://cms-admin.internal.eg.vodafone.com/en/business">
+                  Switch to Business </a> </div> <!-- Content for each parent item -->
+            </div>
+            <div class="sitemap-accordion-item">
+              <div class="sitemap-accordion-header has-content"> <a
+                  href="https://web.vodafone.com.eg/en/website-terms-conditions"> Terms Conditions Terms Conditions Terms Conditions Terms Conditions </a> </div>
+              <!-- Content for each parent item -->
+              <div class="sitemap-accordion-content"
+                style="display: none;">
+                <div class="sub-link toggle-nested"> <a href="https://web.vodafone.com.eg/en/home"> Home </a> </div>
+                <div class="sub-link toggle-nested has-nested"> <a
+                    href="https://eshop.vodafone.com.eg/en/?channelId=INT&amp;c_id=DACS0367&amp;c_medium=INT&amp;c_name=ShopHome&amp;c_source=Website&amp;c_term=ShopHome&amp;c_type=Anonymous">
+                    Shop </a> </div>
+                <div class="nested-content"
+                  style="display: none;">
+                  <div class="sub-link toggle-nested has-nested"><a
+                      href="https://eshop.vodafone.com.eg/en/lines/red/numbers?channelId=INT&amp;c_id=DACS0367&amp;c_medium=INT&amp;c_name=ShopHome&amp;c_source=Website&amp;c_term=ShopHome&amp;c_type=Anonymous">
+                      Red Lines </a></div>
+                  <div class="nested-content"
+                    style="display: none;">
+                    <div class="sub-link toggle-nested"> <a href="RedLines1url"> Red Lines1 Red Lines1 Red Lines1 Red Lines1 Red Lines1 Red Lines1 </a></div>
+                    <div class="sub-link toggle-nested"> <a href="RedLines2url"> Red Lines2 </a></div>
+                  </div>
+                  <div class="sub-link toggle-nested"><a
+                      href="https://eshop.vodafone.com.eg/en/list?categoryUrls=*phones-accessories"> Phones &amp;
+                      Accessories </a></div>
+                  <div class="sub-link toggle-nested"><a
+                      href="https://eshop.vodafone.com.eg/en/list?channelId=INT&amp;c_id=DACS0367&amp;c_medium=INT&amp;c_name=ShopHome&amp;c_source=Website&amp;c_term=ShopHome&amp;c_type=Anonymous&amp;categoryUrls=%2Fsmart-phones">
+                      Smart Phones </a></div>
+                  <div class="sub-link toggle-nested has-nested"><a
+                      href="https://eshop.vodafone.com.eg/en/list?channelId=INT&amp;c_id=DACS0367&amp;c_medium=INT&amp;c_name=ShopHome&amp;c_source=Website&amp;c_term=ShopHome&amp;c_type=Anonymous&amp;categoryUrls=%2Ftv">
+                      TVs </a></div>
+                  <div class="nested-content"
+                    style="display: none;">
+                    <div class="sub-link toggle-nested"> <a href="TVs1url"> TVs1 </a></div>
+                  </div>
+                  <div class="sub-link toggle-nested"><a
+                      href="https://eshop.vodafone.com.eg/en/list?channelId=INT&amp;c_id=DACS0367&amp;c_medium=INT&amp;c_name=ShopHome&amp;c_source=Website&amp;c_term=ShopHome&amp;c_type=Anonymous&amp;categoryUrls=%2Fgaming">
+                      Gaming </a></div>
+                  <div class="sub-link toggle-nested"><a
+                      href="https://eshop.vodafone.com.eg/en/list?channelId=INT&amp;c_id=DACS0367&amp;c_medium=INT&amp;c_name=ShopHome&amp;c_source=Website&amp;c_term=ShopHome&amp;c_type=Anonymous&amp;categoryUrls=%2Fsmart-home">
+                      Smart Homes </a></div>
+                </div>
+                <div class="sub-link toggle-nested has-nested"> <a
+                    href="https://web.vodafone.com.eg/en/vodafone-rate-plans"> Rate Planes </a> </div>
+                <div class="nested-content"
+                  style="display: none;">
+                  <div class="sub-link toggle-nested"><a href="https://web.vodafone.com.eg/en/vodafone-red1"> RED </a>
+                  </div>
+                  <div class="sub-link toggle-nested"><a href="https://web.vodafone.com.eg/en/vodafone-flex"> Flex </a>
+                  </div>
+                  <div class="sub-link toggle-nested"><a href="https://web.vodafone.com.eg/en/kart-el-korout"> Kart
+                      El-Korout </a></div>
+                </div>
+                <div class="sub-link toggle-nested"> <a href="https://web.vodafone.com.eg/en/services"> Services </a>
+                </div>
+                <div class="sub-link toggle-nested"> <a href="https://web.vodafone.com.eg/en/vodafone-cash"> Vodafone
+                    Cash </a> </div>
+                <div class="sub-link toggle-nested has-nested"> <a href=""> Internet </a> </div>
+                <div class="nested-content"
+                  style="display: none;">
+                  <div class="sub-link toggle-nested"><a href="https://web.vodafone.com.eg/en/mobile-internet-bundles">
+                      Internet Bundles </a></div>
+                  <div class="sub-link toggle-nested"><a
+                      href="https://eshop.vodafone.com.eg/en/internetServices/dsl/dsl-landline"> DSL </a></div>
+                  <div class="sub-link toggle-nested"><a href="https://web.vodafone.com.eg/en/wireless-net"> Home
+                      Wireless </a></div>
+                </div>
+                <div class="sub-link toggle-nested"> <a href="https://web.vodafone.com.eg/en/promotions"> Promotions
+                  </a> </div>
+                <div class="sub-link toggle-nested"> <a href=""> My Account </a> </div>
+                <div class="sub-link toggle-nested"> <a href="https://web.vodafone.com.eg/spa/storeLocator"> Store
+                    Locator </a> </div>
+              </div>
+            </div>
+            <div class="sitemap-accordion-item">
+              <div class="sitemap-accordion-header"> <a href="Privacy Policy"> Privacy Policy </a> </div>
+              <!-- Content for each parent item -->
             </div>
           </div>
         </div>
@@ -1559,7 +1707,7 @@
   </div>
   <!-- END: Top nudge -------->
 
-<!-- START: Footer -->
+  <!-- START: Footer -->
   <footer class="footer">
     <!--START: Main Footer-->
     <div class="footer-main">
@@ -1569,7 +1717,8 @@
           <div class="col-3">
             <span>
               <svg class="icon-5">
-                <use xlink:href="#icon-vodafone-logo-white" xmlns:xlink="http://www.w3.org/1999/xlink"></use>
+                <use xlink:href="#icon-vodafone-logo-white"
+                  xmlns:xlink="http://www.w3.org/1999/xlink"></use>
               </svg>
             </span>
           </div>
@@ -1578,21 +1727,24 @@
               <li class="footer-social-item">
                 <a href="#">
                   <svg class="icon-4">
-                    <use xlink:href="#icon-facebook" xmlns:xlink="http://www.w3.org/1999/xlink"></use>
+                    <use xlink:href="#icon-facebook"
+                      xmlns:xlink="http://www.w3.org/1999/xlink"></use>
                   </svg>
                 </a>
               </li>
               <li class="footer-social-item">
                 <a href="#">
                   <svg class="icon-4">
-                    <use xlink:href="#icon-twitter" xmlns:xlink="http://www.w3.org/1999/xlink"></use>
+                    <use xlink:href="#icon-twitter"
+                      xmlns:xlink="http://www.w3.org/1999/xlink"></use>
                   </svg>
                 </a>
               </li>
               <li class="footer-social-item">
                 <a href="#">
                   <svg class="icon-4">
-                    <use xlink:href="#icon-youtub" xmlns:xlink="http://www.w3.org/1999/xlink"></use>
+                    <use xlink:href="#icon-youtub"
+                      xmlns:xlink="http://www.w3.org/1999/xlink"></use>
                   </svg>
                 </a>
               </li>
@@ -1606,58 +1758,78 @@
         <!--Start Footer Accordion-->
         <div class="row">
           <div class="col-12">
-            <div id="accordion" class="footer-accordion">
+            <div id="accordion"
+              class="footer-accordion">
               <div class="row">
                 <div class="col-lg-4">
-                  <a href="www.google.com" onClick="footerHandler(event)" class="btn-accordion js-btn-accordion">
+                  <a href="www.google.com"
+                    onClick="footerHandler(event)"
+                    class="btn-accordion js-btn-accordion">
                     <span>About Vodafone</span>
                     <span class="btn-accordion-icon">
                       <svg class="icon-2">
-                        <use xlink:href="#icon-arrow-down" xmlns:xlink="http://www.w3.org/1999/xlink"></use>
+                        <use xlink:href="#icon-arrow-down"
+                          xmlns:xlink="http://www.w3.org/1999/xlink"></use>
                       </svg>
                     </span>
                   </a>
                   <div class="accordion-content">
                     <ul class="footer-list">
-                      <li class="footer-list-item"><a class="footer-list-link" href="#">Careers</a></li>
-                      <li class="footer-list-item"><a class="footer-list-link" href="#">News & press releases</a></li>
-                      <li class="footer-list-item"><a class="footer-list-link" href="#">Sustainable business</a></li>
-                      <li class="footer-list-item"><a class="footer-list-link" href="#">TV Commercials</a>
+                      <li class="footer-list-item"><a class="footer-list-link"
+                          href="#">Careers</a></li>
+                      <li class="footer-list-item"><a class="footer-list-link"
+                          href="#">News & press releases</a></li>
+                      <li class="footer-list-item"><a class="footer-list-link"
+                          href="#">Sustainable business</a></li>
+                      <li class="footer-list-item"><a class="footer-list-link"
+                          href="#">TV Commercials</a>
                       </li>
                     </ul>
                   </div>
                 </div>
                 <div class="col-lg-4">
-                  <a href="www.google.com" onClick="footerHandler(event)" class="btn-accordion js-btn-accordion">
+                  <a href="www.google.com"
+                    onClick="footerHandler(event)"
+                    class="btn-accordion js-btn-accordion">
                     <span>Products and services</span>
                     <span class="btn-accordion-icon">
                       <svg class="icon-2">
-                        <use xlink:href="#icon-arrow-down" xmlns:xlink="http://www.w3.org/1999/xlink"></use>
+                        <use xlink:href="#icon-arrow-down"
+                          xmlns:xlink="http://www.w3.org/1999/xlink"></use>
                       </svg>
                     </span>
                   </a>
                   <div class="accordion-content">
                     <ul class="footer-list">
-                      <li class="footer-list-item"><a class="footer-list-link" href="#">Shop</a></li>
-                      <li class="footer-list-item"><a class="footer-list-link" href="#">DSL</a></li>
-                      <li class="footer-list-item"><a class="footer-list-link" href="#">Broadband</a></li>
+                      <li class="footer-list-item"><a class="footer-list-link"
+                          href="#">Shop</a></li>
+                      <li class="footer-list-item"><a class="footer-list-link"
+                          href="#">DSL</a></li>
+                      <li class="footer-list-item"><a class="footer-list-link"
+                          href="#">Broadband</a></li>
                     </ul>
                   </div>
                 </div>
                 <div class="col-lg-4">
-                  <a href="www.google.com" onClick="footerHandler(event)" class="btn-accordion js-btn-accordion">
+                  <a href="www.google.com"
+                    onClick="footerHandler(event)"
+                    class="btn-accordion js-btn-accordion">
                     <span>Help</span>
                     <span class="btn-accordion-icon">
                       <svg class="icon-2">
-                        <use xlink:href="#icon-arrow-down" xmlns:xlink="http://www.w3.org/1999/xlink"></use>
+                        <use xlink:href="#icon-arrow-down"
+                          xmlns:xlink="http://www.w3.org/1999/xlink"></use>
                       </svg>
                     </span>
                   </a>
                   <div class="accordion-content">
                     <ul class="footer-list">
-                      <li class="footer-list-item"><a class="footer-list-link" href="#">Services FAQ's</a></li>
-                      <li class="footer-list-item"><a class="footer-list-link" href="#">Call us</a></li>
-                      <li class="footer-list-item"><a class="footer-list-link" href="#">Store Locator</a></li>
+                      <li class="footer-list-item"><a class="footer-list-link"
+                          href="#">Services FAQ's</a></li>
+                      <li class="footer-list-item"><a class="footer-list-link"
+                          href="#">Call us</a></li>
+                      <li class="footer-list-item"><a class="footer-list-link"
+                          href="#">Store Locator</a></li>
                     </ul>
                   </div>
                 </div>
@@ -1670,16 +1842,20 @@
         <div class="mt-lg-4">
           <ul class="footer-other-links">
             <li class="footer-list-item">
-              <a class="footer-list-link" href="sitemap">Contact US</a>
+              <a class="footer-list-link"
+                href="sitemap">Contact US</a>
             </li>
             <li class="footer-list-item">
-              <a class="footer-list-link" href="website-terms-conditions">Switch to business</a>
+              <a class="footer-list-link"
+                href="website-terms-conditions">Switch to business</a>
             </li>
             <li class="footer-list-item">
-              <a class="footer-list-link" href="privacy-policy-of-vodafone-egypt">Terms & conditions</a>
+              <a class="footer-list-link"
+                href="privacy-policy-of-vodafone-egypt">Terms & conditions</a>
             </li>
             <li class="footer-list-item">
-              <a class="footer-list-link" href="privacy-policy-of-vodafone-egypt">Privacy policy</a>
+              <a class="footer-list-link"
+                href="privacy-policy-of-vodafone-egypt">Privacy policy</a>
             </li>
           </ul>
         </div>
@@ -1751,10 +1927,13 @@
 
   <!--------- START: SVG Symbols --------->
   <svg class="d-none">
-    <symbol id="icon-arrow-down-red" viewBox="0 0 17.399 9.687" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="icon-arrow-down-red"
+      viewBox="0 0 17.399 9.687"
+      xmlns="http://www.w3.org/2000/svg">
       <path
         d="M.501 1.01a.517.517 0 0 1 .88-.357l7.284 7.284 7.3-7.284a.514.514 0 0 1 .727.727L9.038 9.034a.508.508 0 0 1-.727 0L.654 1.38a.556.556 0 0 1-.153-.37z"
-        fill="#e60000" stroke="#e60000"/>
+        fill="#e60000"
+        stroke="#e60000" />
     </symbol>
 
     <symbol id="icon-next"
