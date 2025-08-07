@@ -27,48 +27,74 @@ $arrow-icon-red: "data:image/svg+xml;utf8,<svg viewBox='0 0 24 24' xmlns='http:/
 
 .sitemap-accordion {
   position: relative;
-  background: $color-white;
-  padding: 3rem;
   min-height: 100vh;
 
-  &::before,
-  &::after {
-    content: "";
+  &-borders {
     position: absolute;
-    z-index: 3;
-    width: 0.5px;
-    height: inherit;
-    max-height: 90%;
-    top: 3rem;
-    bottom: 3rem;
-    background-color: #bebebe;
+    width: calc(100% - 3rem);
+    height: calc(100% - 3rem);
+    z-index: 0;
+
+    &::before,
+    &::after,
+    div {
+      content: "";
+      position: absolute;
+      z-index: 3;
+      width: 0.5px;
+      height: inherit;
+      max-height: 90%;
+      top: 0;
+      bottom: 0;
+      background-color: #bebebe;
+    }
+
+    &::before {
+      #{$ltr} & {
+        left: 25%;
+      }
+      #{$rtl} & {
+        right: 25%;
+      }
+    }
+  
+    &::after {
+      #{$ltr} & {
+        left: 50%;
+      }
+      #{$rtl} & {
+        right: 50%;
+      }
+    }
+
+    div {
+      #{$ltr} & {
+        left: 75%;
+      }
+      #{$rtl} & {
+        right: 75%;
+      }
+    }
   }
 
-  &::before {
-    #{$ltr} & {
-      left: 27.5%;
-    }
-    #{$rtl} & {
-      right: 27.5%;
-    }
-  }
 
-  &::after {
-    #{$ltr} & {
-      left: 57.5%;
-    }
-    #{$rtl} & {
-      right: 57.5%;
-    }
-  }
 
   a {
     margin-bottom: 1rem;
+
+    #{$ltr} & {
+      padding-left: 1rem;
+    }
+
+    #{$rtl} & {
+      padding-right: 1rem;
+    }
   }
 
   &-header {
     a {
       font-size: 1.4rem;
+      padding: 0 !important;
     }
   }
 
@@ -102,29 +128,34 @@ $arrow-icon-red: "data:image/svg+xml;utf8,<svg viewBox='0 0 24 24' xmlns='http:/
 
   @include media-breakpoint-up(lg) {
     &-header {
-      width: 30%;
+      width: 25%;
     }
 
     &-content {
-      width: 60%;
+      width: 75%;
       position: absolute;
-      top: 3rem;
+      top: 0;
 
       #{$ltr} & {
-        left: 30%;
+        left: 25%;
       }
       #{$rtl} & {
-        right: 30%;
+        right: 25%;
       }
 
       .sub-link {
-        width: 50%;
+        width: 33%;
       }
 
       .nested-content {
         position: absolute;
         top: 0;
-        width: 50%;
+        width: 66%;
+
+        .sub-link,
+        .nested-content {
+          width: 50%;
+        }
 
         #{$ltr} & {
           right: 0;
@@ -139,12 +170,6 @@ $arrow-icon-red: "data:image/svg+xml;utf8,<svg viewBox='0 0 24 24' xmlns='http:/
   @include media-breakpoint-down(md) {
     background: transparent;
     padding: 0;
-
-    &::before,
-    &::after {
-      width: 0;
-      height: 0;
-    }
 
     a {
       margin-bottom: 0;
