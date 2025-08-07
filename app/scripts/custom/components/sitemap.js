@@ -18,7 +18,12 @@ function sitemapAccordion() {
         nested.style.display = 'block';
         const link = firstToggle.querySelector('a');
         if (link) link.classList.add('active-link');
-
+        document.querySelectorAll('.sitemap-accordion-header').forEach(header => {
+          const next = header.nextElementSibling;
+          if (next && next.classList.contains('sitemap-accordion-content')) {
+            header.classList.add('has-content');
+          }
+        });
         // Recursively open next level
         openFirstNestedRecursively(nested);
       }
