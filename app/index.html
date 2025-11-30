@@ -15,6 +15,24 @@
   <link href="styles/style.css"
     rel="stylesheet" />
   <!-- endbuild -->
+
+  <style>
+  .skip-link {
+    position: absolute;
+    width: 100%;
+    top: -40px;
+    left: 0;
+    background: #fff;
+    color: #000;
+    padding: 8px 16px;
+    z-index: 10000;
+    transition: top 0.2s;
+  }
+  
+  .skip-link:focus {
+    top: 0;
+  }
+  </style>
 </head>
 
 <body dir="ltr">
@@ -26,6 +44,7 @@
     id="js-nudge-top-header">
   </div>
   <!-- END: Top nudge -------->
+  <a href="#top" class="skip-link">Skip to main content</a>
 
   <!--------- START: Header --------->
   <header id="header">
