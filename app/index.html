@@ -30,18 +30,19 @@
   <!--------- START: Header --------->
   <header id="header">
     <nav class="nav-switcher font-light d-none d-lg-block"
-      aria-label="nav-switcher">
+         role="navigation"
+         aria-label="nav-switcher">
       <div class="container">
         <div class="d-flex justify-content-between">
           <ul class="switcher-list">
             <li class="switcher-active">
               <a href=""
-                class="switcher-link">Personal</a>
+               class="switcher-link">Personal</a>
             </li>
             <li><a href=""
                 class="switcher-link">Business</a></li>
           </ul>
-          <span class="switcher-link switcher-lang text-end">
+          <span class="switcher-link switcher-lang text-end" tabindex="0" role="button" aria-label="Switch language to Arabic">
             العربيه
           </span>
         </div>
@@ -53,14 +54,16 @@
       class="d-block"></div>
 
     <nav id="nav-header"
-      class="nav-header shadow-sm"
-      aria-label="nav-header">
+     class="nav-header shadow-sm"
+         role="navigation"
+     aria-label="Main Navigation">
       <div class="container">
         <div class="d-flex justify-content-between">
           <div class="flex-fill">
             <div class="header-wrapper">
               <a href=""
-                class="nav-link nav-logo">
+              class="nav-link nav-logo"
+               aria-label="Vodafone Home">
                 <svg focusable="false"
                   aria-hidden="true"
                   class="nav-logo-item">
@@ -71,7 +74,10 @@
               <ul class="nav-list-items nav-step-one">
                 <li class="d-lg-none">
                   <span class="nav-item-link nav-lang font-light"
-                    onclick="navToggling()">
+                        tabindex="0"
+                        role="button"
+                        aria-label="Switch language to Arabic"
+                        onclick="navToggling()">
                     العربيه
                   </span>
                 </li>
@@ -80,11 +86,15 @@
                   <input type="checkbox"
                     name=""
                     id="shop"
-                    class="nav-flag d-lg-none" />
-
+                    class="nav-flag d-lg-none"
+                    aria-label="Toggle Shop Menu" />
                   <!-- For Mobile / Tablet -->
                   <label for="shop"
-                    class="nav-item-link d-lg-none">
+                    class="nav-item-link d-lg-none"
+                    role="button"
+                    aria-controls="shop-menu"
+                    aria-expanded="false"
+                    onclick="navToggling()">
                     Shop
                     <svg focusable="false"
                       aria-hidden="true"
@@ -97,11 +107,12 @@
                   <a href=""
                     class="nav-item-link d-none d-lg-block">Shop</a>
 
-                  <div class="nav-step-two">
+                  <div class="nav-step-two" id="shop-menu" role="menu" aria-label="Shop Submenu">
                     <ul>
                       <li>
                         <a href=""
-                          class="nav-item-link d-lg-none">
+                         class="nav-item-link d-lg-none"
+                          role="menuitem">
                           Go to Shop
                           <svg focusable="false"
                             aria-hidden="true"
@@ -114,11 +125,16 @@
                         <input type="checkbox"
                           name=""
                           id="shop2-1"
-                          class="nav-flag d-lg-none" />
+                          class="nav-flag d-lg-none"
+                          aria-label="Toggle Label 2 submenu" />
 
                         <!-- For Mobile / Tablet -->
                         <label for="shop2-1"
-                          class="nav-item-link d-lg-none">
+                          class="nav-item-link d-lg-none"
+                          role="button"
+                          aria-controls="shop2-1-menu"
+                          aria-expanded="false"
+                          >
                           label 2
                           <svg focusable="false"
                             aria-hidden="true"
@@ -131,23 +147,26 @@
                         <a href=""
                           class="nav-item-link d-none d-lg-block">Label 2</a>
 
-                        <div class="nav-step-three">
+                        <div class="nav-step-three" id="shop2-1-menu" role="menu" aria-label="Label 2 Submenu">
                           <ul>
                             <li>
                               <a href=""
-                                class="nav-item-link d-lg-none">
+                                class="nav-item-link d-lg-none"
+                                role="menuitem">
                                 Go to Label 2
                               </a>
                             </li>
                             <li>
                               <a href=""
-                                class="nav-item-link">
+                                class="nav-item-link"
+                                role="menuitem">
                                 Link 3
                               </a>
                             </li>
                             <li>
                               <a href=""
-                                class="nav-item-link">
+                                class="nav-item-link"
+                                role="menuitem">
                                 Link 3
                               </a>
                             </li>
@@ -156,7 +175,8 @@
                       </li>
                       <li>
                         <a href=""
-                          class="nav-item-link">
+                           class="nav-item-link"
+                           role="menuitem">
                           Text 2
                           <svg focusable="false"
                             aria-hidden="true"
@@ -170,9 +190,13 @@
                         <input type="checkbox"
                           name=""
                           id="shop2-2"
-                          class="nav-flag d-lg-none" />
+                          class="nav-flag d-lg-none"
+                          aria-label="Toggle Label 2 submenu" />
                         <label for="shop2-2"
-                          class="nav-item-link">
+                          class="nav-item-link"
+                          role="button"
+                          aria-controls="shop2-2-menu"
+                          aria-expanded="false">
                           label 2
                           <svg focusable="false"
                             aria-hidden="true"
@@ -181,17 +205,19 @@
                           </svg>
                         </label>
 
-                        <div class="nav-step-three">
+                        <div class="nav-step-three" id="shop2-2-menu" role="menu" aria-label="Label 2 Submenu">
                           <ul>
                             <li>
                               <a href=""
-                                class="nav-item-link">
+                                class="nav-item-link"
+                                 role="menuitem">
                                 Link 3
                               </a>
                             </li>
                             <li>
                               <a href=""
-                                class="nav-item-link">
+                                class="nav-item-link"
+                                role="menuitem">
                                 Link 3
                               </a>
                             </li>
@@ -206,9 +232,13 @@
                   <input type="checkbox"
                     name=""
                     id="services"
-                    class="nav-flag d-lg-none" />
+                    class="nav-flag d-lg-none"
+                    aria-label="Toggle Services Menu" />
                   <label for="services"
-                    class="nav-item-link">
+                    class="nav-item-link"
+                    role="button"
+                    aria-controls="services-menu"
+                    aria-expanded="false">
                     Services
                     <svg focusable="false"
                       aria-hidden="true"
@@ -222,9 +252,13 @@
                   <input type="checkbox"
                     name=""
                     id="promotions"
-                    class="nav-flag d-lg-none" />
+                    class="nav-flag d-lg-none"
+                    aria-label="Toggle Promotions Menu" />
                   <label for="promotions"
-                    class="nav-item-link">
+                    class="nav-item-link"
+                    role="button"
+                    aria-controls="promotions-menu"
+                    aria-expanded="false">
                     Promotions
                     <svg focusable="false"
                       aria-hidden="true"
@@ -256,7 +290,10 @@
 
           <ul class="nav-list">
             <li>
-              <span class="nav-link">
+              <span class="nav-link"
+                role="button" 
+                tabindex="0"
+                 aria-label="Search">
                 <svg focusable="false"
                   aria-hidden="true"
                   class="nav-link-svg rtl-flip-v">
@@ -266,7 +303,10 @@
             </li>
             <li id="notSignedItem"
               class="js-login-avatar">
-              <span class="nav-link">
+              <span class="nav-link"  
+                    role="button" 
+                    tabindex="0" 
+                    aria-label="Login Profile">
                 <svg focusable="false"
                   aria-hidden="true"
                   class="nav-link-svg">
@@ -274,7 +314,7 @@
                 </svg>
               </span>
 
-              <div class="nav-startup shadow-sm">
+              <div class="nav-startup shadow-sm" role="dialog" aria-modal="true" aria-label="Login Options">
                 <div class="font-light">
                   <h4 class="h4-3x mb-0">Welcome</h4>
                   <h5 class="text-transform-none">Want to log in ?</h5>
@@ -282,12 +322,12 @@
 
                 <ul class="nav-startup-list">
                   <li>
-                    <button class="btn btn-primary w-100">
+                    <button type="button" class="btn btn-primary w-100" aria-label="confirm login">
                       Yes, Log me in
                     </button>
                   </li>
                   <li>
-                    <button class="btn btn-secondary w-100">No thanks</button>
+                    <button type="button" class="btn btn-secondary w-100" aria-label="decline login">No thanks</button>
                   </li>
                 </ul>
               </div>
@@ -298,13 +338,19 @@
               <input type="checkbox"
                 name=""
                 id="user-options"
-                class="nav-flag d-lg-none" />
+                class="nav-flag d-lg-none"
+                aria-label="Toggle User Menu" />
               <label for="user-options"
-                class="__nav-item-link"
-                onclick="navUserToggling(event)">
+                     class="__nav-item-link"
+                     role="button" tabindex="0" 
+                     aria-haspopup="menu" 
+                     aria-controls="user-menu"
+                     aria-expanded="false"
+                     aria-label="Open user menu"
+                     onclick="navUserToggling(event)">
                 <span class="nav-link nav-big">
                   <svg focusable="false"
-                    aria-hidden="true"
+                   aria-hidden="true"
                     class="avatar-item">
                     <use xlink:href="#icon-avatar-user"></use>
                   </svg>
@@ -318,23 +364,29 @@
                 </span>
               </label>
 
-              <div class="nav-step-three nav-radius-down shadow-sm">
+              <div class="nav-step-three nav-radius-down shadow-sm" role="menu" id="user-menu" aria-label="User Menu">
                 <ul class="nav-user-list">
                   <li>
                     <a href=""
-                      class="nav-item-link">
+                     class="nav-item-link"
+                      role="menuitem" tabindex="-1">
                       my profile
                     </a>
                   </li>
                   <li>
                     <a href=""
-                      class="nav-item-link">
+                     class="nav-item-link"
+                      role="menuitem"
+                      tabindex="-1"
+                       >
                       my vodafone
                     </a>
                   </li>
                   <li>
                     <a href=""
-                      class="nav-item-link">
+                      class="nav-item-link"
+                       role="menuitem" 
+                       tabindex="-1">
                       logout
                     </a>
                   </li>
@@ -345,11 +397,14 @@
 
             <li class="d-lg-none">
               <span class="nav-link"
-                onclick="navToggling()"
-                id="nav-toggle">
+                    role="button" tabindex="0" aria-label="Toggle navigation menu"
+                    aria-expanded="false"
+                    onclick="navToggling()"
+                    id="nav-toggle">
                 <div class="burger-toggle js-burger-toggle nav-link-svg">
                   <input type="checkbox"
-                    class="checker">
+                    class="checker"
+                    aria-label="Toggle mobile navigation">
                   <span></span>
                 </div>
               </span>

@@ -40,6 +40,11 @@ function navToggling(){
   let burgerCheck = $('.js-burger-toggle [type="checkbox"]');
   burgerCheck.prop('checked', !burgerCheck.prop('checked'));
 
+  // NEW → aria-expanded handling
+  let navToggle = document.getElementById('nav-toggle');
+  const isExpanded = navToggle.getAttribute('aria-expanded') === 'true';
+  navToggle.setAttribute('aria-expanded', String(!isExpanded));
+
   let headerPosition = document.getElementById('header-fixed-handling').offsetTop;
   let nudge = $('.nudge.nudge-top');
 
@@ -74,6 +79,13 @@ function navUserToggling() {
   if (navToggle.hasClass('toggle-opened')) {
     navToggling();
   }
+
+    // NEW → aria-expanded handling for user menu
+    let userToggle = document.querySelector('.__nav-item-link[aria-controls="user-menu"]');
+    if (userToggle) {
+      const isExpanded = userToggle.getAttribute('aria-expanded') === 'true';
+      userToggle.setAttribute('aria-expanded', String(!isExpanded));
+    }
 }
 
 // To remove Welcome list
@@ -143,3 +155,9 @@ function fixedHeader() {
     headerFixedHandling.style.height = '0';
   }
 }
+
+// Toggle the aria-expanded attribute for any element that controls a menu.
+$('[aria-controls]').on('click', function () {
+  const isExpanded = $(this).attr('aria-expanded') === 'true';
+  $(this).attr('aria-expanded', String(!isExpanded));
+});
