@@ -161,3 +161,22 @@ $('[aria-controls]').on('click', function () {
   const isExpanded = $(this).attr('aria-expanded') === 'true';
   $(this).attr('aria-expanded', String(!isExpanded));
 });
+
+
+document.addEventListener("DOMContentLoaded", function () {
+  const skipLink = document.querySelector(".skip-link");
+  const mainAnchor = document.getElementById('main-content-start');
+
+  skipLink.addEventListener('click', function(e) {
+    e.preventDefault(); // prevent default jump
+
+    // Update URL hash
+    history.pushState(null, null, '#main-content-start');
+
+    // Focus on the main content anchor
+    mainAnchor.focus({ preventScroll: false });
+
+    // Optional: smooth scroll
+    mainAnchor.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});

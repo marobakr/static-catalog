@@ -18,15 +18,20 @@
 
   <style>
   .skip-link {
-    position: absolute;
+    position: fixed;
     width: 100%;
-    top: -40px;
+    top: -100px;
     left: 0;
-    background: #fff;
-    color: #000;
+    background: #333;
+    color: #fff;
     padding: 8px 16px;
     z-index: 10000;
     transition: top 0.2s;
+    padding: 2rem;
+    font-size: 1rem;
+    text-align: center;
+    font-weight: bold;
+
   }
   
   .skip-link:focus {
@@ -44,7 +49,8 @@
     id="js-nudge-top-header">
   </div>
   <!-- END: Top nudge -------->
-  <a href="#top" class="skip-link">Skip to main content</a>
+
+  <a class="skip-link"  href="#main-content-start">Skip to main content</a>
 
   <!--------- START: Header --------->
   <header id="header">
@@ -436,6 +442,9 @@
   </header>
   <!--------- END: Header --------->
 
+  <a id="main-content-start" tabindex="-1" role="region" aria-label="Main Content Start"></a>
+
+
   <!-- START: Top nudge -------->
   <div class="d-none"
     id="js-nudge-topp">
@@ -465,8 +474,7 @@
   </div>
   <!-- END: Top nudge -------->
   <!--------- START: Carousel --------->
-  <div class="carousel-container full-width-carousel"
-    id="top">
+  <div class="carousel-container full-width-carousel" id="top">
     <div class="owl-carousel js-owl-carousel"
       items="1"
       dots
