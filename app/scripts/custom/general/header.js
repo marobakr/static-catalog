@@ -143,3 +143,37 @@ function fixedHeader() {
     headerFixedHandling.style.height = '0';
   }
 }
+
+
+var removedEl1 = null;
+var parent1 = null;
+
+var removedEl2 = null;
+var parent2 = null;
+function handleElement() {
+  var el1 = document.getElementById('js-remove-mobile');
+  var el2 = document.getElementById('js-remove-desktop');
+
+  if (window.innerWidth < 992) {
+    if (el1) {
+      parent1 = el1.parentNode;
+      removedEl1 = el1;
+      el1.remove();
+    }
+    if (!document.getElementById('js-remove-desktop') && removedEl2 && parent2) {
+      parent2.appendChild(removedEl2);
+    }
+  } else {
+    if (el2) {
+      parent2 = el2.parentNode;
+      removedEl2 = el2;
+      el2.remove();
+    }
+    if (!document.getElementById('js-remove-mobile') && removedEl1 && parent1) {
+      parent1.appendChild(removedEl1);
+    }
+  }
+}
+
+handleElement();
+window.addEventListener('resize', handleElement);
