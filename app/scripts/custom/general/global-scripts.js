@@ -75,3 +75,31 @@ $(document).on('click', '[href^="#"]:not([role="tab"]), [data-href^="#"]:not([ro
   // animated top scrolling
   $('body, html').animate({scrollTop: pos});
 });
+
+$(document)
+  .on('shown.bs.collapse', '.collapse', function () {
+    const $content = $(this);
+    const $btn = $content
+      .closest('.js-accordion-item, .js-card-collapse')
+      .find('.js-collapser, .js-collapse-btn')
+      .first();
+    if (!$btn.length) return;
+    $btn.attr('aria-expanded', 'true');
+    $content.attr({
+      'aria-hidden': 'false',
+      'aria-expanded': 'true'
+    });
+  })
+  .on('hidden.bs.collapse', '.collapse', function () {
+    const $content = $(this);
+    const $btn = $content
+      .closest('.js-accordion-item, .js-card-collapse')
+      .find('.js-collapser, .js-collapse-btn')
+      .first();
+    if (!$btn.length) return;
+    $btn.attr('aria-expanded', 'false');
+    $content.attr({
+      'aria-hidden': 'true',
+      'aria-expanded': 'false'
+    });
+  });
