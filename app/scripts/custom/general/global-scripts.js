@@ -26,7 +26,6 @@ $('.js-card-collapse .js-collapse-btn').on('click', function() {
   $(this).closest('.js-card-collapse').find('.js-collapse-content').collapse('toggle');
 });
 
-
 // If Smart mobile 
 function isMobile() {
   return /Android|webOS|iPhone|iPad|iPod|BlackBerry/i.test(navigator.userAgent);
@@ -75,3 +74,42 @@ $(document).on('click', '[href^="#"]:not([role="tab"]), [data-href^="#"]:not([ro
   // animated top scrolling
   $('body, html').animate({scrollTop: pos});
 });
+
+
+//handle accessibility aria for accordion 
+
+// Accordion Accessibility (Global – works for all accordions)
+$(document)
+  .on('shown.bs.collapse', '.collapse', function () {
+    const $content = $(this);
+
+    const $btn = $content
+      .closest('.js-accordion-item, .js-card-collapse')
+      .find('.js-collapser, .js-collapse-btn')
+      .first();
+
+    if (!$btn.length) return;
+
+    $btn.attr('aria-expanded', 'true');
+
+    $content.attr({
+      'aria-hidden': 'false',
+      'aria-expanded': 'true'
+    });
+  })
+  .on('hidden.bs.collapse', '.collapse', function () {
+    const $content = $(this);
+    const $btn = $content
+      .closest('.js-accordion-item, .js-card-collapse')
+      .find('.js-collapser, .js-collapse-btn')
+      .first();
+
+    if (!$btn.length) return;
+
+    $btn.attr('aria-expanded', 'false');
+
+    $content.attr({
+      'aria-hidden': 'true',
+      'aria-expanded': 'false'
+    });
+  });
