@@ -62,9 +62,16 @@ function lintTest() {
     return lintBase('test/spec/**/*.js').pipe(dest('test/spec'));
 }
 
+function htmlInclude() {
+    return src('app/*.html')
+        .pipe($.plumber())
+        .pipe($.fileInclude({ prefix: '@@', basepath: 'app' }))
+        .pipe(dest('.tmp'));
+}
+
 function html() {
     return (
-        src('app/*.html')
+        src('.tmp/*.html')
         .pipe($.useref({ searchPath: ['.tmp', 'app', '.'] }))
 
         // For unminify JS, comment next pipe.
@@ -110,7 +117,7 @@ function fonts() {
 }
 
 function extras() {
-    return src(['app/*', '!app/*.html'], {
+    return src(['app/*', '!app/*.html', '!app/partials'], {
         dot: true
     }).pipe(dest('dist'));
 }
@@ -127,13 +134,18 @@ const build = series(
     clean,
     parallel(
         lint,
-        series(parallel(styles, scripts), html),
+        series(parallel(styles, scripts), htmlInclude, html),
         // images,
         fonts,
         extras
     ),
     measureSize
 );
+
+function reload(done) {
+    server.reload();
+    done();
+}
 
 function startAppServer() {
     server.init({
@@ -147,10 +159,9 @@ function startAppServer() {
         }
     });
 
-    watch(['app/*.html', 'app/images/**/*', '.tmp/fonts/**/*']).on(
-        'change',
-        server.reload
-    );
+    watch(['app/*.html', 'app/partials/**/*.html'], series(htmlInclude, reload));
+
+    watch(['app/images/**/*', '.tmp/fonts/**/*']).on('change', server.reload);
 
     watch('app/styles/**/**/*.scss', styles);
     watch('app/scripts/**/**/*.js', scripts);
@@ -191,7 +202,11 @@ function startDistServer() {
 
 let serve;
 if (isDev) {
-    serve = series(clean, parallel(styles, scripts, fonts), startAppServer);
+    serve = series(
+        clean,
+        parallel(styles, scripts, fonts, htmlInclude),
+        startAppServer
+    );
 } else if (isTest) {
     serve = series(clean, scripts, startTestServer);
 } else if (isProd) {
@@ -200,4 +215,5 @@ if (isDev) {
 
 exports.serve = serve;
 exports.build = build;
+exports.htmlInclude = htmlInclude;
 exports.default = build;
