@@ -1,0 +1,85 @@
+{
+  "contentStructureId": 11964768,
+  "title": "test-agent",
+  "title_i18n": {
+    "en_US": "test-agent"
+  },
+  "contentFields": [
+    {
+      "name": "Row",
+      "repeatable": true,
+      "nestedContentFields": [
+        {
+          "name": "H2",
+          "repeatable": false,
+          "contentFieldValue": {
+            "data": "Welcome to Our Website"
+          },
+          "nestedContentFields": []
+        },
+        {
+          "name": "P",
+          "repeatable": true,
+          "contentFieldValue": {
+            "data": "This is a sample section within the container."
+          },
+          "nestedContentFields": []
+        },
+        {
+          "name": "P",
+          "repeatable": true,
+          "contentFieldValue": {
+            "data": "this is a test paragraph."
+          },
+          "nestedContentFields": []
+        },
+        {
+          "name": "BtnPrimary",
+          "repeatable": false,
+          "contentFieldValue": {
+            "data": "Learn More"
+          },
+          "nestedContentFields": []
+        }
+      ]
+    },
+    {
+      "name": "Row",
+      "repeatable": true,
+      "nestedContentFields": [
+        {
+          "name": "H2",
+          "repeatable": false,
+          "contentFieldValue": {
+            "data": "Test Heading"
+          },
+          "nestedContentFields": []
+        },
+        {
+          "name": "P",
+          "repeatable": true,
+          "contentFieldValue": {
+            "data": "Test paragraph for the second column."
+          },
+          "nestedContentFields": []
+        },
+        {
+          "name": "P",
+          "repeatable": true,
+          "contentFieldValue": {
+            "data": "Additional information for the second column."
+          },
+          "nestedContentFields": []
+        },
+        {
+          "name": "BtnPrimary",
+          "repeatable": false,
+          "contentFieldValue": {
+            "data": "Learn More"
+          },
+          "nestedContentFields": []
+        }
+      ]
+    }
+  ]
+}

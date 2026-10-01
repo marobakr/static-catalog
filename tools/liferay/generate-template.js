@@ -81,6 +81,12 @@ function generate(root, fields) {
     const pad = indentOf(depth);
 
     if (field && field.type !== 'fieldset') {
+      if (field.repeatable) {
+        out.push(`${pad}<#list ${pathFor(scope, field.name)}.getSiblings() as ${field.name}>`);
+        emitLeaf(node, field, null, depth + 1);
+        out.push(`${pad}</#list>`);
+        return;
+      }
       emitLeaf(node, field, scope, depth);
       return;
     }
@@ -107,8 +113,12 @@ function generate(root, fields) {
       return;
     }
 
+    // When the children are repetitions of one repeatable field, the loop replaces them all.
+    const leafGroup = detectRepeatingGroup(node);
+    const emitted = leafGroup && byNode.has(leafGroup[0]) ? [leafGroup[0]] : kids;
+
     out.push(`${pad}${openTag(node)}`);
-    kids.forEach((k) => emit(k, scope, depth + 1));
+    emitted.forEach((k) => emit(k, scope, depth + 1));
     out.push(`${pad}</${node.tag}>`);
   }
 

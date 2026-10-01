@@ -202,6 +202,29 @@ function extract(root, opts) {
         );
         return;
       }
+
+      // The repetitions carry no nested elements (e.g. sibling <p>), so the group is a
+      // single repeatable field rather than a fieldset of one field per repetition.
+      if (group) {
+        const leafType = inferType(group[0]);
+        if (leafType) {
+          const item = uniqueName(nameWords(group[0]), mergeWords(ancestorWords, baseWords));
+          push(
+            sink,
+            {
+              name: item.name,
+              label: item.label,
+              type: leafType,
+              required: false,
+              repeatable: true,
+              occurrences: group.length,
+              sample: textOf(group[0]).slice(0, 120) || undefined,
+            },
+            group[0]
+          );
+          return;
+        }
+      }
     }
 
     const type = inferType(node);

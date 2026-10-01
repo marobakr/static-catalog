@@ -86,6 +86,19 @@ function build(fields, scopeNode, scopeTemplate, skipped) {
       return;
     }
 
+    if (field.repeatable) {
+      const group = (node && node.parent && detectRepeatingGroup(node.parent)) || (node ? [node] : []);
+      group.forEach((member) => {
+        out.push({
+          name: field.name,
+          repeatable: true,
+          contentFieldValue: { data: valueOf(member, field.type) },
+          nestedContentFields: [],
+        });
+      });
+      return;
+    }
+
     out.push({
       name: field.name,
       repeatable: false,
