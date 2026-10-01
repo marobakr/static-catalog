@@ -1,0 +1,89 @@
+{
+  "baseUrl": "https://10.230.86.226:8443",
+  "probedAt": "2026-10-01T07:52:12.186Z",
+  "corporateCALoaded": true,
+  "connectivity": {
+    "reachable": true,
+    "status": 200
+  },
+  "authentication": {
+    "ok": true,
+    "attempts": [
+      {
+        "path": "/o/headless-delivery/v1.0/openapi.json",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "path": "/o/headless-admin-user/v1.0/my-user-account",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "path": "/api/jsonws/user/get-current-user",
+        "status": 200,
+        "ok": true
+      }
+    ],
+    "via": "headless-delivery openapi",
+    "userId": "5295582",
+    "name": "Silvia Gamal",
+    "email": "silvia.gamal-mitry@vodafone.com",
+    "roles": [
+      "User",
+      "Data Entry",
+      "vf_role",
+      "DDL_ROLE"
+    ]
+  },
+  "portalVersion": "Liferay Digital Experience Platform",
+  "jsonws": {
+    "enabled": true,
+    "status": 200
+  },
+  "headlessDelivery": {
+    "available": true,
+    "apiVersion": "v1.0",
+    "contentStructures": {
+      "path": "/v1.0/sites/{siteId}/content-structures",
+      "methods": [
+        "GET"
+      ]
+    },
+    "contentTemplates": {
+      "methods": []
+    },
+    "structuredContents": {
+      "path": "/v1.0/sites/{siteId}/structured-contents",
+      "methods": [
+        "GET",
+        "POST"
+      ]
+    },
+    "canCreateStructures": false,
+    "canCreateTemplates": false
+  },
+  "probedSite": {
+    "siteId": "664",
+    "valid": false,
+    "status": 404
+  },
+  "sites": [
+    {
+      "id": "5295585",
+      "name": "Silvia Gamal",
+      "friendlyUrl": "/vf.silvia",
+      "key": "5295582"
+    },
+    {
+      "id": "20160",
+      "name": "<?xml version='1.0' encoding='UTF-8'?><root available-locales=\"en_US\" default-locale=\"en_US\"><Name language-id=\"en_US\">Global</Name></root>",
+      "friendlyUrl": "/global",
+      "key": "20116"
+    }
+  ],
+  "recommendations": [
+    "Use JSONWS ddm.ddmstructure/add-structure for structure creation"
+  ],
+  "siteSource": "/api/jsonws/group/get-user-sites-groups"
+}

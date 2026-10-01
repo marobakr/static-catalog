@@ -1,0 +1,13 @@
+{
+  "baseUrl": "https://10.230.86.226:8443",
+  "user": "hanan.hamdy@vodafone.com",
+  "credentialTarget": "liferay-test-password",
+  "cookieCredentialTarget": "liferay-test-cookie",
+  "clientId": "",
+  "pinnedCertSha256": "3C:4E:FC:5D:AC:1E:2B:1A:73:CA:93:17:BE:F0:22:42:85:C8:41:C7:00:5B:31:4D:9D:25:E1:58:F5:36:74:36",
+  "siteId": "31803",
+  "siteName": "Vodafone Egypt",
+  "companyId": "20116",
+  "defaultLocale": "en_US",
+  "availableLocales": ["en_US", "ar_SA"]
+}

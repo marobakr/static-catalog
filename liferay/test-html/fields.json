@@ -1,0 +1,55 @@
+{
+  "feature": "test-html",
+  "source": ".figma-design-output/test-html/index.html",
+  "structureName": "Test Html",
+  "contentType": "journal",
+  "defaultLanguageId": "en_US",
+  "availableLanguageIds": [
+    "en_US",
+    "ar_SA"
+  ],
+  "fields": [
+    {
+      "name": "Row",
+      "label": "Row",
+      "type": "fieldset",
+      "repeatable": true,
+      "required": false,
+      "occurrences": 2,
+      "fields": [
+        {
+          "name": "H2",
+          "label": "H2",
+          "type": "text",
+          "required": false,
+          "repeatable": false,
+          "sample": "Welcome to Our Website"
+        },
+        {
+          "name": "P",
+          "label": "P",
+          "type": "text",
+          "required": false,
+          "repeatable": false,
+          "sample": "This is a sample section within the container."
+        },
+        {
+          "name": "P2",
+          "label": "P",
+          "type": "text",
+          "required": false,
+          "repeatable": false,
+          "sample": "this is a test paragraph."
+        },
+        {
+          "name": "BtnPrimary",
+          "label": "Btn Primary",
+          "type": "text",
+          "required": false,
+          "repeatable": false,
+          "sample": "Learn More"
+        }
+      ]
+    }
+  ]
+}
