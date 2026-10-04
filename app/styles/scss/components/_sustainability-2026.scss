@@ -1,3 +1,145 @@
+.sustainability-hero {
+    --hero-red: #e60000;
+    --hero-deep-red: #b60000;
+    background: #fff;
+    overflow: hidden;
+}
+
+.sustainability-wave {
+    width: 100%;
+    height: clamp(18px, 2.8vw, 42px);
+    background-image: url('../../../images/sustainability/sustainability-wave-strip.png');
+    background-repeat: repeat-x;
+    background-size: auto 100%;
+}
+
+.sustainability-wave-bottom {
+    transform: rotate(180deg);
+}
+
+.sustainability-hero-panel {
+    position: relative;
+    isolation: isolate;
+    min-height: clamp(260px, 31vw, 430px);
+    color: #fff;
+    background-color: var(--hero-deep-red);
+}
+
+.sustainability-hero-background {
+    position: absolute;
+    z-index: -2;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.sustainability-hero-panel::after {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    content: '';
+    background: linear-gradient(90deg, rgba(105, 0, 0, .42), rgba(70, 0, 0, .08) 50%, rgba(90, 0, 0, .24));
+}
+
+.sustainability-hero-content {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: inherit;
+}
+
+.sustainability-hero-copy {
+    position: relative;
+    z-index: 2;
+    width: min(53%, 590px);
+    padding: clamp(22px, 4vw, 54px) 0;
+}
+
+.sustainability-hero-lockup {
+    display: block;
+    width: clamp(150px, 19vw, 230px);
+    height: auto;
+    margin-bottom: clamp(18px, 2.2vw, 32px);
+}
+
+.sustainability-hero h1 {
+    margin: 0 0 12px;
+    font-size: clamp(21px, 2.3vw, 34px);
+    font-weight: 300;
+    line-height: 1.08;
+}
+
+.sustainability-hero h1 strong {
+    font-weight: 700;
+}
+
+.sustainability-hero p {
+    max-width: 400px;
+    margin: 0;
+    font-size: clamp(9px, .82vw, 12px);
+    font-weight: 300;
+    line-height: 1.35;
+}
+
+.sustainability-hero-art {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 30%;
+    height: 100%;
+    z-index: 1;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+}
+
+.sustainability-hero-art img {
+    display: block;
+    width: auto;
+    height: 108%;
+    max-width: 100%;
+    object-fit: contain;
+    object-position: right bottom;
+}
+
+@media (max-width: 767.98px) {
+    .sustainability-hero-panel {
+        min-height: 420px;
+    }
+
+    .sustainability-hero-content {
+        align-items: flex-start;
+    }
+
+    .sustainability-hero-copy {
+        width: 100%;
+        padding-top: 30px;
+    }
+
+    .sustainability-hero-lockup {
+        width: 180px;
+        margin-bottom: 22px;
+    }
+
+    .sustainability-hero h1 {
+        max-width: 290px;
+        font-size: 25px;
+    }
+
+    .sustainability-hero p {
+        max-width: 280px;
+        font-size: 10px;
+    }
+
+    .sustainability-hero-art {
+        right: -12%;
+        width: 62%;
+        height: 55%;
+    }
+}
+
 .stats-video-section .statIcon {
     width: 70px;
 }
