@@ -1,0 +1,305 @@
+{
+  "availableLanguageIds": [
+    "ar_SA",
+    "en_US"
+  ],
+  "contentType": "journal",
+  "dataDefinitionFields": [
+    {
+      "customProperties": {
+        "visibilityExpression": "",
+        "labelAtStructureLevel": true,
+        "dataType": "image",
+        "nativeField": false,
+        "fieldReference": "Herobackground"
+      },
+      "defaultValue": {
+        "ar_SA": "",
+        "en_US": ""
+      },
+      "fieldType": "image",
+      "indexType": "keyword",
+      "indexable": true,
+      "label": {
+        "ar_SA": "",
+        "en_US": "Hero background"
+      },
+      "localizable": true,
+      "name": "Herobackground",
+      "nestedDataDefinitionFields": [],
+      "readOnly": false,
+      "repeatable": false,
+      "required": false,
+      "showLabel": true,
+      "tip": {
+        "ar_SA": "",
+        "en_US": ""
+      }
+    },
+    {
+      "customProperties": {
+        "labelAtStructureLevel": true,
+        "hideField": false,
+        "autocomplete": false,
+        "dataType": "string",
+        "tooltip": {
+          "ar_SA": "",
+          "en_US": ""
+        },
+        "requireConfirmation": false,
+        "displayStyle": "singleline",
+        "visibilityExpression": "",
+        "options": {},
+        "nativeField": false,
+        "fieldReference": "Heroeyebrow",
+        "placeholder": {
+          "ar_SA": "",
+          "en_US": ""
+        },
+        "direction": [
+          "vertical"
+        ]
+      },
+      "defaultValue": {
+        "ar_SA": "",
+        "en_US": ""
+      },
+      "fieldType": "text",
+      "indexType": "keyword",
+      "indexable": true,
+      "label": {
+        "ar_SA": "",
+        "en_US": "Hero eyebrow"
+      },
+      "localizable": true,
+      "name": "Heroeyebrow",
+      "nestedDataDefinitionFields": [],
+      "readOnly": false,
+      "repeatable": false,
+      "required": false,
+      "showLabel": true,
+      "tip": {
+        "ar_SA": "",
+        "en_US": ""
+      }
+    },
+    {
+      "customProperties": {
+        "labelAtStructureLevel": true,
+        "hideField": false,
+        "autocomplete": false,
+        "dataType": "string",
+        "tooltip": {
+          "ar_SA": "",
+          "en_US": ""
+        },
+        "requireConfirmation": false,
+        "displayStyle": "singleline",
+        "visibilityExpression": "",
+        "options": {},
+        "nativeField": false,
+        "fieldReference": "Herotitle",
+        "placeholder": {
+          "ar_SA": "",
+          "en_US": ""
+        },
+        "direction": [
+          "vertical"
+        ]
+      },
+      "defaultValue": {
+        "ar_SA": "",
+        "en_US": ""
+      },
+      "fieldType": "text",
+      "indexType": "keyword",
+      "indexable": true,
+      "label": {
+        "ar_SA": "",
+        "en_US": "Hero title"
+      },
+      "localizable": true,
+      "name": "Herotitle",
+      "nestedDataDefinitionFields": [],
+      "readOnly": false,
+      "repeatable": false,
+      "required": false,
+      "showLabel": true,
+      "tip": {
+        "ar_SA": "",
+        "en_US": ""
+      }
+    },
+    {
+      "customProperties": {
+        "labelAtStructureLevel": true,
+        "hideField": false,
+        "autocomplete": false,
+        "dataType": "string",
+        "tooltip": {
+          "ar_SA": "",
+          "en_US": ""
+        },
+        "requireConfirmation": false,
+        "displayStyle": "singleline",
+        "visibilityExpression": "",
+        "options": {},
+        "nativeField": false,
+        "fieldReference": "Heroquote",
+        "placeholder": {
+          "ar_SA": "",
+          "en_US": ""
+        },
+        "direction": [
+          "vertical"
+        ]
+      },
+      "defaultValue": {
+        "ar_SA": "",
+        "en_US": ""
+      },
+      "fieldType": "text",
+      "indexType": "keyword",
+      "indexable": true,
+      "label": {
+        "ar_SA": "",
+        "en_US": "CEO quote"
+      },
+      "localizable": true,
+      "name": "Heroquote",
+      "nestedDataDefinitionFields": [],
+      "readOnly": false,
+      "repeatable": true,
+      "required": false,
+      "showLabel": true,
+      "tip": {
+        "ar_SA": "",
+        "en_US": ""
+      }
+    },
+    {
+      "customProperties": {
+        "visibilityExpression": "",
+        "labelAtStructureLevel": true,
+        "dataType": "image",
+        "nativeField": false,
+        "fieldReference": "Heroart"
+      },
+      "defaultValue": {
+        "ar_SA": "",
+        "en_US": ""
+      },
+      "fieldType": "image",
+      "indexType": "keyword",
+      "indexable": true,
+      "label": {
+        "ar_SA": "",
+        "en_US": "Hero art"
+      },
+      "localizable": true,
+      "name": "Heroart",
+      "nestedDataDefinitionFields": [],
+      "readOnly": false,
+      "repeatable": false,
+      "required": false,
+      "showLabel": true,
+      "tip": {
+        "ar_SA": "",
+        "en_US": ""
+      }
+    }
+  ],
+  "dataDefinitionKey": "11966364",
+  "dateCreated": "2026-10-04T10:39:03Z",
+  "dateModified": "2026-10-04T10:39:03Z",
+  "defaultDataLayout": {
+    "dataDefinitionId": 11966365,
+    "dataLayoutFields": {},
+    "dataLayoutKey": "11966364",
+    "dataLayoutPages": [
+      {
+        "dataLayoutRows": [
+          {
+            "dataLayoutColumns": [
+              {
+                "columnSize": 12,
+                "fieldNames": [
+                  "Herobackground"
+                ]
+              }
+            ]
+          },
+          {
+            "dataLayoutColumns": [
+              {
+                "columnSize": 12,
+                "fieldNames": [
+                  "Heroeyebrow"
+                ]
+              }
+            ]
+          },
+          {
+            "dataLayoutColumns": [
+              {
+                "columnSize": 12,
+                "fieldNames": [
+                  "Herotitle"
+                ]
+              }
+            ]
+          },
+          {
+            "dataLayoutColumns": [
+              {
+                "columnSize": 12,
+                "fieldNames": [
+                  "Heroquote"
+                ]
+              }
+            ]
+          },
+          {
+            "dataLayoutColumns": [
+              {
+                "columnSize": 12,
+                "fieldNames": [
+                  "Heroart"
+                ]
+              }
+            ]
+          }
+        ],
+        "description": {
+          "ar_SA": "",
+          "en_US": ""
+        },
+        "title": {
+          "ar_SA": "",
+          "en_US": ""
+        }
+      }
+    ],
+    "dataRules": [],
+    "dateCreated": "2026-10-04T10:39:03Z",
+    "dateModified": "2026-10-04T10:39:03Z",
+    "description": {},
+    "id": 11966367,
+    "name": {
+      "en_US": "Sustainability 2026"
+    },
+    "paginationMode": "single-page",
+    "siteId": 31803,
+    "userId": 10099993
+  },
+  "defaultLanguageId": "en_US",
+  "description": {},
+  "externalReferenceCode": "cda069df-521b-9424-3945-de25dbdaa3bb",
+  "id": 11966365,
+  "name": {
+    "en_US": "Sustainability 2026"
+  },
+  "siteId": 31803,
+  "storageType": "default",
+  "userId": 10099993
+}

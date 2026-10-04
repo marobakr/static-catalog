@@ -1,0 +1,33 @@
+{
+  "contentStructureId": 11966365,
+  "title": "Sustainability 2026",
+  "title_i18n": {
+    "en_US": "Sustainability 2026"
+  },
+  "contentFields": [
+    {
+      "name": "Heroeyebrow",
+      "repeatable": false,
+      "contentFieldValue": {
+        "data": "CEO NOTE"
+      },
+      "nestedContentFields": []
+    },
+    {
+      "name": "Herotitle",
+      "repeatable": false,
+      "contentFieldValue": {
+        "data": "\"At the heart of our progress are our people.\""
+      },
+      "nestedContentFields": []
+    },
+    {
+      "name": "Heroquote",
+      "repeatable": true,
+      "contentFieldValue": {
+        "data": "\"At the heart of our progress are our people. Their expertise and commitment to our purpose are what transform strategy into action. Each milestone we reach is grounded in a shared belief that technology should uplift lives, expand opportunities, and create lasting value for our customers and society. From delivering the widest 5G coverage in Egypt and securing the country's largest-ever spectrum acquisition, to bringing free healthcare to underserved communities through Qawafel El Noor and creating new income for rural women through Ma3aki. This year we proved that technology can do more than connect devices - it can connect people to opportunity.\""
+      },
+      "nestedContentFields": []
+    }
+  ]
+}

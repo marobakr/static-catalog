@@ -12,8 +12,8 @@
 
 const fs = require('fs');
 const path = require('path');
-const { parse, elementChildren, VOID_ELEMENTS } = require('./lib/html-parser');
-const { extract, detectRepeatingGroup, words, humanize, SKIP_TAGS } = require('./extract-fields');
+const { parse, elementChildren, ownText, VOID_ELEMENTS } = require('./lib/html-parser');
+const { extract, detectRepeatingGroup, siblingRuns, backgroundImageUrl, words, humanize, SKIP_TAGS } = require('./extract-fields');
 
 function escapeAttr(value) {
   return String(value).replace(/&/g, '&amp;').replace(/"/g, '&quot;');
@@ -22,6 +22,8 @@ function escapeAttr(value) {
 function openTag(node, overrides = {}) {
   const attrs = { ...node.attrs, ...overrides };
   const rendered = Object.entries(attrs)
+    // The data-lfr-* annotations drive extraction only; they have no meaning in the rendered page.
+    .filter(([k]) => !k.startsWith('data-lfr-'))
     .filter(([, v]) => v !== null && v !== undefined)
     .map(([k, v]) => (v === '' ? ` ${k}` : ` ${k}="${escapeAttr(v)}"`))
     .join('');
@@ -75,10 +77,23 @@ function generate(root, fields) {
   function emit(node, scope, depth) {
     if (!node || node.tag === '#text') return;
     if (SKIP_TAGS.has(node.tag)) return;
-    if ('data-lfr-ignore' in node.attrs) return;
 
     const field = byNode.get(node);
     const pad = indentOf(depth);
+
+    // A background image lives in the style attribute, and the element keeps its children.
+    if (field && field.type === 'image' && node.tag !== 'img' && node.tag !== 'svg' && backgroundImageUrl(node)) {
+      const expr = `\${${pathFor(scope, field.name)}.getData()}`;
+      const style = node.attrs.style.replace(
+        /(background(?:-image)?\s*:[^;]*url\(\s*)(['"]?)([^'")]+)\2(\s*\))/i,
+        `$1$2${expr}$2$4`
+      );
+      const kids = childrenToEmit(node);
+      out.push(`${pad}${openTag(node, { style })}`);
+      kids.forEach((k) => emit(k, scope, depth + 1));
+      out.push(`${pad}</${node.tag}>`);
+      return;
+    }
 
     if (field && field.type !== 'fieldset') {
       if (field.repeatable) {
@@ -94,12 +109,23 @@ function generate(root, fields) {
     if (field && field.type === 'fieldset') {
       const group = detectRepeatingGroup(node);
       const loopVar = field.name;
-      out.push(`${pad}${openTag(node)}`);
-      out.push(`${pad}\t<#list ${pathFor(scope, field.name)}.getSiblings() as ${loopVar}>`);
+
       // Only the first repetition is kept; the rest are produced by the loop.
-      emit(group ? group[0] : node, loopVar, depth + 2);
-      out.push(`${pad}\t</#list>`);
-      out.push(`${pad}</${node.tag}>`);
+      if (group) {
+        out.push(`${pad}${openTag(node)}`);
+        out.push(`${pad}\t<#list ${pathFor(scope, field.name)}.getSiblings() as ${loopVar}>`);
+        emit(group[0], loopVar, depth + 2);
+        out.push(`${pad}\t</#list>`);
+        out.push(`${pad}</${node.tag}>`);
+        return;
+      }
+
+      // The fieldset came from a run of identical siblings, so the node is the repetition itself.
+      out.push(`${pad}<#list ${pathFor(scope, field.name)}.getSiblings() as ${loopVar}>`);
+      out.push(`${pad}\t${openTag(node)}`);
+      childrenToEmit(node).forEach((k) => emit(k, loopVar, depth + 2));
+      out.push(`${pad}\t</${node.tag}>`);
+      out.push(`${pad}</#list>`);
       return;
     }
 
@@ -109,17 +135,28 @@ function generate(root, fields) {
       return;
     }
     if (!kids.length) {
-      out.push(`${pad}${openTag(node)}</${node.tag}>`);
+      out.push(`${pad}${openTag(node)}${ownText(node)}</${node.tag}>`);
       return;
     }
 
     // When the children are repetitions of one repeatable field, the loop replaces them all.
-    const leafGroup = detectRepeatingGroup(node);
-    const emitted = leafGroup && byNode.has(leafGroup[0]) ? [leafGroup[0]] : kids;
-
     out.push(`${pad}${openTag(node)}`);
-    emitted.forEach((k) => emit(k, scope, depth + 1));
+    childrenToEmit(node).forEach((k) => emit(k, scope, depth + 1));
     out.push(`${pad}</${node.tag}>`);
+  }
+
+  /** Drops every repetition after the first, so one <#list> stands in for the whole run. */
+  function childrenToEmit(node) {
+    const leafGroup = detectRepeatingGroup(node);
+    if (leafGroup && byNode.has(leafGroup[0])) return [leafGroup[0]];
+
+    const emitted = [];
+    siblingRuns(node).forEach((run) => {
+      const field = byNode.get(run[0]);
+      if (run.length >= 2 && field && field.repeatable) emitted.push(run[0]);
+      else emitted.push(...run);
+    });
+    return emitted;
   }
 
   const body = (function findBody(n) {

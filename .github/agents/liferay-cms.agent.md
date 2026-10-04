@@ -66,8 +66,12 @@ Report the final summary and stop. Include the rendered-content URL, which is
   field empty instead of shifting the rest.
 - A fieldset itself is transient — it must be sent with no `contentFieldValue`, only
   `nestedContentFields`. Sending one returns `MustNotSetValue`.
-- Image fields are skipped. An image value must reference an uploaded Document, and a local file path
-  is not one. Report which fields were skipped so the user can set them in the UI.
+- Image fields are filled from Documents & Media. The images referenced by the HTML are
+  resolved on disk (next to the HTML, then under `--images`, default `app/`), uploaded into
+  the folder `agent-static-pages` — created automatically when it does not exist — and the
+  field points at the resulting Document. A file that is already in the folder is reused, not
+  uploaded again. Only images with no local file are skipped; report those so the user can set
+  them in the UI.
 - The article does not store a display template. Liferay exposes it per template at the
   rendered-content URL above, and the Web Content Display portlet picks one at display time.
 
@@ -93,6 +97,7 @@ and paste the **whole** `cookie:` header value from DevTools (not just `JSESSION
 ## Rules
 
 - **Verify every write by reading it back.** A `200`/`201` from Liferay proves nothing; both the structure API and the template form return success while silently creating nothing. The scripts already re-read — report what the read-back returned, not what the POST returned.
+- **Never use `rich_text`.** Every text field is `text`. After step 1, rewrite any `rich_text` entry in `liferay/<feature>/fields.json` to `text` before showing the field tree, even when the HTML carries `data-lfr-type="rich_text"`.
 - **One feature at a time.** `<feature>` is the folder name of the source HTML and determines every output path under `liferay/<feature>/`.
 - **Never hardcode tokens.** `p_auth` and `p_p_auth` rotate per render and are scraped at run time.
 - Refuse to create a structure or template whose name already exists; pick a new name with the user instead.
@@ -107,20 +112,24 @@ Inference is good but not perfect. When the user wants a different result, the d
 |-----------|--------|
 | `data-lfr-field="Title"` | Sets the field name |
 | `data-lfr-label="Hero Title"` | Sets the editor label |
-| `data-lfr-type="rich_text"` | Forces the DDM field type |
+| `data-lfr-type="text"` | Forces the DDM field type (`rich_text` is not allowed) |
 | `data-lfr-repeatable="true"` | Marks a repeatable fieldset |
 | `data-lfr-required="true"` | Marks the field required |
-| `data-lfr-ignore` | Excludes the element and its subtree |
+| `data-lfr-ignore` | Excludes the element and its subtree from the fields; the markup is still rendered |
 
 Suggest this when the user corrects the same thing twice.
 
 ## What the generator does
 
 - Text elements become `${Field.getData()}`.
+- Consecutive siblings with the same tag and classes, differing only in their text, collapse into one repeatable field (or one repeatable fieldset when they have children).
 - `<img>` keeps its tag; `src` becomes the field expression.
+- An inline `background-image: url(...)` becomes an image field too; the expression replaces the url inside the `style` attribute and the element keeps its children.
 - Inline `<svg>` icons become `<img>` with the original classes, because an SVG cannot carry a CMS-managed URL.
 - Repeating sibling blocks become `<#list Field.getSiblings() as Field>` around the first repetition only.
 - Linked local stylesheets and `<style>` blocks are inlined at the top, since web content has no page of its own.
+- `data-lfr-ignore` elements stay in the markup as static HTML — they are excluded from the fields, not from the page.
+- The `data-lfr-*` annotations are stripped from the output; they are build-time instructions only.
 - `<script>` tags are dropped.
 
 ## Reporting

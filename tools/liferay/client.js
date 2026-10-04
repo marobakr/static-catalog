@@ -168,6 +168,9 @@ function request(method, urlOrPath, options = {}) {
   if (form) {
     payload = new URLSearchParams(form).toString();
     outHeaders['Content-Type'] = 'application/x-www-form-urlencoded';
+  } else if (Buffer.isBuffer(body)) {
+    // Multipart uploads arrive pre-encoded; the caller owns the Content-Type boundary.
+    payload = body;
   } else if (body !== undefined) {
     payload = typeof body === 'string' ? body : JSON.stringify(body);
     outHeaders['Content-Type'] = outHeaders['Content-Type'] || 'application/json';

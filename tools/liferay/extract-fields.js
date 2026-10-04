@@ -101,6 +101,30 @@ function detectRepeatingGroup(node) {
   return null;
 }
 
+/**
+ * Splits the visible children into contiguous runs of the same signature. A run of 2+ is a
+ * repetition of one pattern even when the parent also holds unrelated children, so sibling
+ * paragraphs that differ only in their text collapse into a single repeatable field.
+ */
+function siblingRuns(node) {
+  const kids = elementChildren(node).filter((k) => !SKIP_TAGS.has(k.tag) && k.tag !== '#text');
+
+  const runs = [];
+  kids.forEach((kid) => {
+    const last = runs[runs.length - 1];
+    if (last && signature(last[0]) === signature(kid)) last.push(kid);
+    else runs.push([kid]);
+  });
+  return runs;
+}
+
+/** The url() of an inline background declaration, which is as much an image as an <img> is. */
+function backgroundImageUrl(node) {
+  const style = (node.attrs && node.attrs.style) || '';
+  const m = /background(?:-image)?\s*:[^;]*url\(\s*(['"]?)([^'")]+)\1\s*\)/i.exec(style);
+  return m ? m[2].trim() : null;
+}
+
 function inferType(node) {
   const tag = node.tag;
   if (tag === 'img') return 'image';
@@ -158,6 +182,8 @@ function extract(root, opts) {
     const annotatedName = node.attrs['data-lfr-field'];
     const annotatedType = node.attrs['data-lfr-type'];
     const annotatedRepeat = node.attrs['data-lfr-repeatable'] === 'true';
+
+    if (!annotatedName) pushBackground(node, sink, ancestorWords);
 
     if (annotatedName && annotatedType !== 'fieldset') {
       const name = pascal(words(annotatedName));
@@ -251,8 +277,87 @@ function extract(root, opts) {
     walkChildren(node, sink, kids.length > 1 ? ancestorWords : mergeWords(ancestorWords, ownWords));
   }
 
+  /** A background image is a field of its own, so the element can still carry children. */
+  function pushBackground(node, sink, ancestorWords) {
+    const url = backgroundImageUrl(node);
+    if (!url) return;
+
+    const { name, label } = uniqueName([...nameWords(node), 'background'], ancestorWords);
+    push(
+      sink,
+      {
+        name,
+        label,
+        type: 'image',
+        required: false,
+        repeatable: false,
+        sample: url.slice(0, 120),
+      },
+      node
+    );
+  }
+
   function walkChildren(node, sink, ancestorWords) {
-    elementChildren(node).forEach((c) => walk(c, sink, ancestorWords));
+    siblingRuns(node).forEach((run) => {
+      if ('data-lfr-ignore' in run[0].attrs) return;
+      if (run.length >= 2) emitRun(run, sink, ancestorWords);
+      else walk(run[0], sink, ancestorWords);
+    });
+  }
+
+  /** A run of identical siblings becomes one repeatable field, or one repeatable fieldset. */
+  function emitRun(run, sink, ancestorWords) {
+    const first = run[0];
+    const annotatedName = first.attrs['data-lfr-field'];
+    const baseWords = annotatedName ? words(annotatedName) : nameWords(first);
+
+    let name;
+    let label;
+    if (annotatedName) {
+      name = pascal(baseWords);
+      used.add(name);
+      label = first.attrs['data-lfr-label'] || humanize(baseWords);
+    } else {
+      ({ name, label } = uniqueName(baseWords, ancestorWords));
+    }
+
+    const nested = [];
+    pushBackground(first, nested, mergeWords(ancestorWords, baseWords));
+    walkChildren(first, nested, mergeWords(ancestorWords, baseWords));
+
+    if (nested.length) {
+      push(
+        sink,
+        {
+          name,
+          label,
+          type: 'fieldset',
+          repeatable: true,
+          required: false,
+          occurrences: run.length,
+          fields: nested,
+        },
+        first
+      );
+      return;
+    }
+
+    const type = first.attrs['data-lfr-type'] || inferType(first);
+    if (!type) return;
+
+    push(
+      sink,
+      {
+        name,
+        label,
+        type,
+        required: first.attrs['data-lfr-required'] === 'true',
+        repeatable: true,
+        occurrences: run.length,
+        sample: textOf(first).slice(0, 120) || undefined,
+      },
+      first
+    );
   }
 
   const body = (function findBody(n) {
@@ -325,4 +430,4 @@ function main() {
 
 if (require.main === module) main();
 
-module.exports = { extract, detectRepeatingGroup, words, pascal, humanize, SKIP_TAGS };
+module.exports = { extract, detectRepeatingGroup, siblingRuns, backgroundImageUrl, words, pascal, humanize, SKIP_TAGS };

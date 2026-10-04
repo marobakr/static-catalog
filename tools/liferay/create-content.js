@@ -7,15 +7,23 @@
 //
 // Repeatable fieldsets are filled from every repetition in the HTML, not just the first.
 //
+// Image fields cannot hold a local path, so the referenced files are uploaded into the
+// Documents & Media folder named by --folder (created on first use) and the field points
+// at the resulting Document.
+//
 // Usage:
 //   node tools/liferay/create-content.js <path-to-html> --structure <id> [--title "..."]
+//                                        [--folder agent-static-pages] [--images app]
 //   add --apply to actually create it
 
 const fs = require('fs');
 const path = require('path');
 const { config, authRequest } = require('./client');
 const { parse, elementChildren, textOf } = require('./lib/html-parser');
-const { extract, detectRepeatingGroup, words, humanize } = require('./extract-fields');
+const { extract, detectRepeatingGroup, backgroundImageUrl, words, humanize } = require('./extract-fields');
+const { ensureFolder, ensureDocument, imageFieldValue } = require('./lib/documents');
+
+const IMAGE_FOLDER = 'agent-static-pages';
 
 function arg(name, fallback) {
   const i = process.argv.indexOf(`--${name}`);
@@ -52,12 +60,25 @@ function counterpart(node, template, member) {
 
 function valueOf(node, type) {
   if (!node) return '';
-  if (type === 'image') return node.attrs.src || '';
+  if (type === 'image') return imageSrc(node);
   if (node.tag === 'input') return node.attrs.value || '';
   return textOf(node).trim();
 }
 
-function build(fields, scopeNode, scopeTemplate, skipped) {
+/** An image is either an <img> or an element with an inline background-image. */
+function imageSrc(node) {
+  if (!node) return '';
+  return node.attrs.src || backgroundImageUrl(node) || '';
+}
+
+/** The file the HTML points at, looked up next to the HTML and then under the images root. */
+function resolveLocal(src, htmlDir, imagesRoot) {
+  if (!src || /^(https?:)?\/\//.test(src) || src.startsWith('data:')) return null;
+  const clean = src.split(/[?#]/)[0];
+  return [path.resolve(htmlDir, clean), path.resolve(imagesRoot, clean)].find((f) => fs.existsSync(f)) || null;
+}
+
+function build(fields, scopeNode, scopeTemplate, images) {
   const out = [];
 
   fields.forEach((field) => {
@@ -74,15 +95,22 @@ function build(fields, scopeNode, scopeTemplate, skipped) {
         out.push({
           name: field.name,
           repeatable: true,
-          nestedContentFields: build(field.fields, member, group[0], skipped),
+          nestedContentFields: build(field.fields, member, group[0], images),
         });
       });
       return;
     }
 
     if (field.type === 'image') {
-      // An image value must reference an uploaded Document; a local file path is not one.
-      skipped.push(field.name);
+      // The value is filled in later, once the file has been uploaded as a Document.
+      const entry = {
+        name: field.name,
+        repeatable: Boolean(field.repeatable),
+        contentFieldValue: {},
+        nestedContentFields: [],
+      };
+      images.push({ field: field.name, src: imageSrc(node), entry });
+      out.push(entry);
       return;
     }
 
@@ -110,6 +138,19 @@ function build(fields, scopeNode, scopeTemplate, skipped) {
   return out;
 }
 
+/** Removes the given field entries from the payload tree, at any depth. */
+function prune(payload, drop) {
+  if (!drop.size) return;
+  (function walk(holder) {
+    const list = holder.contentFields || holder.nestedContentFields;
+    if (!list) return;
+    const kept = list.filter((f) => !drop.has(f));
+    kept.forEach(walk);
+    if (holder.contentFields) holder.contentFields = kept;
+    else holder.nestedContentFields = kept;
+  })(payload);
+}
+
 async function main() {
   const file = process.argv[2];
   if (!file || file.startsWith('--')) {
@@ -129,12 +170,22 @@ async function main() {
 
   const feature = path.basename(path.dirname(path.resolve(file)));
   const title = arg('title', humanize(words(feature)));
+  const folderName = arg('folder', IMAGE_FOLDER);
+  const imagesRoot = path.resolve(arg('images', 'app'));
   const apply = process.argv.includes('--apply');
 
   const root = parse(fs.readFileSync(file, 'utf8'));
   const fields = extract(root, {});
-  const skipped = [];
-  const contentFields = build(fields, null, null, skipped);
+  const images = [];
+  const contentFields = build(fields, null, null, images);
+
+  const htmlDir = path.dirname(path.resolve(file));
+  images.forEach((img) => {
+    img.file = resolveLocal(img.src, htmlDir, imagesRoot);
+  });
+
+  const unresolved = images.filter((i) => !i.file);
+  const resolved = images.filter((i) => i.file);
 
   const payload = {
     contentStructureId: Number(structureId),
@@ -147,20 +198,53 @@ async function main() {
   console.log(`structure : ${structureId}`);
   console.log(`title     : ${title}`);
   console.log(`values    : ${count(contentFields)}`);
-  if (skipped.length) {
-    console.log(`skipped   : ${skipped.join(', ')} (image fields need an uploaded Document)`);
+  console.log(`folder    : ${folderName}`);
+  if (resolved.length) {
+    console.log(`images    : ${resolved.map((i) => `${i.field} <- ${path.relative(process.cwd(), i.file).replace(/\\/g, '/')}`).join(', ')}`);
+  }
+  if (unresolved.length) {
+    console.log(`skipped   : ${unresolved.map((i) => `${i.field} (no local file for "${i.src}")`).join(', ')}`);
   }
 
   const outFile = path.join('liferay', feature, 'content.json');
   fs.mkdirSync(path.dirname(outFile), { recursive: true });
-  fs.writeFileSync(outFile, JSON.stringify(payload, null, 2), 'utf8');
 
   if (!apply) {
+    const { folder } = await ensureFolder(folderName, { apply: false });
+    console.log(folder ? `          folder exists (id ${folder.id})` : '          folder does not exist yet; it will be created');
+    prune(payload, new Set(unresolved.map((i) => i.entry)));
+    fs.writeFileSync(outFile, JSON.stringify(payload, null, 2), 'utf8');
     console.log('');
     console.log(`Dry run. Payload written to ${outFile}`);
     console.log('Re-run with --apply to create the web content.');
     return;
   }
+
+  const { folder, created } = await ensureFolder(folderName);
+  console.log(created ? `          created folder (id ${folder.id})` : `          folder exists (id ${folder.id})`);
+
+  const uploads = new Map();
+  const failed = [];
+  for (const img of resolved) {
+    if (!uploads.has(img.file)) {
+      // One rejected file (size limits, blocked extensions) must not sink the whole article.
+      try {
+        const { document, uploaded } = await ensureDocument(folder.id, img.file);
+        uploads.set(img.file, document);
+        console.log(`          ${uploaded ? 'uploaded' : 'reused  '} ${document.title} (id ${document.id})`);
+      } catch (err) {
+        uploads.set(img.file, null);
+        console.log(`          FAILED   ${path.basename(img.file)}: ${err.message.split('\n')[0]}`);
+      }
+    }
+    const doc = uploads.get(img.file);
+    if (doc) img.entry.contentFieldValue = imageFieldValue(doc);
+    else failed.push(img);
+  }
+
+  // Fields with no usable Document cannot carry a value, so they must not be sent at all.
+  prune(payload, new Set([...unresolved, ...failed].map((i) => i.entry)));
+  fs.writeFileSync(outFile, JSON.stringify(payload, null, 2), 'utf8');
 
   const res = await authRequest('POST', `/o/headless-delivery/v1.0/sites/${config.siteId}/structured-contents`, {
     body: payload,
