@@ -1,0 +1,12 @@
+{
+  "servers": {
+    "figma-design-kit": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "D:/agenticai/figma-design-kit/src/desktop.js",
+        "serve"
+      ]
+    }
+  }
+}
