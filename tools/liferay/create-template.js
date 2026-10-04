@@ -112,19 +112,24 @@ async function main() {
   }
 
   const name = arg('name', path.basename(scriptFile, path.extname(scriptFile)));
+  const updateId = arg('update');
   const description = arg('description', '');
   const locale = config.defaultLocale || 'en_US';
   const apply = process.argv.includes('--apply');
   const script = fs.readFileSync(scriptFile, 'utf8');
 
-  const renderUrl = `${EDIT_PATH}&${NS}classPK=${encodeURIComponent(structureId)}`;
+  // The form must be scraped from the template's own edit render, otherwise the action
+  // adds a new template instead of overwriting the one being edited.
+  const renderUrl = updateId
+    ? `${EDIT_PATH}&${NS}ddmTemplateId=${encodeURIComponent(updateId)}`
+    : `${EDIT_PATH}&${NS}classPK=${encodeURIComponent(structureId)}`;
   const page = await authRequest('GET', renderUrl, { timeout: 45000 });
   if (page.status !== 200) {
     throw new Error(`Could not open the template editor (HTTP ${page.status}).`);
   }
 
   const existing = await findTemplate(name);
-  if (existing) {
+  if (existing && !updateId) {
     throw new Error(`A template named "${name}" already exists (id ${existing.id}). Choose another --name.`);
   }
 
@@ -133,7 +138,8 @@ async function main() {
   const form = {
     [`${NS}formDate`]: hidden.formDate || Date.now(),
     [`${NS}redirect`]: '',
-    [`${NS}ddmTemplateId`]: '0',
+    // A non-zero id makes the same action overwrite that template instead of adding one.
+    [`${NS}ddmTemplateId`]: updateId || '0',
     [`${NS}groupId`]: hidden.groupId || config.siteId,
     [`${NS}classPK`]: structureId,
     [`${NS}saveAndContinue`]: 'false',

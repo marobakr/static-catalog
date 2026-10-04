@@ -1,5 +1,6 @@
 <div id="sustainability-2026" class="sustainability-hero" aria-labelledby="sustainability-hero-title">
-	<div class="sustainability-wave sustainability-wave-top" aria-hidden="true"></div>
+	<div class="sustainability-wave sustainability-wave-top" aria-hidden="true" style="background-image: url('${Wavetop.getData()}');">
+	</div>
 	<section id="sustainability-hero-panel" class="sustainability-hero-panel">
 		<img class="sustainability-hero-background" src="${Herobackground.getData()}" alt="Hero background" aria-hidden="true">
 		<div class="container sustainability-hero-content">
@@ -15,5 +16,6 @@
 			</div>
 		</div>
 	</section>
-	<div class="sustainability-wave sustainability-wave-bottom" aria-hidden="true"></div>
+	<div class="sustainability-wave sustainability-wave-bottom" aria-hidden="true" style="background-image: url('${Wavebottom.getData()}');">
+	</div>
 </div>

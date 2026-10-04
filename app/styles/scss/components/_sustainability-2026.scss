@@ -21,7 +21,7 @@ $sustainability-text: #25282b;
     .sustainability-wave {
         width: 100%;
         height: clamp(18px, 2.8vw, 42px);
-        background: url('../../../images/sustainability/sustainability-wave-strip.png') repeat-x;
+        background-repeat: repeat-x;
         background-size: auto 100%;
 
         &-bottom {
@@ -408,7 +408,8 @@ $sustainability-text: #25282b;
         position: absolute;
         z-index: -2;
         inset: 0;
-        background: url('../../../images/sustainability/sustainability-pillars-background.png') center / cover;
+        background-position: center;
+        background-size: cover;
     }
 
     .sustainability-pillars-label {

@@ -179,6 +179,8 @@ async function main() {
   const apply = argv.includes('--apply');
   const nameIdx = argv.indexOf('--name');
   const siteIdx = argv.indexOf('--site');
+  const updateIdx = argv.indexOf('--update');
+  const updateId = updateIdx !== -1 ? argv[updateIdx + 1] : null;
 
   const doc = JSON.parse(fs.readFileSync(file, 'utf8'));
   const siteId = siteIdx !== -1 ? argv[siteIdx + 1] : config.siteId;
@@ -201,11 +203,34 @@ async function main() {
   console.log(`locales   : ${payload.availableLanguageIds.join(', ')}`);
   console.log(`fields    : ${countFields(payload.dataDefinitionFields)}`);
   console.log(`payload   : ${outFile}`);
+  console.log(`mode      : ${updateId ? `update ${updateId}` : 'create'}`);
   console.log('');
 
   if (!apply) {
     console.log('DRY RUN - nothing was sent to Liferay.');
-    console.log('Review the payload above, then re-run with --apply to create it.');
+    console.log(`Review the payload above, then re-run with --apply to ${updateId ? 'update' : 'create'} it.`);
+    return;
+  }
+
+  // Replacing the definition keeps the id, so the template and existing articles stay attached.
+  if (updateId) {
+    const res = await authRequest('PUT', `/o/data-engine/v2.0/data-definitions/${updateId}`, {
+      body: payload,
+      timeout: 60000,
+    });
+    if (res.status >= 400) {
+      console.error(`FAILED  status ${res.status}`);
+      console.error(String(res.text || '').slice(0, 1500));
+      process.exit(1);
+    }
+
+    const check = await authRequest('GET', `/o/data-engine/v2.0/data-definitions/${updateId}`, { timeout: 45000 });
+    if (check.status !== 200 || !check.json) {
+      console.error('Updated, but reading it back failed. Verify in the UI.');
+      process.exit(1);
+    }
+    console.log(`UPDATED  id=${updateId}  fields=${countFields(check.json.dataDefinitionFields || [])}`);
+    console.log('Verified by reading it back.');
     return;
   }
 

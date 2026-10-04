@@ -16,6 +16,42 @@
   ],
   "dataDefinitionFields": [
     {
+      "name": "Wavetop",
+      "fieldType": "image",
+      "label": {
+        "en_US": "Top wave",
+        "ar_SA": ""
+      },
+      "tip": {
+        "en_US": "",
+        "ar_SA": ""
+      },
+      "localizable": true,
+      "indexable": true,
+      "indexType": "keyword",
+      "readOnly": false,
+      "repeatable": false,
+      "required": false,
+      "showLabel": true,
+      "defaultValue": {
+        "en_US": "",
+        "ar_SA": ""
+      },
+      "nestedDataDefinitionFields": [],
+      "customProperties": {
+        "fieldReference": "Wavetop",
+        "dataType": "image",
+        "labelAtStructureLevel": true,
+        "hideField": false,
+        "nativeField": false,
+        "visibilityExpression": "",
+        "tooltip": {
+          "en_US": "",
+          "ar_SA": ""
+        }
+      }
+    },
+    {
       "name": "Herobackground",
       "fieldType": "image",
       "label": {
@@ -227,6 +263,42 @@
           "ar_SA": ""
         }
       }
+    },
+    {
+      "name": "Wavebottom",
+      "fieldType": "image",
+      "label": {
+        "en_US": "Bottom wave",
+        "ar_SA": ""
+      },
+      "tip": {
+        "en_US": "",
+        "ar_SA": ""
+      },
+      "localizable": true,
+      "indexable": true,
+      "indexType": "keyword",
+      "readOnly": false,
+      "repeatable": false,
+      "required": false,
+      "showLabel": true,
+      "defaultValue": {
+        "en_US": "",
+        "ar_SA": ""
+      },
+      "nestedDataDefinitionFields": [],
+      "customProperties": {
+        "fieldReference": "Wavebottom",
+        "dataType": "image",
+        "labelAtStructureLevel": true,
+        "hideField": false,
+        "nativeField": false,
+        "visibilityExpression": "",
+        "tooltip": {
+          "en_US": "",
+          "ar_SA": ""
+        }
+      }
     }
   ],
   "defaultDataLayout": {
@@ -247,6 +319,16 @@
           "ar_SA": ""
         },
         "dataLayoutRows": [
+          {
+            "dataLayoutColumns": [
+              {
+                "columnSize": 12,
+                "fieldNames": [
+                  "Wavetop"
+                ]
+              }
+            ]
+          },
           {
             "dataLayoutColumns": [
               {
@@ -293,6 +375,16 @@
                 "columnSize": 12,
                 "fieldNames": [
                   "Heroart"
+                ]
+              }
+            ]
+          },
+          {
+            "dataLayoutColumns": [
+              {
+                "columnSize": 12,
+                "fieldNames": [
+                  "Wavebottom"
                 ]
               }
             ]

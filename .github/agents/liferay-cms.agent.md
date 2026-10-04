@@ -98,6 +98,7 @@ and paste the **whole** `cookie:` header value from DevTools (not just `JSESSION
 
 - **Verify every write by reading it back.** A `200`/`201` from Liferay proves nothing; both the structure API and the template form return success while silently creating nothing. The scripts already re-read — report what the read-back returned, not what the POST returned.
 - **Never use `rich_text`.** Every text field is `text`. After step 1, rewrite any `rich_text` entry in `liferay/<feature>/fields.json` to `text` before showing the field tree, even when the HTML carries `data-lfr-type="rich_text"`.
+- **No image may live in the SCSS.** A `background-image` declared in a stylesheet is invisible to the extractor and can never be edited in the CMS. Every image belongs in the markup — an `<img>` tag, or an inline `style="background-image: url(...)"` on the element — so it becomes a field in the structure, the template and the web content. If a feature's images are in the SCSS, move them to inline styles before running step 1 and say so.
 - **One feature at a time.** `<feature>` is the folder name of the source HTML and determines every output path under `liferay/<feature>/`.
 - **Never hardcode tokens.** `p_auth` and `p_p_auth` rotate per render and are scraped at run time.
 - Refuse to create a structure or template whose name already exists; pick a new name with the user instead.

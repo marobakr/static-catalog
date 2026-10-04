@@ -10,6 +10,13 @@
   ],
   "fields": [
     {
+      "name": "Wavetop",
+      "label": "Top wave",
+      "type": "image",
+      "required": false,
+      "repeatable": false
+    },
+    {
       "name": "Herobackground",
       "label": "Hero background",
       "type": "image",
@@ -44,6 +51,13 @@
     {
       "name": "Heroart",
       "label": "Hero art",
+      "type": "image",
+      "required": false,
+      "repeatable": false
+    },
+    {
+      "name": "Wavebottom",
+      "label": "Bottom wave",
       "type": "image",
       "required": false,
       "repeatable": false
