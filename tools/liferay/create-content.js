@@ -58,8 +58,9 @@ function counterpart(node, template, member) {
   return descendants(member).filter((n) => signature(n) === sig)[occurrence] || null;
 }
 
-function valueOf(node, type) {
+function valueOf(node, type, field) {
   if (!node) return '';
+  if (field && field.linkUrl) return node.attrs.href || '';
   if (type === 'image') return imageSrc(node);
   if (node.tag === 'input') return node.attrs.value || '';
   return textOf(node).trim();
@@ -120,7 +121,7 @@ function build(fields, scopeNode, scopeTemplate, images) {
         out.push({
           name: field.name,
           repeatable: true,
-          contentFieldValue: { data: valueOf(member, field.type) },
+          contentFieldValue: { data: valueOf(member, field.type, field) },
           nestedContentFields: [],
         });
       });
@@ -130,7 +131,7 @@ function build(fields, scopeNode, scopeTemplate, images) {
     out.push({
       name: field.name,
       repeatable: false,
-      contentFieldValue: { data: valueOf(node, field.type) },
+      contentFieldValue: { data: valueOf(node, field.type, field) },
       nestedContentFields: [],
     });
   });

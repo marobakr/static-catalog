@@ -387,6 +387,7 @@ Write these as you build the HTML, on the elements that will hold editable conte
 What to annotate:
 
 - Headings, paragraphs, labels, values, button text → `data-lfr-type="text"`, or `rich_text` for long body copy
+- `<a>` → annotate it once; the extractor adds a second field `<Name>Url` for the `href`, so the destination is editable too
 - `<img>` and inline `<svg>` icons → `data-lfr-type="image"`
 - **Never put an image in the SCSS.** A `background-image` in a stylesheet cannot become a field, so declare it inline on the element — `style="background-image: url(...)"` — and the extractor turns it into an image field the editor can change.
 - The **container** of repeating cards/rows → `data-lfr-field` + `data-lfr-type="fieldset"` + `data-lfr-repeatable="true"`, and annotate the fields inside the first repetition only

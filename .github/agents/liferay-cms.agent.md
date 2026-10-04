@@ -123,6 +123,7 @@ Suggest this when the user corrects the same thing twice.
 ## What the generator does
 
 - Text elements become `${Field.getData()}`.
+- Every `<a>` becomes two fields: the link text, and `<Name>Url` for the destination. The generator writes the url expression into `href`, so an editor can change where a link points without touching the template.
 - Consecutive siblings with the same tag and classes, differing only in their text, collapse into one repeatable field (or one repeatable fieldset when they have children).
 - `<img>` keeps its tag; `src` becomes the field expression.
 - An inline `background-image: url(...)` becomes an image field too; the expression replaces the url inside the `style` attribute and the element keeps its children.

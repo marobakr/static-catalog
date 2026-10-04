@@ -188,13 +188,21 @@ function extract(root, opts) {
     if (annotatedName && annotatedType !== 'fieldset') {
       const name = pascal(words(annotatedName));
       used.add(name);
+      const label = node.attrs['data-lfr-label'] || humanize(words(annotatedName));
+      const required = node.attrs['data-lfr-required'] === 'true';
+
+      if (node.tag === 'a' && !annotatedRepeat) {
+        pushLink(node, sink, name, label, required);
+        return;
+      }
+
       push(
         sink,
         {
           name,
-          label: node.attrs['data-lfr-label'] || humanize(words(annotatedName)),
+          label,
           type: annotatedType || inferType(node) || 'text',
-          required: node.attrs['data-lfr-required'] === 'true',
+          required,
           repeatable: annotatedRepeat,
           sample: textOf(node).slice(0, 120) || undefined,
         },
@@ -258,6 +266,12 @@ function extract(root, opts) {
 
     if (type && (kids.length === 0 || type === 'image')) {
       const { name, label } = uniqueName(ownWords, ancestorWords);
+
+      if (node.tag === 'a') {
+        pushLink(node, sink, name, label, false);
+        return;
+      }
+
       const sample = type === 'image' ? node.attrs.src || node.attrs.alt : textOf(node);
       push(
         sink,
@@ -295,6 +309,38 @@ function extract(root, opts) {
       },
       node
     );
+  }
+
+  /** A link is two things an editor changes independently: the words and the destination. */
+  function pushLink(node, sink, name, label, required) {
+    let urlName = `${name}Url`;
+    let n = 2;
+    while (used.has(urlName)) urlName = `${name}Url${n++}`;
+    used.add(urlName);
+
+    const text = {
+      name,
+      label,
+      type: 'text',
+      required,
+      repeatable: false,
+      sample: textOf(node).slice(0, 120) || undefined,
+    };
+    const url = {
+      name: urlName,
+      label: `${label} link`,
+      type: 'text',
+      required: false,
+      repeatable: false,
+      sample: node.attrs.href || undefined,
+    };
+
+    // The generator renders both from the same <a>, and only the text field owns the node.
+    Object.defineProperty(text, 'urlField', { value: url, enumerable: false });
+    Object.defineProperty(url, 'linkUrl', { value: true, enumerable: false });
+
+    push(sink, text, node);
+    push(sink, url, node);
   }
 
   function walkChildren(node, sink, ancestorWords) {

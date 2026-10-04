@@ -43,7 +43,8 @@ function generate(root, fields) {
   const byNode = new Map();
   (function index(list) {
     list.forEach((f) => {
-      if (f.node) byNode.set(f.node, f);
+      // A link's url field shares the <a>; the text field is the one that renders it.
+      if (f.node && !f.linkUrl) byNode.set(f.node, f);
       if (f.fields) index(f.fields);
     });
   })(fields);
@@ -68,6 +69,12 @@ function generate(root, fields) {
 
     if (node.tag === 'input') {
       out.push(`${pad}${openTag(node, { value: expr })}`);
+      return;
+    }
+
+    if (node.tag === 'a' && field.urlField) {
+      const href = `\${${pathFor(scope, field.urlField.name)}.getData()}`;
+      out.push(`${pad}${openTag(node, { href })}${expr}</a>`);
       return;
     }
 
