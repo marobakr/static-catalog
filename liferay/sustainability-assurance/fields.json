@@ -1,0 +1,86 @@
+{
+  "feature": "sustainability-assurance",
+  "source": "liferay/sustainability-assurance/source.html",
+  "structureName": "Sustainability Assurance",
+  "contentType": "journal",
+  "defaultLanguageId": "en_US",
+  "availableLanguageIds": [
+    "en_US",
+    "ar_SA"
+  ],
+  "fields": [
+    {
+      "name": "Assurancelabel",
+      "label": "Assurance label",
+      "type": "text",
+      "required": false,
+      "repeatable": false,
+      "sample": "Assurance"
+    },
+    {
+      "name": "Assuranceimage",
+      "label": "Assurance image",
+      "type": "image",
+      "required": false,
+      "repeatable": false
+    },
+    {
+      "name": "Assurancetitle",
+      "label": "Assurance title",
+      "type": "text",
+      "required": false,
+      "repeatable": false,
+      "sample": "Independent Assurance"
+    },
+    {
+      "name": "Assurancedescription",
+      "label": "Assurance description",
+      "type": "text",
+      "required": false,
+      "repeatable": false,
+      "sample": "Ernst & Young Inc conducted limited assurance on select ESG metrics on behalf of Vodacom Group, which encompassed Vodafo"
+    },
+    {
+      "name": "SustainabilityAssuranceLinks",
+      "label": "Sustainability Assurance Links",
+      "type": "fieldset",
+      "repeatable": true,
+      "required": false,
+      "occurrences": 3,
+      "fields": [
+        {
+          "name": "Assurancelink",
+          "label": "Assurance link",
+          "type": "text",
+          "required": false,
+          "repeatable": false,
+          "sample": "Reporting centre"
+        },
+        {
+          "name": "AssurancelinkUrl",
+          "label": "Assurance link link",
+          "type": "text",
+          "required": false,
+          "repeatable": false,
+          "sample": "https://vodacom.com/reporting-centre.php"
+        }
+      ]
+    },
+    {
+      "name": "Assurancecta",
+      "label": "Assurance CTA",
+      "type": "text",
+      "required": false,
+      "repeatable": false,
+      "sample": "View Report"
+    },
+    {
+      "name": "AssurancectaUrl",
+      "label": "Assurance CTA link",
+      "type": "text",
+      "required": false,
+      "repeatable": false,
+      "sample": "https://vodacom.com/reporting-centre.php"
+    }
+  ]
+}
