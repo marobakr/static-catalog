@@ -1,0 +1,81 @@
+{
+  "contentStructureId": 11966598,
+  "title": "Sustainability Contact",
+  "title_i18n": {
+    "en_US": "Sustainability Contact"
+  },
+  "contentFields": [
+    {
+      "name": "Contactwave",
+      "repeatable": false,
+      "contentFieldValue": {
+        "image": {
+          "id": 11966553,
+          "contentUrl": "/documents/31803/11966412/sustainability-contact-wave.png/8027a6d6-a3ec-7e41-5fb6-9efc8a51e604?version=1.0&t=1791116073152&download=true",
+          "contentType": "Document",
+          "fileExtension": "png",
+          "sizeInBytes": 20285,
+          "title": "sustainability-contact-wave",
+          "description": ""
+        }
+      },
+      "nestedContentFields": []
+    },
+    {
+      "name": "Contacttitle",
+      "repeatable": false,
+      "contentFieldValue": {
+        "data": "Contact Point"
+      },
+      "nestedContentFields": []
+    },
+    {
+      "name": "Contactdescription",
+      "repeatable": false,
+      "contentFieldValue": {
+        "data": "For further inquiries regarding the report and its content, please contact the sustainable business team at:"
+      },
+      "nestedContentFields": []
+    },
+    {
+      "name": "Contactemail",
+      "repeatable": false,
+      "contentFieldValue": {
+        "data": "sustainable.business@vodafone.com"
+      },
+      "nestedContentFields": []
+    },
+    {
+      "name": "ContactemailUrl",
+      "repeatable": false,
+      "contentFieldValue": {
+        "data": "mailto:sustainable.business@vodafone.com"
+      },
+      "nestedContentFields": []
+    },
+    {
+      "name": "Contactaddress",
+      "repeatable": false,
+      "contentFieldValue": {
+        "data": ", Vodafone Egypt, C2 Building, Smart Village, Giza, Egypt."
+      },
+      "nestedContentFields": []
+    },
+    {
+      "name": "Contactart",
+      "repeatable": false,
+      "contentFieldValue": {
+        "image": {
+          "id": 11966525,
+          "contentUrl": "/documents/31803/11966412/sustainability-vf-talk.png/4cc524c9-2787-413f-d6fc-285c043f46fd?version=1.0&t=1791116072280&download=true",
+          "contentType": "Document",
+          "fileExtension": "png",
+          "sizeInBytes": 328658,
+          "title": "sustainability-vf-talk",
+          "description": ""
+        }
+      },
+      "nestedContentFields": []
+    }
+  ]
+}

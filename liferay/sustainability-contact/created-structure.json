@@ -1,0 +1,419 @@
+{
+  "availableLanguageIds": [
+    "ar_SA",
+    "en_US"
+  ],
+  "contentType": "journal",
+  "dataDefinitionFields": [
+    {
+      "customProperties": {
+        "visibilityExpression": "",
+        "labelAtStructureLevel": true,
+        "dataType": "image",
+        "nativeField": false,
+        "fieldReference": "Contactwave"
+      },
+      "defaultValue": {
+        "ar_SA": "",
+        "en_US": ""
+      },
+      "fieldType": "image",
+      "indexType": "keyword",
+      "indexable": true,
+      "label": {
+        "ar_SA": "",
+        "en_US": "Contact wave"
+      },
+      "localizable": true,
+      "name": "Contactwave",
+      "nestedDataDefinitionFields": [],
+      "readOnly": false,
+      "repeatable": false,
+      "required": false,
+      "showLabel": true,
+      "tip": {
+        "ar_SA": "",
+        "en_US": ""
+      }
+    },
+    {
+      "customProperties": {
+        "labelAtStructureLevel": true,
+        "hideField": false,
+        "autocomplete": false,
+        "dataType": "string",
+        "tooltip": {
+          "ar_SA": "",
+          "en_US": ""
+        },
+        "requireConfirmation": false,
+        "displayStyle": "singleline",
+        "visibilityExpression": "",
+        "options": {},
+        "nativeField": false,
+        "fieldReference": "Contacttitle",
+        "placeholder": {
+          "ar_SA": "",
+          "en_US": ""
+        },
+        "direction": [
+          "vertical"
+        ]
+      },
+      "defaultValue": {
+        "ar_SA": "",
+        "en_US": ""
+      },
+      "fieldType": "text",
+      "indexType": "keyword",
+      "indexable": true,
+      "label": {
+        "ar_SA": "",
+        "en_US": "Contact title"
+      },
+      "localizable": true,
+      "name": "Contacttitle",
+      "nestedDataDefinitionFields": [],
+      "readOnly": false,
+      "repeatable": false,
+      "required": false,
+      "showLabel": true,
+      "tip": {
+        "ar_SA": "",
+        "en_US": ""
+      }
+    },
+    {
+      "customProperties": {
+        "labelAtStructureLevel": true,
+        "hideField": false,
+        "autocomplete": false,
+        "dataType": "string",
+        "tooltip": {
+          "ar_SA": "",
+          "en_US": ""
+        },
+        "requireConfirmation": false,
+        "displayStyle": "singleline",
+        "visibilityExpression": "",
+        "options": {},
+        "nativeField": false,
+        "fieldReference": "Contactdescription",
+        "placeholder": {
+          "ar_SA": "",
+          "en_US": ""
+        },
+        "direction": [
+          "vertical"
+        ]
+      },
+      "defaultValue": {
+        "ar_SA": "",
+        "en_US": ""
+      },
+      "fieldType": "text",
+      "indexType": "keyword",
+      "indexable": true,
+      "label": {
+        "ar_SA": "",
+        "en_US": "Contact description"
+      },
+      "localizable": true,
+      "name": "Contactdescription",
+      "nestedDataDefinitionFields": [],
+      "readOnly": false,
+      "repeatable": false,
+      "required": false,
+      "showLabel": true,
+      "tip": {
+        "ar_SA": "",
+        "en_US": ""
+      }
+    },
+    {
+      "customProperties": {
+        "labelAtStructureLevel": true,
+        "hideField": false,
+        "autocomplete": false,
+        "dataType": "string",
+        "tooltip": {
+          "ar_SA": "",
+          "en_US": ""
+        },
+        "requireConfirmation": false,
+        "displayStyle": "singleline",
+        "visibilityExpression": "",
+        "options": {},
+        "nativeField": false,
+        "fieldReference": "Contactemail",
+        "placeholder": {
+          "ar_SA": "",
+          "en_US": ""
+        },
+        "direction": [
+          "vertical"
+        ]
+      },
+      "defaultValue": {
+        "ar_SA": "",
+        "en_US": ""
+      },
+      "fieldType": "text",
+      "indexType": "keyword",
+      "indexable": true,
+      "label": {
+        "ar_SA": "",
+        "en_US": "Contact email"
+      },
+      "localizable": true,
+      "name": "Contactemail",
+      "nestedDataDefinitionFields": [],
+      "readOnly": false,
+      "repeatable": false,
+      "required": false,
+      "showLabel": true,
+      "tip": {
+        "ar_SA": "",
+        "en_US": ""
+      }
+    },
+    {
+      "customProperties": {
+        "labelAtStructureLevel": true,
+        "hideField": false,
+        "autocomplete": false,
+        "dataType": "string",
+        "tooltip": {
+          "ar_SA": "",
+          "en_US": ""
+        },
+        "requireConfirmation": false,
+        "displayStyle": "singleline",
+        "visibilityExpression": "",
+        "options": {},
+        "nativeField": false,
+        "fieldReference": "ContactemailUrl",
+        "placeholder": {
+          "ar_SA": "",
+          "en_US": ""
+        },
+        "direction": [
+          "vertical"
+        ]
+      },
+      "defaultValue": {
+        "ar_SA": "",
+        "en_US": ""
+      },
+      "fieldType": "text",
+      "indexType": "keyword",
+      "indexable": true,
+      "label": {
+        "ar_SA": "",
+        "en_US": "Contact email link"
+      },
+      "localizable": true,
+      "name": "ContactemailUrl",
+      "nestedDataDefinitionFields": [],
+      "readOnly": false,
+      "repeatable": false,
+      "required": false,
+      "showLabel": true,
+      "tip": {
+        "ar_SA": "",
+        "en_US": ""
+      }
+    },
+    {
+      "customProperties": {
+        "labelAtStructureLevel": true,
+        "hideField": false,
+        "autocomplete": false,
+        "dataType": "string",
+        "tooltip": {
+          "ar_SA": "",
+          "en_US": ""
+        },
+        "requireConfirmation": false,
+        "displayStyle": "singleline",
+        "visibilityExpression": "",
+        "options": {},
+        "nativeField": false,
+        "fieldReference": "Contactaddress",
+        "placeholder": {
+          "ar_SA": "",
+          "en_US": ""
+        },
+        "direction": [
+          "vertical"
+        ]
+      },
+      "defaultValue": {
+        "ar_SA": "",
+        "en_US": ""
+      },
+      "fieldType": "text",
+      "indexType": "keyword",
+      "indexable": true,
+      "label": {
+        "ar_SA": "",
+        "en_US": "Contact address"
+      },
+      "localizable": true,
+      "name": "Contactaddress",
+      "nestedDataDefinitionFields": [],
+      "readOnly": false,
+      "repeatable": false,
+      "required": false,
+      "showLabel": true,
+      "tip": {
+        "ar_SA": "",
+        "en_US": ""
+      }
+    },
+    {
+      "customProperties": {
+        "visibilityExpression": "",
+        "labelAtStructureLevel": true,
+        "dataType": "image",
+        "nativeField": false,
+        "fieldReference": "Contactart"
+      },
+      "defaultValue": {
+        "ar_SA": "",
+        "en_US": ""
+      },
+      "fieldType": "image",
+      "indexType": "keyword",
+      "indexable": true,
+      "label": {
+        "ar_SA": "",
+        "en_US": "Contact art"
+      },
+      "localizable": true,
+      "name": "Contactart",
+      "nestedDataDefinitionFields": [],
+      "readOnly": false,
+      "repeatable": false,
+      "required": false,
+      "showLabel": true,
+      "tip": {
+        "ar_SA": "",
+        "en_US": ""
+      }
+    }
+  ],
+  "dataDefinitionKey": "11966597",
+  "dateCreated": "2026-10-04T12:52:04Z",
+  "dateModified": "2026-10-04T12:52:04Z",
+  "defaultDataLayout": {
+    "dataDefinitionId": 11966598,
+    "dataLayoutFields": {},
+    "dataLayoutKey": "11966597",
+    "dataLayoutPages": [
+      {
+        "dataLayoutRows": [
+          {
+            "dataLayoutColumns": [
+              {
+                "columnSize": 12,
+                "fieldNames": [
+                  "Contactwave"
+                ]
+              }
+            ]
+          },
+          {
+            "dataLayoutColumns": [
+              {
+                "columnSize": 12,
+                "fieldNames": [
+                  "Contacttitle"
+                ]
+              }
+            ]
+          },
+          {
+            "dataLayoutColumns": [
+              {
+                "columnSize": 12,
+                "fieldNames": [
+                  "Contactdescription"
+                ]
+              }
+            ]
+          },
+          {
+            "dataLayoutColumns": [
+              {
+                "columnSize": 12,
+                "fieldNames": [
+                  "Contactemail"
+                ]
+              }
+            ]
+          },
+          {
+            "dataLayoutColumns": [
+              {
+                "columnSize": 12,
+                "fieldNames": [
+                  "ContactemailUrl"
+                ]
+              }
+            ]
+          },
+          {
+            "dataLayoutColumns": [
+              {
+                "columnSize": 12,
+                "fieldNames": [
+                  "Contactaddress"
+                ]
+              }
+            ]
+          },
+          {
+            "dataLayoutColumns": [
+              {
+                "columnSize": 12,
+                "fieldNames": [
+                  "Contactart"
+                ]
+              }
+            ]
+          }
+        ],
+        "description": {
+          "ar_SA": "",
+          "en_US": ""
+        },
+        "title": {
+          "ar_SA": "",
+          "en_US": ""
+        }
+      }
+    ],
+    "dataRules": [],
+    "dateCreated": "2026-10-04T12:52:04Z",
+    "dateModified": "2026-10-04T12:52:04Z",
+    "description": {},
+    "id": 11966600,
+    "name": {
+      "en_US": "Sustainability Contact"
+    },
+    "paginationMode": "single-page",
+    "siteId": 31803,
+    "userId": 10099993
+  },
+  "defaultLanguageId": "en_US",
+  "description": {},
+  "externalReferenceCode": "2e8e5293-7bf3-017a-81ad-7d9830a119fb",
+  "id": 11966598,
+  "name": {
+    "en_US": "Sustainability Contact"
+  },
+  "siteId": 31803,
+  "storageType": "default",
+  "userId": 10099993
+}

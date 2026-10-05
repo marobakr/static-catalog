@@ -65,19 +65,32 @@ function multipart(fileName, buffer, contentType) {
   return { boundary, body: Buffer.concat([head, buffer, tail]) };
 }
 
-/** Uploads the file unless a document of the same title is already in the folder. */
+/** Finds a document in the folder by file name, which Liferay may store with or without its extension. */
+async function findDocument(folderId, fileName) {
+  const base = fileName.replace(/\.[^.]+$/, '');
+  for (let page = 1; page <= 20; page++) {
+    const res = await authRequest(
+      'GET',
+      `/o/headless-delivery/v1.0/document-folders/${folderId}/documents?page=${page}&pageSize=100`,
+      { timeout: 45000 }
+    );
+    if (res.status !== 200 || !res.json || !Array.isArray(res.json.items)) return null;
+
+    const hit = res.json.items.find(
+      (d) => d.title === fileName || d.title === base || String(d.contentUrl || '').includes(fileName)
+    );
+    if (hit) return hit;
+    if (page >= (res.json.lastPage || 1)) return null;
+  }
+  return null;
+}
+
+/** Uploads the file unless a document of the same file name is already in the folder. */
 async function ensureDocument(folderId, filePath) {
   const title = path.basename(filePath);
-  const filter = encodeURIComponent(`title eq '${odataQuote(title)}'`);
-  const found = await authRequest(
-    'GET',
-    `/o/headless-delivery/v1.0/document-folders/${folderId}/documents?filter=${filter}&pageSize=1`,
-    { timeout: 45000 }
-  );
 
-  if (found.status === 200 && found.json && Array.isArray(found.json.items) && found.json.items.length) {
-    return { document: found.json.items[0], uploaded: false };
-  }
+  const found = await findDocument(folderId, title);
+  if (found) return { document: found, uploaded: false };
 
   const { boundary, body } = multipart(title, fs.readFileSync(filePath), mimeOf(filePath));
   const res = await authRequest('POST', `/o/headless-delivery/v1.0/document-folders/${folderId}/documents`, {
@@ -85,6 +98,13 @@ async function ensureDocument(folderId, filePath) {
     headers: { 'Content-Type': `multipart/form-data; boundary=${boundary}` },
     timeout: 120000,
   });
+
+  // A 409 means someone else's naming scheme matched where the lookup did not.
+  if (res.status === 409) {
+    const existing = await findDocument(folderId, title);
+    if (existing) return { document: existing, uploaded: false };
+  }
+
   if (res.status >= 400 || !res.json) {
     const reason = (res.json && (res.json.title || res.json.detail)) || String(res.text || '').slice(0, 200);
     throw new Error(`Upload of ${title} failed (HTTP ${res.status}): ${reason}`);

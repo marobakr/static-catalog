@@ -20,7 +20,7 @@
     {
       "name": "Herotitle",
       "label": "Hero title",
-      "type": "rich_text",
+      "type": "text",
       "required": false,
       "repeatable": false,
       "sample": "\"At the heart of our progress are our people.\""
@@ -28,7 +28,7 @@
     {
       "name": "Heroquote",
       "label": "CEO quote",
-      "type": "rich_text",
+      "type": "text",
       "required": false,
       "repeatable": false,
       "sample": "\"At the heart of our progress are our people. Their expertise and commitment to our purpose are what transform strategy "
@@ -52,7 +52,7 @@
     {
       "name": "Contactdescription",
       "label": "Contact description",
-      "type": "rich_text",
+      "type": "text",
       "required": false,
       "repeatable": false,
       "sample": "For further inquiries regarding the report and its content, please contact the sustainable business team at: sustainable"
@@ -83,7 +83,7 @@
     {
       "name": "Assurancedescription",
       "label": "Assurance description",
-      "type": "rich_text",
+      "type": "text",
       "required": false,
       "repeatable": false,
       "sample": "Ernst & Young Inc conducted limited assurance on select ESG metrics on behalf of Vodacom Group, which encompassed Vodafo"
@@ -115,7 +115,7 @@
     {
       "name": "Pillarsdescription",
       "label": "Pillars description",
-      "type": "rich_text",
+      "type": "text",
       "required": false,
       "repeatable": false,
       "sample": "Our three purpose pillars work as one. Every connection, every innovation, and every action we take adds to a single, bi"
@@ -146,7 +146,7 @@
         {
           "name": "Peoplepillardescription",
           "label": "People pillar description",
-          "type": "rich_text",
+          "type": "text",
           "required": false,
           "repeatable": false,
           "sample": "We close the digital divide so that everyone, regardless of who they are or where they live, can benefit from connectivi"
