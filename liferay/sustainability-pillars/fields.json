@@ -1,0 +1,92 @@
+{
+  "feature": "sustainability-pillars",
+  "source": "liferay/sustainability-pillars/source.html",
+  "structureName": "Sustainability Pillars",
+  "contentType": "journal",
+  "defaultLanguageId": "en_US",
+  "availableLanguageIds": [
+    "en_US",
+    "ar_SA"
+  ],
+  "fields": [
+    {
+      "name": "Pillarsbackground",
+      "label": "Pillars background",
+      "type": "image",
+      "required": false,
+      "repeatable": false
+    },
+    {
+      "name": "Pillarslabel",
+      "label": "Pillars label",
+      "type": "text",
+      "required": false,
+      "repeatable": false,
+      "sample": "Our Pillars"
+    },
+    {
+      "name": "Pillarstitle",
+      "label": "Pillars title",
+      "type": "text",
+      "required": false,
+      "repeatable": false,
+      "sample": "Our Mission is to Connect Everyone."
+    },
+    {
+      "name": "Pillarsdescription",
+      "label": "Pillars description",
+      "type": "text",
+      "required": false,
+      "repeatable": false,
+      "sample": "Our three purpose pillars work as one. Every connection, every innovation, and every action we take adds to a single, bi"
+    },
+    {
+      "name": "SustainabilityPillar",
+      "label": "Sustainability Pillar",
+      "type": "fieldset",
+      "repeatable": true,
+      "required": false,
+      "occurrences": 3,
+      "fields": [
+        {
+          "name": "Pillarimage",
+          "label": "Pillar image",
+          "type": "image",
+          "required": false,
+          "repeatable": false
+        },
+        {
+          "name": "Pillartitle",
+          "label": "Pillar title",
+          "type": "text",
+          "required": false,
+          "repeatable": false,
+          "sample": "Empowering People"
+        },
+        {
+          "name": "Pillardescription",
+          "label": "Pillar description",
+          "type": "text",
+          "required": false,
+          "repeatable": false,
+          "sample": "We close the digital divide so that everyone, regardless of who they are or where they live, can benefit from connectivi"
+        },
+        {
+          "name": "Pillarlink",
+          "label": "Pillar link",
+          "type": "text",
+          "required": false,
+          "repeatable": false
+        },
+        {
+          "name": "PillarlinkUrl",
+          "label": "Pillar link link",
+          "type": "text",
+          "required": false,
+          "repeatable": false,
+          "sample": "https://www.vodafone.com.eg/sustainability/people"
+        }
+      ]
+    }
+  ]
+}

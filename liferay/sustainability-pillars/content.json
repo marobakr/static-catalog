@@ -1,0 +1,211 @@
+{
+  "contentStructureId": 11967423,
+  "title": "Sustainability Pillars",
+  "title_i18n": {
+    "en_US": "Sustainability Pillars"
+  },
+  "contentFields": [
+    {
+      "name": "Pillarsbackground",
+      "repeatable": false,
+      "contentFieldValue": {
+        "image": {
+          "id": 11967398,
+          "contentUrl": "/documents/31803/11966412/sustainability-pillars-background22.jpeg/4f11550c-0204-a394-d76e-dbda7aeab252?version=1.0&t=1791184049684&download=true",
+          "contentType": "Document",
+          "fileExtension": "jpeg",
+          "sizeInBytes": 99613,
+          "title": "sustainability-pillars-background22",
+          "description": ""
+        }
+      },
+      "nestedContentFields": []
+    },
+    {
+      "name": "Pillarslabel",
+      "repeatable": false,
+      "contentFieldValue": {
+        "data": "Our Pillars"
+      },
+      "nestedContentFields": []
+    },
+    {
+      "name": "Pillarstitle",
+      "repeatable": false,
+      "contentFieldValue": {
+        "data": "Our Mission is to Connect Everyone."
+      },
+      "nestedContentFields": []
+    },
+    {
+      "name": "Pillarsdescription",
+      "repeatable": false,
+      "contentFieldValue": {
+        "data": "Our three purpose pillars work as one. Every connection, every innovation, and every action we take adds to a single, bigger picture of progress: for people, for the planet, and for the trust that holds it all together."
+      },
+      "nestedContentFields": []
+    },
+    {
+      "name": "SustainabilityPillar",
+      "repeatable": true,
+      "nestedContentFields": [
+        {
+          "name": "Pillarimage",
+          "repeatable": false,
+          "contentFieldValue": {
+            "image": {
+              "id": 11967410,
+              "contentUrl": "/documents/31803/11966412/sustainability-pillar-card.png/8e94d197-6549-06db-45d3-eb98ccf3b1e9?version=1.0&t=1791184151523&download=true",
+              "contentType": "Document",
+              "fileExtension": "png",
+              "sizeInBytes": 79768,
+              "title": "sustainability-pillar-card",
+              "description": ""
+            }
+          },
+          "nestedContentFields": []
+        },
+        {
+          "name": "Pillartitle",
+          "repeatable": false,
+          "contentFieldValue": {
+            "data": "Empowering People"
+          },
+          "nestedContentFields": []
+        },
+        {
+          "name": "Pillardescription",
+          "repeatable": false,
+          "contentFieldValue": {
+            "data": "We close the digital divide so that everyone, regardless of who they are or where they live, can benefit from connectivity, opportunity, and inclusion."
+          },
+          "nestedContentFields": []
+        },
+        {
+          "name": "Pillarlink",
+          "repeatable": false,
+          "contentFieldValue": {
+            "data": ""
+          },
+          "nestedContentFields": []
+        },
+        {
+          "name": "PillarlinkUrl",
+          "repeatable": false,
+          "contentFieldValue": {
+            "data": "https://www.vodafone.com.eg/sustainability/people"
+          },
+          "nestedContentFields": []
+        }
+      ]
+    },
+    {
+      "name": "SustainabilityPillar",
+      "repeatable": true,
+      "nestedContentFields": [
+        {
+          "name": "Pillarimage",
+          "repeatable": false,
+          "contentFieldValue": {
+            "image": {
+              "id": 11967410,
+              "contentUrl": "/documents/31803/11966412/sustainability-pillar-card.png/8e94d197-6549-06db-45d3-eb98ccf3b1e9?version=1.0&t=1791184151523&download=true",
+              "contentType": "Document",
+              "fileExtension": "png",
+              "sizeInBytes": 79768,
+              "title": "sustainability-pillar-card",
+              "description": ""
+            }
+          },
+          "nestedContentFields": []
+        },
+        {
+          "name": "Pillartitle",
+          "repeatable": false,
+          "contentFieldValue": {
+            "data": "Protecting the Planet"
+          },
+          "nestedContentFields": []
+        },
+        {
+          "name": "Pillardescription",
+          "repeatable": false,
+          "contentFieldValue": {
+            "data": "We reduce our own environmental footprint while helping our customers reduce theirs, building a lower-carbon network for a more sustainable Egypt."
+          },
+          "nestedContentFields": []
+        },
+        {
+          "name": "Pillarlink",
+          "repeatable": false,
+          "contentFieldValue": {
+            "data": ""
+          },
+          "nestedContentFields": []
+        },
+        {
+          "name": "PillarlinkUrl",
+          "repeatable": false,
+          "contentFieldValue": {
+            "data": "https://www.vodafone.com.eg/sustainability/planet"
+          },
+          "nestedContentFields": []
+        }
+      ]
+    },
+    {
+      "name": "SustainabilityPillar",
+      "repeatable": true,
+      "nestedContentFields": [
+        {
+          "name": "Pillarimage",
+          "repeatable": false,
+          "contentFieldValue": {
+            "image": {
+              "id": 11967410,
+              "contentUrl": "/documents/31803/11966412/sustainability-pillar-card.png/8e94d197-6549-06db-45d3-eb98ccf3b1e9?version=1.0&t=1791184151523&download=true",
+              "contentType": "Document",
+              "fileExtension": "png",
+              "sizeInBytes": 79768,
+              "title": "sustainability-pillar-card",
+              "description": ""
+            }
+          },
+          "nestedContentFields": []
+        },
+        {
+          "name": "Pillartitle",
+          "repeatable": false,
+          "contentFieldValue": {
+            "data": "Maintaining Trust"
+          },
+          "nestedContentFields": []
+        },
+        {
+          "name": "Pillardescription",
+          "repeatable": false,
+          "contentFieldValue": {
+            "data": "We strive to earn trust in everything we do - protecting our customers, their data, and the integrity of every service we deliver."
+          },
+          "nestedContentFields": []
+        },
+        {
+          "name": "Pillarlink",
+          "repeatable": false,
+          "contentFieldValue": {
+            "data": ""
+          },
+          "nestedContentFields": []
+        },
+        {
+          "name": "PillarlinkUrl",
+          "repeatable": false,
+          "contentFieldValue": {
+            "data": "https://www.vodafone.com.eg/sustainability/trust"
+          },
+          "nestedContentFields": []
+        }
+      ]
+    }
+  ]
+}

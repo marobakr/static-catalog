@@ -1,0 +1,581 @@
+{
+  "name": {
+    "en_US": "Sustainability Pillars",
+    "ar_SA": ""
+  },
+  "description": {
+    "en_US": "",
+    "ar_SA": ""
+  },
+  "contentType": "journal",
+  "storageType": "default",
+  "defaultLanguageId": "en_US",
+  "availableLanguageIds": [
+    "en_US",
+    "ar_SA"
+  ],
+  "dataDefinitionFields": [
+    {
+      "name": "Pillarsbackground",
+      "fieldType": "image",
+      "label": {
+        "en_US": "Pillars background",
+        "ar_SA": ""
+      },
+      "tip": {
+        "en_US": "",
+        "ar_SA": ""
+      },
+      "localizable": true,
+      "indexable": true,
+      "indexType": "keyword",
+      "readOnly": false,
+      "repeatable": false,
+      "required": false,
+      "showLabel": true,
+      "defaultValue": {
+        "en_US": "",
+        "ar_SA": ""
+      },
+      "nestedDataDefinitionFields": [],
+      "customProperties": {
+        "fieldReference": "Pillarsbackground",
+        "dataType": "image",
+        "labelAtStructureLevel": true,
+        "hideField": false,
+        "nativeField": false,
+        "visibilityExpression": "",
+        "tooltip": {
+          "en_US": "",
+          "ar_SA": ""
+        }
+      }
+    },
+    {
+      "name": "Pillarslabel",
+      "fieldType": "text",
+      "label": {
+        "en_US": "Pillars label",
+        "ar_SA": ""
+      },
+      "tip": {
+        "en_US": "",
+        "ar_SA": ""
+      },
+      "localizable": true,
+      "indexable": true,
+      "indexType": "keyword",
+      "readOnly": false,
+      "repeatable": false,
+      "required": false,
+      "showLabel": true,
+      "defaultValue": {
+        "en_US": "",
+        "ar_SA": ""
+      },
+      "nestedDataDefinitionFields": [],
+      "customProperties": {
+        "fieldReference": "Pillarslabel",
+        "dataType": "string",
+        "labelAtStructureLevel": true,
+        "hideField": false,
+        "nativeField": false,
+        "visibilityExpression": "",
+        "tooltip": {
+          "en_US": "",
+          "ar_SA": ""
+        },
+        "displayStyle": "singleline",
+        "placeholder": {
+          "en_US": "",
+          "ar_SA": ""
+        },
+        "autocomplete": false,
+        "requireConfirmation": false,
+        "direction": [
+          "vertical"
+        ],
+        "options": {}
+      }
+    },
+    {
+      "name": "Pillarstitle",
+      "fieldType": "text",
+      "label": {
+        "en_US": "Pillars title",
+        "ar_SA": ""
+      },
+      "tip": {
+        "en_US": "",
+        "ar_SA": ""
+      },
+      "localizable": true,
+      "indexable": true,
+      "indexType": "keyword",
+      "readOnly": false,
+      "repeatable": false,
+      "required": false,
+      "showLabel": true,
+      "defaultValue": {
+        "en_US": "",
+        "ar_SA": ""
+      },
+      "nestedDataDefinitionFields": [],
+      "customProperties": {
+        "fieldReference": "Pillarstitle",
+        "dataType": "string",
+        "labelAtStructureLevel": true,
+        "hideField": false,
+        "nativeField": false,
+        "visibilityExpression": "",
+        "tooltip": {
+          "en_US": "",
+          "ar_SA": ""
+        },
+        "displayStyle": "singleline",
+        "placeholder": {
+          "en_US": "",
+          "ar_SA": ""
+        },
+        "autocomplete": false,
+        "requireConfirmation": false,
+        "direction": [
+          "vertical"
+        ],
+        "options": {}
+      }
+    },
+    {
+      "name": "Pillarsdescription",
+      "fieldType": "text",
+      "label": {
+        "en_US": "Pillars description",
+        "ar_SA": ""
+      },
+      "tip": {
+        "en_US": "",
+        "ar_SA": ""
+      },
+      "localizable": true,
+      "indexable": true,
+      "indexType": "keyword",
+      "readOnly": false,
+      "repeatable": false,
+      "required": false,
+      "showLabel": true,
+      "defaultValue": {
+        "en_US": "",
+        "ar_SA": ""
+      },
+      "nestedDataDefinitionFields": [],
+      "customProperties": {
+        "fieldReference": "Pillarsdescription",
+        "dataType": "string",
+        "labelAtStructureLevel": true,
+        "hideField": false,
+        "nativeField": false,
+        "visibilityExpression": "",
+        "tooltip": {
+          "en_US": "",
+          "ar_SA": ""
+        },
+        "displayStyle": "singleline",
+        "placeholder": {
+          "en_US": "",
+          "ar_SA": ""
+        },
+        "autocomplete": false,
+        "requireConfirmation": false,
+        "direction": [
+          "vertical"
+        ],
+        "options": {}
+      }
+    },
+    {
+      "name": "SustainabilityPillar",
+      "fieldType": "fieldset",
+      "label": {
+        "en_US": "Sustainability Pillar",
+        "ar_SA": ""
+      },
+      "tip": {
+        "en_US": "",
+        "ar_SA": ""
+      },
+      "localizable": true,
+      "indexable": false,
+      "indexType": "keyword",
+      "readOnly": false,
+      "repeatable": true,
+      "required": false,
+      "showLabel": true,
+      "defaultValue": {
+        "en_US": "",
+        "ar_SA": ""
+      },
+      "nestedDataDefinitionFields": [
+        {
+          "name": "Pillarimage",
+          "fieldType": "image",
+          "label": {
+            "en_US": "Pillar image",
+            "ar_SA": ""
+          },
+          "tip": {
+            "en_US": "",
+            "ar_SA": ""
+          },
+          "localizable": true,
+          "indexable": true,
+          "indexType": "keyword",
+          "readOnly": false,
+          "repeatable": false,
+          "required": false,
+          "showLabel": true,
+          "defaultValue": {
+            "en_US": "",
+            "ar_SA": ""
+          },
+          "nestedDataDefinitionFields": [],
+          "customProperties": {
+            "fieldReference": "Pillarimage",
+            "dataType": "image",
+            "labelAtStructureLevel": true,
+            "hideField": false,
+            "nativeField": false,
+            "visibilityExpression": "",
+            "tooltip": {
+              "en_US": "",
+              "ar_SA": ""
+            }
+          }
+        },
+        {
+          "name": "Pillartitle",
+          "fieldType": "text",
+          "label": {
+            "en_US": "Pillar title",
+            "ar_SA": ""
+          },
+          "tip": {
+            "en_US": "",
+            "ar_SA": ""
+          },
+          "localizable": true,
+          "indexable": true,
+          "indexType": "keyword",
+          "readOnly": false,
+          "repeatable": false,
+          "required": false,
+          "showLabel": true,
+          "defaultValue": {
+            "en_US": "",
+            "ar_SA": ""
+          },
+          "nestedDataDefinitionFields": [],
+          "customProperties": {
+            "fieldReference": "Pillartitle",
+            "dataType": "string",
+            "labelAtStructureLevel": true,
+            "hideField": false,
+            "nativeField": false,
+            "visibilityExpression": "",
+            "tooltip": {
+              "en_US": "",
+              "ar_SA": ""
+            },
+            "displayStyle": "singleline",
+            "placeholder": {
+              "en_US": "",
+              "ar_SA": ""
+            },
+            "autocomplete": false,
+            "requireConfirmation": false,
+            "direction": [
+              "vertical"
+            ],
+            "options": {}
+          }
+        },
+        {
+          "name": "Pillardescription",
+          "fieldType": "text",
+          "label": {
+            "en_US": "Pillar description",
+            "ar_SA": ""
+          },
+          "tip": {
+            "en_US": "",
+            "ar_SA": ""
+          },
+          "localizable": true,
+          "indexable": true,
+          "indexType": "keyword",
+          "readOnly": false,
+          "repeatable": false,
+          "required": false,
+          "showLabel": true,
+          "defaultValue": {
+            "en_US": "",
+            "ar_SA": ""
+          },
+          "nestedDataDefinitionFields": [],
+          "customProperties": {
+            "fieldReference": "Pillardescription",
+            "dataType": "string",
+            "labelAtStructureLevel": true,
+            "hideField": false,
+            "nativeField": false,
+            "visibilityExpression": "",
+            "tooltip": {
+              "en_US": "",
+              "ar_SA": ""
+            },
+            "displayStyle": "singleline",
+            "placeholder": {
+              "en_US": "",
+              "ar_SA": ""
+            },
+            "autocomplete": false,
+            "requireConfirmation": false,
+            "direction": [
+              "vertical"
+            ],
+            "options": {}
+          }
+        },
+        {
+          "name": "Pillarlink",
+          "fieldType": "text",
+          "label": {
+            "en_US": "Pillar link",
+            "ar_SA": ""
+          },
+          "tip": {
+            "en_US": "",
+            "ar_SA": ""
+          },
+          "localizable": true,
+          "indexable": true,
+          "indexType": "keyword",
+          "readOnly": false,
+          "repeatable": false,
+          "required": false,
+          "showLabel": true,
+          "defaultValue": {
+            "en_US": "",
+            "ar_SA": ""
+          },
+          "nestedDataDefinitionFields": [],
+          "customProperties": {
+            "fieldReference": "Pillarlink",
+            "dataType": "string",
+            "labelAtStructureLevel": true,
+            "hideField": false,
+            "nativeField": false,
+            "visibilityExpression": "",
+            "tooltip": {
+              "en_US": "",
+              "ar_SA": ""
+            },
+            "displayStyle": "singleline",
+            "placeholder": {
+              "en_US": "",
+              "ar_SA": ""
+            },
+            "autocomplete": false,
+            "requireConfirmation": false,
+            "direction": [
+              "vertical"
+            ],
+            "options": {}
+          }
+        },
+        {
+          "name": "PillarlinkUrl",
+          "fieldType": "text",
+          "label": {
+            "en_US": "Pillar link link",
+            "ar_SA": ""
+          },
+          "tip": {
+            "en_US": "",
+            "ar_SA": ""
+          },
+          "localizable": true,
+          "indexable": true,
+          "indexType": "keyword",
+          "readOnly": false,
+          "repeatable": false,
+          "required": false,
+          "showLabel": true,
+          "defaultValue": {
+            "en_US": "",
+            "ar_SA": ""
+          },
+          "nestedDataDefinitionFields": [],
+          "customProperties": {
+            "fieldReference": "PillarlinkUrl",
+            "dataType": "string",
+            "labelAtStructureLevel": true,
+            "hideField": false,
+            "nativeField": false,
+            "visibilityExpression": "",
+            "tooltip": {
+              "en_US": "",
+              "ar_SA": ""
+            },
+            "displayStyle": "singleline",
+            "placeholder": {
+              "en_US": "",
+              "ar_SA": ""
+            },
+            "autocomplete": false,
+            "requireConfirmation": false,
+            "direction": [
+              "vertical"
+            ],
+            "options": {}
+          }
+        }
+      ],
+      "customProperties": {
+        "fieldReference": "SustainabilityPillar",
+        "dataType": "",
+        "labelAtStructureLevel": true,
+        "hideField": false,
+        "nativeField": false,
+        "visibilityExpression": "",
+        "tooltip": {
+          "en_US": "",
+          "ar_SA": ""
+        },
+        "rows": [
+          {
+            "columns": [
+              {
+                "size": 12,
+                "fields": [
+                  "Pillarimage"
+                ]
+              }
+            ]
+          },
+          {
+            "columns": [
+              {
+                "size": 12,
+                "fields": [
+                  "Pillartitle"
+                ]
+              }
+            ]
+          },
+          {
+            "columns": [
+              {
+                "size": 12,
+                "fields": [
+                  "Pillardescription"
+                ]
+              }
+            ]
+          },
+          {
+            "columns": [
+              {
+                "size": 12,
+                "fields": [
+                  "Pillarlink"
+                ]
+              }
+            ]
+          },
+          {
+            "columns": [
+              {
+                "size": 12,
+                "fields": [
+                  "PillarlinkUrl"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "defaultDataLayout": {
+    "name": {
+      "en_US": "Sustainability Pillars",
+      "ar_SA": ""
+    },
+    "paginationMode": "single-page",
+    "dataRules": [],
+    "dataLayoutPages": [
+      {
+        "title": {
+          "en_US": "",
+          "ar_SA": ""
+        },
+        "description": {
+          "en_US": "",
+          "ar_SA": ""
+        },
+        "dataLayoutRows": [
+          {
+            "dataLayoutColumns": [
+              {
+                "columnSize": 12,
+                "fieldNames": [
+                  "Pillarsbackground"
+                ]
+              }
+            ]
+          },
+          {
+            "dataLayoutColumns": [
+              {
+                "columnSize": 12,
+                "fieldNames": [
+                  "Pillarslabel"
+                ]
+              }
+            ]
+          },
+          {
+            "dataLayoutColumns": [
+              {
+                "columnSize": 12,
+                "fieldNames": [
+                  "Pillarstitle"
+                ]
+              }
+            ]
+          },
+          {
+            "dataLayoutColumns": [
+              {
+                "columnSize": 12,
+                "fieldNames": [
+                  "Pillarsdescription"
+                ]
+              }
+            ]
+          },
+          {
+            "dataLayoutColumns": [
+              {
+                "columnSize": 12,
+                "fieldNames": [
+                  "SustainabilityPillar"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
