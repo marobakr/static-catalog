@@ -1,11 +1,11 @@
 {
-  "action": "https://10.230.86.226:8443/group/vodafone/~/control_panel/manage?p_p_id=com_liferay_journal_web_portlet_JournalPortlet&p_p_lifecycle=1&p_p_state=maximized&p_p_mode=view&_com_liferay_journal_web_portlet_JournalPortlet_javax.portlet.action=%2Fjournal%2Fadd_ddm_template&_com_liferay_journal_web_portlet_JournalPortlet_mvcPath=%2Fedit_ddm_template.jsp&p_p_auth=1RBvx1A6",
+  "action": "https://cms-admin.internal.eg.vodafone.com/group/vodafone/~/control_panel/manage?p_p_id=com_liferay_journal_web_portlet_JournalPortlet&p_p_lifecycle=1&p_p_state=maximized&p_p_mode=view&_com_liferay_journal_web_portlet_JournalPortlet_javax.portlet.action=%2Fjournal%2Fadd_ddm_template&_com_liferay_journal_web_portlet_JournalPortlet_mvcPath=%2Fedit_ddm_template.jsp&p_auth=RhdDrAYw&p_p_auth=0xcrHV9O",
   "form": {
-    "_com_liferay_journal_web_portlet_JournalPortlet_formDate": "1791183148015",
+    "_com_liferay_journal_web_portlet_JournalPortlet_formDate": "1791270198084",
     "_com_liferay_journal_web_portlet_JournalPortlet_redirect": "",
     "_com_liferay_journal_web_portlet_JournalPortlet_ddmTemplateId": "0",
     "_com_liferay_journal_web_portlet_JournalPortlet_groupId": "31803",
-    "_com_liferay_journal_web_portlet_JournalPortlet_classPK": "11967355",
+    "_com_liferay_journal_web_portlet_JournalPortlet_classPK": "15335545",
     "_com_liferay_journal_web_portlet_JournalPortlet_saveAndContinue": "false",
     "_com_liferay_journal_web_portlet_JournalPortlet_name": "Sustainability Assurance",
     "_com_liferay_journal_web_portlet_JournalPortlet_name_en_US": "Sustainability Assurance",
