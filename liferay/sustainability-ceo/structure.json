@@ -1,6 +1,6 @@
 {
   "name": {
-    "en_US": "Sustainability 2026",
+    "en_US": "sustainability-ceo",
     "ar_SA": ""
   },
   "description": {
@@ -303,7 +303,7 @@
   ],
   "defaultDataLayout": {
     "name": {
-      "en_US": "Sustainability 2026",
+      "en_US": "sustainability-ceo",
       "ar_SA": ""
     },
     "paginationMode": "single-page",

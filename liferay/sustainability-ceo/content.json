@@ -1,8 +1,8 @@
 {
-  "contentStructureId": 11966365,
-  "title": "Sustainability 2026",
+  "contentStructureId": 15335686,
+  "title": "sustainability-ceo",
   "title_i18n": {
-    "en_US": "Sustainability 2026"
+    "en_US": "sustainability-ceo"
   },
   "contentFields": [
     {
@@ -10,12 +10,12 @@
       "repeatable": false,
       "contentFieldValue": {
         "image": {
-          "id": 11966467,
-          "contentUrl": "/documents/31803/11966412/sustainability-wave-strip.png/2679677d-7478-9fa5-4c1f-374ca020cc18?version=1.0&t=1791115027626&download=true",
+          "id": 15335522,
+          "contentUrl": "/documents/31803/15334376/sustainability-wave-strip.png/3cf9fe8c-b87b-263f-ec1b-30a5323c5745?version=1.0&t=1791269551346&download=true",
           "contentType": "Document",
           "fileExtension": "png",
           "sizeInBytes": 41832,
-          "title": "sustainability-wave-strip.png",
+          "title": "sustainability-wave-strip",
           "description": ""
         }
       },
@@ -50,12 +50,12 @@
       "repeatable": false,
       "contentFieldValue": {
         "image": {
-          "id": 11966467,
-          "contentUrl": "/documents/31803/11966412/sustainability-wave-strip.png/2679677d-7478-9fa5-4c1f-374ca020cc18?version=1.0&t=1791115027626&download=true",
+          "id": 15335522,
+          "contentUrl": "/documents/31803/15334376/sustainability-wave-strip.png/3cf9fe8c-b87b-263f-ec1b-30a5323c5745?version=1.0&t=1791269551346&download=true",
           "contentType": "Document",
           "fileExtension": "png",
           "sizeInBytes": 41832,
-          "title": "sustainability-wave-strip.png",
+          "title": "sustainability-wave-strip",
           "description": ""
         }
       },

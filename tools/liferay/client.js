@@ -84,10 +84,14 @@ function readCredential(target) {
   }
 }
 
+// cmdkey.exe truncates/rejects long values, so a full cookie header cannot go through it.
 function saveCredential(target, user, secret) {
-  execFileSync('cmdkey.exe', [`/add:${target}`, `/user:${user}`, `/pass:${secret}`], {
-    stdio: ['pipe', 'pipe', 'pipe'],
-  });
+  const psScript = path.join(__dirname, '..', 'write-credential.ps1');
+  execFileSync(
+    'powershell',
+    ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', psScript, target, user],
+    { input: secret, encoding: 'utf8', stdio: ['pipe', 'pipe', 'inherit'] }
+  );
 }
 
 function certNames(cert) {

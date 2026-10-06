@@ -69,7 +69,7 @@ if (command === 'save-oauth-secret') {
   return;
 }
 if (command === 'save-cookie') {
-  promptSecret('the browser JSESSIONID cookie', CRED_COOKIE, 'session');
+  promptSecret('the whole browser "cookie:" header value', CRED_COOKIE, 'session');
   return;
 }
 
