@@ -14,7 +14,7 @@ const http = require('http');
 const tls = require('tls');
 const fs = require('fs');
 const path = require('path');
-const { execSync } = require('child_process');
+const { execFileSync, execSync } = require('child_process');
 
 const CONFIG_DIR = path.join(__dirname, '..', '..', 'liferay');
 const CONFIG_FILE = path.join(CONFIG_DIR, 'config.json');
@@ -85,7 +85,7 @@ function readCredential(target) {
 }
 
 function saveCredential(target, user, secret) {
-  execSync(`cmdkey /generic:${target} /user:${user} /pass:${secret}`, {
+  execFileSync('cmdkey.exe', [`/add:${target}`, `/user:${user}`, `/pass:${secret}`], {
     stdio: ['pipe', 'pipe', 'pipe'],
   });
 }
