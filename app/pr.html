@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="description" content="" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Home</title>
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <!-- Place favicon.ico in the root directory -->
+  <!-- build:css styles/style.css -->
+  <link href="styles/style.css" rel="stylesheet" />
+  <!-- endbuild -->
+
+</head>
+
+<body dir="ltr">
+  @@include('partials/nudge.html')
+
+  @@include('partials/header.html')
+
+  <!-- START: Top nudge -------->
+  <div class="d-none" id="js-nudge-topp">
+    <div class="nudge-top-close-icon" onclick="nudgeClose(this)">
+      <svg focusable="false" aria-hidden="true" class="icon icon-2">
+        <use xlink:href="#icon-close"></use>
+      </svg>
+    </div>
+    <div class="container">
+      <div class="row justify-content-between">
+
+        <div class="col-auto nudge-content">
+          <p> Enjoy 400 MBs for free when you download Ana Vodafone app </p>
+          <a class="btn btn-outline-dark" href="#"> Download now </a>
+        </div>
+        <div class="col-auto nudge-image text-center">
+          <img src="./images/home/nudge.png" title="" alt="" />
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- END: Top nudge -------->
+  <!--------- START: New Carousel --------->
+  <!-- <div id="new-carousel-container" class="new-carousel-container d-none">
+      <div class="new-carousel-item new-carousel-mySlides fade">
+        <div class="row align-items-center m-0">
+          <div class="col-lg-6 p-0 order-1 order-lg-0">
+            <div class="new-carousel-content">
+              <div class="new-carousel-content-text">
+                <h2 class="new-carousel-content-title mb-1">
+                  Main<br />Headline Lorem
+                </h2>
+                <p class="text-3x mb-4">
+                  Vodafone Egypt, the leading mobile network operator in the
+                  country,
+                </p>
+              </div>
+              <button class="btn">Check it now</button>
+            </div>
+          </div>
+          <div class="col-lg-6 p-0">
+            <div class="new-carousel-img bg-aluminium">
+              <img
+                data-src="images/Hero-Moneyback-Mobile.jpg"
+                class="lazy w-100 h-100 img-mob"
+                alt="a cute kitten"
+              />
+              <img
+                data-src="images/Hero-Moneyback.jpg"
+                class="lazy w-100 h-100 img-desktop"
+                alt="a cute kitten"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="new-carousel-item new-carousel-mySlides fade">
+        <div class="row align-items-center m-0">
+          <div class="col-lg-6 p-0 order-1 order-lg-0">
+            <div class="new-carousel-content">
+              <div class="new-carousel-content-text">
+                <h2 class="new-carousel-content-title mb-1">
+                  2Main<br />Headline Lorem
+                </h2>
+                <p class="text-3x mb-4">
+                  2Vodafone Egypt, the leading mobile network operator in the
+                  country,
+                </p>
+              </div>
+              <button class="btn">2Check it now</button>
+            </div>
+          </div>
+          <div class="col-lg-6 p-0">
+            <div class="new-carousel-img bg-aluminium">
+              <img
+                data-src="images/Hero-Moneyback-Mobile.jpg"
+                class="lazy w-100 h-100 img-mob"
+                alt="a cute kitten"
+              />
+              <img
+                data-src="images/Hero-Moneyback.jpg"
+                class="lazy w-100 h-100 img-desktop"
+                alt="a cute kitten"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="new-carousel-arrow" id="new-carousel-arrow">
+        <a class="new-carousel-arrow-prev" onclick="plusSlides(-1)">❮</a>
+        <a class="new-carousel-arrow-next" onclick="plusSlides(1)">❯</a>
+      </div>
+      <div class="new-carousel-dots" id="new-carousel-dots"></div>
+    </div> -->
+  <!-- END: New Carousel -->
+
+  <!--------- START: New Banner --------->
+  <div id="new-carousel-container" class="new-carousel-container">
+    <div class="new-carousel-item new-carousel-mySlides fade">
+      <div class="row align-items-center m-0">
+        <div class="col-lg-6 p-0 order-1 order-lg-0">
+          <div class="new-carousel-content">
+            <div class="new-carousel-content-text">
+              <h2 class="new-carousel-content-title mb-1">
+                Main<br />Headline Lorem
+              </h2>
+              <p class="text-3x mb-4">
+                Vodafone Egypt, the leading mobile network operator in the
+                country,
+              </p>
+            </div>
+            <button class="btn">Check it now</button>
+          </div>
+        </div>
+        <div class="col-lg-6 p-0">
+          <div class="new-carousel-img bg-aluminium">
+            <img data-src="images/Hero-Moneyback-Mobile.jpg" class="lazy w-100 h-100 img-mob" alt="a cute kitten" />
+            <img data-src="images/Hero-Moneyback.jpg" class="lazy w-100 h-100 img-desktop" alt="a cute kitten" />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="new-carousel-arrow" id="new-carousel-arrow">
+      <a class="new-carousel-arrow-prev" onclick="plusSlides(-1)">❮</a>
+      <a class="new-carousel-arrow-next" onclick="plusSlides(1)">❯</a>
+    </div>
+    <div class="new-carousel-dots" id="new-carousel-dots"></div>
+  </div>
+  <!-- END: New Banner -->
+
+  <section class="section">
+    <div class="container">
+      <div class="row">
+        <!--repeate-->
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="card-article card p-0 radius">
+            <!-- horizontal -->
+            <img src="./images/flex-365/article.jpg" class="card-img img-fluid" alt="..." />
+            <div class="card-body mt-3 mb-3 p-3">
+              <div class="card-body-header d-flex justify-content-between align-items-center">
+                <p class="card-text m-0">
+                  <small class="color-anthracite m-end-1 card-date">18 Dec 2023</small>
+                  <span class="color-turquoise font-bold">|</span>
+                  <small class="m-start-1 color-anthracite card-label">Technology news</small>
+                </p>
+                <svg class="icon share-icon">
+                  <use xlink:href="#share-icon"></use>
+                </svg>
+              </div>
+
+              <h4 class="card-body-heading card-title font-bold">
+                Vodafone Egypt Reveals the Winners of its AI-Based
+                Technologies Hackathon to Empower People with Special Needs
+                <svg class="icon arrow-circle-icon">
+                  <use xlink:href="#arrow-circle-icon"></use>
+                </svg>
+              </h4>
+
+              <div class="card-body-content">
+                <p class="card-text d-flex align-items-center">
+                  <svg class="icon clock-icon">
+                    <use xlink:href="#clock-icon"></use>
+                  </svg>
+                  <small class="m-start-2 color-dark-grey">2 minute read</small>
+                </p>
+                <p class="card-text color-black">
+                  Egypt’s largest integrated telecommunications operator,
+                  Vodafone Egypt, announced the winners of its AI Assistive
+                  Tools Hackathon – the first of its kind in the Egyptian
+                  private sector.
+                </p>
+
+                <ul class="card-article-tags">
+                  <li>technology</li>
+                  <li>egypt</li>
+                  <li>hackaton</li>
+                  <li>communications</li>
+                  <li>special needs</li>
+                  <li>AI</li>
+                  <li>empowring</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!--repeate-->
+      </div>
+      <div class="row">
+        <!--repeate-->
+        <div class="col-12">
+          <div class="card-article card p-0 radius horizontal">
+            <!-- horizontal -->
+            <img src="./images/flex-365/article.jpg" class="card-img img-fluid" alt="..." />
+            <div class="card-body mt-3 mb-3 p-3">
+              <div class="card-body-header d-flex justify-content-between align-items-center">
+                <p class="card-text m-0">
+                  <small class="color-anthracite m-end-1 card-date">18 Dec 2023</small>
+                  <span class="color-turquoise font-bold">|</span>
+                  <small class="m-start-1 color-anthracite card-label">Technology news</small>
+                </p>
+                <svg class="icon share-icon">
+                  <use xlink:href="#share-icon"></use>
+                </svg>
+              </div>
+
+              <h4 class="card-body-heading card-title font-bold">
+                Vodafone Egypt Reveals the Winners of its AI-Based
+                Technologies Hackathon to Empower People with Special Needs
+                <svg class="icon arrow-circle-icon">
+                  <use xlink:href="#arrow-circle-icon"></use>
+                </svg>
+              </h4>
+
+              <div class="card-body-content">
+                <p class="card-text d-flex align-items-center">
+                  <svg class="icon clock-icon">
+                    <use xlink:href="#clock-icon"></use>
+                  </svg>
+                  <small class="m-start-2 color-dark-grey">2 minute read</small>
+                </p>
+                <p class="card-text color-black">
+                  Egypt’s largest integrated telecommunications operator,
+                  Vodafone Egypt, announced the winners of its AI Assistive
+                  Tools Hackathon – the first of its kind in the Egyptian
+                  private sector.
+                </p>
+
+                <ul class="card-article-tags">
+                  <li>technology</li>
+                  <li>egypt</li>
+                  <li>hackaton</li>
+                  <li>communications</li>
+                  <li>special needs</li>
+                  <li>AI</li>
+                  <li>empowring</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!--repeate-->
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-black color-white font-bold py-4 text-2x">
+    <div class="container">
+      <div class="row">
+        <div class="col-12">
+          <div class="align-items-center d-flex justify-content-between">
+            <a href="#">Who we are</a>
+            <a href="#">Who we are</a>
+            <a href="#">Who we are</a>
+            <a href="#">Who we are</a>
+            <a href="#">Who we are</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="font-bold text-2x section-md bg-white">
+    <div class="container">
+      <div class="row justify-content-start">
+        <div class="col-12">
+          <div class="section-title mb-0">
+            <h2 class="h3-2x font-bold">Who we are</h2>
+            <h4 class="section-subtitle text-3x">
+              Vodafone Egypt, the leading mobile network operator in the
+              country, has been connecting Egyptians for over two decades. We
+              offer the most advanced technology, serve the largest customer
+              base, and are committed to using our network to empower
+              individuals and communities. As a purpose-driven company, we
+              strive to connect for a better future through sustainable
+              practices, community development initiatives, and innovative
+              digital solutions. From mobile services and internet
+              connectivity to the latest advancements in the Internet of
+              Things,
+            </h4>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- Sustainability Reporting comp -->
+  <section class="section m-3">
+    <div class="container">
+      <div class="row">
+        <!--repeate-->
+        <div class="col-12">
+          <div class="card-article card p-0 radius horizontal row">
+            <!-- horizontal -->
+            <img src="./images/flex-365/voda.png" class="card-img img-fluid  col-md-8 p-0" alt="..." />
+
+            <div class="card-body my-md-3  p-3  col-md-4">
+              <h4 class="card-body-heading card-title font-bold mt-0 mt-md-2">
+                Annual Report 2023 
+              </h4>
+
+              <div class="card-body-content">
+
+                <p class="card-text color-black">
+                  Egypt’s largest integrated telecommunications operator, Vodafone Egypt, announced the winners of its
+                  AI
+                  Assistive Tools Hackathon – the first of its kind in the Egyptian private sector.
+                </p>
+
+                <a href="" class="btn btn-primary w-100 text-center">Download 2023 report</a>
+
+                <a href="" class="btn btn-outline w-100 text-center mt-3">Explore more reports</a>
+
+              </div>
+            </div>
+          </div>
+        </div>
+        <!--repeate-->
+      </div>
+    </div>
+  </section>
+
+  <!-- -------- -->
+
+  <!-- START: Video -->
+  <section class="font-bold text-2x section-md bg-white">
+    <div class="container">
+      <div class="row justify-content-start">
+        <div class="col-12">
+          <div class="section-title">
+            <h2 class="h3-2x font-bold text-center">Who we are</h2>
+          </div>
+
+          <div class="service-card-visual-img large radius overflow-hidden mt-3">
+            <iframe class="w-100 h-100" allowfullscreen="" frameborder="0"
+              src="https://www.youtube.com/embed/MlvjgnH1fUg"></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- END: Video -->
+
+  <!-- NEW HEADER -->
+  <section class="about-header bg-black">
+    <div class="w-100">
+      <div class="container py-3">
+        <ul
+          class="d-flex justify-content-start justify-content-md-center align-items-center list-unstyled about-header-list">
+          <li class="about-header-item-link">
+            <a href="">Our Purpose</a>
+          </li>
+
+          <li class="about-header-item-link">
+            <a href="">Our impact</a>
+          </li>
+          <li class="about-header-item-link">
+            <a href="">Our customers</a>
+          </li>
+
+          <li class="about-header-item-link">
+            <a href="">Sustainability Reporting</a>
+          </li>
+
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- END NEW HEADER -->
+
+  <!-- RAPID COMPONENT -->
+  <section class="section m-3">
+    <div class="container">
+      <div class="row">
+        <div class="img-container col-md-4">
+          <img src="./images/flex-365/square.png" class="card-img img-fluid p-0 radius" alt="..." />
+        </div>
+        <div class="text-container col-md-8 p-3 pt-md-0">
+          <h4 class="card-body-heading card-title font-bold mt-0 mt-lg-2 mb-2">
+            Annual Report 2023 
+          </h4>
+          <p class="card-text color-black">
+            Egypt’s largest integrated telecommunications operator, Vodafone Egypt, announced the winners of its AI
+            Assistive Tools Hackathon – the first of its kind in the Egyptian private sector.
+            Vodafone have deep-rooted partnerships with central government, local authorities, healthcare organisations
+            and the
+          </p>
+          <a href="" class="btn btn-primary px-5 text-center mb-0 col-12 col-md-6 col-lg-4 w-100">CTA</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- END COMPONENT -->
+
+  <!-- Tabs -->
+  <section class="section bg-white">
+
+    <div class="container">
+      <h2 class="h3-2x font-bold">Suitability Reports</h2>
+      <div class="row justify-content-center">
+
+        <div class="col-12">
+          <div class="bg-white p-0 radius">
+
+            <!-- Tabs buttons -->
+            <div class="nav-horizontal">
+              <ul class="nav nav-tabs border-top" role="tablist">
+                <li class="nav-item">
+                  <a class="nav-link px-md-5 active" data-toggle="tab" href="#firstTab" role="tab"
+                    aria-controls="firstTab" aria-selected="true">2004</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link px-md-5" data-toggle="tab" href="#second" role="tab" aria-controls="second"
+                    aria-selected="false">2005</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link px-md-3 px-lg-5" data-toggle="tab" href="#third" role="tab" aria-controls="third"
+                    aria-selected="false">2006</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link px-md-3 px-lg-5" data-toggle="tab" href="#fourth" role="tab" aria-controls="fourth"
+                    aria-selected="false">2007</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link px-md-3 px-lg-5" data-toggle="tab" href="#fifth" role="tab" aria-controls="fifth"
+                    aria-selected="false">2008</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link px-md-3 px-lg-5" data-toggle="tab" href="#last" role="tab" aria-controls="last"
+                    aria-selected="false">2009</a>
+                </li>
+              </ul>
+            </div>
+
+            <div class="tab-content">
+
+              <!-- Tab content | 2004s -->
+              <div class="tab-pane py-4 fade show active" id="firstTab" role="tabpanel" aria-labelledby="firstTab">
+                <div class="row">
+                  <!--repeate-->
+                  <div class="col-lg-6">
+                    <div class="card-article  card radius horizontal p-3 flex-lg-row-reverse row">
+                      <!-- horizontal -->
+
+                      <div class="col-6">
+
+                        <img src="./images/flex-365/article.jpg" class="w-100 card-img img-fit radius" alt="..." />
+
+                      </div>
+
+
+                      <div class="col-6 card-body">
+                        <h4 class="card-body-heading card-title font-bold mt-0 mb-2"> Scottish National Framework
+                          InfographicJPG </h4>
+                        <div class="card-body-content">
+                          <p class="card-text color-black mb-2">
+                            Enjoy speeds up-to 30Mbps and 100Mbps with best prices, Enjoy speeds up-to 30Mbps and
+                            100Mbps with best prices
+                          </p>
+                        </div>
+                        <div class="d-flex flex-column">
+                          <a href="" class="btn-link d-flex">
+                            <span class="color-red">Download report</span>
+                            <svg class="icon clock-icon m-start-1">
+                              <use xlink:href="#download-arrow"></use>
+                            </svg>
+                          </a>
+                          <a href="" class="btn-link d-flex">
+                            <span class="color-red">
+                              View report
+                            </span>
+                            <svg class="icon clock-icon">
+                              <use xlink:href="#next-arrow" xmlns:xlink="http://www.w3.org/1999/xlink"></use>
+                            </svg>
+                          </a>
+
+                        </div>
+                      </div>
+
+                    </div>
+                  </div>
+                  <!--repeate-->
+                  <div class="col-lg-6">
+                    <div class="card-article  card radius horizontal p-3 flex-lg-row-reverse row">
+                      <!-- horizontal -->
+
+                      <div class="col-6">
+
+                        <img src="./images/flex-365/article.jpg" class="w-100 card-img img-fit radius" alt="..." />
+
+                      </div>
+
+
+                      <div class="col-6 card-body">
+                        <h4 class="card-body-heading card-title font-bold mt-0 mb-2"> Scottish National Framework
+                          InfographicJPG </h4>
+                        <div class="card-body-content">
+                          <p class="card-text color-black mb-2">
+                            Enjoy speeds up-to 30Mbps and 100Mbps with best prices, Enjoy speeds up-to 30Mbps and
+                            100Mbps with best prices
+                          </p>
+                        </div>
+                        <div class="d-flex flex-column">
+                          <a href="" class="btn-link d-flex">
+                            <span class="color-red">Download report</span>
+                            <svg class="icon clock-icon m-start-1">
+                              <use xlink:href="#download-arrow"></use>
+                            </svg>
+                          </a>
+                          <a href="" class="btn-link d-flex">
+                            <span class="color-red">
+                              View report
+                            </span>
+                            <svg class="icon clock-icon">
+                              <use xlink:href="#next-arrow" xmlns:xlink="http://www.w3.org/1999/xlink"></use>
+                            </svg>
+                          </a>
+
+                        </div>
+                      </div>
+
+                    </div>
+                  </div>
+                  <!--repeate-->
+                  <div class="col-lg-6">
+                    <div class="card-article  card radius horizontal p-3 flex-lg-row-reverse row">
+                      <!-- horizontal -->
+
+                      <div class="col-6">
+
+                        <img src="./images/flex-365/article.jpg" class="w-100 card-img img-fit radius" alt="..." />
+
+                      </div>
+
+
+                      <div class="col-6 card-body">
+                        <h4 class="card-body-heading card-title font-bold mt-0 mb-2"> Scottish National Framework
+                          InfographicJPG </h4>
+                        <div class="card-body-content">
+                          <p class="card-text color-black mb-2">
+                            Enjoy speeds up-to 30Mbps and 100Mbps with best prices, Enjoy speeds up-to 30Mbps and
+                            100Mbps with best prices
+                          </p>
+                        </div>
+                        <div class="d-flex flex-column">
+                          <a href="" class="btn-link d-flex">
+                            <span class="color-red">Download report</span>
+                            <svg class="icon clock-icon m-start-1">
+                              <use xlink:href="#download-arrow"></use>
+                            </svg>
+                          </a>
+                          <a href="" class="btn-link d-flex">
+                            <span class="color-red">
+                              View report
+                            </span>
+                            <svg class="icon clock-icon">
+                              <use xlink:href="#next-arrow" xmlns:xlink="http://www.w3.org/1999/xlink"></use>
+                            </svg>
+                          </a>
+
+                        </div>
+                      </div>
+
+                    </div>
+                  </div>
+
+                  <!--repeate-->
+                </div>
+
+              </div>
+              <!-- Tab content | Extreme bundles -->
+              <div class="tab-pane p-4 fade" id="second" role="tabpanel" aria-labelledby="second">
+                2005
+              </div>
+              <div class="tab-pane p-4 fade" id="third" role="tabpanel" aria-labelledby="third">
+                2006
+              </div>
+              <div class="tab-pane p-4 fade" id="fourth" role="tabpanel" aria-labelledby="fourth">
+                2007
+              </div>
+              <div class="tab-pane p-4 fade" id="fifth" role="tabpanel" aria-labelledby="fifth">
+                2008
+              </div>
+              <div class="tab-pane p-4 fade" id="last" role="tabpanel" aria-labelledby="last">
+                2009
+              </div>
+
+            </div>
+          </div>
+
+
+
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- End Tabs -->
+
+  <!-- SECOND TABS -->
+  <section class="section">
+
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-12">
+          <div class="p-0 radius">
+            <!-- Tabs buttons -->
+            <div class="nav-horizontal">
+              <ul class="nav nav-tabs justify-content-between border-color-transparent" role="tablist">
+                <li class="nav-item">
+                  <a class="nav-link px-md-5 active" data-toggle="tab" href="#sTabOne" role="tab"
+                    aria-controls="sTabOne" aria-selected="true">Empowering People</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link px-md-5 bg-transparent color-anthracite" data-toggle="tab" href="#sTabTow"
+                    role="tab" aria-controls="sTabTow" aria-selected="false">Empowering People</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link px-md-3 px-lg-5" data-toggle="tab" href="#sTabThree" role="tab"
+                    aria-controls="sTabThree" aria-selected="false">Empowering People</a>
+                </li>
+
+                </li>
+              </ul>
+            </div>
+
+            <div class="tab-content">
+
+              <!-- Tab content  -->
+              <div class="tab-pane p-4 fade show active" id="sTabOne" role="tabpanel" aria-labelledby="sTabOne">
+                <div class="row">
+                  <div class="col-lg-6">
+                    <img src="./images/flex-365/square.png" class="card-img img-fluid p-0 " alt="..." />
+
+                  </div>
+                  <div class="col-lg-6 card-article shadow-none">
+                    <h4 class="card-body-heading card-title color-dark-red font-bold  mt-lg-2 mb-2">
+                      Annual Report 2023 
+                    </h4>
+                    <p>
+                      We seek to connect everyone, regardless of who they are or where they live ,We aim to close
+                      digital divides and help our customers benefit
+                      fully from digitalisation. We support communities, especially
+                      those in need, leaving no-one behind.
+                    </p>
+                    <!-- --repeate-- -->
+                    <div class="d-flex mt-4">
+                      <svg class="icon-3 m-end-1">
+                        <use xlink:href="#fileAssests" xmlns:xlink="http://www.w3.org/1999/xlink"></use>
+                      </svg>
+                      <div>
+                        <h6 class="mb-1 font-bold"> Closing the digital divide</h6>
+                        <p class="mb-1"> Ensuring affordable connectivity, devices and platforms. Ensuring affordable
+                          connectivity.</p>
+
+
+                        <a href="" class="btn-icon color-red btn-pr-learn-more">
+                          Learn more
+                          <svg class="icon clock-icon">
+                            <use xlink:href="#next-arrow" xmlns:xlink="http://www.w3.org/1999/xlink"></use>
+                          </svg>
+                        </a>
+                      </div>
+                    </div>
+                    <!-- --repeate-- -->
+                    <div class="d-flex mt-4">
+                      <svg class="icon-3 m-end-1">
+                        <use xlink:href="#fileAssests" xmlns:xlink="http://www.w3.org/1999/xlink"></use>
+                      </svg>
+                      <div>
+                        <h6 class="mb-1 font-bold"> Closing the digital divide</h6>
+                        <p class="mb-1"> Ensuring affordable connectivity, devices and platforms. Ensuring affordable
+                          connectivity.</p>
+
+
+                        <a href="" class="btn-icon color-red btn-pr-learn-more">
+                          Learn more
+                          <svg class="icon clock-icon">
+                            <use xlink:href="#next-arrow" xmlns:xlink="http://www.w3.org/1999/xlink"></use>
+                          </svg>
+                        </a>
+                      </div>
+
+                    </div>
+                    <!-- --repeate-- -->
+                    <div class="d-flex mt-4">
+                      <svg class="icon-3 m-end-1">
+                        <use xlink:href="#fileAssests" xmlns:xlink="http://www.w3.org/1999/xlink"></use>
+                      </svg>
+                      <div>
+                        <h6 class="mb-1 font-bold"> Closing the digital divide</h6>
+                        <p class="mb-1"> Ensuring affordable connectivity, devices and platforms. Ensuring affordable
+                          connectivity.</p>
+
+
+                        <a href="" class="btn-icon color-red btn-pr-learn-more">
+                          Learn more
+                          <svg class="icon clock-icon">
+                            <use xlink:href="#next-arrow" xmlns:xlink="http://www.w3.org/1999/xlink"></use>
+                          </svg>
+                        </a>
+                      </div>
+
+                    </div>
+                  </div>
+
+                </div>
+
+              </div>
+              <!-- Tab content | Extreme bundles -->
+
+              <div class="tab-pane p-4 fade" id="sTabTow" role="tabpanel" aria-labelledby="sTabTow">
+                second
+              </div>
+              <div class="tab-pane p-4 fade" id="sTabThree" role="tabpanel" aria-labelledby="sTabThree">
+                Third
+              </div>
+
+
+            </div>
+          </div>
+
+
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section m-3">
+    <div class="container">
+      <div class="row">
+        <div class="img-container col-md-4">
+          <img src="./images/flex-365/square.png" class="card-img img-fluid p-0 radius" alt="..." />
+        </div>
+        <div class="text-container col-md-8 p-3 pt-md-0">
+          <h4 class="card-body-heading card-title font-bold mt-0 mt-lg-2 mb-2">
+            Annual Report 2023 
+          </h4>
+          <p class="card-text color-black">
+            Mobile connectivity has transformed into a vital aspect of our daily lives. Being connected in today’s world
+            is essential to remaining up to date on important news, checking in on friends and family, performing most
+            business transactions, booking medical appointments, and many other cornerstones of daily life. Despite
+            this, huge gaps in digital accessibility still exist across Egypt today. A significant proportion of the
+            population does not yet have access to mobile, internet, and digital financial services. Several factors
+            contribute to this ongoing divide. Some remote rural areas suffer from a lack of coverage, limiting access
+            to connectivity for their inhabitants. Additionally, gender gaps in digital connectivity remain prevalent in
+            many areas.
+            Under this sub-pillar,we have 3 main themes:
+            Enhancing coverage for all
+            The first, step in closing the digital divide is ensuring our network coverage reaches all corners of the
+            country. While we recognize and appreciate the significant challenges associated with expanding our network,
+            we remain dedicated to paving the way for change. Through new partnerships and technologies, we have made
+            significant progress over the past year in expanding our infrastructure, delivering reliable connectivity to
+            rural areas. One of our main projects in connecting rural areas is our partnership with Hayah Karima
+            initiative, under the auspices of President Abdel Fattah Al-Sisi, which aims to develop Egyptian lives in
+            Rural Egypt through human, infrastructure and economic development.
+            Providing affordable connectivity, devices and platforms
+            We have tailored a holistic set of offerings ensuring that smartphone ownership is within reach for most
+            members of the community. In FY 2023, we partnered with Samsung Egypt to introduce a fully Egyptian
+            entry-level 4G smartphone. The Samsung Galaxy A04s is Vodafone Egypt’s solution to an affordable device with
+            cutting-edge technology. Afterwards, we have introduced the A05s in FY 2025. We often pair subsidies and
+            financing programmes made specifically for our low-income communities, helping our customers transition from
+            2G/3G to 4G handsets.
+            Another step in ensuring accessibility to digital services is reducing the cost of data, making sure the
+            cost of data is not an obstacle for anyone. In a bid to fight this, we have put in place several initiatives
+            to reduce the cost of data. At a selection of our stores and online, we have introduced discounted contract
+            deals targeting some segments, for example, people with disabilities. We remain vigilant in including
+            accessibility as a key aspect in all our new product and service initiatives.
+            To ensure that no extra funds are spent without the full knowledge and consent of our customers, we also
+            introduced the MoneyBack Guarantee initiative starting in 2022. This platform enables our customers to
+            review their subscriptions, mobile bundle purchases, and rate plans, to identify and cancel any unwanted
+            subscriptions.
+            Connecting and empowering women
+            Access to mobile technology is an essential method to ensure the empowerment of more women in our community.
+            Today, connectivity is a prerequisite to accessing digital financial services, accessing online educational
+            content, searching for employment, and developing skills. Given the essential nature of connectivity for
+            women, and in line with our efforts to continue bridging gender gaps, we have spearheaded several
+            initiatives specifically targeting
+          </p>
+          <a href="" class="btn btn-primary px-5 text-center mb-0 col-12 col-md-6 col-lg-4 w-100">CTA</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- -- -->
+  <section class="section">
+    <div class="container">
+      <div>
+        <img src="./images/flex-365/square.png" class="p-0 radius m-end-md-4 mb-3 article-img" alt="">
+        <div class="">
+          <h4 class="card-body-heading card-title font-bold mt-0 mt-lg-2 mb-2">
+            Annual Report 2023 
+          </h4>
+          <p class="card-text color-black">
+            Mobile connectivity has transformed into a vital aspect of our daily lives. Being connected in today’s world
+            is essential to remaining up to date on important news, checking in on friends and family, performing most
+            business transactions, booking medical appointments, and many other cornerstones of daily life. Despite
+            this, huge gaps in digital accessibility still exist across Egypt today. A significant proportion of the
+            population does not yet have access to mobile, internet, and digital financial services. Several factors
+            contribute to this ongoing divide. Some remote rural areas suffer from a lack of coverage, limiting access
+            to connectivity for their inhabitants. Additionally, gender gaps in digital connectivity remain prevalent in
+            many areas.
+            Under this sub-pillar,we have 3 main themes:
+            Enhancing coverage for all
+            The first, step in closing the digital divide is ensuring our network coverage reaches all corners of the
+            country. While we recognize and appreciate the significant challenges associated with expanding our network,
+            we remain dedicated to paving the way for change. Through new partnerships and technologies, we have made
+            significant progress over the past year in expanding our infrastructure, delivering reliable connectivity to
+            rural areas. One of our main projects in connecting rural areas is our partnership with Hayah Karima
+            initiative, under the auspices of President Abdel Fattah Al-Sisi, which aims to develop Egyptian lives in
+            Rural Egypt through human, infrastructure and economic development.
+            Providing affordable connectivity, devices and platforms
+            We have tailored a holistic set of offerings ensuring that smartphone ownership is within reach for most
+            members of the community. In FY 2023, we partnered with Samsung Egypt to introduce a fully Egyptian
+            entry-level 4G smartphone. The Samsung Galaxy A04s is Vodafone Egypt’s solution to an affordable device with
+            cutting-edge technology. Afterwards, we have introduced the A05s in FY 2025. We often pair subsidies and
+            financing programmes made specifically for our low-income communities, helping our customers transition from
+            2G/3G to 4G handsets.
+            Another step in ensuring accessibility to digital services is reducing the cost of data, making sure the
+            cost of data is not an obstacle for anyone. In a bid to fight this, we have put in place several initiatives
+            to reduce the cost of data. At a selection of our stores and online, we have introduced discounted contract
+            deals targeting some segments, for example, people with disabilities. We remain vigilant in including
+            accessibility as a key aspect in all our new product and service initiatives.
+            To ensure that no extra funds are spent without the full knowledge and consent of our customers, we also
+            introduced the MoneyBack Guarantee initiative starting in 2022. This platform enables our customers to
+            review their subscriptions, mobile bundle purchases, and rate plans, to identify and cancel any unwanted
+            subscriptions.
+            Connecting and empowering women
+            Access to mobile technology is an essential method to ensure the empowerment of more women in our community.
+            Today, connectivity is a prerequisite to accessing digital financial services, accessing online educational
+            content, searching for employment, and developing skills. Given the essential nature of connectivity for
+            women, and in line with our efforts to continue bridging gender gaps, we have spearheaded several
+            initiatives specifically targeting
+          </p>
+          <a href="" class="btn btn-primary px-5 text-center mb-0 col-12 col-md-6 col-lg-4 w-100">CTA</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ------------ -->
+
+  <!-- End Tabs -->
+
+  <!-- START: NEW ABOUT US -->
+  <section class="section bg-white">
+    <div class="container">
+      <div class="row">
+        <div class="col-12 col-md-6 p-end-4">
+          <img class="lazy img-fluid radius"
+            src="./images/sustainability/premium_photo-1664300299678-25f3342ae114 1.png" alt="">
+        </div>
+        <div class="col-12 col-md-6">
+          <h1 class="h1-3x font-bold mb-1">About us</h1>
+          <p class="text-3x">Lorem ipsum dolor sit amet consectetur adipisicing elit. Veniam natus, numquam aut ut iste
+            ducimus dignissimos quas omnis commodi nobis molestiae dicta pariatur ullam nihil, autem maiores asperiores,
+            magni provident Veniam natus, numquam aut ut iste ducimus dignissimos quas omnis commodi nobis molestiae
+            dicta pariatur ullam nihil, autem maiores asperiores, magni provident!</p>
+        </div>
+      </div>
+      <div class="row mt-3">
+        <div class="col-12 col-md-3">
+          <button class="btn btn-primary px-5 mt-2">Read More</button>
+        </div>
+        <div class="col-12 col-md-5">
+          <h2 class="h1-3x font-bold mb-1">Executive Team</h2>
+          <p class="text-3x">Lorem ipsum dolor sit amet consectetur adipisicing elit. Veniam natus, numquam aut ut iste
+          </p>
+
+        </div>
+        <div class="col-12 col-md-4">
+          <img class="lazy img-fluid radius mt-sm-2  mt-md-n4" src="./images/Hero-Moneyback.jpg" alt="">
+          <button class="btn btn-primary px-5 mt-n3 m-start-3">Read More</button>
+
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- END: NEW ABOUT US -->
+  <!-- START: NEWS ROOM -->
+  <section class="section bg-white">
+    <div class="container">
+      <div class="row">
+        <div class="col-12 col-md-6 p-end-4">
+          <img class="lazy img-fluid radius"
+            src="./images/sustainability/premium_photo-1664300299678-25f3342ae114 1.png" alt="">
+        </div>
+        <div class="col-12 col-md-6">
+          <h1 class="h1-3x font-bold mb-1">Newsroom</h1>
+          <p class="text-3x">Lorem ipsum dolor sit amet consectetur adipisicing elit. Veniam natus, numquam aut ut iste
+            ducimus dignissimos quas omnis commodi nobis molestiae dicta pariatur ullam nihil, autem maiores asperiores,
+            magni provident Veniam natus, numquam aut ut iste ducimus dignissimos quas omnis commodi nobis molestiae
+            dicta pariatur ullam nihil, autem maiores asperiores, magni provident!</p>
+        </div>
+        <div class="col-12 col-md-3">
+          <button class="btn btn-primary px-5 mt-2">Read More</button>
+        </div>
+      </div>
+      <div class="row mt-sm-2 mt-md-n5">
+
+        <div class="col-12 col-md-8">
+          <div class="d-flex flex-column  align-items-end  ">
+            <div class="row justify-content-end ">
+              <div class="col-12 col-md-8 ">
+                <h2 class="h1-3x font-bold mb-1">sustainable business</h2>
+              </div>
+            </div>
+            <p class="text-3x">Lorem, ipsum dolor sit amet consectetur adipisicing elit. Ut minima ducimus accusantium
+              exercitationem ratione molestiae. Dolor cumque natus dolore sunt id repudiandae quis harum corrupti,
+              aliquam necessitatibus autem enim molestias. </p>
+
+          </div>
+        </div>
+        <div class="col-12 col-md-4 ">
+          <img class="lazy img-fluid radius mt-sm-2  mt-md-n4" src="./images/Hero-Moneyback.jpg" alt="">
+          <button class="btn btn-primary w-100 mt-n3 ">Read More</button>
+
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- END: NEWS ROOM -->
+
+  <!--Start:  NEw about menu Tabs -->
+  <section class="section bg-white">
+
+    <div class="container">
+      <div class="row ">
+        <div class="col-12 col-md-3 pr-about-nav-section">
+          <!-- Tabs buttons -->
+          <div class="nav-horizontal ">
+            <ul class="nav  border-bottom-0 d-flex flex-column justify-content-start" role="tablist">
+              <li class="nav-item">
+                <a class="nav-link active" data-toggle="tab" href="#our-journy" role="tab" aria-controls="our-journy"
+                  aria-selected="true">Our Journy</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link " data-toggle="tab" href="#Our-Purpose" role="tab" aria-controls="Our-Purpose"
+                  aria-selected="false">Our Purpose</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link " data-toggle="tab" href="#our-spirit" role="tab" aria-controls="our-spirit"
+                  aria-selected="false">Our spirit</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" data-toggle="tab" href="#Our_Ambition" role="tab" aria-controls="Our_Ambition"
+                  aria-selected="false">Our Ambition</a>
+              </li>
+
+            </ul>
+          </div>
+        </div>
+
+
+        <div class="col-12 col-md-9 border-start">
+          <div class="tab-content">
+
+            <div class="tab-pane fade show active" id="our-journy" role="tabpanel" aria-labelledby="our-journy">
+              <div class="tab-section-container">
+                <div>
+                  <img class="img-fit" src="./images/sustainability/69aaf333-2a34-4873-bc96-764050924fd5.jpeg" alt="">
+
+                </div>
+                <div class="mt-3">
+                  <h1 class="h2-2x font-bold text-capitalize mb-2">Our Journy</h1>
+                  <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Reiciendis quasi, pariatur eum officiis
+                    quam vero, mollitia ad reprehenderit assumenda est sed nobis qui adipisci quia, consectetur delectus
+                    dicta maiores quaerat!</p>
+                  <div>
+                    <div class="d-flex">
+                      <div>
+                        <svg class="icon-3 p-2 mx-2">
+                          <use xlink:href="#clock-icon" xmlns:xlink="http://www.w3.org/1999/xlink"></use>
+                        </svg>
+                      </div>
+                      <div>
+                        <h2 class="h4 font-bold mb-2">Lorem ipsum dolor sit amet consectetur adipisicing elit.</h2>
+                        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Impedit tempore soluta minima
+                          accusantium modi, nemo molestiae pariatur? Suscipit, nobis odit reiciendis velit fugit
+                          repellendus rem doloribus magnam obcaecati qui! Iste?</p>
+
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+            <div class="tab-pane p-4 fade" id="Our-Purpose" role="tabpanel" aria-labelledby="Our-Purpose">
+              purpose
+            </div>
+            <div class="tab-pane p-4 fade" id="our-spirit" role="tabpanel" aria-labelledby="our-spirit">
+              spitit
+            </div>
+            <div class="tab-pane p-4 fade" id="Our_Ambition" role="tabpanel" aria-labelledby="Our_Ambition">
+              ambition
+            </div>
+
+
+          </div>
+        </div>
+
+
+
+
+      </div>
+    </div>
+  </section>
+  <!-- End: NEw about menu Tabs -->
+
+  <!-- Start: Browse by year -->
+  <section class="section bg-white">
+    <div class="container">
+      <div class="d-flex  align-items-end">
+        <div>
+          <h2 class="font-bold h3 mb-0">Browse by Year</h2>
+        </div>
+        <div class="m-start-5">
+          <div class="nav-horizontal">
+            <ul class="nav nav-tabs " role="tablist">
+              <li class="nav-item">
+                <a class="nav-link px-md-2  px-lg-3 active" data-toggle="tab" href="#firstTab"
+                  aria-selected="true">2004</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link px-md-2 px-lg-3" data-toggle="tab" href="#second" aria-selected="false">2005</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link px-md-2 px-lg-3" data-toggle="tab" href="#third" aria-selected="false">2006</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link px-md-2 px-lg-3" data-toggle="tab" href="#fourth" aria-selected="false">2007</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link px-md-2 px-lg-3" data-toggle="tab" href="#fifth" aria-selected="false">2008</a>
+              </li>
+
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- End: Browse by year -->
+
+  @@include('partials/footer.html')
+
+
+  <!--------- START: Sticky Bottom Banner --------->
+  <div class="sticky-bottom-banner">
+
+    <!-- Sticky Banner Overlay -->
+    <div class="overlay-container js-sticky-bottom-banner-overlay d-none">
+      <div class="close-icon js-close-sticky-banner">
+        <svg class="icon icon-2 color-dark-grey">
+          <use xlink:href="#icon-close" xmlns:xlink="http://www.w3.org/1999/xlink"></use>
+        </svg>
+      </div>
+      <div class="sticky-banner-overlay-body">
+        <div class="sticky-banner-overlay-img radius-2x">
+          <img data-src="/images/banner-upgrade-spoc.png" class="lazy" alt="Download Ana Vodafone App" />
+        </div>
+        <h4 class="bold color-red">Download ana Vodafone App</h4>
+        <p class="text-2x font-light mb-0">Recharge your balance now from Ana Vodafone app Download it now and enjoy</p>
+      </div>
+    </div>
+
+    <!-- Sticky Banner Bar -->
+    <div class="sticky-banner-bar">
+
+      <div class="sticky-banner-bar-logo">
+        <svg focusable="false" aria-hidden="true" class="icon-6">
+          <use xlink:href="#icon-vodafone-logo"></use>
+        </svg>
+      </div>
+
+      <div class="sticky-banner-bar-text">
+        <p class="mb-0 small-2x">Continue using</p>
+        <p class="mb-0 bold">Ana Vodafone App</p>
+        <p class="mb-0 small-2x">Or download it from your store</p>
+      </div>
+
+      <button class="sticky-banner-bar-btn text-2x">Download now</button>
+    </div>
+
+    <div class="sticky-bottom-banner-backdrop js-sticky-bottom-banner-backdrop d-none"></div>
+  </div>
+  <!--------- END: Sticky Bottom Banner --------->
+
+
+  @@include('partials/svg-symbols.html')
+
+  <!-- <script>
+  var utag_data = {
+    'page_views_event': 'view',
+    'page_name': 'Website:Home-light-static',
+    'page_server': 'web.vodafone.com.eg',
+    'page_type': 'Content',
+    'page_url': location.href,
+    'page_language': 'en',
+    'page_market': 'EG',
+    page_time_code: Date(),
+    visitor_login_status: 'Logged Out'
+  }
+</script> -->
+
+  <!-- Sticky bottom banner - init -->
+  <!-- <script>
+  setTimeout(function(){
+    if ( isMobile() ) {
+      showStickyBannerOverlay();
+  }},20000)
+</script> -->
+
+  @@include('partials/scripts.html')
+</body>
+
+</html>

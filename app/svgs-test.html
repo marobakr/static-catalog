@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="description" content="" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Home</title>
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <!-- Place favicon.ico in the root directory -->
+  <!-- build:css styles/style.css -->
+  <link rel="stylesheet" href="styles/style.css" />
+  <!-- endbuild -->
+</head>
+<body dir="ltr">
+  <!--------- START: SVG --------->
+  <div class="row">
+    <div class="col-12">
+      <h3 class="h3 font-regular mb-0">SVGs:</h3>
+      <p>
+        Put icon in <i class="color-red">svg_multi_src</i> and run
+        <i class="color-red">npm run generate:svg-multicolor-sprite</i>
+      </p>
+    </div>
+    <div class="col-3">
+      <div class="color-aqua-blue">
+        <svg>
+          <use
+            xlink:href="./svgs/svg_multi_output/all-multi.svg#propeller"
+            xmlns:xlink="http://www.w3.org/1999/xlink"
+          ></use>
+        </svg>
+      </div>
+    </div>
+    <div class="col-3">
+      <div class="color-aqua-blue">
+        <svg>
+          <use
+            xlink:href="./svgs/svg_multi_output/all-multi.svg#monitors"
+            xmlns:xlink="http://www.w3.org/1999/xlink"
+          ></use>
+        </svg>
+      </div>
+    </div>
+    <div class="col-3">
+      <div class="color-aqua-blue">
+        <svg>
+          <use
+            xlink:href="./svgs/svg_multi_output/all-multi.svg#space-colony"
+            xmlns:xlink="http://www.w3.org/1999/xlink"
+          ></use>
+        </svg>
+      </div>
+    </div>
+    <div class="col-3">
+      <div class="color-aqua-blue">
+        <svg class="icon">
+          <use
+            xlink:href="./svgs/svg_multi_output/all-multi.svg#close"
+            xmlns:xlink="http://www.w3.org/1999/xlink"
+          ></use>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <!--------- END: SVG --------->
+
+
+
+  @@include('partials/scripts.html')
+
+
+</body>
+</html>
