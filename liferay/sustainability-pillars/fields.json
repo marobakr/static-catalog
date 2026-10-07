@@ -1,7 +1,7 @@
 {
   "feature": "sustainability-pillars",
   "source": "liferay/sustainability-pillars/source.html",
-  "structureName": "Sustainability Pillars",
+  "structureName": "sustainability-pillars",
   "contentType": "journal",
   "defaultLanguageId": "en_US",
   "availableLanguageIds": [

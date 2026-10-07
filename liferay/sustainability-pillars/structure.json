@@ -1,6 +1,6 @@
 {
   "name": {
-    "en_US": "Sustainability Pillars",
+    "en_US": "sustainability-pillars",
     "ar_SA": ""
   },
   "description": {
@@ -508,7 +508,7 @@
   ],
   "defaultDataLayout": {
     "name": {
-      "en_US": "Sustainability Pillars",
+      "en_US": "sustainability-pillars",
       "ar_SA": ""
     },
     "paginationMode": "single-page",

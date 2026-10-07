@@ -16,11 +16,7 @@
 					<div class="sustainability-pillar-card-body">
 						<h4>${SustainabilityPillar.Pillartitle.getData()}</h4>
 						<p>${SustainabilityPillar.Pillardescription.getData()}</p>
-						<a class="sustainability-pillar-arrow" href="${SustainabilityPillar.PillarlinkUrl.getData()}" aria-label="${SustainabilityPillar.Pillarlink.getData()}">
-							<svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="display:block">
-								<path d="M9 5l7 7-7 7" stroke="#E60000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-							</svg>
-						</a>
+						<a class="sustainability-pillar-arrow" href="${SustainabilityPillar.PillarlinkUrl.getData()}">${SustainabilityPillar.Pillarlink.getData()}</a>
 					</div>
 				</article>
 			</#list>
