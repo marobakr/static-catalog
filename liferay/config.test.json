@@ -1,6 +1,6 @@
 {
   "baseUrl": "https://10.230.86.226:8443",
-  "user": "hanan.hamdy@vodafone.com",
+  "user": "user@vodafone.com",
   "credentialTarget": "liferay-test-password",
   "cookieCredentialTarget": "liferay-test-cookie",
   "clientId": "",

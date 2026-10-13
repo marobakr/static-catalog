@@ -18,6 +18,7 @@ const { execFileSync, execSync } = require('child_process');
 
 const CONFIG_DIR = path.join(__dirname, '..', '..', 'liferay');
 const CONFIG_FILE = path.join(CONFIG_DIR, 'config.json');
+const LOCAL_CONFIG_FILE = path.join(CONFIG_DIR, 'config.local.json');
 
 function readJson(file) {
   try {
@@ -27,18 +28,74 @@ function readJson(file) {
   }
 }
 
+function isDummyUser(user) {
+  if (!user || typeof user !== 'string') return true;
+  const trimmed = user.trim().toLowerCase();
+  return (
+    !trimmed ||
+    trimmed === 'user@vodafone.com' ||
+    trimmed === 'user@vodafone.com.eg' ||
+    trimmed.includes('example.com') ||
+    trimmed.includes('dummy') ||
+    trimmed.includes('your-email') ||
+    trimmed.startsWith('<')
+  );
+}
+
+function promptUserEmail() {
+  try {
+    const psCmd = `
+Add-Type -AssemblyName Microsoft.VisualBasic;
+$email = [Microsoft.VisualBasic.Interaction]::InputBox('Enter your Liferay user email:', 'Liferay Authentication', '');
+if ($email) { [Console]::Out.Write($email.Trim()) }
+`;
+    const res = execSync(`powershell -NoProfile -Command "${psCmd.replace(/\r?\n/g, ' ')}"`, {
+      encoding: 'utf8',
+      stdio: ['pipe', 'pipe', 'ignore'],
+    }).trim();
+    return res || null;
+  } catch {
+    return null;
+  }
+}
+
 // LIFERAY_ENV=test overlays liferay/config.test.json onto the base config.
+// liferay/config.local.json (git-ignored) overlays user-specific overrides.
 function loadConfig() {
   const base = readJson(CONFIG_FILE) || {};
   const env = process.env.LIFERAY_ENV;
-  if (!env) return base;
-
-  const overlay = readJson(path.join(CONFIG_DIR, `config.${env}.json`));
-  if (!overlay) {
-    process.stderr.write(`WARNING: LIFERAY_ENV=${env} but liferay/config.${env}.json was not found.\n\n`);
-    return base;
+  let overlay = {};
+  if (env) {
+    const envConfig = readJson(path.join(CONFIG_DIR, `config.${env}.json`));
+    if (!envConfig) {
+      process.stderr.write(`WARNING: LIFERAY_ENV=${env} but liferay/config.${env}.json was not found.\n\n`);
+    } else {
+      overlay = envConfig;
+    }
   }
-  return { ...base, ...overlay };
+
+  const localConfig = readJson(LOCAL_CONFIG_FILE) || {};
+  let merged = { ...base, ...overlay, ...localConfig };
+
+  if (!process.env.LIFERAY_USER && isDummyUser(merged.user)) {
+    const prompted = promptUserEmail();
+    if (prompted) {
+      merged.user = prompted;
+      // Persist to git-ignored config.local.json so the user is only asked once
+      try {
+        fs.writeFileSync(
+          LOCAL_CONFIG_FILE,
+          JSON.stringify({ ...localConfig, user: prompted }, null, 2) + '\n',
+          'utf8'
+        );
+        process.stderr.write(`Saved user email to liferay/config.local.json\n`);
+      } catch {
+        /* ignore write failure */
+      }
+    }
+  }
+
+  return merged;
 }
 
 const config = loadConfig();

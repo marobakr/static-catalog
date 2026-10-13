@@ -1,7 +1,7 @@
 {
   "baseUrl": "https://cms-admin.internal.eg.vodafone.com",
   "tlsAllowedHosts": ["test1.vodafone.com.eg", "qa1.vodafone.com.eg"],
-  "user": "hanan.hamdy@vodafone.com.eg",
+  "user": "user@vodafone.com.eg",
   "clientId": "id-3f433b28-c918-8fb2-bda7-f1d76d9d424",
   "companyId": "20116",
   "siteId": "31803",
