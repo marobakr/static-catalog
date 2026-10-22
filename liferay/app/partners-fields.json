@@ -1,0 +1,37 @@
+{
+  "feature": "app",
+  "source": "liferay/app/partners-source.html",
+  "structureName": "SherketyPartners",
+  "contentType": "journal",
+  "defaultLanguageId": "en_US",
+  "availableLanguageIds": [
+    "en_US",
+    "ar_SA"
+  ],
+  "fields": [
+    {
+      "name": "Partnerstitle",
+      "label": "Partners title",
+      "type": "text",
+      "required": true,
+      "repeatable": false,
+      "sample": "Our Partners"
+    },
+    {
+      "name": "Partnerlogo",
+      "label": "Partner logo",
+      "type": "image",
+      "required": false,
+      "repeatable": true,
+      "occurrences": 5
+    },
+    {
+      "name": "Morepartners",
+      "label": "More partners text",
+      "type": "text",
+      "required": false,
+      "repeatable": false,
+      "sample": "50+ More to Explore on Vodafone Business App"
+    }
+  ]
+}

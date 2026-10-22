@@ -1,0 +1,52 @@
+{
+  "feature": "app",
+  "source": "liferay/app/points-source.html",
+  "structureName": "SherketyPoints",
+  "contentType": "journal",
+  "defaultLanguageId": "en_US",
+  "availableLanguageIds": [
+    "en_US",
+    "ar_SA"
+  ],
+  "fields": [
+    {
+      "name": "Coinsbackground",
+      "label": "Coins background image",
+      "type": "image",
+      "required": false,
+      "repeatable": false
+    },
+    {
+      "name": "Pointstitle",
+      "label": "Points title",
+      "type": "text",
+      "required": true,
+      "repeatable": false,
+      "sample": "View your points"
+    },
+    {
+      "name": "Pointsdescription",
+      "label": "Points description",
+      "type": "text",
+      "required": false,
+      "repeatable": false,
+      "sample": "A new world of rewards awaits you, download Vodafone Business App to access Sherkety now"
+    },
+    {
+      "name": "Viewpointsbutton",
+      "label": "View points button",
+      "type": "text",
+      "required": false,
+      "repeatable": false,
+      "sample": "View points"
+    },
+    {
+      "name": "ViewpointsbuttonUrl",
+      "label": "View points button link",
+      "type": "text",
+      "required": false,
+      "repeatable": false,
+      "sample": "#"
+    }
+  ]
+}

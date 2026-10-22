@@ -20,7 +20,7 @@ const fs = require('fs');
 const path = require('path');
 const { config, authRequest } = require('./client');
 const { parse, elementChildren, textOf } = require('./lib/html-parser');
-const { extract, detectRepeatingGroup, backgroundImageUrl, words, humanize } = require('./extract-fields');
+const { extract, detectRepeatingGroup, siblingRuns, backgroundImageUrl, words, humanize } = require('./extract-fields');
 const { ensureFolder, ensureDocument, imageFieldValue } = require('./lib/documents');
 
 const IMAGE_FOLDER = 'agent-static-pages';
@@ -79,6 +79,18 @@ function resolveLocal(src, htmlDir, imagesRoot) {
   return [path.resolve(htmlDir, clean), path.resolve(imagesRoot, clean)].find((f) => fs.existsSync(f)) || null;
 }
 
+/**
+ * Every repetition a repeatable field stands for. The extractor collapses a contiguous run
+ * of same-signature siblings into one field, so the values have to be read back the same way;
+ * detectRepeatingGroup alone misses runs that sit beside unrelated siblings.
+ */
+function repetitionsOf(node) {
+  if (!node) return [];
+  if (!node.parent) return [node];
+  const run = siblingRuns(node.parent).find((r) => r.includes(node));
+  return run && run.length > 1 ? run : [node];
+}
+
 function build(fields, scopeNode, scopeTemplate, images) {
   const out = [];
 
@@ -90,7 +102,7 @@ function build(fields, scopeNode, scopeTemplate, images) {
         : field.node;
 
     if (field.type === 'fieldset') {
-      const group = detectRepeatingGroup(field.node) || [field.node];
+      const group = detectRepeatingGroup(field.node) || repetitionsOf(field.node);
       group.forEach((member) => {
         // A fieldset is transient: it carries no value of its own, only its children.
         out.push({
@@ -103,21 +115,23 @@ function build(fields, scopeNode, scopeTemplate, images) {
     }
 
     if (field.type === 'image') {
-      // The value is filled in later, once the file has been uploaded as a Document.
-      const entry = {
-        name: field.name,
-        repeatable: Boolean(field.repeatable),
-        contentFieldValue: {},
-        nestedContentFields: [],
-      };
-      images.push({ field: field.name, src: imageSrc(node), entry });
-      out.push(entry);
+      const members = field.repeatable ? repetitionsOf(node) : [node];
+      members.forEach((member) => {
+        // The value is filled in later, once the file has been uploaded as a Document.
+        const entry = {
+          name: field.name,
+          repeatable: Boolean(field.repeatable),
+          contentFieldValue: {},
+          nestedContentFields: [],
+        };
+        images.push({ field: field.name, src: imageSrc(member), entry });
+        out.push(entry);
+      });
       return;
     }
 
     if (field.repeatable) {
-      const group = (node && node.parent && detectRepeatingGroup(node.parent)) || (node ? [node] : []);
-      group.forEach((member) => {
+      repetitionsOf(node).forEach((member) => {
         out.push({
           name: field.name,
           repeatable: true,
@@ -150,6 +164,29 @@ function prune(payload, drop) {
     if (holder.contentFields) holder.contentFields = kept;
     else holder.nestedContentFields = kept;
   })(payload);
+}
+
+async function grantGuestView(contentId) {
+  const endpoint = `/o/headless-delivery/v1.0/structured-contents/${contentId}/permissions`;
+  const permission = await authRequest('PUT', endpoint, {
+    body: [{ roleName: 'Guest', actionIds: ['VIEW'] }],
+    timeout: 45000,
+  });
+
+  if (permission.status >= 400) {
+    throw new Error(`Guest VIEW permission failed (HTTP ${permission.status}): ${(permission.text || '').slice(0, 300)}`);
+  }
+
+  const check = await authRequest('GET', endpoint, {
+    timeout: 45000,
+  });
+
+  const guest = check.json && (check.json.items || []).find(item => item.roleName === 'Guest');
+  if (check.status !== 200 || !guest || !guest.actionIds.includes('VIEW')) {
+    throw new Error(`Guest VIEW permission read-back failed (HTTP ${check.status})`);
+  }
+
+  console.log('guest    : VIEW granted and verified');
 }
 
 async function main() {
@@ -273,6 +310,12 @@ async function main() {
   console.log(`contentId : ${id}`);
   console.log(`key       : ${check.json.key || ''}`);
   console.log(`stored    : ${count(check.json.contentFields || [])} values`);
+  try {
+    await grantGuestView(id);
+  } catch (err) {
+    console.error(`Created, but guest VIEW permission was not granted: ${err.message}`);
+    process.exit(1);
+  }
   console.log('Verified by reading it back.');
 }
 

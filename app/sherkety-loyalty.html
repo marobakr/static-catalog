@@ -16,14 +16,14 @@
   @@include('partials/nudge.html')
   @@include('partials/header.html')
   <main class="">
-    <section class=""
+    <section class="" id="sherkety-hero"
       aria-labelledby="sherkety-hero-title" data-node-id="3699:57626"
       style="min-height: 390px;">
       <img class="img-fluid w-100" src="images/sherkety/hero.png" alt="Sherkety" data-node-id="3699:57633"
         data-lfr-field="HeroImage" data-lfr-label="Hero image" data-lfr-type="image" />
     </section>
 
-    <section aria-labelledby="sherkety-download-title" data-node-id="3699:58053">
+    <section id="sherkety-urls" aria-labelledby="sherkety-download-title" data-node-id="3699:58053">
       <div class="container text-center">
         <h1 id="sherkety-download-title" class="font-bold h4-3x mb-4" data-node-id="3699:58055"
           data-lfr-field="Title" data-lfr-label="Title" data-lfr-type="text" data-lfr-required="true">
@@ -54,7 +54,7 @@
       </div>
     </section>
 
-    <section aria-labelledby="sherkety-partners-title" data-node-id="3699:57655">
+    <section id="sherkety-partners" aria-labelledby="sherkety-partners-title" data-node-id="3699:57655">
       <div class="container text-center">
         <h2 id="sherkety-partners-title" class="font-bold h4-3x mb-4" data-node-id="3699:57657"
           data-lfr-field="PartnersTitle" data-lfr-label="Partners title" data-lfr-type="text"
@@ -63,28 +63,18 @@
         </h2>
 
         <div class="row justify-content-center align-items-center mb-4" data-node-id="3699:57658">
-          <div class="col-12 col-md-4 d-flex align-items-center justify-content-center py-2 mb-3">
-            <img class="img-fluid" src="images/sherkety/partner-1.png" alt="Spinneys" data-node-id="3699:57660"
-              data-lfr-field="Spinneys" data-lfr-label="Spinneys logo" data-lfr-type="image" style="max-height: 75px;" />
-          </div>
-          <div class="col-12 col-md-4 d-flex align-items-center justify-content-center py-2 mb-3">
-            <img class="img-fluid" src="images/sherkety/partner-2.png" alt="B.Tech" data-node-id="3699:57662"
-              data-lfr-field="Btech" data-lfr-label="B.Tech logo" data-lfr-type="image" style="max-height: 44px;" />
-          </div>
-          <div class="col-12 col-md-4 d-flex align-items-center justify-content-center py-2 mb-3">
-            <img class="img-fluid" src="images/sherkety/partner-3.png" alt="DeFacto" data-node-id="3699:57664"
-              data-lfr-field="DeFacto" data-lfr-label="DeFacto logo" data-lfr-type="image" style="max-height: 50px;" />
-          </div>
-          <div class="col-12 col-md-4 d-flex align-items-center justify-content-center py-2 mb-3">
-            <img class="img-fluid" src="images/sherkety/partner-4.png" alt="Tabali Oriental Bistro"
-              data-node-id="3699:57668" data-lfr-field="Tabali" data-lfr-label="Tabali logo" data-lfr-type="image"
-              style="max-height: 90px;" />
-          </div>
-          <div class="col-12 col-md-4 d-flex align-items-center justify-content-center py-2 mb-3">
-            <img class="img-fluid" src="images/sherkety/partner-5.png" alt="La Poire"
-              data-node-id="3699:57671" data-lfr-field="LaPoire" data-lfr-label="La Poire logo" data-lfr-type="image"
-              style="max-height: 105px;" />
-          </div>
+          <img class="col-12 col-md-4 img-fluid d-block mx-auto py-2 mb-3" src="images/sherkety/partner-1.png"
+            alt="Partner" data-node-id="3699:57660" data-lfr-field="PartnerLogo" data-lfr-label="Partner logo"
+            data-lfr-type="image" data-lfr-repeatable="true" style="max-height: 105px;" />
+          <img class="col-12 col-md-4 img-fluid d-block mx-auto py-2 mb-3" src="images/sherkety/partner-2.png"
+            alt="Partner" style="max-height: 105px;" />
+          <img class="col-12 col-md-4 img-fluid d-block mx-auto py-2 mb-3" src="images/sherkety/partner-3.png"
+            alt="Partner" style="max-height: 105px;" />
+          <img class="col-12 col-md-4 img-fluid d-block mx-auto py-2 mb-3" src="images/sherkety/partner-4.png"
+            alt="Partner" style="max-height: 105px;" />
+          <img class="col-12 col-md-4 img-fluid d-block mx-auto py-2 mb-3" src="images/sherkety/partner-5.png"
+            alt="Partner" style="max-height: 105px;" />
+
           <div class="col-12 col-md-4 d-flex align-items-center justify-content-center py-2 mb-3">
             <p class="font-bold h4-2x text-danger mb-0" data-node-id="3718:2038" data-lfr-field="MorePartners"
               data-lfr-label="More partners text" data-lfr-type="text">
@@ -99,9 +89,10 @@
       </div>
     </section>
 
-    <section class="text-center text-white position-relative" aria-labelledby="sherkety-points-title"
+    <section id="sherkety-points" class="text-center text-white position-relative" aria-labelledby="sherkety-points-title"
       data-node-id="3699:57675" style="background-color: #d42424; overflow: hidden;">
-      <div class="position-absolute w-100 h-100" data-lfr-ignore
+      <div class="position-absolute w-100 h-100" data-lfr-field="CoinsBackground"
+        data-lfr-label="Coins background image" data-lfr-type="image"
         style="left: 0; top: 0; opacity: 0.1; background-image: url('images/sherkety/coins.png'); background-repeat: repeat; background-size: 150px 150px;">
       </div>
       <div class="container position-relative d-flex flex-column align-items-center justify-content-center py-4">
@@ -121,7 +112,7 @@
       </div>
     </section>
 
-    <section class="bg-aluminium radius px-4 py-4" aria-labelledby="sherkety-about-title" data-node-id="3724:2161">
+    <section id="sherkety-about" class="bg-aluminium radius px-4 py-4" aria-labelledby="sherkety-about-title" data-node-id="3724:2161">
       <div class="container text-center">
         <div class="mb-5">
           <h2 id="sherkety-about-title" class="font-bold h4-3x mb-4" data-node-id="3724:2163"
