@@ -558,6 +558,7 @@ $sustainability-text: #25282b;
 
         .sustainability-pillar-card {
             min-height: 0;
+            min-height: fit-content;
         }
 
         .sustainability-pillar-image {
@@ -899,5 +900,11 @@ $sustainability-text: #25282b;
                 margin: 0 auto !important;
             }
         }
+    }
+}
+
+@media (max-width: 991.98px) {
+   .pillars-section .w-100.d-flex {
+        flex-direction: column;
     }
 }

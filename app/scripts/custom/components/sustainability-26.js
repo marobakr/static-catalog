@@ -80,6 +80,33 @@
       });
     })();
 
+    // Pillar card navigation
+    (function () {
+      const arrows = document.querySelectorAll('#sustainability-pillars .sustainability-pillar-arrow');
+      if (!arrows.length) return;
+
+      arrows.forEach(arrow => {
+        arrow.addEventListener('click', function (e) {
+          const href = this.getAttribute('href');
+          if (!href || !href.startsWith('#')) return;
+
+          const targetId = href.slice(1);
+          const target = document.getElementById(targetId);
+          if (!target) return;
+
+          const pillarSection = target.closest('.pillars-section');
+          if (!pillarSection) return;
+
+          const trigger = Array.from(pillarSection.querySelectorAll('[data-target]'))
+            .find(item => item.getAttribute('data-target') === targetId);
+          if (!trigger) return;
+
+          e.preventDefault();
+          trigger.click();
+        });
+      });
+    })();
+
     // Stats glossy toggle behavior
     (function () {
       const sections = document.querySelectorAll('.stats-video-section');
