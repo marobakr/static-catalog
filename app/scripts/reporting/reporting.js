@@ -1,7 +1,7 @@
 let myTaggingBtn = $('.js-tagging-btn');
 let appName = 'website';
 let categoryType = 'action';
-let months = [
+let monthsNames = [
   'Jan',
   'Feb',
   'Mar',
@@ -114,7 +114,7 @@ function getCookie(cname) {
 function setSharedData() {
   let data = {};
   const commonDate = getCommonData();
-  let monthName = months[commonDate.month];
+  let monthName = monthsNames[commonDate.month];
   data['year'] = commonDate.year;
   data['month'] = monthName + '_' + commonDate.year;
   data['day'] = commonDate.day;
