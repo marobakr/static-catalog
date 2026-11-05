@@ -600,6 +600,30 @@
         </section>
     </div>
 
+    <script>
+        document.querySelectorAll('#sustainability-pillars .sustainability-pillar-arrow').forEach(arrow => {
+            arrow.addEventListener('click', function () {
+                const href = this.getAttribute('href');
+                if (!href || !href.startsWith('#')) return;
+
+                const target = document.getElementById(href.slice(1));
+                if (!target) return;
+
+                setTimeout(() => {
+                    const header = document.querySelector('header');
+                    const headerHeight = header ? header.getBoundingClientRect().height : 0;
+                    const targetTop = target.getBoundingClientRect().top + window.scrollY;
+                    const offset = headerHeight + 16;
+
+                    window.scrollTo({
+                        top: Math.max(0, targetTop - offset),
+                        behavior: 'smooth'
+                    });
+                }, 560);
+            });
+        });
+    </script>
+
     @@include('partials/footer.html')
     
     
