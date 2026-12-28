@@ -448,7 +448,7 @@ function main() {
 
   const outFile = outIdx !== -1
     ? argv[outIdx + 1]
-    : path.join('liferay', feature, 'fields.json');
+    : path.join(require('./lib/paths').outputDir(), feature, 'fields.json');
 
   fs.mkdirSync(path.dirname(outFile), { recursive: true });
   fs.writeFileSync(outFile, JSON.stringify(doc, null, 2), 'utf8');

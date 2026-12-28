@@ -8,3 +8,11 @@ storybook-static/
 !.env.example
 packages/liferay-fragments/build/
 .figma-design-output/cache/
+
+# Liferay run artifacts (environment-specific)
+created-structure.json
+template-request.json
+last-run.log
+tools/liferay-agent/liferay/discovery.json
+tools/liferay-agent/liferay/reachability.txt
+tools/liferay-agent/liferay/jsonws-*.json

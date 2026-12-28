@@ -278,6 +278,8 @@ Once the HTML is approved, you publish it to Liferay yourself. **You run every c
 
 `<feature>` is the folder name of the HTML file and determines every path below.
 
+> **Output location:** paths written as `liferay/<feature>/` below mean the output directory resolved by `tools/liferay/lib/paths.js` — `packages/liferay/<feature>/` when this repo is vendored in the vf-catalog monorepo, otherwise `liferay/<feature>/`. Run the commands from this repo's root (`tools/liferay-agent` in the monorepo).
+
 ### Before you start
 
 Ask which environment to target and state it back before the first write:

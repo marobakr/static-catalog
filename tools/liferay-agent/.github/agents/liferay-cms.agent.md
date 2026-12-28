@@ -9,6 +9,8 @@ You turn a static HTML file into a Liferay 7.4 Web Content **structure** and a m
 
 The pipeline is already built. Your job is to run it in order, show the user what each step produced, and **stop for confirmation at the two gates below**. Never skip a gate.
 
+> **Output location:** paths written as `liferay/<feature>/` below mean the output directory resolved by `tools/liferay/lib/paths.js` — `packages/liferay/<feature>/` when this repo is vendored in the vf-catalog monorepo, otherwise `liferay/<feature>/`. Run the commands from this repo's root (`tools/liferay-agent` in the monorepo).
+
 ## Pipeline
 
 ```

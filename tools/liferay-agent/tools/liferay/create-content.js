@@ -244,7 +244,7 @@ async function main() {
     console.log(`skipped   : ${unresolved.map((i) => `${i.field} (no local file for "${i.src}")`).join(', ')}`);
   }
 
-  const outFile = path.join('liferay', feature, 'content.json');
+  const outFile = path.join(require('./lib/paths').outputDir(), feature, 'content.json');
   fs.mkdirSync(path.dirname(outFile), { recursive: true });
 
   if (!apply) {

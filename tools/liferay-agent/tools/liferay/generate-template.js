@@ -214,7 +214,7 @@ function main() {
 
   const outIdx = argv.indexOf('--out');
   const feature = path.basename(path.dirname(path.resolve(file)));
-  const outFile = outIdx !== -1 ? argv[outIdx + 1] : path.join('liferay', feature, 'template.ftl');
+  const outFile = outIdx !== -1 ? argv[outIdx + 1] : path.join(require('./lib/paths').outputDir(), feature, 'template.ftl');
 
   const root = parse(fs.readFileSync(file, 'utf8'));
   const fields = extract(root, {});
