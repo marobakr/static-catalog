@@ -1,0 +1,113 @@
+/*
+ * Curated offers card — Figma "web / curatedOffersCard".
+ * Markup: __header > (__image, __tags > __tag*, __heading > (__caption, __title)), __footer > (__description, .vf-button).
+ * tagsSlot: up to two `__tag`s; omit `__tags` to show the card without badges.
+ */
+.vf-curated-offers-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 394.67px;
+  overflow: clip;
+  border-radius: var(--vf-radius-2xl);
+  background: var(--vf-color-surface-dark);
+  color: var(--vf-color-white);
+  font-family: var(--vf-font-family);
+}
+.vf-curated-offers-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--vf-color-border-subtle-dark);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.vf-curated-offers-card__header {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 200px;
+  overflow: clip;
+  background: url("./assets/glow.svg") center / 100% 100% no-repeat;
+  isolation: isolate;
+}
+.vf-curated-offers-card__image {
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  right: 0;
+  width: auto;
+  height: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.vf-curated-offers-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--vf-space-2);
+  align-items: flex-start;
+  margin: 0 0 auto;
+  padding: var(--vf-space-5);
+  list-style: none;
+}
+.vf-curated-offers-card__tag {
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  padding: 0 var(--vf-space-4);
+  overflow: clip;
+  border-radius: var(--vf-radius-button-sm);
+  background: var(--vf-color-surface-transparent-dark);
+  color: var(--vf-color-white);
+  font-size: var(--vf-font-size-sm);
+  font-weight: var(--vf-font-weight-medium);
+  line-height: var(--vf-line-height-body-sm);
+  white-space: nowrap;
+}
+
+.vf-curated-offers-card__heading {
+  display: flex;
+  flex-direction: column;
+  padding: var(--vf-space-5);
+}
+.vf-curated-offers-card__caption {
+  margin: 0;
+  opacity: var(--vf-opacity-80);
+  font-size: var(--vf-font-size-sm);
+  font-weight: var(--vf-font-weight-regular);
+  line-height: var(--vf-line-height-body-sm);
+}
+.vf-curated-offers-card__title {
+  margin: 0;
+  font-size: var(--vf-font-size-display-xs);
+  font-weight: var(--vf-font-weight-semibold);
+  line-height: var(--vf-line-height-display-xs);
+}
+
+.vf-curated-offers-card__footer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--vf-space-3);
+  align-items: flex-start;
+  padding: var(--vf-space-5);
+}
+.vf-curated-offers-card__description {
+  display: -webkit-box;
+  min-height: 56px;
+  margin: 0;
+  overflow: hidden;
+  color: var(--vf-color-neutral-400);
+  font-size: var(--vf-font-size-md);
+  font-weight: var(--vf-font-weight-regular);
+  line-height: var(--vf-line-height-link);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+}

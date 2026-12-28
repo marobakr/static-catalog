@@ -1,0 +1,117 @@
+/*
+ * Selection card — Figma "web / selectionCard".
+ * image direction: bottom (default) | top (`--image-top`)
+ * show action: include / omit `__action` inside `__header`.
+ * Markup: __content > (__title > (__header > (__heading, __action), __description), __image | __media).
+ * `--wide` gives the illustration a 16:9 box directly under the text.
+ * `--vf-selection-card-bg` overrides the surface colour.
+ */
+.vf-selection-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  box-sizing: border-box;
+  width: 100%;
+  padding: var(--vf-space-5);
+  overflow: clip;
+  border-radius: var(--vf-radius-card);
+  background: var(--vf-selection-card-bg, var(--vf-color-surface-elevated-dark));
+  color: var(--vf-color-text-on-dark);
+  font-family: var(--vf-font-family);
+}
+
+.vf-selection-card__content {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: var(--vf-space-4);
+  min-height: 0;
+  width: 100%;
+}
+
+/* DOM order is text first; `--image-top` moves the image above it */
+.vf-selection-card--image-top .vf-selection-card__content {
+  flex-direction: column-reverse;
+}
+
+.vf-selection-card__image {
+  display: block;
+  flex-shrink: 0;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: contain;
+}
+
+/* Cropped illustration: the image box is set with --_x, --_y, --_w, --_h */
+.vf-selection-card__media {
+  position: relative;
+  flex-shrink: 0;
+  width: 100%;
+  aspect-ratio: 1;
+  overflow: hidden;
+}
+.vf-selection-card__media img {
+  position: absolute;
+  top: var(--_y, 0);
+  left: var(--_x, 0);
+  width: var(--_w, 100%);
+  height: var(--_h, 100%);
+  max-width: none;
+}
+
+.vf-selection-card__title {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: var(--vf-space-2);
+  min-height: 0;
+}
+
+.vf-selection-card--wide .vf-selection-card__title {
+  flex: 0 0 auto;
+}
+.vf-selection-card--wide .vf-selection-card__media,
+.vf-selection-card--wide .vf-selection-card__image {
+  aspect-ratio: 16 / 9;
+}
+
+.vf-selection-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.vf-selection-card__heading {
+  flex: 1 0 0;
+  min-width: 0;
+  margin: 0;
+  font-size: var(--vf-font-size-heading-md);
+  font-weight: var(--vf-font-weight-semibold);
+  line-height: var(--vf-line-height-heading-md);
+  white-space: pre-line;
+}
+
+.vf-selection-card__action.vf-icon-button {
+  --_border: var(--vf-button-secondary-dark-border);
+  --_color: var(--vf-color-text-on-dark);
+  --_hover-bg: var(--vf-color-white-alpha-8);
+  --_pressed-bg: var(--vf-button-transparent-border);
+}
+.vf-selection-card__action.vf-icon-button:hover,
+.vf-selection-card__action.vf-icon-button:active {
+  --_border: transparent;
+}
+.vf-selection-card__action .vf-icon-button__icon {
+  width: 16px;
+  height: 16px;
+  -webkit-mask-image: url("./arrow-right.svg");
+  mask-image: url("./arrow-right.svg");
+}
+
+.vf-selection-card__description {
+  margin: 0;
+  color: var(--vf-color-neutral-400);
+  font-size: var(--vf-font-size-md);
+  font-weight: var(--vf-font-weight-regular);
+  line-height: var(--vf-line-height-link);
+}

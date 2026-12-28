@@ -1,0 +1,179 @@
+/*
+ * Section intro — Figma "web / sectionIntro".
+ * type:             heading (default) | heading small (`--small`) | with logo (`--logo`)
+ * content span:     split (default, text max 600) | full (`--full`, centered, text max 1010)
+ * action placement: below (default) | inline (`--inline`) | none (`--no-actions`)
+ * Text color: dark by default; `--on-dark` (#fdfefe) and `--on-brand` (white) for dark / red surfaces.
+ * Figma combinations: heading split below · heading full below · heading small split below ·
+ * heading split inline · heading full none · with logo full none.
+ * show caption?, show subheading?, show actions: leave out `__caption`, `__description` or `__actions`.
+ * `__description--muted` uses the secondary text colour.
+ * Images: add `__images > __image > __image-logo > img` after `__text`.
+ *   A logo can be inset or cropped with --_x, --_y, --_w, --_h, --_bg and --_fit on `__image`.
+ */
+.vf-section-intro {
+  --_color: var(--vf-color-neutral-900);
+  --_gap: var(--vf-space-6);
+  --_text-gap: var(--vf-space-3);
+  --_text-max: 600px;
+  --_caption-size: var(--vf-font-size-md);
+  --_caption-weight: var(--vf-font-weight-regular);
+  --_caption-lh: var(--vf-line-height-link);
+  --_title-size: var(--vf-font-size-display);
+  --_title-weight: var(--vf-font-weight-regular);
+  --_title-lh: var(--vf-line-height-none);
+  --_desc-size: var(--vf-font-size-subheading);
+  --_desc-weight: var(--vf-font-weight-semibold);
+  --_desc-lh: var(--vf-line-height-heading-sm);
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: var(--_gap);
+  width: 100%;
+  color: var(--_color);
+  font-family: var(--vf-font-family);
+  word-break: break-word;
+}
+
+.vf-section-intro--on-dark {
+  --_color: var(--vf-color-text-on-dark);
+}
+.vf-section-intro--on-brand {
+  --_color: var(--vf-color-white);
+}
+
+.vf-section-intro__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--_text-gap);
+  width: 100%;
+  max-width: var(--_text-max);
+}
+
+.vf-section-intro__caption,
+.vf-section-intro__title,
+.vf-section-intro__description {
+  margin: 0;
+}
+
+.vf-section-intro__caption {
+  font-size: var(--_caption-size);
+  font-weight: var(--_caption-weight);
+  line-height: var(--_caption-lh);
+}
+.vf-section-intro__title {
+  font-size: var(--_title-size);
+  font-weight: var(--_title-weight);
+  line-height: var(--_title-lh);
+}
+.vf-section-intro__description {
+  font-size: var(--_desc-size);
+  font-weight: var(--_desc-weight);
+  line-height: var(--_desc-lh);
+}
+.vf-section-intro__description--muted {
+  color: var(--vf-color-neutral-400);
+}
+
+.vf-section-intro__images {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--vf-space-4);
+  align-content: flex-start;
+  align-items: flex-start;
+  justify-content: center;
+  width: 100%;
+  max-width: 544px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.vf-section-intro__image {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  overflow: clip;
+  border-radius: var(--vf-radius-xl);
+}
+.vf-section-intro__image-logo {
+  position: relative;
+  flex-shrink: 0;
+  width: 64px;
+  height: 66.443px;
+  overflow: hidden;
+  background: var(--_bg, transparent);
+}
+.vf-section-intro__image-logo img {
+  position: absolute;
+  top: var(--_y, 0);
+  left: var(--_x, 0);
+  width: var(--_w, 100%);
+  height: var(--_h, 100%);
+  max-width: none;
+  object-fit: var(--_fit, cover);
+}
+
+.vf-section-intro__logo {
+  display: block;
+  width: 60px;
+  height: 60px;
+}
+
+.vf-section-intro__actions {
+  display: flex;
+  gap: var(--vf-space-4);
+  align-items: center;
+  width: 100%;
+  max-width: 600px;
+}
+.vf-section-intro__actions .vf-button {
+  font-weight: var(--vf-font-weight-medium);
+}
+
+/* content span: full */
+.vf-section-intro--full {
+  --_text-max: 1010px;
+  align-items: center;
+  text-align: center;
+}
+.vf-section-intro--full .vf-section-intro__actions {
+  justify-content: center;
+}
+
+/* type: heading small */
+.vf-section-intro--small {
+  --_gap: var(--vf-space-5);
+  --_text-gap: var(--vf-space-2);
+  --_title-size: var(--vf-font-size-display-sm);
+  --_title-weight: var(--vf-font-weight-bold);
+  --_title-lh: var(--vf-line-height-tight);
+  --_desc-size: var(--vf-font-size-md);
+  --_desc-weight: var(--vf-font-weight-regular);
+  --_desc-lh: var(--vf-line-height-link);
+}
+
+/* action placement: inline */
+.vf-section-intro--inline {
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+.vf-section-intro--inline .vf-section-intro__actions {
+  width: auto;
+}
+
+/* action placement: none (heading) uses smaller caption / description in Figma */
+.vf-section-intro--no-actions:not(.vf-section-intro--logo) {
+  --_gap: 0;
+  --_caption-size: var(--vf-font-size-heading-sm);
+  --_caption-weight: var(--vf-font-weight-medium);
+  --_caption-lh: var(--vf-line-height-heading-sm);
+  --_desc-size: var(--vf-font-size-md);
+  --_desc-weight: var(--vf-font-weight-regular);
+  --_desc-lh: var(--vf-line-height-link);
+}

@@ -1,0 +1,10 @@
+# Copy to .npmrc (git-ignored) and uncomment ONE option. Never commit tokens.
+
+# --- GitHub Packages ---
+# @vf:registry=https://npm.pkg.github.com
+# //npm.pkg.github.com/:_authToken=${GITHUB_TOKEN}
+
+# --- Azure Artifacts ---
+# @vf:registry=https://pkgs.dev.azure.com/<ORG>/<PROJECT>/_packaging/<FEED>/npm/registry/
+# always-auth=true
+# Then run `npx vsts-npm-auth -config .npmrc` (Windows) or add a PAT-based _password entry.

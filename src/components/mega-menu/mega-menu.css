@@ -1,0 +1,187 @@
+/*
+ * Mega menu — Figma "web / megaMenu" with "web / navMenuItem" and "_webPattern / megaMenuPromoCard".
+ * Markup: __primary > __item* (level-1-menu, optional), __content > (__secondary > __item*, __promo).
+ * Item: __item > (__icon, __text > (__title, __description)).
+ *   state: default | hover | selected (`aria-expanded="true"`).
+ *   `__icon` uses --vf-mega-menu-icon and, when selected, --vf-mega-menu-icon-active.
+ * A primary item with `aria-controls` shows the matching `__secondary` panel (see mega-menu.js).
+ */
+.vf-mega-menu {
+  container: vf-mega-menu / inline-size;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  box-sizing: border-box;
+  width: 100%;
+  overflow: clip;
+  border-radius: var(--vf-radius-2xl);
+  background: var(--vf-color-surface-elevated-dark);
+  box-shadow: var(--vf-shadow-menu);
+  color: var(--vf-color-text-on-dark);
+  font-family: var(--vf-font-family);
+}
+.vf-mega-menu[hidden],
+.vf-mega-menu__secondary[hidden] {
+  display: none;
+}
+
+.vf-mega-menu__primary {
+  display: flex;
+  flex: 0 0 292px;
+  flex-direction: column;
+  gap: var(--vf-space-2);
+  box-sizing: border-box;
+  padding: var(--vf-space-4);
+  background: var(--vf-color-surface-raised-dark);
+}
+.vf-mega-menu__content {
+  display: flex;
+  flex: 1 1 0;
+  gap: var(--vf-space-4);
+  align-items: flex-start;
+  box-sizing: border-box;
+  min-width: 0;
+  padding: var(--vf-space-4);
+}
+.vf-mega-menu__secondary {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: var(--vf-space-0-5);
+  min-width: 0;
+}
+
+.vf-mega-menu__item {
+  display: flex;
+  flex-shrink: 0;
+  gap: var(--vf-space-3);
+  align-items: flex-start;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  padding: var(--vf-space-3);
+  border: 0;
+  border-radius: var(--vf-radius-xl);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--vf-transition);
+}
+.vf-mega-menu__item:hover,
+.vf-mega-menu__item[aria-expanded="true"] {
+  background: var(--vf-color-neutral-850);
+}
+.vf-mega-menu__item:focus-visible {
+  outline: 3px solid var(--vf-color-focus);
+  outline-offset: -3px;
+}
+.vf-mega-menu__icon {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  background-color: currentColor;
+  -webkit-mask: var(--vf-mega-menu-icon) center / contain no-repeat;
+  mask: var(--vf-mega-menu-icon) center / contain no-repeat;
+}
+.vf-mega-menu__item[aria-expanded="true"] .vf-mega-menu__icon {
+  -webkit-mask-image: var(--vf-mega-menu-icon-active, var(--vf-mega-menu-icon));
+  mask-image: var(--vf-mega-menu-icon-active, var(--vf-mega-menu-icon));
+}
+.vf-mega-menu__text {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: var(--vf-space-1);
+  min-width: 0;
+}
+.vf-mega-menu__title {
+  min-height: 19px;
+  font-size: var(--vf-font-size-md);
+  font-weight: var(--vf-font-weight-medium);
+  line-height: var(--vf-line-height-link);
+}
+.vf-mega-menu__description {
+  /* Fixed two-line box; longer copy overflows into the item padding, as in Figma. */
+  height: 33px;
+  color: var(--vf-color-neutral-400);
+  font-size: var(--vf-font-size-sm);
+  font-weight: var(--vf-font-weight-regular);
+  line-height: var(--vf-line-height-body-sm);
+}
+
+/* Promo card */
+.vf-mega-menu__promo {
+  position: relative;
+  flex: 0 0 349px;
+  height: 367px;
+  overflow: clip;
+  border-radius: var(--vf-radius-xl);
+  color: var(--vf-color-white);
+}
+.vf-mega-menu__promo-image {
+  position: absolute;
+  top: -30.02%;
+  left: -7.89%;
+  width: 116.22%;
+  height: 138.15%;
+  max-width: none;
+}
+.vf-mega-menu__promo-content {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--vf-space-3);
+  padding: var(--vf-space-4);
+  border-radius: var(--vf-radius-xl);
+  background: var(--vf-color-black-alpha-70);
+  -webkit-backdrop-filter: blur(var(--vf-blur-overlay));
+  backdrop-filter: blur(var(--vf-blur-overlay));
+}
+.vf-mega-menu__promo-title {
+  min-height: 19px;
+  margin: 0;
+  font-size: var(--vf-font-size-md);
+  font-weight: var(--vf-font-weight-medium);
+  line-height: var(--vf-line-height-link);
+}
+.vf-mega-menu__promo-description {
+  min-height: 81px;
+  margin: 0;
+  opacity: var(--vf-opacity-80);
+  font-size: var(--vf-font-size-sm);
+  font-weight: var(--vf-font-weight-regular);
+  line-height: var(--vf-line-height-body-sm);
+}
+
+@container vf-mega-menu (max-width: 1100px) {
+  .vf-mega-menu__primary {
+    flex-basis: 240px;
+  }
+  .vf-mega-menu__promo {
+    flex-basis: 280px;
+  }
+  .vf-mega-menu__promo-image {
+    object-fit: cover;
+  }
+  .vf-mega-menu__description {
+    height: auto;
+    min-height: 33px;
+  }
+}
+@container vf-mega-menu (max-width: 820px) {
+  .vf-mega-menu__promo {
+    display: none;
+  }
+}
+@container vf-mega-menu (max-width: 560px) {
+  .vf-mega-menu__primary,
+  .vf-mega-menu__content {
+    flex-basis: 100%;
+  }
+}

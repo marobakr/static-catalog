@@ -1,0 +1,25 @@
+/*
+ * Support section — Figma "webPattern / supportSection".
+ * A rounded red-gradient banner holding a centered section intro (see section-intro).
+ */
+.vf-support-section {
+  box-sizing: border-box;
+  width: 100%;
+  padding: var(--vf-space-5) var(--vf-space-6);
+}
+
+.vf-support-section__container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+  box-sizing: border-box;
+  padding: var(--vf-space-7) var(--vf-space-4);
+  overflow: clip;
+  border-radius: var(--vf-radius-banner);
+  background-image: linear-gradient(90deg, var(--vf-color-red-775) -18.9%, var(--vf-color-primary) 128.7%);
+}
+
+.vf-support-section__container > .vf-section-intro {
+  max-width: 1010px;
+}

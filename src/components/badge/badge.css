@@ -1,0 +1,72 @@
+/*
+ * Badge — Figma "Semantic Badges".
+ * tone:       neutral (default) | success | information | warning | error
+ * prominence: high (default) | low (`--low`)
+ * size:       small (18, default) | large (24, `--lg`)
+ * type:       default | with dot (`vf-badge__dot` element)
+ * Not built yet: with icon left / right, with VF logo, with flag.
+ * `vf-badge--on-dark` swaps to the dark-surface colors (only success / low is known so far).
+ */
+.vf-badge {
+  --_bg: var(--vf-color-badge-neutral-high);
+  --_color: var(--vf-color-white);
+  --_height: 18px;
+  --_pad: var(--vf-space-1);
+  --_radius: var(--vf-radius-sm);
+  --_dot: 8px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  height: var(--_height);
+  padding: 0 var(--_pad);
+  box-sizing: border-box;
+  overflow: clip;
+  border-radius: var(--_radius);
+  background: var(--_bg);
+  color: var(--_color);
+  font-family: var(--vf-font-family);
+  font-size: var(--vf-font-size-xs);
+  font-weight: var(--vf-font-weight-medium);
+  line-height: 1.15;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.vf-badge--lg {
+  --_height: 24px;
+  --_pad: var(--vf-space-2);
+  --_radius: var(--vf-radius-button-sm);
+  --_dot: 12px;
+}
+
+.vf-badge__dot {
+  flex-shrink: 0;
+  width: var(--_dot);
+  height: var(--_dot);
+  background: radial-gradient(circle, currentColor 2.5px, transparent 3px);
+}
+.vf-badge--lg:has(.vf-badge__dot) {
+  padding-left: var(--vf-space-1);
+}
+
+/* Tones — high prominence */
+.vf-badge--success { --_bg: var(--vf-color-badge-success-high); }
+.vf-badge--information { --_bg: var(--vf-color-badge-information-high); }
+.vf-badge--warning { --_bg: var(--vf-color-badge-warning-high); --_color: #3a2a00; }
+.vf-badge--error { --_bg: var(--vf-color-badge-error-high); }
+
+/* Low prominence */
+.vf-badge--low { --_color: #000000; }
+.vf-badge--neutral.vf-badge--low { --_bg: var(--vf-color-badge-neutral-low); }
+.vf-badge--success.vf-badge--low { --_bg: var(--vf-color-badge-success-low); --_color: #062a18; }
+.vf-badge--information.vf-badge--low { --_bg: var(--vf-color-badge-information-low); --_color: #001a2d; }
+.vf-badge--warning.vf-badge--low { --_bg: var(--vf-color-badge-warning-low); --_color: #3a2a00; }
+.vf-badge--error.vf-badge--low { --_bg: var(--vf-color-badge-error-low); --_color: #3a0b0f; }
+
+/* Dark surface */
+.vf-badge--on-dark.vf-badge--success.vf-badge--low {
+  --_bg: var(--vf-color-badge-success-low-dark);
+  --_color: #f0fcf6;
+}

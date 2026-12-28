@@ -1,0 +1,69 @@
+/*
+ * Segmented tabs — Figma "web / segmentedTabs" (+ "_webSegmentedControl_base").
+ * Variants: number of tabs (2–10, driven by markup); each tab is selected yes/no.
+ * `vf-segmented-tabs--on-dark` is the dark-surface mode used on the landing page.
+ */
+.vf-segmented-tabs {
+  --_bg: var(--vf-color-neutral-200);
+  --_tab-selected-bg: var(--vf-color-neutral-25);
+  --_tab-selected-color: var(--vf-color-neutral-900);
+  --_tab-color: var(--vf-color-neutral-600);
+
+  display: inline-flex;
+  align-items: center;
+  gap: var(--vf-space-1);
+  max-width: 100%;
+  padding: var(--vf-space-1);
+  overflow-x: auto;
+  border-radius: var(--vf-radius-lg);
+  background: var(--_bg);
+  font-family: var(--vf-font-family);
+}
+
+.vf-segmented-tabs--on-dark {
+  --_bg: var(--vf-color-neutral-700);
+  --_tab-selected-bg: var(--vf-color-surface-dark);
+  --_tab-selected-color: var(--vf-color-text-on-dark);
+  --_tab-color: var(--vf-color-neutral-400);
+}
+
+.vf-segmented-tabs__tab {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  gap: var(--vf-space-2);
+  height: 36px;
+  padding: 0 var(--vf-space-3);
+  border: 0;
+  border-radius: var(--vf-radius-button-sm);
+  background: transparent;
+  color: var(--_tab-color);
+  font-family: inherit;
+  font-size: var(--vf-font-size-sm);
+  font-weight: var(--vf-font-weight-medium);
+  line-height: var(--vf-line-height-tight);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--vf-transition), color var(--vf-transition);
+}
+
+.vf-segmented-tabs__tab[aria-selected="true"] {
+  background: var(--_tab-selected-bg);
+  color: var(--_tab-selected-color);
+}
+
+.vf-segmented-tabs__tab:focus-visible {
+  outline: 3px solid var(--vf-color-focus);
+  outline-offset: 2px;
+}
+
+/* show icon: 14px glyph before the label, set with --vf-segmented-tabs-icon (follows the tab text colour) */
+.vf-segmented-tabs__icon {
+  flex-shrink: 0;
+  width: 14px;
+  height: 14px;
+  background-color: currentColor;
+  -webkit-mask: var(--vf-segmented-tabs-icon) center / contain no-repeat;
+  mask: var(--vf-segmented-tabs-icon) center / contain no-repeat;
+}

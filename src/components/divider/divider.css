@@ -1,0 +1,46 @@
+/*
+ * Divider — Figma "divider".
+ * direction: horizontal (default) | vertical (`--vertical`)
+ * variant:   with spacing (default, 4px around the line) | without spacing (`--flush`)
+ * Line color: `--vf-divider-color` (defaults to neutral-200; the dark list sets it to #383b3b).
+ */
+.vf-divider {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 24px;
+  padding: var(--vf-space-1) 0;
+  overflow: clip;
+}
+
+.vf-divider::before {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 0;
+  border-top: 1px solid var(--vf-divider-color, var(--vf-color-neutral-200));
+}
+
+.vf-divider--flush {
+  padding: 0;
+}
+
+.vf-divider--vertical {
+  align-self: stretch;
+  width: auto;
+  min-width: 0;
+  min-height: 24px;
+  padding: 0 var(--vf-space-1);
+  flex-direction: row;
+}
+.vf-divider--vertical::before {
+  width: 0;
+  height: 100%;
+  border-top: 0;
+  border-left: 1px solid var(--vf-divider-color, var(--vf-color-neutral-200));
+}
+.vf-divider--vertical.vf-divider--flush {
+  padding: 0;
+}

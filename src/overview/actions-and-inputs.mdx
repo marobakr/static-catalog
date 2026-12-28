@@ -1,0 +1,35 @@
+import { Meta, Story } from '@storybook/addon-docs/blocks';
+import * as button from '../components/button/button.stories';
+import * as iconButton from '../components/icon-button/icon-button.stories';
+import * as radioButton from '../components/radio-button/radio-button.stories';
+import * as segmentedTabs from '../components/segmented-tabs/segmented-tabs.stories';
+
+<Meta title="Overview/Actions & Inputs" />
+
+# Actions & Inputs
+
+Buttons, icon buttons, radio buttons and tabs.
+
+## Button
+
+<div style={{background:'#161616',padding:24,borderRadius:16}}>
+  <Story of={button.Primary} meta={button} />
+</div>
+
+## Icon Button
+
+<div style={{background:'#161616',padding:24,borderRadius:16}}>
+  <Story of={iconButton.Default} meta={iconButton} />
+</div>
+
+## Radio Button
+
+<div style={{background:'#161616',padding:24,borderRadius:16}}>
+  <Story of={radioButton.Default} meta={radioButton} />
+</div>
+
+## Segmented Tabs
+
+<div style={{background:'#161616',padding:24,borderRadius:16}}>
+  <Story of={segmentedTabs.Default} meta={segmentedTabs} />
+</div>

@@ -1,0 +1,70 @@
+/*
+ * Tile card — Figma "tile-card-01…04" (one pattern, only icon / caption / value change).
+ * Markup: __icon (40px mask, set the glyph with `--vf-tile-card-icon: url(...)`), __text > __caption + __value.
+ * Place cards in `vf-tile-cards` (equal columns); every card but the last gets a right divider.
+ */
+.vf-tile-card {
+  display: flex;
+  flex: 1 0 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 240px;
+  padding: var(--vf-space-6);
+  border-right: 1px solid var(--vf-color-border-subtle-dark);
+  color: var(--vf-color-text-on-dark);
+  font-family: var(--vf-font-family);
+  text-align: center;
+}
+
+.vf-tile-card__icon {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  background-color: var(--vf-color-text-on-dark);
+  -webkit-mask: var(--vf-tile-card-icon) center / contain no-repeat;
+  mask: var(--vf-tile-card-icon) center / contain no-repeat;
+}
+
+.vf-tile-card__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--vf-space-2);
+  align-items: center;
+  width: 100%;
+}
+
+.vf-tile-card__caption {
+  margin: 0;
+  font-size: var(--vf-font-size-heading-md);
+  font-weight: var(--vf-font-weight-semibold);
+  line-height: var(--vf-line-height-heading-md);
+  opacity: 0.8;
+}
+
+.vf-tile-card__value {
+  margin: 0;
+  width: 100%;
+  color: var(--vf-color-text-accent);
+  font-size: var(--vf-font-size-display-sm);
+  font-weight: var(--vf-font-weight-bold);
+  line-height: var(--vf-line-height-tight);
+}
+
+.vf-tile-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  background: var(--vf-color-surface-dark);
+}
+
+.vf-tile-cards > .vf-tile-card:last-child {
+  border-right: 0;
+}
+
+@media (min-width: 960px) {
+  .vf-tile-cards {
+    display: flex;
+  }
+}
