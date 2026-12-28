@@ -16,3 +16,4 @@ last-run.log
 tools/liferay-agent/liferay/discovery.json
 tools/liferay-agent/liferay/reachability.txt
 tools/liferay-agent/liferay/jsonws-*.json
+packages/liferay/.preview/

@@ -25,6 +25,17 @@ npm run agent:install       # installs tools/liferay-agent (separate lockfile)
 npm run liferay:discover    # check Liferay connectivity/auth
 ```
 
+## Pushing components to Liferay
+
+Use the **vf-liferay** Copilot agent: it asks for the component and variants, shows a preview, and
+pushes after you confirm. The underlying commands:
+
+```bash
+npm run components:registry -- --list                       # ids of every component/variant
+npm run liferay:export -- C15 --variants C15-V1 --set recommended=true --name pricing-card-recommended
+# → packages/liferay/<feature>/source.html + preview at packages/liferay/.preview/<component>.html
+```
+
 Liferay settings live in `tools/liferay-agent/liferay/config.json`; passwords/cookies are stored in
 Windows Credential Manager (`node tools/liferay/discover.js save-password|save-cookie`).
 Copy `.npmrc.example` to `.npmrc` for the npm registry (git-ignored).

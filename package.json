@@ -10,9 +10,15 @@
     "build": "npm run build --workspaces --if-present",
     "build:components": "npm run build -w @vf/static-catalog-components",
     "build-storybook": "npm run build-storybook -w @vf/static-catalog-components",
+    "components:registry": "node scripts/component-registry.mjs",
+    "liferay:export": "node scripts/liferay-export.mjs",
     "agent:install": "npm ci --prefix tools/liferay-agent",
     "agent:start": "npm start --prefix tools/liferay-agent",
     "agent:build": "npm run build --prefix tools/liferay-agent",
     "liferay:discover": "npm run liferay:discover --prefix tools/liferay-agent"
+  },
+  "devDependencies": {
+    "@happy-dom/global-registrator": "^21.0.4",
+    "vite": "^8.4.6"
   }
 }
