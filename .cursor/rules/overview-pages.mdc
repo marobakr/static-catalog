@@ -3,7 +3,7 @@ description: Keep the Storybook overview pages in sync with the components
 alwaysApply: true
 ---
 
-After creating or reworking a component, add it to the matching overview page in `src/overview/`:
+After creating or reworking a component, add it to the matching overview page in `packages/components/src/overview/`:
 
 - `cards.mdx` - every card component (story title `Components/Cards/...`)
 - `actions-and-inputs.mdx` - buttons, icon buttons, radio buttons, tabs and other inputs

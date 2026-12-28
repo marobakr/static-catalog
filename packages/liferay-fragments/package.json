@@ -1,0 +1,11 @@
+{
+  "name": "@vf/liferay-fragments",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Liferay fragment collections generated from @vf/static-catalog-components",
+  "type": "module",
+  "license": "UNLICENSED",
+  "dependencies": {
+    "@vf/static-catalog-components": "*"
+  }
+}

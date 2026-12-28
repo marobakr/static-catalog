@@ -1,41 +1,17 @@
 {
-  "name": "@vf/static-catalog-components",
-  "version": "0.1.0",
-  "description": "Static HTML/CSS/JS component library for the VF product catalog",
+  "name": "vf-catalog-monorepo",
+  "private": true,
   "type": "module",
-  "license": "UNLICENSED",
-  "files": [
-    "dist"
+  "workspaces": [
+    "packages/*",
+    "tools/*"
   ],
-  "main": "./dist/index.js",
-  "module": "./dist/index.js",
-  "style": "./dist/styles.css",
-  "sideEffects": [
-    "*.css"
-  ],
-  "exports": {
-    ".": {
-      "import": "./dist/index.js"
-    },
-    "./styles.css": "./dist/styles.css",
-    "./tokens.css": "./dist/tokens.css",
-    "./components/*.css": "./dist/components/*.css",
-    "./components/*": "./dist/components/*.js",
-    "./package.json": "./package.json"
-  },
   "scripts": {
-    "dev": "storybook dev -p 6006",
-    "build-storybook": "storybook build -o storybook-static",
-    "build": "vite build",
-    "prepublishOnly": "npm run build"
-  },
-  "publishConfig": {
-    "access": "restricted"
-  },
-  "devDependencies": {
-    "@storybook/addon-docs": "^11.1.0",
-    "@storybook/html-vite": "^11.1.0",
-    "storybook": "^11.1.0",
-    "vite": "^8.4.6"
+    "dev": "npm run dev -w @vf/static-catalog-components",
+    "build": "npm run build --workspaces --if-present",
+    "build:components": "npm run build -w @vf/static-catalog-components",
+    "build-storybook": "npm run build-storybook -w @vf/static-catalog-components",
+    "fragments:build": "npm run build -w @vf/liferay-fragments --if-present",
+    "fragments:deploy": "npm run deploy -w @vf/liferay-fragments --if-present"
   }
 }

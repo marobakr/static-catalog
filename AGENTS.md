@@ -1,18 +1,19 @@
 # Agent guidelines
 
-This repo is a framework-agnostic component library (plain HTML/CSS/vanilla JS) published as
-`@vf/static-catalog-components`. See README.md for structure.
+npm-workspaces monorepo for the VF product catalog. Read the `AGENTS.md` of the package you work in:
 
-When implementing components from Figma:
+| Path                           | What                                                        |
+| ------------------------------ | ----------------------------------------------------------- |
+| `packages/components/`         | `@vf/static-catalog-components` — source of truth (Figma → HTML/CSS/JS + Storybook) |
+| `packages/liferay-fragments/`  | `@vf/liferay-fragments` — Liferay FTL fragments derived from components |
+| `tools/`                       | Internal tooling (e.g. `liferay-agent`), not published       |
+| `.github/agents`, `.github/skills` | Copilot agents and skills                               |
+| `.figma-design-output/`        | Figma context/assets used by the figma agent (`cache/` is git-ignored) |
 
-- Put design values in `src/tokens/tokens.css` first; components must only use `var(--vf-*)` tokens.
-- One folder per component in `src/components/<name>/` with `<name>.css`, `<name>.stories.js`,
-  and `<name>.js` only if behavior is needed.
-- Class names: BEM with `vf-` prefix (`vf-card`, `vf-card__title`, `vf-card--featured`).
-- No global element selectors; never style outside `vf-` classes.
-- JS: export `init<Name>(root = document)` that is idempotent and returns a cleanup function;
-  register it in `src/index.js` / `initAll()`. No dependencies.
-- Accessible markup (semantic elements, ARIA states, visible `:focus-visible`).
-- Stories: `tags: ['autodocs']`, args/controls for every variant, render returns HTML string or element.
-- Add the component CSS import to `src/styles.css`.
-- Verify with `npm run build` and in Storybook (`npm run dev`).
+Flow: Figma → `packages/components` → `packages/liferay-fragments` → Liferay.
+
+- Run commands from the repo root: `npm run dev`, `npm run build`, or `npm run <script> -w <package>`.
+- Never edit a derived package to change design; fix it in `packages/components` and regenerate.
+- Use the same kebab-case name for a component everywhere (component folder, fragment folder,
+  `fragmentEntryKey: vf-<name>`).
+- Secrets (Liferay, npm registry) live only in git-ignored `.env` / `.npmrc`.
