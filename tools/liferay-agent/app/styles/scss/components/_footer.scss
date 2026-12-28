@@ -1,0 +1,116 @@
+// Imports
+@import "../imports/functions";
+@import "../utils/utils_font";
+
+/******** START: Footer ********/
+/******** START: Main Footer ********/
+footer {
+  background: $color-monochrome-dark-grey;
+  color: $color-white;
+  padding: 1.5rem 0;
+  :focus {
+    outline: none !important;
+  }
+}
+/******** END: Main Footer ********/
+
+/******** START: Footer Accordion ********/
+.footer-accordion {
+  margin: 1.5rem 0;
+
+  @include media-breakpoint-up(lg) {
+    margin-bottom: 0;
+  }
+}
+
+.btn-accordion {
+  font-size: 1.25rem;
+  padding: 0.5rem 0;
+  border-top: 1px solid rgba($color: $color-white, $alpha: 0.5);
+  display: flex;
+  justify-content: space-between;
+
+  &-icon {
+    .accordion-active & {
+      transform: scaleY(-1);
+    }
+
+    @include media-breakpoint-up(lg) {
+      display: none;
+    }
+  }
+
+  @include media-breakpoint-up(lg) {
+    // START: Desktop size
+    border-top: 0;
+    margin-bottom: 0.5rem;
+    padding: 0;
+    font-size: 1.5rem;
+  } // END: Desktop size
+}
+
+.accordion-content {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.2s ease-out;
+
+  @include media-breakpoint-up(lg) {
+    max-height: initial;
+  }
+}
+
+.footer-list {
+  list-style: none;
+  .footer-list-item {
+    margin-bottom: 1rem;
+    @include media-breakpoint-up(lg) {
+      margin-bottom: 0.25rem;
+    }
+  }
+  .footer-list-link {
+    font-size: 1rem;
+    cursor: pointer;
+  }
+}
+/******** END: Footer Accordion ********/
+
+/******** START: Footer Social ********/
+.footer-social {
+  list-style: none;
+  display: flex;
+  justify-content: flex-end;
+  .footer-social-item {
+    #{$ltr} & {
+      margin-left: 1rem;
+    }
+    #{$rtl} & {
+      margin-right: 1rem;
+    }
+  }
+}
+/******** END: Footer Social ********/
+
+/******** START: Footer Other Links ********/
+.footer-other-links {
+  display: flex;
+  list-style: none;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+
+  .footer-list-item {
+    padding: 0 0.75rem;
+    margin-bottom: 0.75rem;
+    &:last-child {
+      border: none !important;
+    }
+    #{$ltr} & {
+      border-right: 1px solid $color-monochrome-light-grey;
+    }
+    #{$rtl} & {
+      border-left: 1px solid $color-monochrome-light-grey;
+    }
+  }
+}
+/******** END: Footer Other Links ********/
+/******** END: Footer ********/

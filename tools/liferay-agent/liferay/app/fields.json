@@ -1,0 +1,50 @@
+{
+  "feature": "app",
+  "source": "liferay/app/content-source.html",
+  "structureName": "App",
+  "contentType": "journal",
+  "defaultLanguageId": "en_US",
+  "availableLanguageIds": [
+    "en_US",
+    "ar_SA"
+  ],
+  "fields": [
+    {
+      "name": "Title",
+      "label": "Title",
+      "type": "text",
+      "required": true,
+      "repeatable": false,
+      "sample": "Sherkety is now on Vodafone business app"
+    },
+    {
+      "name": "Storebadges",
+      "label": "App store and QR image",
+      "type": "image",
+      "required": false,
+      "repeatable": true,
+      "occurrences": 2
+    },
+    {
+      "name": "Appstoreurl",
+      "label": "App Store URL",
+      "type": "text",
+      "required": false,
+      "repeatable": false
+    },
+    {
+      "name": "Googleplay",
+      "label": "Google Play badge",
+      "type": "image",
+      "required": false,
+      "repeatable": false
+    },
+    {
+      "name": "Googleplayurl",
+      "label": "Google Play URL",
+      "type": "text",
+      "required": false,
+      "repeatable": false
+    }
+  ]
+}

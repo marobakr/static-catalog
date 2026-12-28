@@ -1,0 +1,66 @@
+{
+  "feature": "sustainability-ceo",
+  "source": "liferay/sustainability-ceo/source.html",
+  "structureName": "sustainability-ceo",
+  "contentType": "journal",
+  "defaultLanguageId": "en_US",
+  "availableLanguageIds": [
+    "en_US",
+    "ar_SA"
+  ],
+  "fields": [
+    {
+      "name": "Wavetop",
+      "label": "Top wave",
+      "type": "image",
+      "required": false,
+      "repeatable": false
+    },
+    {
+      "name": "Herobackground",
+      "label": "Hero background",
+      "type": "image",
+      "required": false,
+      "repeatable": false
+    },
+    {
+      "name": "Heroeyebrow",
+      "label": "Hero eyebrow",
+      "type": "text",
+      "required": false,
+      "repeatable": false,
+      "sample": "CEO NOTE"
+    },
+    {
+      "name": "Herotitle",
+      "label": "Hero title",
+      "type": "text",
+      "required": false,
+      "repeatable": false,
+      "sample": "\"At the heart of our progress are our people.\""
+    },
+    {
+      "name": "Heroquote",
+      "label": "CEO quote",
+      "type": "text",
+      "required": false,
+      "repeatable": true,
+      "occurrences": 2,
+      "sample": "\"At the heart of our progress are our people. Their expertise and commitment to our purpose are what transform strategy "
+    },
+    {
+      "name": "Heroart",
+      "label": "Hero art",
+      "type": "image",
+      "required": false,
+      "repeatable": false
+    },
+    {
+      "name": "Wavebottom",
+      "label": "Bottom wave",
+      "type": "image",
+      "required": false,
+      "repeatable": false
+    }
+  ]
+}

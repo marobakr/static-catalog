@@ -1,0 +1,25 @@
+// Imports
+@import "../imports/functions";
+
+/******** START: RED Summer Question Card ********/
+.question-card {
+  &-active {
+    background: linear-gradient(315deg, $color-digital-maroon 0%, $color-primary-red 100%);
+  }
+  
+  &-locked {
+    background: linear-gradient(315deg, $color-monochrome-silver 0%, $color-monochrome-mid-grey 100%);
+  }
+  
+  &-complete {
+    background: $color-monochrome-aluminium;
+  }
+  
+  &-number {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+}
+/******** END: RED Summer Question Card ********/

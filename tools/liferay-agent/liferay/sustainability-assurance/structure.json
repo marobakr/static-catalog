@@ -1,0 +1,535 @@
+{
+  "name": {
+    "en_US": "Sustainability Assurance",
+    "ar_SA": ""
+  },
+  "description": {
+    "en_US": "",
+    "ar_SA": ""
+  },
+  "contentType": "journal",
+  "storageType": "default",
+  "defaultLanguageId": "en_US",
+  "availableLanguageIds": [
+    "en_US",
+    "ar_SA"
+  ],
+  "dataDefinitionFields": [
+    {
+      "name": "Assurancelabel",
+      "fieldType": "text",
+      "label": {
+        "en_US": "Assurance label",
+        "ar_SA": ""
+      },
+      "tip": {
+        "en_US": "",
+        "ar_SA": ""
+      },
+      "localizable": true,
+      "indexable": true,
+      "indexType": "keyword",
+      "readOnly": false,
+      "repeatable": false,
+      "required": false,
+      "showLabel": true,
+      "defaultValue": {
+        "en_US": "",
+        "ar_SA": ""
+      },
+      "nestedDataDefinitionFields": [],
+      "customProperties": {
+        "fieldReference": "Assurancelabel",
+        "dataType": "string",
+        "labelAtStructureLevel": true,
+        "hideField": false,
+        "nativeField": false,
+        "visibilityExpression": "",
+        "tooltip": {
+          "en_US": "",
+          "ar_SA": ""
+        },
+        "displayStyle": "singleline",
+        "placeholder": {
+          "en_US": "",
+          "ar_SA": ""
+        },
+        "autocomplete": false,
+        "requireConfirmation": false,
+        "direction": [
+          "vertical"
+        ],
+        "options": {}
+      }
+    },
+    {
+      "name": "Assuranceimage",
+      "fieldType": "image",
+      "label": {
+        "en_US": "Assurance image",
+        "ar_SA": ""
+      },
+      "tip": {
+        "en_US": "",
+        "ar_SA": ""
+      },
+      "localizable": true,
+      "indexable": true,
+      "indexType": "keyword",
+      "readOnly": false,
+      "repeatable": false,
+      "required": false,
+      "showLabel": true,
+      "defaultValue": {
+        "en_US": "",
+        "ar_SA": ""
+      },
+      "nestedDataDefinitionFields": [],
+      "customProperties": {
+        "fieldReference": "Assuranceimage",
+        "dataType": "image",
+        "labelAtStructureLevel": true,
+        "hideField": false,
+        "nativeField": false,
+        "visibilityExpression": "",
+        "tooltip": {
+          "en_US": "",
+          "ar_SA": ""
+        }
+      }
+    },
+    {
+      "name": "Assurancetitle",
+      "fieldType": "text",
+      "label": {
+        "en_US": "Assurance title",
+        "ar_SA": ""
+      },
+      "tip": {
+        "en_US": "",
+        "ar_SA": ""
+      },
+      "localizable": true,
+      "indexable": true,
+      "indexType": "keyword",
+      "readOnly": false,
+      "repeatable": false,
+      "required": false,
+      "showLabel": true,
+      "defaultValue": {
+        "en_US": "",
+        "ar_SA": ""
+      },
+      "nestedDataDefinitionFields": [],
+      "customProperties": {
+        "fieldReference": "Assurancetitle",
+        "dataType": "string",
+        "labelAtStructureLevel": true,
+        "hideField": false,
+        "nativeField": false,
+        "visibilityExpression": "",
+        "tooltip": {
+          "en_US": "",
+          "ar_SA": ""
+        },
+        "displayStyle": "singleline",
+        "placeholder": {
+          "en_US": "",
+          "ar_SA": ""
+        },
+        "autocomplete": false,
+        "requireConfirmation": false,
+        "direction": [
+          "vertical"
+        ],
+        "options": {}
+      }
+    },
+    {
+      "name": "Assurancedescription",
+      "fieldType": "text",
+      "label": {
+        "en_US": "Assurance description",
+        "ar_SA": ""
+      },
+      "tip": {
+        "en_US": "",
+        "ar_SA": ""
+      },
+      "localizable": true,
+      "indexable": true,
+      "indexType": "keyword",
+      "readOnly": false,
+      "repeatable": false,
+      "required": false,
+      "showLabel": true,
+      "defaultValue": {
+        "en_US": "",
+        "ar_SA": ""
+      },
+      "nestedDataDefinitionFields": [],
+      "customProperties": {
+        "fieldReference": "Assurancedescription",
+        "dataType": "string",
+        "labelAtStructureLevel": true,
+        "hideField": false,
+        "nativeField": false,
+        "visibilityExpression": "",
+        "tooltip": {
+          "en_US": "",
+          "ar_SA": ""
+        },
+        "displayStyle": "singleline",
+        "placeholder": {
+          "en_US": "",
+          "ar_SA": ""
+        },
+        "autocomplete": false,
+        "requireConfirmation": false,
+        "direction": [
+          "vertical"
+        ],
+        "options": {}
+      }
+    },
+    {
+      "name": "SustainabilityAssuranceLinks",
+      "fieldType": "fieldset",
+      "label": {
+        "en_US": "Sustainability Assurance Links",
+        "ar_SA": ""
+      },
+      "tip": {
+        "en_US": "",
+        "ar_SA": ""
+      },
+      "localizable": true,
+      "indexable": false,
+      "indexType": "keyword",
+      "readOnly": false,
+      "repeatable": true,
+      "required": false,
+      "showLabel": true,
+      "defaultValue": {
+        "en_US": "",
+        "ar_SA": ""
+      },
+      "nestedDataDefinitionFields": [
+        {
+          "name": "Assurancelink",
+          "fieldType": "text",
+          "label": {
+            "en_US": "Assurance link",
+            "ar_SA": ""
+          },
+          "tip": {
+            "en_US": "",
+            "ar_SA": ""
+          },
+          "localizable": true,
+          "indexable": true,
+          "indexType": "keyword",
+          "readOnly": false,
+          "repeatable": false,
+          "required": false,
+          "showLabel": true,
+          "defaultValue": {
+            "en_US": "",
+            "ar_SA": ""
+          },
+          "nestedDataDefinitionFields": [],
+          "customProperties": {
+            "fieldReference": "Assurancelink",
+            "dataType": "string",
+            "labelAtStructureLevel": true,
+            "hideField": false,
+            "nativeField": false,
+            "visibilityExpression": "",
+            "tooltip": {
+              "en_US": "",
+              "ar_SA": ""
+            },
+            "displayStyle": "singleline",
+            "placeholder": {
+              "en_US": "",
+              "ar_SA": ""
+            },
+            "autocomplete": false,
+            "requireConfirmation": false,
+            "direction": [
+              "vertical"
+            ],
+            "options": {}
+          }
+        },
+        {
+          "name": "AssurancelinkUrl",
+          "fieldType": "text",
+          "label": {
+            "en_US": "Assurance link link",
+            "ar_SA": ""
+          },
+          "tip": {
+            "en_US": "",
+            "ar_SA": ""
+          },
+          "localizable": true,
+          "indexable": true,
+          "indexType": "keyword",
+          "readOnly": false,
+          "repeatable": false,
+          "required": false,
+          "showLabel": true,
+          "defaultValue": {
+            "en_US": "",
+            "ar_SA": ""
+          },
+          "nestedDataDefinitionFields": [],
+          "customProperties": {
+            "fieldReference": "AssurancelinkUrl",
+            "dataType": "string",
+            "labelAtStructureLevel": true,
+            "hideField": false,
+            "nativeField": false,
+            "visibilityExpression": "",
+            "tooltip": {
+              "en_US": "",
+              "ar_SA": ""
+            },
+            "displayStyle": "singleline",
+            "placeholder": {
+              "en_US": "",
+              "ar_SA": ""
+            },
+            "autocomplete": false,
+            "requireConfirmation": false,
+            "direction": [
+              "vertical"
+            ],
+            "options": {}
+          }
+        }
+      ],
+      "customProperties": {
+        "fieldReference": "SustainabilityAssuranceLinks",
+        "dataType": "",
+        "labelAtStructureLevel": true,
+        "hideField": false,
+        "nativeField": false,
+        "visibilityExpression": "",
+        "tooltip": {
+          "en_US": "",
+          "ar_SA": ""
+        },
+        "rows": [
+          {
+            "columns": [
+              {
+                "size": 12,
+                "fields": [
+                  "Assurancelink"
+                ]
+              }
+            ]
+          },
+          {
+            "columns": [
+              {
+                "size": 12,
+                "fields": [
+                  "AssurancelinkUrl"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "Assurancecta",
+      "fieldType": "text",
+      "label": {
+        "en_US": "Assurance CTA",
+        "ar_SA": ""
+      },
+      "tip": {
+        "en_US": "",
+        "ar_SA": ""
+      },
+      "localizable": true,
+      "indexable": true,
+      "indexType": "keyword",
+      "readOnly": false,
+      "repeatable": false,
+      "required": false,
+      "showLabel": true,
+      "defaultValue": {
+        "en_US": "",
+        "ar_SA": ""
+      },
+      "nestedDataDefinitionFields": [],
+      "customProperties": {
+        "fieldReference": "Assurancecta",
+        "dataType": "string",
+        "labelAtStructureLevel": true,
+        "hideField": false,
+        "nativeField": false,
+        "visibilityExpression": "",
+        "tooltip": {
+          "en_US": "",
+          "ar_SA": ""
+        },
+        "displayStyle": "singleline",
+        "placeholder": {
+          "en_US": "",
+          "ar_SA": ""
+        },
+        "autocomplete": false,
+        "requireConfirmation": false,
+        "direction": [
+          "vertical"
+        ],
+        "options": {}
+      }
+    },
+    {
+      "name": "AssurancectaUrl",
+      "fieldType": "text",
+      "label": {
+        "en_US": "Assurance CTA link",
+        "ar_SA": ""
+      },
+      "tip": {
+        "en_US": "",
+        "ar_SA": ""
+      },
+      "localizable": true,
+      "indexable": true,
+      "indexType": "keyword",
+      "readOnly": false,
+      "repeatable": false,
+      "required": false,
+      "showLabel": true,
+      "defaultValue": {
+        "en_US": "",
+        "ar_SA": ""
+      },
+      "nestedDataDefinitionFields": [],
+      "customProperties": {
+        "fieldReference": "AssurancectaUrl",
+        "dataType": "string",
+        "labelAtStructureLevel": true,
+        "hideField": false,
+        "nativeField": false,
+        "visibilityExpression": "",
+        "tooltip": {
+          "en_US": "",
+          "ar_SA": ""
+        },
+        "displayStyle": "singleline",
+        "placeholder": {
+          "en_US": "",
+          "ar_SA": ""
+        },
+        "autocomplete": false,
+        "requireConfirmation": false,
+        "direction": [
+          "vertical"
+        ],
+        "options": {}
+      }
+    }
+  ],
+  "defaultDataLayout": {
+    "name": {
+      "en_US": "Sustainability Assurance",
+      "ar_SA": ""
+    },
+    "paginationMode": "single-page",
+    "dataRules": [],
+    "dataLayoutPages": [
+      {
+        "title": {
+          "en_US": "",
+          "ar_SA": ""
+        },
+        "description": {
+          "en_US": "",
+          "ar_SA": ""
+        },
+        "dataLayoutRows": [
+          {
+            "dataLayoutColumns": [
+              {
+                "columnSize": 12,
+                "fieldNames": [
+                  "Assurancelabel"
+                ]
+              }
+            ]
+          },
+          {
+            "dataLayoutColumns": [
+              {
+                "columnSize": 12,
+                "fieldNames": [
+                  "Assuranceimage"
+                ]
+              }
+            ]
+          },
+          {
+            "dataLayoutColumns": [
+              {
+                "columnSize": 12,
+                "fieldNames": [
+                  "Assurancetitle"
+                ]
+              }
+            ]
+          },
+          {
+            "dataLayoutColumns": [
+              {
+                "columnSize": 12,
+                "fieldNames": [
+                  "Assurancedescription"
+                ]
+              }
+            ]
+          },
+          {
+            "dataLayoutColumns": [
+              {
+                "columnSize": 12,
+                "fieldNames": [
+                  "SustainabilityAssuranceLinks"
+                ]
+              }
+            ]
+          },
+          {
+            "dataLayoutColumns": [
+              {
+                "columnSize": 12,
+                "fieldNames": [
+                  "Assurancecta"
+                ]
+              }
+            ]
+          },
+          {
+            "dataLayoutColumns": [
+              {
+                "columnSize": 12,
+                "fieldNames": [
+                  "AssurancectaUrl"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,58 @@
+// Imports
+@import "../imports/functions";
+
+/******** START: Disclaimer ********/
+$disclaimerSpace: 0.5rem;
+
+.disclaimer {
+  padding: 0.75rem;
+  display: flex;
+  align-items: center;
+
+  @include media-breakpoint-up(md) {  // START: Tablet size
+    padding: 1rem;
+  }  // END: Tablet size
+
+  &-fix {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem 0.75rem;
+    border-radius: 40px;
+    color: $color-white;
+    background: $color-monochrome-dark-grey;
+    position: fixed;
+    bottom: 130px;
+    left: 10px;
+    right: 10px;
+    z-index: 1;
+    
+    @include media-breakpoint-up(md) {
+        display: inline-flex;
+        bottom: 10px;
+        left: 50%;
+        right: auto;
+        transform: translate(-50%, -10px);
+    }
+  }
+
+  &-icon {
+    margin-right: $disclaimerSpace;
+    & > * {
+      width: 24px;
+      height: 24px;
+
+      @include media-breakpoint-up(md) {  // START: Tablet size
+        width: 28px;
+        height: 28px;
+      }  // END: Tablet size
+    }
+  }
+
+  &-text {
+    margin-right: $disclaimerSpace;
+    flex: 1 1 auto !important;
+    margin-bottom: 0;
+  }
+}
+/******** END: Disclaimer ********/

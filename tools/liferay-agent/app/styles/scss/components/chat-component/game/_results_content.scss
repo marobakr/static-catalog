@@ -1,0 +1,33 @@
+@import "src/scss/imports/functions";
+
+.results-content-container {
+  gap: 2.5rem;
+
+  .content {
+    &-title {
+      font-weight: 700;
+      font-size: 24px;
+      line-height: 30px;
+      text-align: center;
+      color: $color-monochrome-dark-grey;
+      margin-block-end: 0.5rem;
+    }
+
+    &-answer {
+      font-weight: 500;
+      font-size: 20px;
+      color: $color-primary-grey;
+      margin-block-end: 0.6rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    &-message {
+      font-weight: 500;
+      font-size: 16px;
+      color: $color-primary-grey;
+    }
+  }
+}

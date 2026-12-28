@@ -1,0 +1,100 @@
+// Imports
+@import "../imports/functions";
+@import "../utils/utils_font";
+
+/******** START: mobile Viewer ********/
+.mobile-viewer {
+  border-radius: 29px;
+  position: relative;
+  
+  @media screen and (min-width: 400px) and (max-width: 767px) {
+    border-radius: 53px;
+  }
+  
+  @include media-breakpoint-up(md) {
+    margin-top: -6rem;
+    border-radius: 30px;
+  }
+  
+  @include media-breakpoint-up(lg) {
+    border-radius: 40px;
+  }
+  
+  &-wrapper {
+    overflow: hidden;
+    border-radius: 29px;
+    position: relative;
+
+    @media screen and (min-width: 400px) and (max-width: 767px) {
+      border-radius: 53px;
+    }
+
+    @include media-breakpoint-up(md) {
+      border-radius: 30px;
+    }
+
+    @include media-breakpoint-up(lg) {
+      border-radius: 40px;
+    }
+  }
+  
+  &-frame {
+    position: relative;
+    z-index: 1;
+  }
+
+  &-src {
+    position: absolute;
+    top: 0;
+    left: 0;
+  }
+
+  &-side-img {
+    width: 120px;
+    height: 120px;
+    position: absolute;
+    bottom: 0;
+    z-index: 2;
+    
+    #{$ltr-global} & {
+      left: 0;
+      transform: translate(-30%, 30%);
+    }
+    
+    #{$rtl-global} & {
+      right: 0;
+      transform: translate(30%, 30%);
+    }
+    
+    .flex-row-reverse & {
+      #{$ltr-global} & {
+        left: auto;
+        right: 0;
+        transform: translate(30%, 30%);
+      }
+      
+      #{$rtl-global} & {
+        right: auto;
+        left: 0;
+        transform: translate(-30%, 30%);
+      }
+    }
+  }
+}
+
+.section-long-shadow {
+  & > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  .shadow-item {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 0;
+    width: 1500px;
+    transform: translate(-40%, 5%);
+  }
+}
+/******** END: mobile Viewer ********/

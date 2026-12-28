@@ -1,0 +1,65 @@
+const imgImageHowWeReachOurEsgGoals = "assets/c8d0d4d6f6ce5d8123b2a20df23173aa73009ebc.png";
+
+export default function Section() {
+  return (
+    <div className="bg-[#f2f2f2] content-stretch flex flex-col gap-[40px] items-center px-[50px] py-[64px] relative size-full" data-node-id="555:782" data-name="Section">
+      <p className="[word-break:break-word] font-['Vodafone:ExtraBold'] leading-[72px] not-italic relative shrink-0 text-[64px] text-[transparent] tracking-[-1px] uppercase whitespace-nowrap" data-node-id="555:783">
+        Assurance
+      </p>
+      <div className="max-w-[1536px] relative shrink-0 w-full" data-node-id="555:784" data-name="Container">
+        <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex flex-col items-start max-w-[inherit] relative size-full">
+          <div className="h-[480px] relative rounded-[12px] shrink-0 w-full" data-node-id="555:785" style={{ backgroundImage: "linear-gradient(25.42451493937817deg, rgb(130, 0, 0) 12.064%, rgb(230, 0, 0) 91.254%)" }} data-name="Container">
+            <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex items-start overflow-clip relative rounded-[inherit] size-full">
+              <div className="h-[480px] relative shrink-0 w-[600px]" data-node-id="555:786" data-name="Container">
+                <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex flex-col items-start relative size-full">
+                  <div className="h-[560px] min-h-[560px] relative shrink-0 w-full" data-node-id="555:787" data-name="Container">
+                    <div className="bg-clip-padding border-0 border-[transparent] border-solid relative size-full">
+                      <div className="absolute h-[480px] left-[0.01px] top-[0.08px] w-[600px]" data-node-id="555:788" data-name="Image (How we reach our ESG goals)">
+                        <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImageHowWeReachOurEsgGoals} />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div className="flex-[1_0_0] h-full min-w-px relative" data-node-id="555:789" data-name="Container">
+                <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex flex-col items-start relative size-full">
+                  <div className="flex-[1_0_0] min-h-px relative w-full" data-node-id="555:790" data-name="Container">
+                    <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex items-center px-[64px] py-[48px] relative size-full">
+                      <div className="flex-[1_0_0] min-w-px relative" data-node-id="555:791" data-name="Container">
+                        <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex flex-col items-start relative size-full">
+                          <div className="relative shrink-0 w-full" data-node-id="555:792" data-name="Heading 2">
+                            <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex flex-col items-start relative size-full">
+                              <p className="[word-break:break-word] font-['Vodafone:Bold'] leading-[40px] not-italic relative shrink-0 text-[32px] text-white w-full" data-node-id="555:793">
+                                Independent Assurance
+                              </p>
+                            </div>
+                          </div>
+                          <div className="relative shrink-0 w-full" data-node-id="555:794" data-name="Paragraph">
+                            <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex flex-col items-start pt-[16px] relative size-full">
+                              <p className="[word-break:break-word] font-['Vodafone:Regular'] leading-[28px] not-italic relative shrink-0 text-[18px] text-white w-full" data-node-id="555:795">{`Ernst & Young Inc conducted limited assurance on select ESG metrics on behalf of Vodacom Group, which encompassed Vodafone Egypt. The information relating to the scope and conclusions are in the independent limited assurance report published within Vodacom's ESG addendum that is available on the website Reporting centre | Our purpose | Vodacom Group (https://vodacom.com/reporting-centre.php)`}</p>
+                            </div>
+                          </div>
+                          <div className="h-[80px] relative shrink-0 w-full" data-node-id="555:796" data-name="Container">
+                            <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex items-start pt-[24px] relative size-full">
+                              <div className="bg-[var(--surface,white)] h-[44px] min-w-[152px] relative rounded-[6px] shrink-0 w-[343px]" data-node-id="555:797" data-name="Button">
+                                <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex gap-[var(--8pt-grid\/8,8px)] items-center justify-center min-w-[inherit] px-[var(--8pt-grid\/24,24px)] py-[var(--8pt-grid\/12,12px)] relative size-full">
+                                  <div className="[word-break:break-word] flex flex-[1_0_0] flex-col font-[family-name:var(--font-family,'Vodafone_VF_App:Regular')] font-[var(--typography\/body\/body-medium\/font-weight,400)] justify-center leading-[0] min-w-px relative text-[#0d0d0d] text-[length:var(--typography\/body\/body-medium\/font-size,16px)] text-center tracking-[var(--typography\/body\/body-medium\/letter-spacing,0.15px)]" data-node-id="I555:797;6569:2510">
+                                    <p className="leading-[var(--typography\/body\/body-medium\/line-height,20px)]">View Report</p>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

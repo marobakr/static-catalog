@@ -1,0 +1,100 @@
+// Imports
+@import "../imports/functions";
+@import "../utils/utils_icon";
+
+/******** START: Challenges Promo - Round ********/
+.cp {
+  &-round {
+    margin-bottom: 1.5rem;
+
+    #{$ng-deep} .accordion-toggle {
+      display: flex;
+      flex-direction: row-reverse;
+    }
+    
+    &-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+      width: 80%;
+      padding: 1rem;
+      background-color: $color-white;
+
+      &-chevron {
+        transition: all 0.25s linear;
+        transform: scaleY(1);
+        
+        .panel-open & {
+          transform: scaleY(-1);
+        }
+      }
+    }
+    
+    &-body {
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      margin-top: 1rem;
+      padding-bottom: 4px;
+      overflow: hidden;
+    
+      &::before {
+        content: '';
+        display: block;
+        @extend .icon-4;
+        height: 100%;
+        background-image: linear-gradient($color-monochrome-silver 33%, rgba($color-black,0) 0%);
+        background-position: 1.5rem 0;
+        background-size: 2px 10px;
+        background-repeat: repeat-y;
+        position: absolute;
+        z-index: -1;
+        top: 0;
+        
+        #{$ltr} & {
+          left: 0;
+        }
+        
+        #{$rtl} & {
+          right: 15px;
+        }
+      }
+
+    }
+    
+    &-item {
+      position: relative;
+      
+      &:not(:last-child) {
+        margin-bottom: 1rem;
+      }
+
+      &:last-child {
+        #{$ng-deep} .cp-round-item-icon {
+          &::after {
+            content: "";
+            width: 1rem;
+            height: 50vh;
+            background-color: $color-monochrome-light-grey;
+            position: absolute;
+            bottom: 1rem;
+            z-index: -1;
+            transform: translateY(100%);
+          }
+        }
+      }
+    }
+  }
+}
+
+.card-header {
+  #{$ng-deep} .hide-round-title & {
+    display: none;
+  }
+}
+
+[type="button"] {
+  -webkit-appearance: none;
+}
+/******** END: Challenges Promo - Round ********/

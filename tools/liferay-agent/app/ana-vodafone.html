@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="description" content="" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ana Vodafone</title>
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <!-- Place favicon.ico in the root directory -->
+  <!-- build:css styles/style.css -->
+  <link href="styles/style.css" rel="stylesheet" />
+  <!-- endbuild -->
+</head>
+
+<body dir="ltr">
+
+  
+  @@include('partials/header.html')
+
+
+  <!--------- START: Hello --------->
+  <div class="hello bg-dark-grey color-white">
+    <div class="section-img-wrapper">
+
+      <picture>
+        <!-- Small screen image -->
+        <source media="(max-width: 575px)" srcset="images/ana-vodafone/hello/hello.png">
+
+        <!-- Medium screen image -->
+        <source media="(max-width: 991px)" srcset="images/ana-vodafone/hello/hello.png">
+
+        <!-- Large screen image -->
+        <img src="images/ana-vodafone/hello/hello.png" class="lazy section-img" alt="hello flex">
+      </picture>
+
+    </div>
+
+    <div class="hello-content">
+      <div class="container">
+        <div class="row">
+          <div class="col-12">
+            <div class="text-center">
+
+              <!-- Hidden page title -->
+              <h1 class="d-none">Ana Vodafone</h1>
+
+              <p class="hello-title animation-startup"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!--- START: Breadcrumb --->
+    <nav class="breadcrumb breadcrumb-transparent animation-startup shadow-sm">
+      <div class="container">
+        <div class="row">
+          <div class="col-12">
+            <ol class="breadcrumb-list">
+              <li class="breadcrumb-item">
+                <a href="" class="breadcrumb-link">Home</a>
+              </li>
+              <li class="breadcrumb-item">
+                <a href="" class="breadcrumb-link">Library</a>
+              </li>
+              <li class="breadcrumb-item">
+                <a href="" class="breadcrumb-link">Library</a>
+              </li>
+              <!-- <li class="breadcrumb-item" aria-current="page"><span>Data</span></li> -->
+            </ol>
+          </div>
+        </div>
+      </div>
+    </nav>
+    <!--- END: Breadcrumb --->
+  </div>
+  <!--------- END: Hello --------->
+
+  <!--------- START: Section --------->
+  <section class="section-md bg-aluminium">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-12">
+          <div class="section-title text-center">
+            <h2 class="h3-2x color-red">Now with Ana Vodafone App</h2>
+            <h4 class="section-subtitle">All Vodafone services are at your fingertips</h4>
+          </div>
+        </div>
+        <div class="col-12">
+          <!--------- START: Accordion --------->
+          <div class="card-visual bg-grey color-white radius">
+            <div class="card-visual-content">
+              <div class="text-2x p-4">
+                <p>Get started</p>
+                <p>If you already have an account on Vodafone website, please use the same username and password for the app.</p>
+
+                <p>Or, you can register a new account through the app.</p>
+
+                <p>You can choose to reset your password in case you forgot it!</p>
+              </div>
+            </div>
+            <div class="card-visual-img">
+              <img src="images/ana-vodafone/test.png" class="img-fit" alt="">
+            </div>
+          </div>
+          <!--------- END: Accordion --------->
+        </div>
+      </div>
+    </div>
+  </section>
+  <!--------- END: Section --------->
+
+  <!--------- START: Section image --------->
+  <section class="section-md color-white pb-sm-0">
+    <div class="section-img-wrapper">
+      <img src="images/ana-vodafone/article-1.jpg" alt="" class="section-img" />
+    </div>
+
+    <div class="container-fluid-end">
+        <div class="row align-items-center">
+          <div class="col-sm-6 text-center text-sm-start">
+           <h3>
+            Join  Our
+            <p class="h1-3x font-bold mb-0">+ 4,000,000</p>
+            Active users
+           </h3>
+
+           <div class="row text-center mt-4">
+             <div class="col-lg-9 col-xl-7">
+               <div class="row">
+                 <div class="col-sm-6">
+                   <a href="" class="btn btn-outline-dark-primary btn-lg w-100">App Store</a>
+                 </div>
+                 <div class="col-sm-6">
+                   <a href="" class="btn btn-outline-dark-primary btn-lg w-100">Google Play</a>
+                 </div>
+               </div>
+             </div>
+           </div>
+          </div>
+
+          <div class="col-sm-6 text-end d-none d-sm-block">
+           <img src="images/ana-vodafone/article-2.png" class="img-fluid" alt="">
+          </div>
+        </div>
+      </div>
+  </section>
+  <!--------- END: Section image --------->
+
+
+  <!--------- START: Section --------->
+  <section class="section-md bg-aluminium">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-12">
+          <div class="section-title text-center">
+            <h2 class="h3-2x">Got a question ?</h2>
+          </div>
+        </div>
+        <div class="col-12">
+          <!--------- START: Accordion --------->
+          <div class="accordion" id="accordionExample">
+            <div class="card accordion-item js-accordion-item radius shadow-sm">
+              <div class="card-header">
+                <h5 class="mb-0">
+                  <h4 class="accordion-title font-light h5-3x collapsed js-collapser" data-toggle="collapse"
+                    aria-expanded="false" aria-controls="">
+                    <span class="accordion-title-heading flex-lg-fill">Accordion title</span>
+
+                    <span class="accordion-title-chevron">
+                      <svg focusable="false" aria-hidden="true" class="icon icon-3">
+                        <use xlink:href="#icon-chevron-down"></use>
+                      </svg>
+                    </span>
+                  </h4>
+                </h5>
+              </div>
+
+              <div class="collapsing js-collapsing">
+                <div class="card-body">
+                  Anim pariatur cliche reprehenderit, enim eiusmod high life accusamus terry richardson ad squid. 3 wolf moon
+                  officia aute, non cupidatat skateboard dolor brunch. Food truck quinoa nesciunt laborum eiusmod. Brunch 3
+                  wolf moon tempor, sunt aliqua put a bird on it squid single-origin coffee nulla assumenda shoreditch et.
+                  Nihil anim keffiyeh helvetica, craft beer labore wes anderson cred nesciunt sapiente ea proident. Ad vegan
+                  excepteur butcher vice lomo. Leggings occaecat craft beer farm-to-table, raw denim aesthetic synth nesciunt
+                  you probably haven't heard of them accusamus labore sustainable VHS.
+                </div>
+              </div>
+            </div>
+
+            <div class="card accordion-item js-accordion-item radius shadow-sm">
+              <div class="card-header">
+                <h5 class="mb-0">
+                  <h4 class="accordion-title font-light h5-3x collapsed js-collapser" data-toggle="collapse"
+                    aria-expanded="false" aria-controls="">
+                    <span class="accordion-title-heading flex-lg-fill">Accordion title</span>
+
+                    <span class="accordion-title-chevron">
+                      <svg focusable="false" aria-hidden="true" class="icon icon-3">
+                        <use xlink:href="#icon-chevron-down"></use>
+                      </svg>
+                    </span>
+                  </h4>
+                </h5>
+              </div>
+
+              <div class="collapsing js-collapsing">
+                <div class="card-body">
+                  Anim pariatur cliche reprehenderit, enim eiusmod high life accusamus terry richardson ad squid. 3 wolf moon
+                  officia aute, non cupidatat skateboard dolor brunch. Food truck quinoa nesciunt laborum eiusmod. Brunch 3
+                  wolf moon tempor, sunt aliqua put a bird on it squid single-origin coffee nulla assumenda shoreditch et.
+                  Nihil anim keffiyeh helvetica, craft beer labore wes anderson cred nesciunt sapiente ea proident. Ad vegan
+                  excepteur butcher vice lomo. Leggings occaecat craft beer farm-to-table, raw denim aesthetic synth nesciunt
+                  you probably haven't heard of them accusamus labore sustainable VHS.
+                </div>
+              </div>
+            </div>
+
+            <div class="card accordion-item js-accordion-item radius shadow-sm">
+              <div class="card-header">
+                <h5 class="mb-0">
+                  <h4 class="accordion-title font-light h5-3x collapsed js-collapser" data-toggle="collapse"
+                    aria-expanded="false" aria-controls="">
+                    <span class="accordion-title-heading flex-lg-fill">Accordion title</span>
+
+                    <span class="accordion-title-chevron">
+                      <svg focusable="false" aria-hidden="true" class="icon icon-3">
+                        <use xlink:href="#icon-chevron-down"></use>
+                      </svg>
+                    </span>
+                  </h4>
+                </h5>
+              </div>
+
+              <div class="collapsing js-collapsing">
+                <div class="card-body">
+                  Anim pariatur cliche reprehenderit, enim eiusmod high life accusamus terry richardson ad squid. 3 wolf moon
+                  officia aute, non cupidatat skateboard dolor brunch. Food truck quinoa nesciunt laborum eiusmod. Brunch 3
+                  wolf moon tempor, sunt aliqua put a bird on it squid single-origin coffee nulla assumenda shoreditch et.
+                  Nihil anim keffiyeh helvetica, craft beer labore wes anderson cred nesciunt sapiente ea proident. Ad vegan
+                  excepteur butcher vice lomo. Leggings occaecat craft beer farm-to-table, raw denim aesthetic synth nesciunt
+                  you probably haven't heard of them accusamus labore sustainable VHS.
+                </div>
+              </div>
+            </div>
+
+            <div class="card accordion-item js-accordion-item radius shadow-sm">
+              <div class="card-header">
+                <h5 class="mb-0">
+                  <h4 class="accordion-title font-light h5-3x collapsed js-collapser" data-toggle="collapse"
+                    aria-expanded="false" aria-controls="">
+                    <span class="accordion-title-heading flex-lg-fill">Accordion title</span>
+
+                    <span class="accordion-title-chevron">
+                      <svg focusable="false" aria-hidden="true" class="icon icon-3">
+                        <use xlink:href="#icon-chevron-down"></use>
+                      </svg>
+                    </span>
+                  </h4>
+                </h5>
+              </div>
+
+              <div class="collapsing js-collapsing">
+                <div class="card-body">
+                  Anim pariatur cliche reprehenderit, enim eiusmod high life accusamus terry richardson ad squid. 3 wolf moon
+                  officia aute, non cupidatat skateboard dolor brunch. Food truck quinoa nesciunt laborum eiusmod. Brunch 3
+                  wolf moon tempor, sunt aliqua put a bird on it squid single-origin coffee nulla assumenda shoreditch et.
+                  Nihil anim keffiyeh helvetica, craft beer labore wes anderson cred nesciunt sapiente ea proident. Ad vegan
+                  excepteur butcher vice lomo. Leggings occaecat craft beer farm-to-table, raw denim aesthetic synth nesciunt
+                  you probably haven't heard of them accusamus labore sustainable VHS.
+                </div>
+              </div>
+            </div>
+          </div>
+          <!--------- END: Accordion --------->
+        </div>
+      </div>
+    </div>
+  </section>
+  <!--------- END: Section --------->
+
+
+  <!--------- START: Section image --------->
+  <section class="section-md color-white text-center">
+    <div class="section-img-wrapper">
+      <img src="images/ana-vodafone/article.jpg" alt="" class="section-img" />
+    </div>
+
+    <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-md-3 mt-3 mb-3">
+            <svg focusable="false" aria-hidden="true" class="icon-11 icon-circle bg-black-40 p-5">
+              <use xlink:href="#icon-vodafone-store"></use>
+            </svg>
+            <div class="mt-4 font-light mb-5 mb-md-0">
+              <h5 class="h4-2x mb-0">Bill & Balance</h5>
+              <p class="text-2x mt-3 mb-0">Check your usage, pay your bill or recharge your balance through the app</p>
+            </div>
+          </div>
+
+          <div class="col-md-3 mt-3 mb-3">
+            <svg focusable="false" aria-hidden="true" class="icon-11 icon-circle bg-black-40 p-5">
+              <use xlink:href="#icon-pin-create"></use>
+            </svg>
+
+            <div class="mt-4 font-light mb-5 mb-md-0">
+              <h5 class="h4-2x mb-0">Shop</h5>
+              <p class="text-2x mt-3 mb-0">Buy all what you need from Vodafone Online Shop with few clicks!</p>
+            </div>
+          </div>
+
+          <div class="col-md-3 mt-3 mb-3">
+            <svg focusable="false" aria-hidden="true" class="icon-11 icon-circle bg-black-40 p-5">
+              <use xlink:href="#icon-pin-create"></use>
+            </svg>
+
+            <div class="mt-4 font-light mb-5 mb-md-0">
+              <h5 class="h4-2x mb-0">Offers</h5>
+              <p class="text-2x mt-3 mb-0">Check & subscribe to our latest offers easily through a few clicks</p>
+            </div>
+          </div>
+
+          <div class="col-md-3 mt-3 mb-3">
+            <svg focusable="false" aria-hidden="true" class="icon-11 icon-circle bg-black-40 p-5">
+              <use xlink:href="#icon-pin-create"></use>
+            </svg>
+
+            <div class="mt-4 font-light mb-5 mb-md-0">
+              <h5 class="h4-2x mb-0">Store Locator</h5>
+              <p class="text-2x mt-3 mb-0">Find the nearest store to your location with Ana Vodafone App</p>
+            </div>
+          </div>
+
+          <div class="col-md-3 mt-3 mb-3">
+            <svg focusable="false" aria-hidden="true" class="icon-11 icon-circle bg-black-40 p-5">
+              <use xlink:href="#icon-pin-create"></use>
+            </svg>
+
+            <div class="mt-4 font-light mb-5 mb-md-0">
+              <h5 class="h4-2x mb-0">Reports</h5>
+              <p class="text-2x mt-3 mb-0">Check your bill reports, balance details, top calls & usage details on the App</p>
+            </div>
+          </div>
+
+          <div class="col-md-3 mt-3 mb-3">
+            <svg focusable="false" aria-hidden="true" class="icon-11 icon-circle bg-black-40 p-5">
+              <use xlink:href="#icon-paper"></use>
+            </svg>
+
+            <div class="mt-4 font-light mb-5 mb-md-0">
+              <h5 class="h4-2x mb-0">Internet</h5>
+              <p class="text-2x mt-3 mb-0">All you need to know about your internet bundle usage and renewal date</p>
+            </div>
+          </div>
+        </div>
+      </div>
+  </section>
+  <!--------- END: Section image --------->
+
+
+  @@include('partials/footer.html')
+
+
+  
+
+
+
+  
+
+
+</body>
+</html>

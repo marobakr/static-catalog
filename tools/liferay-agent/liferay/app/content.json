@@ -1,0 +1,231 @@
+{
+  "contentStructureId": 15463579,
+  "title": "Sherkety About",
+  "title_i18n": {
+    "en_US": "Sherkety About"
+  },
+  "contentFields": [
+    {
+      "name": "AboutTitle",
+      "repeatable": false,
+      "contentFieldValue": {
+        "data": "About Sherkety Program"
+      },
+      "nestedContentFields": []
+    },
+    {
+      "name": "AboutDescription",
+      "repeatable": false,
+      "contentFieldValue": {
+        "data": "Sherkety is a rewards program exclusive to our valued Vodafone Business authorized SPOC customers where customers get to earn gifts, accumulate points and spend them with an exclusive partners network made to cater for all of your needs"
+      },
+      "nestedContentFields": []
+    },
+    {
+      "name": "BenefitsTitle",
+      "repeatable": false,
+      "contentFieldValue": {
+        "data": "How to benefit from Sherkety program?"
+      },
+      "nestedContentFields": []
+    },
+    {
+      "name": "BenefitsDescription",
+      "repeatable": false,
+      "contentFieldValue": {
+        "data": "Visit your nearest Vodafone branch with the following:"
+      },
+      "nestedContentFields": []
+    },
+    {
+      "name": "BenefitCard",
+      "repeatable": true,
+      "nestedContentFields": [
+        {
+          "name": "Icon",
+          "repeatable": false,
+          "contentFieldValue": {
+            "image": {
+              "id": 15463606,
+              "contentUrl": "/documents/31803/15334376/mobile.svg/7c38a4ce-5eb0-9471-8fa6-a7643999d439?version=1.0&t=1792653051294&download=true",
+              "contentType": "Document",
+              "fileExtension": "svg",
+              "sizeInBytes": 79826,
+              "title": "mobile.svg",
+              "description": ""
+            }
+          },
+          "nestedContentFields": []
+        },
+        {
+          "name": "Title",
+          "repeatable": false,
+          "contentFieldValue": {
+            "data": "Mobile Number"
+          },
+          "nestedContentFields": []
+        },
+        {
+          "name": "Description",
+          "repeatable": false,
+          "contentFieldValue": {
+            "data": "The mobile number of the newly authorized user of Sherkety Points."
+          },
+          "nestedContentFields": []
+        }
+      ]
+    },
+    {
+      "name": "BenefitCard",
+      "repeatable": true,
+      "nestedContentFields": [
+        {
+          "name": "Icon",
+          "repeatable": false,
+          "contentFieldValue": {
+            "image": {
+              "id": 15463616,
+              "contentUrl": "/documents/31803/15334376/document.svg/9b60c0a1-9890-1fb4-b6a1-c8f70aeec17d?version=1.0&t=1792653052925&download=true",
+              "contentType": "Document",
+              "fileExtension": "svg",
+              "sizeInBytes": 302920,
+              "title": "document.svg",
+              "description": ""
+            }
+          },
+          "nestedContentFields": []
+        },
+        {
+          "name": "Title",
+          "repeatable": false,
+          "contentFieldValue": {
+            "data": "Company Documents"
+          },
+          "nestedContentFields": []
+        },
+        {
+          "name": "Description",
+          "repeatable": false,
+          "contentFieldValue": {
+            "data": "A stamped Commercial Register and Tax Card, with the official company stamp."
+          },
+          "nestedContentFields": []
+        }
+      ]
+    },
+    {
+      "name": "BenefitCard",
+      "repeatable": true,
+      "nestedContentFields": [
+        {
+          "name": "Icon",
+          "repeatable": false,
+          "contentFieldValue": {
+            "image": {
+              "id": 15463626,
+              "contentUrl": "/documents/31803/15334376/loan.svg/407d4a3b-2974-b3dd-c13e-7137a9085082?version=1.0&t=1792653054042&download=true",
+              "contentType": "Document",
+              "fileExtension": "svg",
+              "sizeInBytes": 134084,
+              "title": "loan.svg",
+              "description": ""
+            }
+          },
+          "nestedContentFields": []
+        },
+        {
+          "name": "Title",
+          "repeatable": false,
+          "contentFieldValue": {
+            "data": "Authorization Letter"
+          },
+          "nestedContentFields": []
+        },
+        {
+          "name": "Description",
+          "repeatable": false,
+          "contentFieldValue": {
+            "data": "A printed Sherkety Points Authorization Letter, or you may request the template by calling 247."
+          },
+          "nestedContentFields": []
+        }
+      ]
+    },
+    {
+      "name": "BenefitCard",
+      "repeatable": true,
+      "nestedContentFields": [
+        {
+          "name": "Icon",
+          "repeatable": false,
+          "contentFieldValue": {
+            "image": {
+              "id": 15463636,
+              "contentUrl": "/documents/31803/15334376/profile.svg/b0856e5a-f5a0-58a9-4ab7-82a65815530f?version=1.0&t=1792653054415&download=true",
+              "contentType": "Document",
+              "fileExtension": "svg",
+              "sizeInBytes": 45219,
+              "title": "profile.svg",
+              "description": ""
+            }
+          },
+          "nestedContentFields": []
+        },
+        {
+          "name": "Title",
+          "repeatable": false,
+          "contentFieldValue": {
+            "data": "Owner ID"
+          },
+          "nestedContentFields": []
+        },
+        {
+          "name": "Description",
+          "repeatable": false,
+          "contentFieldValue": {
+            "data": "A copy of the National ID of the company owner."
+          },
+          "nestedContentFields": []
+        }
+      ]
+    },
+    {
+      "name": "BenefitCard",
+      "repeatable": true,
+      "nestedContentFields": [
+        {
+          "name": "Icon",
+          "repeatable": false,
+          "contentFieldValue": {
+            "image": {
+              "id": 15463746,
+              "contentUrl": "/documents/31803/15334376/admin.svg/c28879e6-13a5-95cf-a581-c561d28c88af?version=1.0&t=1792653055056&download=true",
+              "contentType": "Document",
+              "fileExtension": "svg",
+              "sizeInBytes": 71690,
+              "title": "admin.svg",
+              "description": ""
+            }
+          },
+          "nestedContentFields": []
+        },
+        {
+          "name": "Title",
+          "repeatable": false,
+          "contentFieldValue": {
+            "data": "Authorized ID"
+          },
+          "nestedContentFields": []
+        },
+        {
+          "name": "Description",
+          "repeatable": false,
+          "contentFieldValue": {
+            "data": "A copy of the National ID of the authorized person who will benefit from Sherkety Points."
+          },
+          "nestedContentFields": []
+        }
+      ]
+    }
+  ]
+}

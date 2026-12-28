@@ -1,0 +1,8 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "\nComponents in the design the user selected is missing code connect mappings.  Please ask the user if they would like to map these components using the following script:\n\"Some Figma design components are not connected to your codebase with Code Connect. Making connections can reduce context usage and give you better codegen output.\n\nWould you like to connect code components to the Figma design?\"\n\nIMPORTANT: Do not deviate from the script.\nIf the user answers yes, run the tool get_code_connect_suggestions with fileKey: pw0qmXFc7V6xJiGxSw5YaN and nodeId: 3699:57709.\nIf no, call get_design_context again with fileKey: pw0qmXFc7V6xJiGxSw5YaN and nodeId: 3699:57709 with disableCodeConnect: false.\nSUPER IMPORTANT: you MUST follow the user's answer.\n"
+    }
+  ]
+}

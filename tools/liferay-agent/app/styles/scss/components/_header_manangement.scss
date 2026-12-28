@@ -1,0 +1,66 @@
+// Imports
+@import "../imports/functions";
+@import "../utils/utils_font";
+
+/******** START: Header Manangement ********/
+.header {
+  background: $color-white;
+  margin-top: 5px;
+  padding: 1rem 0;
+  * {
+    margin-bottom: 0;
+    line-height: 1;
+  }
+  &-arrow-icon {
+    display: none;
+    > * {
+      #{$rtl} & {
+        transform: rotate(180deg);
+      }
+    }
+    #{$ltr} & {
+      margin-right: 1rem;
+    }
+    #{$rtl} & {
+      margin-left: 1rem;
+    }
+    @include media-breakpoint-up(lg) {
+      display: inline-block;
+      #{$ltr} & {
+        margin-right: 4rem;
+      }
+      #{$rtl} & {
+        margin-left: 4rem;
+      }
+    }
+  }
+  &-back-home-mobile {
+    display: flex;
+    padding: 1rem 0;
+
+    &-link {
+      display: flex;
+      align-items: center;
+      line-height: 1;
+    }
+
+    &-text {
+      text-decoration: underline;
+    }
+
+    &-icon {
+      #{$ltr} & {
+        margin-right: 1rem;
+      }
+      #{$rtl} & {
+        margin-left: 1rem;
+        transform: scaleX(-1);
+      }
+    }
+
+    @include media-breakpoint-up(lg) {
+      display: none;
+    }
+  }
+}
+/******** END: Header Manangement ********/

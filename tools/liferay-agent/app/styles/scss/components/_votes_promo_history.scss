@@ -1,0 +1,84 @@
+// Imports
+@import "../imports/functions";
+
+.votes-promo-history {
+  background-color: $color-white;
+  padding: 1rem;
+  margin-bottom: 1.5rem;
+  cursor: pointer;
+
+  &-body {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 1.25rem;
+    text-align: center;
+  }
+
+  &-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 1rem 0 0;
+    padding-top: 1rem;
+    border-top: 1px dashed $color-monochrome-silver;
+  }
+
+
+  &-title {
+    font-size: 1.332rem;
+    
+    @include media-breakpoint-up(md) {
+      font-size: 1.15rem;
+    }
+  }
+
+  &-img {
+    width: 6rem;
+    height: 6rem;
+    
+    @include media-breakpoint-up(md) {
+      width: 5rem;
+      height: 5rem;
+    }
+  }
+
+  &-votes {
+    font-size: 1.25rem;
+    
+    @include media-breakpoint-up(md) {
+      font-size: 1.1rem;
+    }
+  }
+
+  &-name {
+    font-size: 1.332rem;
+    margin-bottom: 0;
+    
+    @include media-breakpoint-up(md) {
+      font-size: 1.2rem;
+    }
+  }
+
+  * {
+    pointer-events: none;
+  }
+}
+
+
+
+.item-overlap {
+  margin-top: -1rem;
+  position: relative;
+  z-index: 1;
+  
+  &-text {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 0;
+    padding: 0.25rem 0.5em;
+    color: $color-white;
+    line-height: 1;
+  }
+}

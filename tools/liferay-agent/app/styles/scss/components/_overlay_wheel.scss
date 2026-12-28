@@ -1,0 +1,200 @@
+// Imports
+@import "../imports/functions";
+
+/******** START: Overlay Wheel ********/
+.overlay {
+  $animation-delay: 1s;
+
+  &-wheel {
+    &-content {
+      position: fixed;
+      bottom: 0;
+      z-index: 3;
+      width: 100%;
+      padding: 0 1rem;
+      background: $color-monochrome-dark-grey;
+      color: $color-white;
+      min-height: 95px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      &-icon {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+      }
+    }
+
+    &-text {
+      width: 58vw;
+
+      @include media-breakpoint-up(md) {
+        width: 100%;
+      }
+    }
+
+    &-bg {
+      position: fixed;
+      bottom: 0;
+      top: 0;
+      z-index: 4;
+      width: 100%;
+      background: rgba($color-black, 0.5);
+      transition: all 1s linear;
+      display: none;
+    }
+
+    &-notification {
+      position: fixed;
+      bottom: 6rem;
+      z-index: 6;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: $color-primary-red;
+      color: $color-white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      #{$ltr} & {
+        right: 2rem;
+      }
+      #{$rtl} & {
+        left: 2rem;
+      }
+    }
+
+    &-wow {
+      position: fixed;
+      bottom: -5rem;
+      z-index: 0;
+      overflow: hidden;
+      border-radius: 50%;
+      pointer-events: none;
+
+      #{$ltr} & {
+        right: -50%;
+      }
+      #{$rtl} & {
+        left: -50%;
+      }
+    }
+
+    &-spin {
+      width: 100px;
+      height: 100px;
+      position: fixed;
+      z-index: 5;
+
+      @include media-breakpoint-up(md) {
+        width: 120px;
+        height: 120px;
+      }
+
+      #{$ltr} & {
+        left: calc(100% - 2rem);
+        top: calc(100% - 1rem);
+        transform: translate(-100%, -100%);
+      }
+      #{$rtl} & {
+        left: 2rem;
+        top: calc(100% - 1rem);
+        transform: translate(0, -100%);
+      }
+
+      &-img {
+        animation: rotation 3s infinite;
+        animation-delay: $animation-delay;
+      }
+    }
+
+    &-animation {
+      .overlay-wheel-notification,
+      .overlay-wheel-wow {
+        display: none;
+      }
+
+      .overlay-wheel-bg {
+        display: block;
+      }
+
+      .overlay-wheel-spin {
+        #{$ltr} & {
+          left: 0;
+          top: 0;
+          transform: translate(-50%, -50%);
+          animation: left-top-to-right-down $animation-delay forwards;
+        }
+        #{$rtl} & {
+          left: 100%;
+          top: 0;
+          transform: translate(-50%, -50%);
+          animation: right-top-to-left-down $animation-delay forwards;
+        }
+      }
+
+      .overlay-wheel-spin-img {
+        animation-delay: $animation-delay;
+      }
+    }
+  }
+}
+
+@keyframes left-top-to-right-down {
+  from {
+    width: 120px;
+    height: 120px;
+    left: 0px;
+    top: 0px;
+    transform: translate(-50%, -50%);
+  }
+  50% {
+    width: 300px;
+    height: 300px;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+  }
+  to {
+    width: 120px;
+    height: 120px;
+    left: calc(100% - 2rem);
+    top: calc(100% - 1rem);
+    transform: translate(-100%, -100%);
+  }
+}
+
+@keyframes right-top-to-left-down {
+  from {
+    width: 120px;
+    height: 120px;
+    left: 100%;
+    top: 0px;
+    transform: translate(-50%, -50%);
+  }
+  50% {
+    width: 300px;
+    height: 300px;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+  }
+  to {
+    width: 120px;
+    height: 120px;
+    left: 2rem;
+    top: calc(100% - 1rem);
+    transform: translate( 0, -100%);
+  }
+}
+
+@keyframes rotation {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(359deg);
+  }
+}
+/******** END: Overlay Wheel ********/

@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="description" content="" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Vodafone Flex</title>
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <!-- Place favicon.ico in the root directory -->
+    <!-- build:css styles/style.css -->
+    <link href="styles/style.css" rel="stylesheet"/>
+    <!-- endbuild -->
+  </head>
+  <body dir="ltr">
+
+    
+    @@include('partials/header.html')
+
+
+    <!--------- START: Hello --------->
+    <div class="hello bg-red color-white">
+      <div class="section-img-wrapper">
+
+        <picture>
+          <!-- Large screen image -->
+          <source media="(min-width: 992px)" srcset="images/hello/flex-1.png">
+
+          <!-- Medium screen image -->
+          <source media="(min-width: 576px)" srcset="images/hello/flex-2.png">
+
+          <!-- Small screen image -->
+          <img src="images/hello/flex-3.png" class="lazy section-img" alt="hello flex">
+        </picture>
+
+      </div>
+
+      <div class="hello-content">
+        <div class="container">
+          <div class="row">
+            <div class="col-12">
+              <div class="text-center">
+
+                <!-- Hidden page title -->
+                <h1 class="d-none">Vodafone  Flex..The #1 Tariff</h1>
+
+                <p class="hello-title animation-startup">Flex..The #1 Tariff</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!--- START: Breadcrumb --->
+      <nav class="breadcrumb breadcrumb-transparent animation-startup shadow-sm">
+        <div class="container">
+          <div class="row">
+            <div class="col-12">
+              <ol class="breadcrumb-list">
+                <li class="breadcrumb-item">
+                  <a href="" class="breadcrumb-link">Home</a>
+                </li>
+                <li class="breadcrumb-item">
+                  <a href="" class="breadcrumb-link">Library</a>
+                </li>
+                <li class="breadcrumb-item">
+                  <a href="" class="breadcrumb-link">Library</a>
+                </li>
+                <!-- <li class="breadcrumb-item" aria-current="page"><span>Data</span></li> -->
+              </ol>
+            </div>
+          </div>
+        </div>
+      </nav>
+      <!--- END: Breadcrumb --->
+    </div>
+    <!--------- END: Hello --------->
+
+
+    <!--------- END: Section --------->
+    <section class="section-md bg-light-grey">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-md-9">
+            <h3 class="h4-3x text-center">
+                Vodafone Cash is an E-Wallet provided by Vodafone to make your life easier and run all your errands with a click.
+            </h3>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!--------- END: Section --------->
+
+
+    <!--------- START: Accordion --------->
+    <div class="col-6">
+      <div class="accordion" id="accordionExample">
+        <div class="card accordion-item js-accordion-item radius shadow-sm">
+          <div class="card-header">
+            <h5 class="mb-0">
+              <h4 class="accordion-title font-light h5-3x collapsed js-collapser" data-toggle="collapse" aria-expanded="false" aria-controls="">
+                <span class="accordion-title-heading flex-lg-fill">Accordion title</span>
+
+                <span class="accordion-title-chevron">
+                  <svg focusable="false" aria-hidden="true" class="icon icon-3">
+                    <use xlink:href="#icon-chevron-down"></use>
+                  </svg>
+                </span>
+              </h4>
+            </h5>
+          </div>
+
+          <div class="collapsing js-collapsing">
+            <div class="card-body">
+              Anim pariatur cliche reprehenderit, enim eiusmod high life accusamus terry richardson ad squid. 3 wolf moon officia aute, non cupidatat skateboard dolor brunch. Food truck quinoa nesciunt laborum eiusmod. Brunch 3 wolf moon tempor, sunt aliqua put a bird on it squid single-origin coffee nulla assumenda shoreditch et. Nihil anim keffiyeh helvetica, craft beer labore wes anderson cred nesciunt sapiente ea proident. Ad vegan excepteur butcher vice lomo. Leggings occaecat craft beer farm-to-table, raw denim aesthetic synth nesciunt you probably haven't heard of them accusamus labore sustainable VHS.
+            </div>
+          </div>
+        </div>
+
+        <div class="card accordion-item js-accordion-item radius shadow-sm">
+          <div class="card-header">
+            <h5 class="mb-0">
+              <h4 class="accordion-title font-light h5-3x collapsed js-collapser" data-toggle="collapse" aria-expanded="false" aria-controls="">
+                <span class="accordion-title-heading flex-lg-fill">Accordion title</span>
+
+                <span class="accordion-title-chevron">
+                  <svg focusable="false" aria-hidden="true" class="icon icon-3">
+                    <use xlink:href="#icon-chevron-down"></use>
+                  </svg>
+                </span>
+              </h4>
+            </h5>
+          </div>
+
+          <div class="collapsing js-collapsing">
+            <div class="card-body">
+              Anim pariatur cliche reprehenderit, enim eiusmod high life accusamus terry richardson ad squid. 3 wolf moon officia aute, non cupidatat skateboard dolor brunch. Food truck quinoa nesciunt laborum eiusmod. Brunch 3 wolf moon tempor, sunt aliqua put a bird on it squid single-origin coffee nulla assumenda shoreditch et. Nihil anim keffiyeh helvetica, craft beer labore wes anderson cred nesciunt sapiente ea proident. Ad vegan excepteur butcher vice lomo. Leggings occaecat craft beer farm-to-table, raw denim aesthetic synth nesciunt you probably haven't heard of them accusamus labore sustainable VHS.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!--------- END: Accordion --------->
+
+
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-4">
+
+          <!--START: Card plan-->
+          <div class="card-plan radius">
+            <!-- Card-header -->
+            <div class="card-plan-header">
+              <div class="card-plan-header-type">
+                <div class="card-plan-header-icon">
+                  <svg aria-hidden="true" class="icon-3" focusable="false">
+                    <use xlink:href="#icon-adsl"></use>
+                  </svg>
+                </div>
+                <h4 class="h6 font-bold m-0">Flex Family 150</h4>
+              </div>
+              <h3 class="h4 mb-2 color-red">
+                <span class="font-regular">12,000</span>
+                <span class="h5-2x align-bottom">Flex Base Bundle</span>
+              </h3>
+              <p class="mb-0 text-2x">
+                EGP 200/month
+              </p>
+            </div>
+
+            <!-- Card-body -->
+            <div class="card-plan-body">
+              <ul class="card-collapsing-list list-small list-unstyled">
+                <li class="card-collapsing-list-item">
+                  <p class="m-0"><strong>Fast download speed</strong></p>
+                </li>
+                <li class="card-collapsing-list-item">
+                  <p class="m-0"><strong>Lorem ipsum dolor sit amet</strong></p>
+                </li>
+                <li class="card-collapsing-list-item">
+                  <p class="m-0"><strong>Fast download speed</strong></p>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Card-footer -->
+            <div class="card-plan-footer">
+              <!-- Default Button -->
+              <div class="card-collapse js-card-collapse bg-light-grey">
+                <div class="collapse-content js-collapse-content collapsing">
+                  <div class="p-3">
+                    <ul class="card-collapsing-list list-unstyled">
+                      <li class="card-collapsing-list-item">
+                        <span class="card-collapsing-list-item-icon">
+                          <svg aria-hidden="true" class="icon-3 bg-green" focusable="false">
+                            <use xlink:href="#icon-tick"></use>
+                          </svg>
+                        </span>
+                        <p class="text-2x m-0">
+                          <strong class="font-bold align-baseline">16Mbps</strong>
+                          fast download speed
+                        </p>
+                      </li>
+                      <li class="card-collapsing-list-item">
+                        <span class="card-collapsing-list-item-icon">
+                          <svg aria-hidden="true" class="icon-3 bg-green" focusable="false">
+                            <use xlink:href="#icon-tick"></use>
+                          </svg>
+                        </span>
+                        <p class="text-2x m-0">
+                          <strong class="font-bold align-baseline">40GB</strong>
+                          bundle quota
+                        </p>
+                      </li>
+                      <li class="card-collapsing-list-item">
+                        <span class="card-collapsing-list-item-icon">
+                          <svg aria-hidden="true" class="icon-3 bg-green" focusable="false">
+                            <use xlink:href="#icon-tick"></use>
+                          </svg>
+                        </span>
+                        <p class="text-2x m-0">
+                          <strong class="font-bold align-baseline">1 month</strong>
+                          valid plan
+                        </p>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+                <button type="button" class="btn collapse-btn js-collapse-btn collapsed" data-toggle="collapse">
+
+                  <div class="d-flex justify-content-center align-items-center p-1">
+                    <p class="m-0">
+                      <span>Show </span>
+                      <span class="more">more</span>
+                      <span class="less">less</span>
+                    </p>
+
+                    <svg focusable="false" aria-hidden="true" class="icon icon-3 icon-chevron">
+                      <use xlink:href="#icon-chevron-down"></use>
+                    </svg>
+                  </div>
+
+                </button>
+              </div>
+
+            </div>
+          </div>
+          <!--END: Card plan-->
+        </div>
+
+        <div class="col-4">
+          <!--START: Main plan Cards-->
+          <div class="card-plan radius">
+            <!-- card-header -->
+            <div class="card-plan-header">
+              <div class="card-plan-header-type">
+                <div class="card-plan-header-icon">
+                  <svg aria-hidden="true" class="icon-3" focusable="false">
+                    <use xlink:href="#icon-adsl"></use>
+                  </svg>
+                </div>
+                <span class="font-bold">ADSL plan</span>
+              </div>
+              <h5 class="card-plan-header-title color-red">
+                <!-- {{ available }} MB Renewable -->
+                Up to 16Mbps 100GB
+              </h5>
+              <p class="mb-0 text-2x">
+                <!-- Validity : {{ validity }} Month -->
+                EGP 400/month
+              </p>
+            </div>
+
+            <!-- card-body -->
+            <div class="card-plan-body">
+              <!-- <h5 class="card-plan-body-amount">EGP{{ amount }}</h5> -->
+              <p class="font-bold">Plan includes</p>
+              <ul class="card-collapsing-list list-unstyled">
+                <li class="card-collapsing-list-item">
+                  <span class="card-collapsing-list-item-icon">
+                    <svg aria-hidden="true" class="icon-3 bg-green" focusable="false">
+                      <use xlink:href="#icon-tick"></use>
+                    </svg>
+                  </span>
+                  <p class="text-2x m-0">
+                    <strong class="font-bold align-baseline">16Mbps</strong>
+                    fast download speed
+                  </p>
+                </li>
+                <li class="card-collapsing-list-item">
+                  <span class="card-collapsing-list-item-icon">
+                    <svg aria-hidden="true" class="icon-3 bg-green" focusable="false">
+                      <use xlink:href="#icon-tick"></use>
+                    </svg>
+                  </span>
+                  <p class="text-2x m-0">
+                    <strong class="font-bold align-baseline">40GB</strong>
+                    bundle quota
+                  </p>
+                </li>
+                <li class="card-collapsing-list-item">
+                  <span class="card-collapsing-list-item-icon">
+                    <svg aria-hidden="true" class="icon-3 bg-green" focusable="false">
+                      <use xlink:href="#icon-tick"></use>
+                    </svg>
+                  </span>
+                  <p class="text-2x m-0">
+                    <strong class="font-bold align-baseline">1 month</strong>
+                    valid plan
+                  </p>
+                </li>
+              </ul>
+            </div>
+
+            <!-- card-footer -->
+            <div class="card-plan-footer">
+              <!-- Default Button -->
+              <div class="m-3">
+                <button class="btn btn-primary card-plan-footer-btn">
+                  Subscribe
+                </button>
+              </div>
+
+              <!-- Repurchase Button -->
+              <!-- <button class="btn btn-outline-red card-footer-btn">Subscribe</button> -->
+            </div>
+          </div>
+          <!--END: Main plan Cards-->
+        </div>
+
+      </div>
+    </div>
+
+    <!--------- START: Eligibility --------->
+    <section class="section-md bg-white text-center">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-12">
+            <h2 class="section-title h3">Customers who eligible to use VF Cash service</h2>
+          </div>
+
+          <div class="clear"></div>
+
+          <div class="col-md-4">
+            <svg focusable="false" aria-hidden="true" class="icon-9">
+              <use xlink:href="#icon-prepaid"></use>
+            </svg>
+            <h4 class="h5-2x mt-2 mb-5 mb-md-0">Prepaid</h4>
+          </div>
+
+          <div class="col-md-4">
+            <svg focusable="false" aria-hidden="true" class="icon-9">
+              <use xlink:href="#icon-postpaid"></use>
+            </svg>
+            <h4 class="h5-2x mt-2 mb-5 mb-md-0">Postpaid</h4>
+          </div>
+
+          <div class="col-md-4">
+            <svg focusable="false" aria-hidden="true" class="icon-9">
+              <use xlink:href="#icon-user-business"></use>
+            </svg>
+            <h4 class="h5-2x mt-2 mb-0">Business line (Enterprise)</h4>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!--------- END: Eligibility --------->
+
+    <!--------- START: Section Dark --------->
+    <div class="section-md color-white text-center">
+      <div class="section-img-wrapper">
+
+        <picture>
+          <!-- Large screen image -->
+          <source media="(min-width: 992px)" srcset="images/vf-cash/bg-dark-light.jpg">
+
+          <!-- Medium screen image -->
+          <source media="(min-width: 576px)" srcset="images/vf-cash/bg-dark-light.jpg">
+
+          <!-- Small screen image -->
+          <img src="images/vf-cash/bg-dark-light.jpg" class="lazt section-img" alt="Vodafone cash">
+        </picture>
+
+      </div>
+
+      <div class="container">
+          <div class="row justify-content-center">
+            <div class="col-12">
+              <h2 class="section-title h3">Customers who eligible to use VF Cash service</h2>
+            </div>
+
+            <div class="clear"></div>
+
+            <div class="col-md-4">
+              <svg focusable="false" aria-hidden="true" class="icon-11">
+                <use xlink:href="#icon-vodafone-store"></use>
+              </svg>
+              <div class="mt-4 mb-5 mb-md-0">
+                <h5 class="font-bold mb-3">Visit the nearest Vodafone Store</h5>
+                <p class="mb-0">Visit any of Vodafone’s stores or exclusive dealers and register for free with your national ID</p>
+              </div>
+            </div>
+
+            <div class="col-md-4">
+              <svg focusable="false" aria-hidden="true" class="icon-11">
+                <use xlink:href="#icon-pin-create"></use>
+              </svg>
+
+              <div class="mt-4 mb-5 mb-md-0">
+                <h5 class="font-bold mb-3">Create your PIN</h5>
+                <p class="mb-0">You will receive an SMS confirming your registration and asking you to create a 6 digits PIN for your account through *9*5# to activate the service.</p>
+              </div>
+            </div>
+
+            <div class="col-md-4">
+              <svg focusable="false" aria-hidden="true" class="icon-11">
+                <use xlink:href="#icon-paper"></use>
+              </svg>
+
+              <div class="mt-4 mb-5 mb-md-0">
+                <h5 class="font-bold mb-3">Deposit/Withdraw your Money</h5>
+                <p class="mb-0">Deposit/Withdraw money in your account through Vodafone’s stores ,exclusive dealers, Aman , Fawry branches or ATM machines and enjoy the different services of Vodafone Cash</p>
+              </div>
+            </div>
+          </div>
+        </div>
+    </div>
+    <!--------- END: Section Dark --------->
+
+
+    <!--------- START: Wallet --------->
+    <section class="section-md bg-white text-center">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-12">
+            <h2 class="section-title h3">What are the wallets limits</h2>
+          </div>
+
+          <div class="col-md-7">
+            <div class="row">
+              <div class="col-md-6">
+                <div class="card-wallet">
+                  <svg focusable="false" aria-hidden="true" class="icon-10 icon-circle bg-silver p-4">
+                    <use xlink:href="#icon-vodafone-logo"></use>
+                  </svg>
+                  <p class="mt-4 mb-0">
+                    Wallet transactions limits
+                    <br>
+                    <strong>50</strong>
+                    <br>
+                    Monthly
+                  </p>
+                </div>
+              </div>
+              <div class="col-md-6">
+                  <div class="card-wallet">
+                    <svg focusable="false" aria-hidden="true" class="icon-10 icon-circle bg-silver p-4">
+                      <use xlink:href="#icon-vodafone-logo"></use>
+                    </svg>
+                    <p class="mt-4 mb-0">
+                      Wallet transactions limits
+                      <br>
+                      <strong>50</strong>
+                      <br>
+                      Monthly
+                    </p>
+                  </div>
+                </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!--------- END: Wallet --------->
+
+    @@include('partials/footer.html')
+
+
+    
+
+
+
+  
+
+
+  </body>
+</html>

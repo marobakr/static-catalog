@@ -1,0 +1,478 @@
+{
+  "name": {
+    "en_US": "Sherkety About",
+    "ar_SA": ""
+  },
+  "description": {
+    "en_US": "",
+    "ar_SA": ""
+  },
+  "contentType": "journal",
+  "storageType": "default",
+  "defaultLanguageId": "en_US",
+  "availableLanguageIds": [
+    "en_US",
+    "ar_SA"
+  ],
+  "dataDefinitionFields": [
+    {
+      "name": "AboutTitle",
+      "fieldType": "text",
+      "label": {
+        "en_US": "About title",
+        "ar_SA": ""
+      },
+      "tip": {
+        "en_US": "",
+        "ar_SA": ""
+      },
+      "localizable": true,
+      "indexable": true,
+      "indexType": "keyword",
+      "readOnly": false,
+      "repeatable": false,
+      "required": true,
+      "showLabel": true,
+      "defaultValue": {
+        "en_US": "",
+        "ar_SA": ""
+      },
+      "nestedDataDefinitionFields": [],
+      "customProperties": {
+        "fieldReference": "AboutTitle",
+        "dataType": "string",
+        "labelAtStructureLevel": true,
+        "hideField": false,
+        "nativeField": false,
+        "visibilityExpression": "",
+        "tooltip": {
+          "en_US": "",
+          "ar_SA": ""
+        },
+        "displayStyle": "singleline",
+        "placeholder": {
+          "en_US": "",
+          "ar_SA": ""
+        },
+        "autocomplete": false,
+        "requireConfirmation": false,
+        "direction": [
+          "vertical"
+        ],
+        "options": {}
+      }
+    },
+    {
+      "name": "AboutDescription",
+      "fieldType": "text",
+      "label": {
+        "en_US": "About description",
+        "ar_SA": ""
+      },
+      "tip": {
+        "en_US": "",
+        "ar_SA": ""
+      },
+      "localizable": true,
+      "indexable": true,
+      "indexType": "keyword",
+      "readOnly": false,
+      "repeatable": false,
+      "required": false,
+      "showLabel": true,
+      "defaultValue": {
+        "en_US": "",
+        "ar_SA": ""
+      },
+      "nestedDataDefinitionFields": [],
+      "customProperties": {
+        "fieldReference": "AboutDescription",
+        "dataType": "string",
+        "labelAtStructureLevel": true,
+        "hideField": false,
+        "nativeField": false,
+        "visibilityExpression": "",
+        "tooltip": {
+          "en_US": "",
+          "ar_SA": ""
+        },
+        "displayStyle": "singleline",
+        "placeholder": {
+          "en_US": "",
+          "ar_SA": ""
+        },
+        "autocomplete": false,
+        "requireConfirmation": false,
+        "direction": [
+          "vertical"
+        ],
+        "options": {}
+      }
+    },
+    {
+      "name": "BenefitsTitle",
+      "fieldType": "text",
+      "label": {
+        "en_US": "Benefits title",
+        "ar_SA": ""
+      },
+      "tip": {
+        "en_US": "",
+        "ar_SA": ""
+      },
+      "localizable": true,
+      "indexable": true,
+      "indexType": "keyword",
+      "readOnly": false,
+      "repeatable": false,
+      "required": true,
+      "showLabel": true,
+      "defaultValue": {
+        "en_US": "",
+        "ar_SA": ""
+      },
+      "nestedDataDefinitionFields": [],
+      "customProperties": {
+        "fieldReference": "BenefitsTitle",
+        "dataType": "string",
+        "labelAtStructureLevel": true,
+        "hideField": false,
+        "nativeField": false,
+        "visibilityExpression": "",
+        "tooltip": {
+          "en_US": "",
+          "ar_SA": ""
+        },
+        "displayStyle": "singleline",
+        "placeholder": {
+          "en_US": "",
+          "ar_SA": ""
+        },
+        "autocomplete": false,
+        "requireConfirmation": false,
+        "direction": [
+          "vertical"
+        ],
+        "options": {}
+      }
+    },
+    {
+      "name": "BenefitsDescription",
+      "fieldType": "text",
+      "label": {
+        "en_US": "Benefits description",
+        "ar_SA": ""
+      },
+      "tip": {
+        "en_US": "",
+        "ar_SA": ""
+      },
+      "localizable": true,
+      "indexable": true,
+      "indexType": "keyword",
+      "readOnly": false,
+      "repeatable": false,
+      "required": false,
+      "showLabel": true,
+      "defaultValue": {
+        "en_US": "",
+        "ar_SA": ""
+      },
+      "nestedDataDefinitionFields": [],
+      "customProperties": {
+        "fieldReference": "BenefitsDescription",
+        "dataType": "string",
+        "labelAtStructureLevel": true,
+        "hideField": false,
+        "nativeField": false,
+        "visibilityExpression": "",
+        "tooltip": {
+          "en_US": "",
+          "ar_SA": ""
+        },
+        "displayStyle": "singleline",
+        "placeholder": {
+          "en_US": "",
+          "ar_SA": ""
+        },
+        "autocomplete": false,
+        "requireConfirmation": false,
+        "direction": [
+          "vertical"
+        ],
+        "options": {}
+      }
+    },
+    {
+      "name": "BenefitCard",
+      "fieldType": "fieldset",
+      "label": {
+        "en_US": "Benefit card",
+        "ar_SA": ""
+      },
+      "tip": {
+        "en_US": "",
+        "ar_SA": ""
+      },
+      "localizable": true,
+      "indexable": false,
+      "indexType": "keyword",
+      "readOnly": false,
+      "repeatable": true,
+      "required": false,
+      "showLabel": true,
+      "defaultValue": {
+        "en_US": "",
+        "ar_SA": ""
+      },
+      "nestedDataDefinitionFields": [
+        {
+          "name": "Icon",
+          "fieldType": "image",
+          "label": {
+            "en_US": "Icon",
+            "ar_SA": ""
+          },
+          "tip": {
+            "en_US": "",
+            "ar_SA": ""
+          },
+          "localizable": true,
+          "indexable": true,
+          "indexType": "keyword",
+          "readOnly": false,
+          "repeatable": false,
+          "required": false,
+          "showLabel": true,
+          "defaultValue": {
+            "en_US": "",
+            "ar_SA": ""
+          },
+          "nestedDataDefinitionFields": [],
+          "customProperties": {
+            "fieldReference": "Icon",
+            "dataType": "image",
+            "labelAtStructureLevel": true,
+            "hideField": false,
+            "nativeField": false,
+            "visibilityExpression": "",
+            "tooltip": {
+              "en_US": "",
+              "ar_SA": ""
+            }
+          }
+        },
+        {
+          "name": "Title",
+          "fieldType": "text",
+          "label": {
+            "en_US": "Title",
+            "ar_SA": ""
+          },
+          "tip": {
+            "en_US": "",
+            "ar_SA": ""
+          },
+          "localizable": true,
+          "indexable": true,
+          "indexType": "keyword",
+          "readOnly": false,
+          "repeatable": false,
+          "required": false,
+          "showLabel": true,
+          "defaultValue": {
+            "en_US": "",
+            "ar_SA": ""
+          },
+          "nestedDataDefinitionFields": [],
+          "customProperties": {
+            "fieldReference": "Title",
+            "dataType": "string",
+            "labelAtStructureLevel": true,
+            "hideField": false,
+            "nativeField": false,
+            "visibilityExpression": "",
+            "tooltip": {
+              "en_US": "",
+              "ar_SA": ""
+            },
+            "displayStyle": "singleline",
+            "placeholder": {
+              "en_US": "",
+              "ar_SA": ""
+            },
+            "autocomplete": false,
+            "requireConfirmation": false,
+            "direction": [
+              "vertical"
+            ],
+            "options": {}
+          }
+        },
+        {
+          "name": "Description",
+          "fieldType": "text",
+          "label": {
+            "en_US": "Description",
+            "ar_SA": ""
+          },
+          "tip": {
+            "en_US": "",
+            "ar_SA": ""
+          },
+          "localizable": true,
+          "indexable": true,
+          "indexType": "keyword",
+          "readOnly": false,
+          "repeatable": false,
+          "required": false,
+          "showLabel": true,
+          "defaultValue": {
+            "en_US": "",
+            "ar_SA": ""
+          },
+          "nestedDataDefinitionFields": [],
+          "customProperties": {
+            "fieldReference": "Description",
+            "dataType": "string",
+            "labelAtStructureLevel": true,
+            "hideField": false,
+            "nativeField": false,
+            "visibilityExpression": "",
+            "tooltip": {
+              "en_US": "",
+              "ar_SA": ""
+            },
+            "displayStyle": "singleline",
+            "placeholder": {
+              "en_US": "",
+              "ar_SA": ""
+            },
+            "autocomplete": false,
+            "requireConfirmation": false,
+            "direction": [
+              "vertical"
+            ],
+            "options": {}
+          }
+        }
+      ],
+      "customProperties": {
+        "fieldReference": "BenefitCard",
+        "dataType": "",
+        "labelAtStructureLevel": true,
+        "hideField": false,
+        "nativeField": false,
+        "visibilityExpression": "",
+        "tooltip": {
+          "en_US": "",
+          "ar_SA": ""
+        },
+        "rows": [
+          {
+            "columns": [
+              {
+                "size": 12,
+                "fields": [
+                  "Icon"
+                ]
+              }
+            ]
+          },
+          {
+            "columns": [
+              {
+                "size": 12,
+                "fields": [
+                  "Title"
+                ]
+              }
+            ]
+          },
+          {
+            "columns": [
+              {
+                "size": 12,
+                "fields": [
+                  "Description"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "defaultDataLayout": {
+    "name": {
+      "en_US": "Sherkety About",
+      "ar_SA": ""
+    },
+    "paginationMode": "single-page",
+    "dataRules": [],
+    "dataLayoutPages": [
+      {
+        "title": {
+          "en_US": "",
+          "ar_SA": ""
+        },
+        "description": {
+          "en_US": "",
+          "ar_SA": ""
+        },
+        "dataLayoutRows": [
+          {
+            "dataLayoutColumns": [
+              {
+                "columnSize": 12,
+                "fieldNames": [
+                  "AboutTitle"
+                ]
+              }
+            ]
+          },
+          {
+            "dataLayoutColumns": [
+              {
+                "columnSize": 12,
+                "fieldNames": [
+                  "AboutDescription"
+                ]
+              }
+            ]
+          },
+          {
+            "dataLayoutColumns": [
+              {
+                "columnSize": 12,
+                "fieldNames": [
+                  "BenefitsTitle"
+                ]
+              }
+            ]
+          },
+          {
+            "dataLayoutColumns": [
+              {
+                "columnSize": 12,
+                "fieldNames": [
+                  "BenefitsDescription"
+                ]
+              }
+            ]
+          },
+          {
+            "dataLayoutColumns": [
+              {
+                "columnSize": 12,
+                "fieldNames": [
+                  "BenefitCard"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

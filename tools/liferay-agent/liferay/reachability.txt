@@ -1,0 +1,25 @@
+Liferay reachability and authorization report
+host       : https://cms-admin.internal.eg.vodafone.com
+generated  : 2026-09-30T10:20:26.426Z
+credentials: Authorization
+
+1) Is each application served by Liferay?
+   A JSON 404 on a nonexistent path proves Liferay is handling the prefix.
+--------------------------------------------------------------------------
+headless-delivery      missing-path -> 404   SERVED BY LIFERAY
+headless-admin-user    missing-path -> 404   SERVED BY LIFERAY
+jsonws                 missing-path -> 404   SERVED BY LIFERAY
+
+2) Does the headless layer accept our credentials?
+--------------------------------------------------------------------------
+403   anon | 403   auth | credentials made NO difference
+      /o/headless-admin-user/v1.0/my-user-account
+      body: { }
+403   anon | 403   auth | credentials made NO difference
+      /o/headless-delivery/v1.0/sites/31803/content-structures
+      body: { }
+
+--------------------------------------------------------------------------
+If an application is SERVED BY LIFERAY but credentials make no difference, the
+identity is not reaching the /o/* auth verifier. Check Control Panel >
+Security > Service Access Policy, and the OAuth2 application assignment.

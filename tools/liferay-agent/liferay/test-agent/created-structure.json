@@ -1,0 +1,267 @@
+{
+  "availableLanguageIds": [
+    "ar_SA",
+    "en_US"
+  ],
+  "contentType": "journal",
+  "dataDefinitionFields": [
+    {
+      "customProperties": {
+        "visibilityExpression": "",
+        "labelAtStructureLevel": true,
+        "dataType": "",
+        "nativeField": false,
+        "fieldReference": "Row",
+        "rows": [
+          {
+            "columns": [
+              {
+                "size": 12,
+                "fields": [
+                  "H2"
+                ]
+              }
+            ]
+          },
+          {
+            "columns": [
+              {
+                "size": 12,
+                "fields": [
+                  "P"
+                ]
+              }
+            ]
+          },
+          {
+            "columns": [
+              {
+                "size": 12,
+                "fields": [
+                  "BtnPrimary"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "defaultValue": {
+        "ar_SA": "",
+        "en_US": ""
+      },
+      "fieldType": "fieldset",
+      "indexType": "keyword",
+      "indexable": true,
+      "label": {
+        "ar_SA": "",
+        "en_US": "Row"
+      },
+      "localizable": true,
+      "name": "Row",
+      "nestedDataDefinitionFields": [
+        {
+          "customProperties": {
+            "labelAtStructureLevel": true,
+            "hideField": false,
+            "autocomplete": false,
+            "dataType": "string",
+            "tooltip": {
+              "ar_SA": "",
+              "en_US": ""
+            },
+            "requireConfirmation": false,
+            "displayStyle": "singleline",
+            "visibilityExpression": "",
+            "options": {},
+            "nativeField": false,
+            "fieldReference": "H2",
+            "placeholder": {
+              "ar_SA": "",
+              "en_US": ""
+            },
+            "direction": [
+              "vertical"
+            ]
+          },
+          "defaultValue": {
+            "ar_SA": "",
+            "en_US": ""
+          },
+          "fieldType": "text",
+          "indexType": "keyword",
+          "indexable": true,
+          "label": {
+            "ar_SA": "",
+            "en_US": "H2"
+          },
+          "localizable": true,
+          "name": "H2",
+          "nestedDataDefinitionFields": [],
+          "readOnly": false,
+          "repeatable": false,
+          "required": false,
+          "showLabel": true,
+          "tip": {
+            "ar_SA": "",
+            "en_US": ""
+          }
+        },
+        {
+          "customProperties": {
+            "labelAtStructureLevel": true,
+            "hideField": false,
+            "autocomplete": false,
+            "dataType": "string",
+            "tooltip": {
+              "ar_SA": "",
+              "en_US": ""
+            },
+            "requireConfirmation": false,
+            "displayStyle": "singleline",
+            "visibilityExpression": "",
+            "options": {},
+            "nativeField": false,
+            "fieldReference": "P",
+            "placeholder": {
+              "ar_SA": "",
+              "en_US": ""
+            },
+            "direction": [
+              "vertical"
+            ]
+          },
+          "defaultValue": {
+            "ar_SA": "",
+            "en_US": ""
+          },
+          "fieldType": "text",
+          "indexType": "keyword",
+          "indexable": true,
+          "label": {
+            "ar_SA": "",
+            "en_US": "P"
+          },
+          "localizable": true,
+          "name": "P",
+          "nestedDataDefinitionFields": [],
+          "readOnly": false,
+          "repeatable": true,
+          "required": false,
+          "showLabel": true,
+          "tip": {
+            "ar_SA": "",
+            "en_US": ""
+          }
+        },
+        {
+          "customProperties": {
+            "labelAtStructureLevel": true,
+            "hideField": false,
+            "autocomplete": false,
+            "dataType": "string",
+            "tooltip": {
+              "ar_SA": "",
+              "en_US": ""
+            },
+            "requireConfirmation": false,
+            "displayStyle": "singleline",
+            "visibilityExpression": "",
+            "options": {},
+            "nativeField": false,
+            "fieldReference": "BtnPrimary",
+            "placeholder": {
+              "ar_SA": "",
+              "en_US": ""
+            },
+            "direction": [
+              "vertical"
+            ]
+          },
+          "defaultValue": {
+            "ar_SA": "",
+            "en_US": ""
+          },
+          "fieldType": "text",
+          "indexType": "keyword",
+          "indexable": true,
+          "label": {
+            "ar_SA": "",
+            "en_US": "Btn Primary"
+          },
+          "localizable": true,
+          "name": "BtnPrimary",
+          "nestedDataDefinitionFields": [],
+          "readOnly": false,
+          "repeatable": false,
+          "required": false,
+          "showLabel": true,
+          "tip": {
+            "ar_SA": "",
+            "en_US": ""
+          }
+        }
+      ],
+      "readOnly": false,
+      "repeatable": true,
+      "required": false,
+      "showLabel": true,
+      "tip": {
+        "ar_SA": "",
+        "en_US": ""
+      }
+    }
+  ],
+  "dataDefinitionKey": "11964767",
+  "dateCreated": "2026-10-01T12:05:18Z",
+  "dateModified": "2026-10-01T12:05:18Z",
+  "defaultDataLayout": {
+    "dataDefinitionId": 11964768,
+    "dataLayoutFields": {},
+    "dataLayoutKey": "11964767",
+    "dataLayoutPages": [
+      {
+        "dataLayoutRows": [
+          {
+            "dataLayoutColumns": [
+              {
+                "columnSize": 12,
+                "fieldNames": [
+                  "Row"
+                ]
+              }
+            ]
+          }
+        ],
+        "description": {
+          "ar_SA": "",
+          "en_US": ""
+        },
+        "title": {
+          "ar_SA": "",
+          "en_US": ""
+        }
+      }
+    ],
+    "dataRules": [],
+    "dateCreated": "2026-10-01T12:05:18Z",
+    "dateModified": "2026-10-01T12:05:18Z",
+    "description": {},
+    "id": 11964770,
+    "name": {
+      "en_US": "test-agent"
+    },
+    "paginationMode": "single-page",
+    "siteId": 31803,
+    "userId": 10099993
+  },
+  "defaultLanguageId": "en_US",
+  "description": {},
+  "externalReferenceCode": "263e85b2-0004-9c1f-8520-2ebe2aa28c41",
+  "id": 11964768,
+  "name": {
+    "en_US": "test-agent"
+  },
+  "siteId": 31803,
+  "storageType": "default",
+  "userId": 10099993
+}

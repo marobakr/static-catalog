@@ -1,0 +1,156 @@
+// START: Import
+@import "../imports/functions";
+
+// START: section style
+section {
+  @include media-breakpoint-up(md){
+    width: 380px;
+    position: fixed;
+    z-index: 3;
+    bottom: 0;
+
+    #{$ltr} & {
+      right: 0;
+    }
+    #{$rtl} & {
+      left: 0;
+    }
+  }
+}
+
+// START: Card competition
+.card-competition {
+  width: 100%;
+  height: 220px;
+  margin-bottom: $grid-gutter-width;
+  border-radius: $border-radius*2;
+  overflow: hidden;
+  position: relative;
+
+
+  @include media-breakpoint-up(md){
+    margin-bottom: calc(#{$grid-gutter-width}/2);
+  }
+
+  & > img {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    object-fit: cover;
+    z-index: -1;
+  }
+
+  .card-actions {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    padding: calc(#{$grid-gutter-width}/2);
+    position: absolute;
+
+    .members {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+
+      .celebrities {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        .vs-icon {
+          position: absolute;
+          margin: auto auto -55px;
+
+          #{$ltr} & {
+            right: 0;
+            left: -13px;
+          }
+
+          #{$rtl} & {
+            left: 0;
+            right: -13px;
+          }
+        }
+
+        .celebrity {
+          width: 50%;
+          display: flex;
+          align-items: center;
+
+          &:first-child {
+            flex-direction: row-reverse;
+
+            #{$ltr} & {
+              margin-right: -5px;
+            }
+
+            #{$rtl} & {
+              margin-left: -5px;
+            }
+
+            p {
+              #{$ltr} & {
+                margin-right: -5px;
+              }
+
+              #{$rtl} & {
+                margin-left: -5px;
+              }
+            }
+
+          }
+
+          &:last-child {
+            #{$ltr} & {
+              margin-left: -5px;
+            }
+
+            #{$rtl} & {
+              margin-right: -5px;
+            }
+
+            p {
+              #{$ltr} & {
+                margin-left: -5px;
+              }
+
+              #{$rtl} & {
+                margin-right: -5px;
+              }
+            }
+          }
+
+          &-image {
+            width: 75px;
+            height: 75px;
+            border: 2px solid rgba(255, 255, 255, 0.6);
+            border-radius: 50%;
+            overflow: hidden;
+
+            img {
+              width: 100%;
+              height: 100%;
+              object-fit: cover;
+            }
+          }
+
+          p {
+            width: 75px;
+            padding: calc(#{$grid-gutter-width}/6);
+            margin-bottom: 0;
+            font-family: $font-bold;
+            color: $white;
+            background-color: $color-secondary-fresh-orange;
+            border-radius: $border-radius;
+          }
+        }
+      }
+    }
+  }
+}
+
+// END: Card competition

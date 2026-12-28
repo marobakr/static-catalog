@@ -1,0 +1,150 @@
+// Imports
+@import "../imports/functions";
+
+/******** START: Slide Container ********/
+.slide-container {
+  display: block;
+  width: 100%;
+  height: 300px;
+  overflow: hidden;
+  position: relative;
+  @include media-breakpoint-up(md) {
+    // START: Tablet size
+    height: 440px;
+    // END: Tablet size
+  }
+
+  // Background Image
+  .slide-bg-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  // Content
+  .slide-content {
+    width: 100%;
+    height: 100%;
+    margin: auto;
+    padding: 15px;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 1;
+    @if $project-path == $path-static {
+      @extend .container;
+    }
+
+    @include media-breakpoint-up(md) {
+      // START: Tablet size
+      padding: 50px 15px 0 15px;
+      // END: Tablet size
+    }
+
+    // Speech Space
+    .speech {
+      margin-top: -25px;
+      position: relative;
+      @include media-breakpoint-up(md) {
+        // START: Tablet size
+        display: flex;
+        justify-content: center;
+        width: 33.3%;
+        // END: Tablet size
+      }
+
+      div {
+        width: 140px;
+        margin: auto;
+        position: relative;
+        @include media-breakpoint-up(md) {
+          // START: Tablet size
+          width: 300px;
+          // END: Tablet size
+        }
+
+        // Speech mark
+        .speech-mark {
+          width: 100%;
+          height: 190px;
+          @include media-breakpoint-up(md) {
+            // START: Tablet size
+            height: 350px;
+            margin-top: -15px;
+            // END: Tablet size
+          }
+        }
+
+        // Speech Text
+        .speech-text {
+          display: flex;
+          align-items: center;
+          width: 114px;
+          height: 75px;
+          margin: auto;
+          line-height: initial;
+          position: absolute;
+          top: 35px;
+          bottom: 0;
+
+          #{$ltr} & {
+            text-align: left;
+            left: 50%;
+          }
+
+          #{$rtl} & {
+            text-align: right;
+            right: 50%;
+          }
+
+          @include media-breakpoint-up(md) {
+            // START: Tablet size
+            width: 300px;
+            height: 135px;
+            font-size: $h4-size-3x;
+            // END: Tablet size
+          }
+        }
+      }
+    }
+
+    // Right Text
+    .text {
+      width: 120px;
+      font-size: $font-size-lg;
+      position: relative;
+      @include media-breakpoint-down(md) {
+        #{$ltr} & {
+          line-height: 19px;
+        }
+      }
+      @include media-breakpoint-up(md) {
+        // START: Tablet size
+        width: 33.3%;
+        font-size: $h3-size;
+        // END: Tablet size
+      }
+    }
+  }
+
+  // Slogan
+  .slogan {
+    margin: auto;
+    padding: 15px;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    @if $project-path == $path-static {
+      @extend .container;
+    }
+
+    @include media-breakpoint-up(md) {
+      // START: Tablet size
+      padding: 0 15px 50px 15px;
+      // END: Tablet size
+    }
+  }
+}

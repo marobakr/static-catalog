@@ -1,0 +1,116 @@
+// Imports
+@import "../imports/functions";
+
+/******** START: promo card main style ********/
+.card-promo {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-width: 0; // to fix glitch flex  in xs small devices it's needed ;
+  position: relative; // due to card img overlay will be absolute
+  word-wrap: break-word;
+  background-color: $color-white;
+  background-clip: border-box;
+
+  @include border-radius($card-border-radius);
+  cursor: pointer;
+  // animation on hover for scale and brightness
+
+  @include media-breakpoint-up(md) {
+    transform-origin: center center;
+    transition: transform 0.3s ease-out;
+
+    @include hover {
+      transform: scale(1.1);
+      .card-promo-img {
+        filter: brightness(1);
+      }
+    }
+  }
+
+  &-body {
+    flex: 1 1 auto; // as much space as possible, ensuring footers are aligned to the bottom.
+    padding: 0.75rem; // 12px as default for small screens;
+    min-height: 1px;
+
+    .card-full-width & {
+      display: flex;
+      flex-wrap: wrap;
+      align-content: space-around;
+      padding: 0.313rem 0.625rem 0 0.625rem; // 5 10 0 10 as default for small screens ;
+      background-color: rgba($color-black, 0.6);
+      color: $color-primary-white;
+      position: absolute; // in case full image width
+      top: calc(50% - 0.313rem);
+      right: 0;
+      bottom: 0;
+      left: 0;
+
+      @include border-radius(0 0 $card-border-radius $card-border-radius);
+
+      // special handling for some screens due to common screens
+      @include screen-device(iphone4, portrait) {
+        top: 0;
+        @include border-radius($promo-card-radius);
+      }
+
+      @include screen-device(iphone5, portrait) {
+        top: 0;
+      }
+
+      @include media-breakpoint-up(md) {
+        padding: 0.313rem 0.938rem 0; // 5 15 0 15 as default for med screens ;
+        top: calc(35% - 0.313rem);
+      }
+
+      @include media-breakpoint-up(xl) {
+        padding: 0.313rem 0.938rem 0; // 5 15 0 15 as default for med screens ;
+        top: calc(50% - 0.313rem);
+      }
+    }
+  }
+
+  &-title {
+    margin-bottom: 0.5rem;
+    font-family: $font-light; // as default style for titles ;
+    font-size: 1.554rem;
+
+    .card-full-width & {
+      margin-bottom: 0;
+      font-family: $font-bold;
+      font-size: 1.11rem;
+    }
+  }
+
+  &-text {
+    margin-bottom: 0;
+    color: $card-color;
+    font-family: $font-light;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  &-link {
+    @include hover {
+      text-decoration: none;
+    }
+    font-family: $font-bold;
+  }
+
+  // Card image width as !default
+  &-img {
+    width: 100%;
+    object-fit: cover;
+    @include border-radius($promo-card-radius $promo-card-radius 0 0);
+
+    /// Card image full width as an option
+    .card-full-width & {
+      filter: brightness(0.6); // dim the default image;
+      @include border-radius($promo-card-radius);
+    }
+  }
+}
+
+/******** END: promo card main style ********/

@@ -1,0 +1,30 @@
+<svg id="Icons_Indicators_Mid-Render_Icons_00_placeholder" data-name="Icons+Indicators / Mid-Render Icons / 00 placeholder" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+  <defs>
+    <style>
+      .cls-1, .cls-2, .cls-3 {
+        fill: none;
+      }
+
+      .cls-2 {
+        stroke: #e60000;
+      }
+
+      .cls-2, .cls-3 {
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        stroke-miterlimit: 10;
+      }
+
+      .cls-3 {
+        stroke: #6e6a69;
+      }
+    </style>
+  </defs>
+  <g id="acceleration_mid">
+    <rect id="Rectangle_path" class="cls-1" width="24" height="24"/>
+    <path id="dcfac774_b74a_4c73_ad3f_1a498d1394a9" class="cls-2" d="M8,1.266H2.5A1.25,1.25,0,1,0,1.257,2.5" transform="translate(10.75 10.734)"/>
+    <circle id="Oval" class="cls-3" cx="9.75" cy="9.75" r="9.75" transform="translate(2.25 2.25)"/>
+    <path id="Shape" class="cls-3" d="M13.5,5A6.959,6.959,0,0,0,6.75,0,6.959,6.959,0,0,0,0,5" transform="translate(5.25 5.25)"/>
+    <path id="Shape-2" data-name="Shape" class="cls-3" d="M0,4.048a5.5,5.5,0,0,1,10.61,0h2.848" transform="translate(5.271 6.202)"/>
+  </g>
+</svg>

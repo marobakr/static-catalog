@@ -1,0 +1,239 @@
+@import "../variables/_variables";
+
+$arrow-icon-default: "data:image/svg+xml;utf8,<svg viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'><polyline points='6 9 12 15 18 9' fill='none' stroke='black' stroke-width='2'/></svg>";
+$arrow-icon-red: "data:image/svg+xml;utf8,<svg viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'><polyline points='6 9 12 15 18 9' fill='none' stroke='%23e60000' stroke-width='2'/></svg>";
+
+@mixin arrow-icon($icon, $rotation: 0deg, $position: absolute, $offset: 0) {
+  content: "";
+  width: 24px;
+  height: 24px;
+  display: inline-block;
+  background-image: url($icon);
+  background-repeat: no-repeat;
+  background-size: contain;
+  transform: rotate($rotation);
+  position: $position;
+  vertical-align: middle;
+
+  #{$ltr} & {
+    right: $offset;
+  }
+
+  #{$rtl} & {
+    left: $offset;
+    transform: rotate(90deg);
+  }
+}
+
+.sitemap-accordion {
+  position: relative;
+  min-height: 100vh;
+
+  &-borders {
+    position: absolute;
+    width: calc(100% - 3rem);
+    height: calc(100% - 3rem);
+    z-index: 0;
+
+    &::before,
+    &::after,
+    div {
+      content: "";
+      position: absolute;
+      z-index: 3;
+      width: 0.5px;
+      height: inherit;
+      max-height: 90%;
+      top: 0;
+      bottom: 0;
+      background-color: #bebebe;
+    }
+
+    &::before {
+      #{$ltr} & {
+        left: 25%;
+      }
+      #{$rtl} & {
+        right: 25%;
+      }
+    }
+  
+    &::after {
+      #{$ltr} & {
+        left: 50%;
+      }
+      #{$rtl} & {
+        right: 50%;
+      }
+    }
+
+    div {
+      #{$ltr} & {
+        left: 75%;
+      }
+      #{$rtl} & {
+        right: 75%;
+      }
+    }
+  }
+
+
+
+  a {
+    margin-bottom: 1rem;
+
+    #{$ltr} & {
+      padding-left: 1rem;
+    }
+
+    #{$rtl} & {
+      padding-right: 1rem;
+    }
+  }
+
+  &-header {
+    a {
+      font-size: 1.4rem;
+      padding: 0 !important;
+    }
+  }
+
+  &-content,
+  .nested-content {
+    display: none;
+  }
+
+  .sub-link {
+    display: block;
+  }
+
+  &-header.has-content,
+  .sub-link.has-nested {
+    a {
+      font-family: "vf-bold", VodafoneRegularBold, sans-serif;
+      &::after {
+        @include arrow-icon($arrow-icon-default, 270deg, relative);
+        margin-top: -2px;
+      }
+
+      &.active-link {
+        color: $color-primary-red;
+        &::after {
+          @include arrow-icon($arrow-icon-red, 270deg, relative);
+          margin-top: -2px;
+        }
+      }
+    }
+  }
+
+  @include media-breakpoint-up(lg) {
+    &-header {
+      width: 25%;
+    }
+
+    &-content {
+      width: 75%;
+      position: absolute;
+      top: 0;
+
+      #{$ltr} & {
+        left: 25%;
+      }
+      #{$rtl} & {
+        right: 25%;
+      }
+
+      .sub-link {
+        width: 33%;
+      }
+
+      .nested-content {
+        position: absolute;
+        top: 0;
+        width: 66%;
+
+        .sub-link,
+        .nested-content {
+          width: 50%;
+        }
+
+        #{$ltr} & {
+          right: 0;
+        }
+        #{$rtl} & {
+          left: 0;
+        }
+      }
+    }
+  }
+
+  @include media-breakpoint-down(md) {
+    background: transparent;
+    padding: 0;
+
+    a {
+      margin-bottom: 0;
+    }
+
+    &-item {
+      background-color: $color-white;
+      margin-bottom: 1rem;
+      padding: 0.6rem 1rem;
+    }
+
+    &-content {
+      padding: 1rem 0.5rem;
+      margin: 0.5rem 0;
+      border: 0.2px solid #eee;
+
+      a {
+        margin-bottom: 0.5rem;
+      }
+
+      > .sub-link {
+        border-top: 0.2px solid #eee;
+        padding-top: 0.5rem;
+        &:first-of-type {
+          border-top: none;
+          padding-top: 0;
+
+        }
+      }
+    }
+
+    .nested-content {
+      margin-left: 0.7rem;
+    }
+
+    &-header.has-content,
+    .sub-link.has-nested {
+      position: relative;
+
+      a {
+        font-weight: bold;
+
+        &::after {
+          @include arrow-icon($arrow-icon-default, 0deg);
+        }
+
+        &.active-link {
+          color: $color-primary-red;
+
+          &::after {
+            @include arrow-icon($arrow-icon-red, 180deg);
+          }
+        }
+      }
+    }
+
+    .sub-link.has-nested a {
+      &::after {
+        @include arrow-icon($arrow-icon-default, 270deg);
+      }
+
+      &.active-link::after {
+        @include arrow-icon($arrow-icon-red, 180deg);
+      }
+    }
+  }
+}

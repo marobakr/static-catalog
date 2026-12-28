@@ -1,0 +1,42 @@
+@import "../imports/functions";
+
+//START: Recent recharge card styles
+.card-recent-recharge {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: calc(#{$grid-gutter-width}/2);
+  background-color: $white;
+  box-shadow: $box-shadow;
+  overflow: hidden;
+
+  .top-space {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding-bottom: calc(#{$grid-gutter-width}/2);
+    border-bottom: 1px solid $color-monochrome-silver;
+  }
+
+  .bottom-space {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding-top: calc(#{$grid-gutter-width}/2);
+
+    @include media-breakpoint-down(sm) {
+      flex-direction: column;
+      align-items: stretch;
+    }
+  }
+
+  .gray-space {
+    display: flex;
+    justify-content: space-between;
+    background: $color-monochrome-aluminium;
+    padding: calc(#{$grid-gutter-width}/2);
+    margin: $grid-gutter-width/2 (-$grid-gutter-width/2) (-$grid-gutter-width/2);
+  }
+}
+
+//END: Recent recharge card styles

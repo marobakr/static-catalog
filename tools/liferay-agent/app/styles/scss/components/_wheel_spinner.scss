@@ -1,0 +1,714 @@
+// Imports
+@import '../imports/functions';
+
+%wheel-centering {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+%sprite-1 {
+  background-position: -23px -4px;
+}
+
+%sprite-2 {
+  background-position: -163px -4px;
+}
+
+%sprite-3 {
+  background-position: -303px -4px;
+}
+
+%sprite-4 {
+  background-position: -443px -4px;
+}
+
+%sprite-5 {
+  background-position: -583px -4px;
+}
+
+%sprite-6 {
+  background-position: -723px -4px;
+}
+
+%sprite-7 {
+  background-position: -863px -4px;
+}
+
+%sprite-8 {
+  background-position: -1003px -4px;
+}
+
+%sprite-9 {
+  background-position: -1143px -4px;
+}
+
+%sprite-10 {
+  background-position: -1283px -4px;
+}
+
+%sprite-11 {
+  background-position: -1423px -4px;
+}
+
+%sprite-12 {
+  background-position: -1563px -4px;
+}
+
+%sprite-13 {
+  background-position: -23px -304px;
+}
+
+%sprite-14 {
+  background-position: -163px -304px;
+}
+
+%sprite-15 {
+  background-position: -303px -304px;
+}
+
+%sprite-16 {
+  background-position: -443px -304px;
+}
+
+%sprite-17 {
+  background-position: -583px -304px;
+}
+
+%sprite-18 {
+  background-position: -723px -304px;
+}
+
+%sprite-19 {
+  background-position: -863px -304px;
+}
+
+%sprite-20 {
+  background-position: -1003px -304px;
+}
+
+%sprite-21 {
+  background-position: -1143px -304px;
+}
+
+%sprite-22 {
+  background-position: -1283px -304px;
+}
+
+%sprite-23 {
+  background-position: -1423px -304px;
+}
+
+%sprite-24 {
+  background-position: -1563px -304px;
+}
+
+%sprite-25 {
+  background-position: -23px -604px;
+}
+
+%sprite-26 {
+  background-position: -163px -604px;
+}
+
+%sprite-27 {
+  background-position: -303px -604px;
+}
+
+%sprite-28 {
+  background-position: -443px -604px;
+}
+
+%sprite-29 {
+  background-position: -583px -604px;
+}
+
+%sprite-30 {
+  background-position: -723px -604px;
+}
+
+%sprite-31 {
+  background-position: -863px -604px;
+}
+
+%sprite-32 {
+  background-position: -1003px -604px;
+}
+
+%sprite-33 {
+  background-position: -1143px -604px;
+}
+
+%sprite-34 {
+  background-position: -1283px -604px;
+}
+
+%sprite-35 {
+  background-position: -1423px -604px;
+}
+
+%sprite-36 {
+  background-position: -1563px -604px;
+}
+
+%sprite-37 {
+  background-position: -23px -904px;
+}
+
+%sprite-38 {
+  background-position: -163px -904px;
+}
+
+%sprite-39 {
+  background-position: -303px -904px;
+}
+
+/******** START: Wheel Spinner ********/
+.wheel {
+  &-circle {
+    width: 100%;
+    height: 100%;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    transition: all 0s;
+  }
+
+  &-spinner {
+    transition: all 6s ease-in-out;
+
+    &.transition-0 {
+      transition: all 0s;
+    }
+
+    &-container {
+      position: relative;
+    }
+
+    width: 300px;
+    height: 300px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+
+    @media (min-width: 360px) {
+      width: 340px;
+      height: 340px;
+    }
+
+    @include media-breakpoint-up(md) {
+      width: 380px;
+      height: 380px;
+    }
+
+    @include media-breakpoint-up(lg) {
+      width: 440px;
+      height: 440px;
+    }
+
+    &-btn {
+      @extend %wheel-centering;
+      $btn-dimensions: 70px;
+      $btn-dimensions-lg: 80px;
+      width: $btn-dimensions;
+      height: $btn-dimensions;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: $color-primary-red;
+      background-color: $color-secondary-lemon-yellow;
+      border-radius: 50%;
+      z-index: 5;
+      user-select: none;
+      cursor: pointer;
+
+      @include media-breakpoint-up(lg) {
+        width: $btn-dimensions-lg;
+        height: $btn-dimensions-lg;
+      }
+    }
+
+    &-mark {
+      width: 30px;
+      position: absolute;
+      width: 30px;
+      top: 26px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 3;
+
+      @include media-breakpoint-up(lg) {
+        width: 34px;
+        top: 28px;
+      }
+
+      &.rolling {
+        transform-origin: 50% 0;
+        transition: all 0.5s linear;
+        animation-duration: 0.65s;
+        animation-fill-mode: forwards;
+        animation-iteration-count: infinite;
+        animation-name: rolling;
+        animation-timing-function: linear;
+      }
+    }
+
+    &-flash {
+      width: 160%;
+      height: 160%;
+      @extend %wheel-centering;
+      z-index: 0;
+    }
+
+    &-bubbles {
+      // Spcial handling for Android flicker
+      @include scale-fix();
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(2.75);
+      z-index: 1;
+
+      @include media-breakpoint-up(lg) {
+        transform: translate(-50%, -50%) scale(1.5);
+      }
+    }
+
+    &-loader {
+      width: 100%;
+      height: 100%;
+      @extend %wheel-centering;
+      z-index: 5;
+      transition: all 0.25s linear;
+      opacity: 0;
+      pointer-events: none;
+    }
+  }
+}
+
+@for $i from 4 through 24 {
+  .wheel-#{$i} {
+    & > [class*='slice-']:not(:nth-child(-n + #{$i})) {
+      display: none;
+    }
+  }
+}
+
+.slice {
+  width: 54px;
+  height: 50%;
+  text-align: center;
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  transform-origin: bottom;
+}
+
+.gift {
+  &s-wrapper {
+    width: 100%;
+    height: 100%;
+    transform-origin: 50% 0;
+    overflow: hidden;
+
+    @include media-breakpoint-up(lg) {
+      height: 65%;
+    }
+
+    & > span {
+      @extend %sprite-1;
+    }
+
+    // Scaling
+    .wheel-4 & {
+      transform: scale(0.8);
+
+      @include media-breakpoint-up(lg) {
+        transform: scale(1.2);
+      }
+    }
+
+    .wheel-5 & {
+      transform: scale(0.78);
+
+      @include media-breakpoint-up(lg) {
+        transform: scale(1.15);
+      }
+    }
+
+    .wheel-5 &,
+    .wheel-6 &,
+    .wheel-7 & {
+      transform: scale(0.75);
+
+      @include media-breakpoint-up(lg) {
+        transform: scale(1.1);
+      }
+    }
+
+    .wheel-8 &,
+    .wheel-9 & {
+      transform: scale(0.7);
+
+      @include media-breakpoint-up(lg) {
+        transform: scale(1);
+      }
+    }
+
+    .wheel-10 & {
+      transform: scale(0.68);
+
+      @include media-breakpoint-up(lg) {
+        transform: scale(1);
+      }
+    }
+
+    .wheel-11 &,
+    .wheel-12 & {
+      transform: scale(0.63);
+
+      @include media-breakpoint-up(lg) {
+        transform: scale(0.9);
+      }
+    }
+
+    .wheel-13 & {
+      transform: scale(0.62);
+
+      @include media-breakpoint-up(lg) {
+        transform: scale(0.88);
+      }
+    }
+
+    .wheel-14 &,
+    .wheel-15 &,
+    .wheel-16 & {
+      transform: scale(0.6);
+
+      @include media-breakpoint-up(lg) {
+        transform: scale(0.85);
+      }
+    }
+
+    .wheel-17 & {
+      transform: scale(0.55);
+
+      @include media-breakpoint-up(lg) {
+        transform: scale(0.76);
+      }
+    }
+
+    .wheel-18 &,
+    .wheel-19 & {
+      transform: scale(0.51);
+
+      @include media-breakpoint-up(lg) {
+        transform: scale(0.72);
+      }
+    }
+
+    .wheel-20 &,
+    .wheel-21 & {
+      transform: scale(0.5);
+
+      @include media-breakpoint-up(lg) {
+        transform: scale(0.7);
+      }
+    }
+
+    .wheel-22 &,
+    .wheel-23 &,
+    .wheel-24 & {
+      transform: scale(0.48);
+
+      @include media-breakpoint-up(lg) {
+        transform: scale(0.68);
+      }
+    }
+
+    [class*='gift-'] {
+      width: 100%;
+      height: 100%;
+    }
+  }
+
+  // Mass Gifts
+  &s-mass {
+    .gift-17 {
+      @extend %sprite-2;
+    }
+
+    .gift-18 {
+      @extend %sprite-3;
+    }
+
+    .gift-19 {
+      @extend %sprite-4;
+    }
+
+    .gift-20 {
+      @extend %sprite-5;
+    }
+
+    .gift-21 {
+      @extend %sprite-6;
+    }
+
+    .gift-22 {
+      @extend %sprite-7;
+    }
+
+    .gift-23 {
+      @extend %sprite-8;
+    }
+
+    .gift-24 {
+      @extend %sprite-9;
+    }
+
+    .gift-26 {
+      @extend %sprite-10;
+    }
+
+    .gift-27 {
+      @extend %sprite-11;
+    }
+
+    .gift-28 {
+      @extend %sprite-12;
+    }
+
+    .gift-29 {
+      @extend %sprite-13;
+    }
+
+    .gift-30 {
+      @extend %sprite-14;
+    }
+
+    .gift-31 {
+      @extend %sprite-15;
+    }
+
+    .gift-32 {
+      @extend %sprite-16;
+    }
+
+    .gift-56 {
+      @extend %sprite-17;
+    }
+
+    .gift-57 {
+      @extend %sprite-18;
+    }
+
+    .gift-58 {
+      @extend %sprite-19;
+    }
+
+    .gift-59 {
+      @extend %sprite-20;
+    }
+
+    .gift-60 {
+      @extend %sprite-21;
+    }
+
+    .gift-61 {
+      @extend %sprite-22;
+    }
+  }
+
+  // Red Gifts
+  &s-red {
+    .gift-54 {
+      @extend %sprite-2;
+    }
+
+    .gift-55 {
+      @extend %sprite-3;
+    }
+
+    .gift-56 {
+      @extend %sprite-4;
+    }
+
+    .gift-57 {
+      @extend %sprite-5;
+    }
+
+    .gift-58 {
+      @extend %sprite-6;
+    }
+
+    .gift-59 {
+      @extend %sprite-7;
+    }
+
+    .gift-60 {
+      @extend %sprite-8;
+    }
+
+    .gift-61 {
+      @extend %sprite-9;
+    }
+
+    .gift-62 {
+      @extend %sprite-10;
+    }
+
+    .gift-63 {
+      @extend %sprite-11;
+    }
+
+    .gift-64 {
+      @extend %sprite-12;
+    }
+
+    .gift-65 {
+      @extend %sprite-13;
+    }
+
+    .gift-66 {
+      @extend %sprite-14;
+    }
+
+    .gift-67 {
+      @extend %sprite-15;
+    }
+
+    .gift-68 {
+      @extend %sprite-16;
+    }
+
+    .gift-69 {
+      @extend %sprite-17;
+    }
+
+    .gift-70 {
+      @extend %sprite-18;
+    }
+
+    .gift-71 {
+      @extend %sprite-19;
+    }
+
+    .gift-72 {
+      @extend %sprite-20;
+    }
+
+    .gift-73 {
+      @extend %sprite-21;
+    }
+
+    .gift-74 {
+      @extend %sprite-22;
+    }
+
+    .gift-75 {
+      @extend %sprite-23;
+    }
+
+    .gift-76 {
+      @extend %sprite-24;
+    }
+
+    .gift-81 {
+      @extend %sprite-25;
+    }
+
+    .gift-82 {
+      @extend %sprite-26;
+    }
+
+    .gift-83 {
+      @extend %sprite-27;
+    }
+
+    .gift-84 {
+      @extend %sprite-28;
+    }
+
+    .gift-85 {
+      @extend %sprite-29;
+    }
+
+    .gift-86 {
+      @extend %sprite-30;
+    }
+
+    .gift-87 {
+      @extend %sprite-31;
+    }
+  }
+
+  // Mgm Gifts
+  &s-mgm {
+    .gift-10 {
+      @extend %sprite-2;
+    }
+
+    .gift-6 {
+      @extend %sprite-3;
+    }
+
+    .gift-11 {
+      @extend %sprite-4;
+    }
+
+    .gift-7 {
+      @extend %sprite-5;
+    }
+
+    .gift-15 {
+      @extend %sprite-6;
+    }
+
+    .gift-9 {
+      @extend %sprite-7;
+    }
+
+    .gift-8 {
+      @extend %sprite-8;
+    }
+
+    .gift-12 {
+      @extend %sprite-9;
+    }
+
+    .gift-13 {
+      @extend %sprite-10;
+    }
+
+    .gift-14 {
+      @extend %sprite-11;
+    }
+
+    .gift-5 {
+      @extend %sprite-12;
+    }
+  }
+}
+
+@keyframes rolling {
+  0% {
+    transform: translateX(-50%) rotate(0deg);
+  }
+  25% {
+    transform: translateX(-50%) rotate(20deg);
+  }
+  50% {
+    transform: translateX(-50%) rotate(0deg);
+  }
+  75% {
+    transform: translateX(-50%) rotate(-20deg);
+  }
+  100% {
+    transform: translateX(-50%) rotate(0deg);
+  }
+}
+/******** END: Wheel Spinner ********/

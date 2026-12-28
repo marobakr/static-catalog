@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="">
+
+<head>
+  <meta charset="utf-8"/>
+  <meta name="description" content=""/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Home</title>
+  <link rel="apple-touch-icon" href="apple-touch-icon.png"/>
+  <!-- Place favicon.ico in the root directory -->
+  <!-- build:css styles/style.css -->
+  <link href="styles/style.css" rel="stylesheet"/>
+  <!-- endbuild -->
+</head>
+
+<body dir="ltr">
+
+
+
+
+
+@@include('partials/header.html')
+
+<!--------- START: Banner --------->
+<div class="hello hello-dark bg-dark-grey color-white">
+  <div class="section-img-wrapper">
+
+    <picture>
+      <!-- Small screen image -->
+      <source media="(max-width: 575px)" srcset="images/carbon/carbon-bg.png">
+
+      <!-- Medium screen image -->
+      <source media="(max-width: 991px)" srcset="images/carbon/carbon-bg.png">
+
+      <!-- Large screen image -->
+      <img src="images/carbon/carbon-bg.png" class="lazy section-img" alt="hello flex">
+    </picture>
+
+  </div>
+
+  <div class="hello-content">
+    <div class="container">
+      <div class="row">
+        <div class="col-12">
+          <div class="text-start">
+
+            <!-- Hidden page title -->
+            <h1 class="d-none">CARBON CLOCK</h1>
+
+            <p class="hello-title animation-startup">CARBON <br> CLOCK</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+<!--------- END: Banner --------->
+
+<!-- START: Counter banner -->
+<div class="counter-banner">
+  <div class="section-img-wrapper">
+
+    <picture>
+      <!-- Small screen image -->
+      <source media="(max-width: 575px)" srcset="images/carbon/Group%20145639@2x.png">
+
+      <!-- Medium screen image -->
+      <source media="(max-width: 991px)" srcset="images/carbon/Group%20145639@2x.png">
+
+      <!-- Large screen image -->
+      <img src="images/carbon/Group%20145639@2x.png" class="lazy section-img" alt="hello flex">
+    </picture>
+
+  </div>
+
+  <div class="container">
+    <div class="row">
+      <div class="col-12">
+        <div class="d-lg-flex align-items-center justify-content-start">
+          <p class="text-3x mb-2 mb-lg-0">Vodafone 2020 Total emissions</p>
+          <div class="d-flex align-items-center">
+            <p class="ton mx-lg-4 h2 font-weight-bold">
+              <span class="value" akhi="155104">0</span> Ton Co2
+            </p>
+            <p class="percentage">
+              -20%
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- END: Counter banner -->
+
+<!-- START: Tab linkes -->
+<div class="container">
+  <div class="row">
+    <div class="col-12">
+      <div class="nav-horizontal">
+        <ul class="nav nav-start nav-tabs" role="tablist">
+          <li class="nav-item">
+            <a class="nav-link px-4 py-3" href="./targetsAndInitiatives.html">Targets and Initiatives</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link px-4 py-3 active" href="./carbonClock.html">Carbon Clock</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- END: Tab linkes -->
+
+
+<!-- START: Artecl -->
+<section class="section-md bg-aluminium">
+  <div class="container">
+    <div class="row">
+      <div class="col-12">
+        <h1 class="font-bold mb-4 h3-2x">Vodafone Egypt Carbon Clock</h1>
+      </div>
+    </div>
+    <div class="row align-items-center">
+      <div class="col-12 col-md-6">
+        <h4 class="bold mb-3">
+          We manage what we measure!
+        </h4>
+        <p class="text-2x mb-2">
+          At Vodafone Egypt, we operate and make decisions with the highest sense of responsibility towards the
+          environment, At Vodafone Egypt, we operate and make decisions with the highest sense of resphe high with the
+          highest sense
+        </p>
+        <p class="text-2x mb-4">
+          At Vodafone Egypt, we operate and make decisions with the highest sense of responsibility towards the
+          environment, At Vodafone Egypt, we operate and make decisions with the highest sense of resphe high
+        </p>
+
+      </div>
+
+      <div class="col-12 col-md-6 d-flex justify-content-center flex-wrap">
+        <div class="info-ball bg-black-60">
+          <span class="order">1</span>
+          <p class="m-0">Measuring GHG Emissions</p>
+        </div>
+
+        <div class="info-ball bg-black-60">
+          <span class="order">2</span>
+          <p class="m-0">Monitoring GHG Emissions on Monthly/ quarter/ semiannual/ annual basis</p>
+        </div>
+
+        <div class="info-ball bg-black-60">
+          <span class="order">3</span>
+          <p class="m-0">Monitoring GHG Emissions on Monthly/ quarter/ semiannual/ annual basis</p>
+        </div>
+
+        <div class="info-ball bg-black-60">
+          <span class="order">4</span>
+          <p class="m-0">Monitoring GHG Emissions on Monthly/ quarter/ semiannual/ annual basis</p>
+        </div>
+
+        <div class="info-ball bg-black-60">
+          <span class="order">5</span>
+          <p class="m-0">Monitoring GHG Emissions on Monthly/ quarter/ semiannual/ annual basis</p>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="row">
+      <div class="col-12 mb-4 mt-5">
+        <h4 class="bold text-start">Total emission of Mar <span id="yearSpan"></span>: <span class="color-red"><span
+          id="yearTotal">50,423</span> Ton CO2</span></h4>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-12">
+        <!-- Tabs buttons -->
+        <div class="nav-horizontal">
+          <ul class="nav nav-start nav-tabs" role="tablist" id="scopesTapHead">
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div id="scopesTabs" class="tab-content">
+    </div>
+
+
+  </div>
+</section>
+<!-- END: Our Targets -->
+
+
+<!-- START: Chart -->
+<section class="section-md bg-white">
+  <div class="container">
+    <div class="row">
+
+      <div class="col-12">
+        <div class="section-title text-start mb-4">
+          <h2 class="font-bold h3-2x">Total Emissions</h2>
+        </div>
+      </div>
+    </div>
+
+    <div class="row" id="years-total-chart">
+    </div>
+
+    <div class="row mt-5">
+      <canvas id="myChart" width="400" height="150"></canvas>
+    </div>
+  </div>
+</section>
+<!-- END: Chart -->
+
+@@include('partials/footer.html')
+
+
+
+
+<!-- <script>
+  var utag_data = {
+    'page_views_event': 'view',
+    'page_name': 'Website:Home-light-static',
+    'page_server': 'web.vodafone.com.eg',
+    'page_type': 'Content',
+    'page_url': location.href,
+    'page_language': 'en',
+    'page_market': 'EG',
+    page_time_code: Date(),
+    visitor_login_status: 'Logged Out'
+  }
+</script> -->
+
+<!-- Sticky bottom banner - init -->
+<!-- <script>
+  setTimeout(function(){
+    if ( isMobile() ) {
+      showStickyBannerOverlay();
+  }},20000)
+</script> -->
+
+
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+
+<script>
+  let fristTabHeader = true;
+  let fristTabContent = true;
+  let chartLables = [];
+  let chartDataObject = [];
+  const userAction = async () => {
+    const response = await fetch('https://vodafonecarbonclock.com/demo/public_html/api/v1/client/all/activity?scope_1=show&scope_2=show&scope_3=show&year=2020');
+    const myJson = await response.json(); //extract JSON from the http response
+    // do something with myJson
+    const yearContainer = document.getElementById('yearSpan');
+    const yearTotalContainer = document.getElementById('yearTotal');
+    const data = myJson.data[0];
+    const currentYear = data['year'];
+    yearContainer.innerText = currentYear;
+    yearTotalContainer.innerText = data['all_activity_total'];
+
+    for (const scope in data['scops']) {
+      creatTabsHeaders(scope);
+      creatTabContent(scope, data['scops'][scope]);
+    }
+
+  }
+
+  const creatTabsHeaders = (scopeName) => {
+    const tag = document.createElement('li');
+    const link = document.createElement('a');
+    const text = document.createTextNode(scopeName.replace('_', ' '));
+    tag.classList = 'nav-item';
+    if (fristTabHeader) {
+      link.classList = 'nav-link px-3 active';
+      fristTabHeader = false;
+    } else {
+      link.classList = 'nav-link px-3';
+    }
+    link.appendChild(text);
+    link.setAttribute('data-toggle', 'tab');
+    link.setAttribute('href', `#${scopeName}`);
+    link.setAttribute('role', 'tab');
+    link.setAttribute('aria-controls', scopeName);
+    link.setAttribute('aria-selected', 'false');
+    tag.appendChild(link);
+    const ulContainer = document.getElementById('scopesTapHead');
+    ulContainer.appendChild(tag);
+  }
+
+  const creatTabContent = (scopeName, scopeData) => {
+    const tabContentContainer = document.createElement('div');
+    const tabsContentContainer = document.getElementById('scopesTabs')
+    if (fristTabContent) {
+      tabContentContainer.classList = 'tab-pane pt-4 fade show active';
+      fristTabContent = false;
+    } else {
+      tabContentContainer.classList = 'tab-pane pt-4 fade';
+    }
+    tabContentContainer.setAttribute('id', scopeName);
+    tabContentContainer.setAttribute('role', 'tabpanel');
+    tabContentContainer.setAttribute('aria-labelledby', scopeName);
+    const paragraphRow = document.createElement('div');
+    paragraphRow.classList = 'row';
+    const paragraphCol = document.createElement('div');
+    paragraphCol.classList = 'col-12';
+    const scopeParagraph = document.createElement('p');
+    scopeParagraph.classList = 'text-2x';
+    scopeParagraph.innerText = `Scope 3 – All Other Indirect Emissions from activities of the organisation, occuring from sources that they do not own or control. These are usually the greatest share of the carbon footprint, covering emissions associated with business travel, procurement, waste and water.`;
+    paragraphCol.appendChild(scopeParagraph);
+    paragraphRow.appendChild(paragraphCol);
+    tabContentContainer.appendChild(paragraphRow);
+    // START total div
+    const totalRow = document.createElement('div');
+    totalRow.classList = 'row';
+    const totalCol = document.createElement('div');
+    totalCol.classList = 'col-12 mb-3';
+    const totalHead = document.createElement('h4');
+    totalHead.classList = 'bold';
+    totalHead.innerHTML = `Total emission of Mar 2021: <span class="color-red">${scopeData['total']} Ton CO2</span>`
+    totalCol.appendChild(totalHead);
+    totalRow.appendChild(totalCol);
+    tabContentContainer.appendChild(totalRow);
+    // END total div
+    // START cards div
+    const cardsRow = document.createElement('div');
+    cardsRow.classList = 'row';
+    for (const cardTitle in scopeData) {
+      if (cardTitle != 'total') {
+        const cardCol = document.createElement('div');
+        cardCol.classList = 'col-12 col-md-6 col-lg-4';
+        cardCol.innerHTML = `<div class="card radius shadow d-flex mb-3">
+                                <div class="m-end-3">
+                                    <div class="icon-9 radius overflow-hidden">
+                                        <img class="img-fit" src="images/carbon/Mask%20Group%2026@2x.png">
+                                    </div>
+                                </div>
+                                <div class="d-flex flex-column justify-content-between">
+                                     <p class="bold text-2x m-0">${cardTitle.replace('_', ' ')}</p>
+                                     <p class="bold color-red m-0">${scopeData[cardTitle]} Ton CO2</p>
+                                </div>
+                             </div>`
+        cardsRow.appendChild(cardCol);
+      }
+    }
+    tabContentContainer.appendChild(cardsRow);
+    // END cards div
+    tabsContentContainer.appendChild(tabContentContainer);
+  }
+
+
+  const chartData = async () => {
+    const response = await fetch('https://vodafonecarbonclock.com/demo/public_html/api/v1/client/all/activity?year=2018,2019,2020&flight_aviation=show&electricity=show&paper=show&waste=show&water=show&waste_water=show&refrigerant_leakage=show&chilledwater=show&excluding_vehicle=show&private_owned_car=show&scope_1=show&scope_2=show&scope_3=show');
+    const responseData = await response.json();
+    const responseFormatedData = responseData['data'];
+    let fristScope = true;
+    for (const item of responseFormatedData) {
+      creatChartTitles(item);
+      if (fristScope) {
+        chartLables = creatChartLables(item['scops']);
+        fristScope = false;
+      }
+    }
+
+    chartDataObject = creatDataForDrow(responseFormatedData);
+
+    creatChartGraph(chartLables,chartDataObject)
+
+  }
+
+
+  const creatDataForDrow = (data) => {
+    const colors = [
+      '#e60000',
+      '#007c92',
+      '#00b0ca',
+      '#5e2750',
+      '#9c2aa0',
+      '#a8b400',
+      '#eb9700',
+      '#fecb00',
+      '#ffa300'
+    ]
+    let index = 0;
+    for (const item of data) {
+      const label = `Total Emissions ${item['year']}`;
+      const color = colors[index];
+      const yearDataOnChart = mapDataNumbers(item['scops']);
+      index++;
+
+      chartDataObject.push( {
+        label: label,
+        data: yearDataOnChart,
+        fill: false,
+        borderColor: color,
+        tension: 0.1
+      })
+    }
+
+    return chartDataObject
+
+  }
+
+  const mapDataNumbers = (scopeData) => {
+    const data = []
+    for (const scope in scopeData) {
+      if (scope.indexOf('scope') > -1) {
+        for (const scopeElement in scopeData[scope]) {
+          if (scopeElement != 'total') {
+            data.push(parseInt(scopeData[scope][scopeElement]));
+          }
+        }
+      }
+    }
+
+    return data;
+  }
+
+  const creatChartTitles = (item) => {
+    const yearTotal = document.createElement('div');
+    yearTotal.classList = 'col-12 col-md-4';
+    yearTotal.innerHTML = `<div class="year-counter">
+          <div class="counter">
+            <div class="number">
+              ${item['all_activity_total']}
+            </div>
+            <div>
+              Ton Co2
+            </div>
+          </div>
+          <div class="year">
+            ${item['year']} Base year
+          </div>
+        </div>`;
+
+    const yearsTotalContainer = document.getElementById('years-total-chart');
+    yearsTotalContainer.appendChild(yearTotal);
+  }
+
+  const creatChartLables = (scopes) => {
+    const lables = [];
+    const scopKes = Object.keys(scopes)
+    for (let i = 0; i < scopKes.length; i++) {
+      for (const key in scopes[scopKes[i]]) {
+        if (key != 'total') {
+          lables.push(key.replace('_', ' '));
+        }
+      }
+    }
+    return lables;
+  }
+
+
+  const creatChartGraph = (lables, datasets) =>{
+    const data = {
+      labels: lables,
+      datasets: datasets
+    };
+    const ctx = document.getElementById('myChart');
+    const myChart = new Chart(ctx, {
+      type: 'line',
+      data: data
+    });
+  }
+
+  userAction();
+  chartData();
+
+
+</script>
+</body>
+</html>

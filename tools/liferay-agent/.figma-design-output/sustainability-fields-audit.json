@@ -1,0 +1,157 @@
+{
+  "feature": "app",
+  "source": "app/sustainability.html",
+  "structureName": "App",
+  "contentType": "journal",
+  "defaultLanguageId": "en_US",
+  "availableLanguageIds": [
+    "en_US",
+    "ar_SA"
+  ],
+  "fields": [
+    {
+      "name": "Heroeyebrow",
+      "label": "Hero eyebrow",
+      "type": "text",
+      "required": false,
+      "repeatable": false,
+      "sample": "CEO NOTE"
+    },
+    {
+      "name": "Herotitle",
+      "label": "Hero title",
+      "type": "text",
+      "required": false,
+      "repeatable": false,
+      "sample": "\"At the heart of our progress are our people.\""
+    },
+    {
+      "name": "Heroquote",
+      "label": "CEO quote",
+      "type": "text",
+      "required": false,
+      "repeatable": false,
+      "sample": "\"At the heart of our progress are our people. Their expertise and commitment to our purpose are what transform strategy "
+    },
+    {
+      "name": "Heroattribution",
+      "label": "CEO attribution",
+      "type": "text",
+      "required": false,
+      "repeatable": false,
+      "sample": "— Mohamed Abdallah, Chief Executive Officer of Vodafone Egypt and the International Markets of Vodacom"
+    },
+    {
+      "name": "Contacttitle",
+      "label": "Contact title",
+      "type": "text",
+      "required": false,
+      "repeatable": false,
+      "sample": "Contact Point"
+    },
+    {
+      "name": "Contactdescription",
+      "label": "Contact description",
+      "type": "text",
+      "required": false,
+      "repeatable": false,
+      "sample": "For further inquiries regarding the report and its content, please contact the sustainable business team at: sustainable"
+    },
+    {
+      "name": "Assurancelabel",
+      "label": "Assurance label",
+      "type": "text",
+      "required": false,
+      "repeatable": false,
+      "sample": "Assurance"
+    },
+    {
+      "name": "Assuranceimage",
+      "label": "Assurance image",
+      "type": "image",
+      "required": false,
+      "repeatable": false
+    },
+    {
+      "name": "Assurancetitle",
+      "label": "Assurance title",
+      "type": "text",
+      "required": false,
+      "repeatable": false,
+      "sample": "Independent Assurance"
+    },
+    {
+      "name": "Assurancedescription",
+      "label": "Assurance description",
+      "type": "text",
+      "required": false,
+      "repeatable": false,
+      "sample": "Ernst & Young Inc conducted limited assurance on select ESG metrics on behalf of Vodacom Group, which encompassed Vodafo"
+    },
+    {
+      "name": "Assurancecta",
+      "label": "Assurance CTA",
+      "type": "text",
+      "required": false,
+      "repeatable": false,
+      "sample": "View Report"
+    },
+    {
+      "name": "Pillarslabel",
+      "label": "Pillars label",
+      "type": "text",
+      "required": false,
+      "repeatable": false,
+      "sample": "Our Pillars"
+    },
+    {
+      "name": "Pillarstitle",
+      "label": "Pillars title",
+      "type": "text",
+      "required": false,
+      "repeatable": false,
+      "sample": "Our Mission is to Connect Everyone."
+    },
+    {
+      "name": "Pillarsdescription",
+      "label": "Pillars description",
+      "type": "text",
+      "required": false,
+      "repeatable": false,
+      "sample": "Our three purpose pillars work as one. Every connection, every innovation, and every action we take adds to a single, bi"
+    },
+    {
+      "name": "SustainabilityPillar",
+      "label": "Sustainability Pillar",
+      "type": "fieldset",
+      "repeatable": true,
+      "required": false,
+      "occurrences": 3,
+      "fields": [
+        {
+          "name": "Peoplepillarimage",
+          "label": "People pillar image",
+          "type": "image",
+          "required": false,
+          "repeatable": false
+        },
+        {
+          "name": "Peoplepillartitle",
+          "label": "People pillar title",
+          "type": "text",
+          "required": false,
+          "repeatable": false,
+          "sample": "Empowering People"
+        },
+        {
+          "name": "Peoplepillardescription",
+          "label": "People pillar description",
+          "type": "text",
+          "required": false,
+          "repeatable": false,
+          "sample": "We close the digital divide so that everyone, regardless of who they are or where they live, can benefit from connectivi"
+        }
+      ]
+    }
+  ]
+}

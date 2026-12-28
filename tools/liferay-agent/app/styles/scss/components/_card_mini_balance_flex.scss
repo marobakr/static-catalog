@@ -1,0 +1,171 @@
+// Imports
+@import "../imports/functions";
+@import "../utils/utils_font";
+
+/******** START: Mini card dashboard ********/
+.card {
+  &-mini-balance-flex {
+    display: flex;
+    align-items: flex-start;
+    flex-direction: column;
+    height: 100%;
+    min-height: 140px;
+    position: relative;
+    background: $color-white;
+
+    @include media-breakpoint-up(lg) {
+      // min-height: 190px;
+    }
+
+    &.bg-card {
+      .icon-cash-refresh {
+        background: $color-white;
+      }
+    }
+
+    &-link{
+      width: 100%;
+      height: 100%;
+      display: flex;
+    }
+
+    &-img-bg {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      border-radius: $border-radius-default;
+    }
+
+    &-content {
+      display: flex;
+      flex-direction: column;
+      padding: 1rem;
+      background-color: rgba($color-white, 0.8);
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      // min-height: 150px;
+
+      .bg-card & {
+        background: $color-monochrome-transparent;
+        // background-color: rgba($color-digital-dark-red, 0.8);
+        color: $color-white;
+      }
+      
+      .other-card & {
+        background: $color-monochrome-transparent;
+        // background-color: rgba($color-digital-dark-red, 0.8);
+        color: $color-white;
+      }
+
+      @include media-breakpoint-up(lg) {
+        // min-height: 185px;
+      }
+    }
+
+    span {
+      white-space: initial;
+    }
+
+    // Card Header
+    &-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0;
+    }
+
+    &-icon {
+      #{$rtl} & {
+        margin-left: 5px;
+      }
+      #{$ltr} & {
+        margin-right: 5px;
+      }
+    }
+
+    &-title {
+      font-size: 1rem;
+      margin: 0;
+      @extend %font-bold;
+    }
+
+    // Card Body
+    &-body {
+      // margin-bottom: auto;
+      margin: 1rem 0 0 0;
+    }
+
+    &-amount {
+      font-size: 1.5rem;
+      @extend %font-bold;
+      margin: 0;
+      display: block;
+
+      small {
+        font-size: 1rem;
+        // @extend %font-regular;
+      }
+      .bg-card & {
+        display: block;
+      }
+    }
+
+    &-disc {
+      // .bg-card & {
+      //   display: none;
+      // }
+    }
+
+    // Card Footer
+    &-footer {
+      margin-top: auto;
+    }
+    &-action {
+      color: $color-primary-red;
+      padding: 0;
+      margin: 1rem 0 0;
+      @extend %font-regular;
+      font-size: 1rem;
+      display: block;
+
+      #{$rtl} & {
+        padding-left: 1rem;
+      }
+
+      #{$ltr} & {
+        padding-right: 1rem;
+      }
+
+      .bg-card & {
+        color: $color-white;
+        &:after {
+          border-color: $color-white;
+        }
+      }
+    }
+    &.card-warning {
+      border: 1px solid $color-secondary-fresh-orange;
+    }
+  }
+}
+
+/******** END: Mini card dashboard ********/
+
+/******** START: Card Bundle - Shimmer ********/
+
+.shimmer {
+  &-title {
+    width: 100%;
+  }
+  &-subtitle {
+    height: 16px;
+  }
+}
+
+/******** END: Card Bundle - Shimmer ********/

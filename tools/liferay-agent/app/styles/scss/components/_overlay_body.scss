@@ -1,0 +1,84 @@
+// Imports
+@import "../imports/functions";
+@import "../utils/utils_font";
+
+/******** START: Overlay Body ********/
+.overlay-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  &-type {
+    font-size: 1.87rem;
+    @extend %font-bold;
+    margin-bottom: 1rem;
+  }
+
+  &-bg {
+    background-position: top center;
+    background-repeat: no-repeat;
+    background-size: 100% 180px;
+    min-height: 180px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  &-title {
+    @extend %font-regular;
+    font-size: 1.12rem;
+    margin-bottom: 0;
+  }
+
+  &-text {
+    @extend %font-regular;
+    font-size: 1.12rem;
+    margin-bottom: 2rem;
+    max-width: 100%;
+    color: $color-monochrome-anthracite;
+  }
+}
+
+.icon-overlay-body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 75px;
+  height: 75px;
+  margin: 0 auto 1rem;
+  border-radius: 50px;
+
+  svg {
+    width: 50px;
+    height: 50px;
+
+    &.svgWithBG {
+      width: 75px;
+      height: 75px;
+    }
+  }
+
+  // .overlay-body-complete & {
+  //   background: $color-digital-green;
+  // }
+  // .overlay-body-warning & {
+  //   background: $color-secondary-fresh-orange;
+  // }
+  // .overlay-body-out & {
+  //   background: $color-monochrome-light-grey;
+  // }
+}
+
+.row-item {
+  width: 100%;
+  padding: 15px 0;
+  border-bottom: 1px solid $color-monochrome-silver;
+
+  p {
+    margin: 0;
+    text-align: center;
+  }
+}
+
+/******** END: Overlay Body ********/

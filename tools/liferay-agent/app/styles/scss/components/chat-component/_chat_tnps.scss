@@ -1,0 +1,172 @@
+@import "../../imports/functions";
+
+// START: Chat TNPS
+.tnps {
+  &-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: $grid-gutter-width/2 0;
+    padding: $grid-gutter-width/2 0;
+    background: $white;
+    border-radius: $border-radius;
+    box-shadow: $box-shadow;
+  }
+
+  &-question-container {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    padding: 0 calc(#{$grid-gutter-width} / 2);
+    margin-top: calc(#{$grid-gutter-width} / 2);
+  }
+
+  &-question-rate {
+    &-container {
+      position: relative;
+      margin: $grid-gutter-width/2 -($grid-gutter-width/2) 0 -($grid-gutter-width/2);
+    }
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: calc(#{$grid-gutter-width} / 2);
+    background: $color-monochrome-aluminium;
+
+    @include media-breakpoint-down(sm) {
+      overflow-x: auto;
+      align-items: start;
+      &:after {
+        width: calc(#{$grid-gutter-width} / 2);
+        content: '';
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        display: flex;
+        align-items: center;
+        padding: 10px;
+        z-index: 1;
+
+        #{$ltr} & {
+          right: 0;
+          background-image: linear-gradient(to right, rgba(235, 235, 235, 0), $color-monochrome-aluminium, $color-monochrome-aluminium);
+        }
+
+        #{$rtl} & {
+          left: 0;
+          background-image: linear-gradient(to right, $color-monochrome-aluminium, $color-monochrome-aluminium, rgba(235, 235, 235, 0));
+        }
+      }
+      #{$ltr} & {
+        padding-right: 0;
+      }
+      #{$rtl} & {
+        padding-left: 0;
+      }
+    }
+
+    &-gide {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+
+      @include media-breakpoint-down(sm) {
+        min-width: 360px;
+        #{$ltr} & {
+          padding-right: 15px;
+        }
+        #{$rtl} & {
+          padding-left: 15px;
+        }
+      }
+
+      p {
+        margin: 0;
+        font-size: $font-size-sm;
+      }
+    }
+
+    &-options {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: ($grid-gutter-width/2)-5;
+
+      @include media-breakpoint-down(sm) {
+        min-width: 360px;
+        #{$ltr} & {
+          padding-right: 15px;
+        }
+        #{$rtl} & {
+          padding-left: 15px;
+        }
+      }
+    }
+
+    &-option {
+      &-input {
+        display: none;
+
+        &:checked + .tnps-question-rate-option-label {
+          background: $red;
+          color: $white;
+          border: none;
+        }
+      }
+
+      &-label {
+        width: 30px;
+        height: 30px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-bottom: 0;
+        background: $white;
+        border: 1px solid $color-monochrome-silver;
+        border-radius: 50%;
+        cursor: pointer;
+      }
+    }
+  }
+
+  &-question-yes-no {
+    flex: 1;
+    text-align: center;
+
+    &-input {
+
+      display: none;
+
+      &:checked + .tnps-question-yes-no-label {
+        color: $color-white;
+        fill: $color-white;
+        background-color: $main-color;
+        border-color: $main-color;
+
+        &:hover {
+          // color: $color-white;
+          background-color: $color-digital-maroon;
+          border-color: $color-digital-maroon;
+        }
+      }
+    }
+
+    &-label {
+      @include button($font-size-base, $border-radius-default, $button-shadow);
+      color: $color-monochrome-dark-grey;
+      background-color: $color-transparent;
+      border-color: $color-monochrome-dark-grey;
+      box-shadow: none;
+
+      &:hover {
+        background-color: $color-monochrome-aluminium;
+        border-color: lighten($color-monochrome-dark-grey, 24%);
+      }
+
+      &:focus {
+        background-color: $color-transparent;
+      }
+    }
+  }
+}

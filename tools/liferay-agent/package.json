@@ -1,0 +1,58 @@
+{
+  "private": true,
+  "engines": {
+    "node": ">=20.19"
+  },
+  "dependencies": {
+    "jquery": "^3.7.1"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.29.7",
+    "@babel/preset-env": "^7.29.7",
+    "autoprefixer": "^10.6.1",
+    "browser-sync": "^3.0.4",
+    "chai": "^4.5.0",
+    "cross-env": "^10.1.0",
+    "cssnano": "^7.1.9",
+    "del": "^8.0.1",
+    "eslint": "^10.11.0",
+    "globals": "^17.12.0",
+    "gulp": "^5.0.1",
+    "gulp-babel": "^8.1.0",
+    "gulp-cli": "^3.1.0",
+    "gulp-eslint-new": "^2.6.2",
+    "gulp-file-include": "^2.3.0",
+    "gulp-html-minifier-terser": "^7.1.0",
+    "gulp-if": "^3.0.0",
+    "gulp-plumber": "^1.2.1",
+    "gulp-postcss": "^10.0.0",
+    "gulp-sass": "^6.0.1",
+    "gulp-size": "^5.0.0",
+    "gulp-terser": "^2.1.0",
+    "gulp-useref": "^5.0.0",
+    "mocha": "^12.0.2",
+    "postcss": "^8.5.28",
+    "sass-embedded": "^1.105.1",
+    "svg2sprite-cli": "^2.0.1"
+  },
+  "scripts": {
+    "serve:test": "cross-env NODE_ENV=test gulp serve",
+    "serve:dist": "cross-env NODE_ENV=production gulp serve",
+    "start": "gulp serve",
+    "build": "cross-env NODE_ENV=production gulp",
+    "lint": "eslint .",
+    "test": "npm run serve:test",
+    "tasks": "gulp --tasks",
+    "svg:output": "svg2sprite ./app/svgs/svg_src ./app/svgs/svg_output/all.svg id",
+    "generate:svg-multicolor-sprite": "svg2sprite ./app/svgs/svg_multi_src ./app/svgs/svg_multi_output/all-multi.svg id",
+    "pull": "git pull && git pull origin master && git subtree pull --prefix=app/styles/scss/ https://git.vf-eg.internal.vodafone.com/WEB/UI/SCSS.git develop",
+    "push": "git push && git subtree push --prefix=app/styles/scss/ https://git.vf-eg.internal.vodafone.com/WEB/UI/SCSS.git develop",
+    "liferay:discover": "node tools/liferay/discover.js"
+  },
+  "browserslist": [
+    "> 0.5%",
+    "last 2 versions",
+    "Firefox ESR",
+    "not dead"
+  ]
+}

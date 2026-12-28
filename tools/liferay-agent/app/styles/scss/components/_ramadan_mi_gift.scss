@@ -1,0 +1,50 @@
+// Imports
+@import "../imports/functions";
+
+//START: Gift card
+.gift-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  width: 215px;
+  height: 100%;
+  background-color: $white;
+  padding: calc(#{$grid-gutter-width}/2);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+
+  #{$ltr} & {
+    margin-right: calc(#{$grid-gutter-width}/2);
+  }
+
+  #{$rtl} & {
+    margin-left: calc(#{$grid-gutter-width}/2);
+  }
+
+  .look-layer {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: absolute;
+    background-color: rgba(153,153,153,0.6);
+
+    .icon-look {
+      width: 65px;
+      height: 65px;
+      background: $white;
+      border-radius: 50%;
+      padding: calc(#{$grid-gutter-width}/2);
+
+      svg {
+        width: 100%;
+        height: 100%;
+      }
+    }
+  }
+}
+
+//END: Gift card

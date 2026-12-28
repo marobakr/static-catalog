@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+  <defs>
+    <style>.a,.b,.c{fill:none;}.b{stroke:#e60000;}.b,.c{stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:10;}.c{stroke:#6e6a69;}</style>
+  </defs>
+  <rect class="a" width="24" height="24"/>
+  <path class="b" d="M8,1.266H2.5A1.25,1.25,0,1,0,1.257,2.5" transform="translate(10.75 10.734)"/>
+  <circle class="c" cx="9.75" cy="9.75" r="9.75" transform="translate(2.25 2.25)"/>
+  <path class="c" d="M13.5,5A6.959,6.959,0,0,0,6.75,0,6.959,6.959,0,0,0,0,5" transform="translate(5.25 5.25)"/>
+  <path class="c" d="M0,4.048a5.5,5.5,0,0,1,10.61,0h2.848" transform="translate(5.271 6.202)"/>
+</svg>

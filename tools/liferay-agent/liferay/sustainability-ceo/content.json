@@ -1,0 +1,65 @@
+{
+  "contentStructureId": 15335686,
+  "title": "sustainability-ceo",
+  "title_i18n": {
+    "en_US": "sustainability-ceo"
+  },
+  "contentFields": [
+    {
+      "name": "Wavetop",
+      "repeatable": false,
+      "contentFieldValue": {
+        "image": {
+          "id": 15335522,
+          "contentUrl": "/documents/31803/15334376/sustainability-wave-strip.png/3cf9fe8c-b87b-263f-ec1b-30a5323c5745?version=1.0&t=1791269551346&download=true",
+          "contentType": "Document",
+          "fileExtension": "png",
+          "sizeInBytes": 41832,
+          "title": "sustainability-wave-strip",
+          "description": ""
+        }
+      },
+      "nestedContentFields": []
+    },
+    {
+      "name": "Heroeyebrow",
+      "repeatable": false,
+      "contentFieldValue": {
+        "data": "CEO NOTE"
+      },
+      "nestedContentFields": []
+    },
+    {
+      "name": "Herotitle",
+      "repeatable": false,
+      "contentFieldValue": {
+        "data": "\"At the heart of our progress are our people.\""
+      },
+      "nestedContentFields": []
+    },
+    {
+      "name": "Heroquote",
+      "repeatable": true,
+      "contentFieldValue": {
+        "data": "\"At the heart of our progress are our people. Their expertise and commitment to our purpose are what transform strategy into action. Each milestone we reach is grounded in a shared belief that technology should uplift lives, expand opportunities, and create lasting value for our customers and society. From delivering the widest 5G coverage in Egypt and securing the country's largest-ever spectrum acquisition, to bringing free healthcare to underserved communities through Qawafel El Noor and creating new income for rural women through Ma3aki. This year we proved that technology can do more than connect devices - it can connect people to opportunity.\""
+      },
+      "nestedContentFields": []
+    },
+    {
+      "name": "Wavebottom",
+      "repeatable": false,
+      "contentFieldValue": {
+        "image": {
+          "id": 15335522,
+          "contentUrl": "/documents/31803/15334376/sustainability-wave-strip.png/3cf9fe8c-b87b-263f-ec1b-30a5323c5745?version=1.0&t=1791269551346&download=true",
+          "contentType": "Document",
+          "fileExtension": "png",
+          "sizeInBytes": 41832,
+          "title": "sustainability-wave-strip",
+          "description": ""
+        }
+      },
+      "nestedContentFields": []
+    }
+  ]
+}

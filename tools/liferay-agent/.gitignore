@@ -1,0 +1,15 @@
+# dependencies
+node_modules
+bower_components
+
+# compiled output
+/dist
+/.tmp
+
+# System Files
+.DS_Store
+Thumbs.db
+
+# Local Liferay user overrides
+liferay/config.local.json
+liferay/config.*.local.json

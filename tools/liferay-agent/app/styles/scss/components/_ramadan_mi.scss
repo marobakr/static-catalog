@@ -1,0 +1,276 @@
+// START: Imports
+@import "../imports/functions";
+// END: Imports
+
+// START: Banner
+.ramadan-mi {
+  &-header {
+    width: 100%;
+    height: 200px;
+    position: relative;
+
+    &-img {
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      z-index: -1;
+    }
+  }
+
+  &-body {
+    width: 100%;
+    position: relative;
+    margin-top: -70px;
+  }
+
+  &-card {
+    background-color: $color-white;
+    padding: 1.25rem;
+    overflow: hidden;
+    position: relative;
+
+    
+    .badge {
+      display: none;
+      padding: 2rem 4rem .75rem;
+      background: linear-gradient(180deg, rgba(254,203,0,1) 0%, rgba(209,150,1,1) 75%);
+      text-align: center;
+      font-family: $font-bold;
+      position: absolute;
+      top: -1rem;
+      
+      #{$ltr} & {
+        left: 1rem;
+        transform: translateX(-50%) rotate(-45deg);
+      }
+      
+      #{$rtl} & {
+        right: 1rem;
+        transform: translateX(50%) rotate(45deg);
+      }
+
+      & > * {
+        transform: scale(1.2) translateY(2px);
+      }
+    }
+
+    &.badged {
+      .badge {
+        display: block;
+      }
+    }
+
+    &-header {
+      .header-icon {
+        width: 160px;
+        height: 40px;
+      }
+    }
+
+    .card-title {
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .card-hint {
+      display: inline-flex;
+      justify-content: center;
+      padding: 4px 0.5rem;
+      color: $color-primary-grey;
+      line-height: 1;
+
+      &-icon {
+        width: 32px;
+        height: 16px;
+        margin: 0 4px;
+      }
+    }
+
+    .icon-bar {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      list-style: none;
+  
+      svg {
+        max-height: 30px;
+        max-width: 90px;
+      }
+    }
+  }
+}
+
+
+// OR Separator
+.separator {
+  display: flex;
+  justify-content: center;
+  padding: 1.25rem 0;
+
+  span {
+    width: 35px;
+    height: 35px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: $color-monochrome-dark-grey;
+    background-color: $color-secondary-lemon-yellow;
+    font-family: $font-bold;
+    border-radius: 50%;
+  }
+}
+
+
+
+// START: How to win card
+.card {
+  // START: CONTAINER
+  &-how-win {
+
+    // END: Image style
+
+    // START: Content container
+    .content-container {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+
+      @include media-breakpoint-up(md) {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      button {
+        width: 100%;
+
+        @include media-breakpoint-up(md) {
+          width: 216px;
+          min-width: 216px;
+        }
+      }
+
+      // START: Text and icon container
+      .text-and-icon {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+
+        @include media-breakpoint-up(md) {
+          flex-direction: row-reverse;
+          justify-content: start;
+          align-items: start;
+        }
+
+        // START: Icon container
+        .icon-space {
+          width: 65px;
+          min-width: 65px;
+          height: 50px;
+
+          @include media-breakpoint-up(md) {
+            #{$ltr} & {
+              margin-right: calc(#{$grid-gutter-width}/2);
+            }
+
+            #{$rtl} & {
+              margin-left: calc(#{$grid-gutter-width}/2);
+            }
+          }
+        }
+
+        // END: Icon container
+      }
+
+      // END: Text and icon container
+
+      .icon-bar {
+        width: 100%;
+        display: flex;
+        justify-content: flex-start;
+        align-items: center;
+        margin-top: 10px;
+
+
+        @include media-breakpoint-up(md) {
+          #{$ltr} & {
+            margin-left: 80px;
+          }
+
+          #{$rtl} & {
+            margin-right: 80px;
+          }
+        }
+
+        & > svg {
+          max-height: 30px;
+          max-width: 90px;
+
+          #{$ltr} & {
+            margin-right: 10px;
+          }
+
+          #{$rtl} & {
+            margin-left: 10px;
+          }
+        }
+      }
+    }
+
+    // END: Content container
+
+    h2 {
+      font-size: $h4-size;
+      font-family: $font-bold;
+    }
+
+    P {
+      margin: 0;
+    }
+
+ 
+
+    // END: OR separator
+
+  }
+
+  // END: CONTAINER
+}
+
+// END: How to win card
+
+// START: Scroll cards
+.scroll-container {
+  width: 100%;
+  position: relative;
+
+  &:after {
+    content: '';
+    width: 50px;
+    height: 100%;
+    position: absolute;
+    top: 0;
+
+
+    #{$rtl} & {
+      left: 0;
+      background-image: linear-gradient(to left, rgba(255, 255, 255, 0), $color-monochrome-light-grey);
+    }
+
+    #{$ltr} & {
+      right: 0;
+      background-image: linear-gradient(to right, rgba(255, 255, 255, 0), $color-monochrome-light-grey);
+    }
+  }
+
+  .scrollable-cards {
+    width: 100%;
+    display: flex;
+    padding: $grid-gutter-width/2 0 $grid-gutter-width 0;
+    overflow-y: auto;
+  }
+}
+
+// END: Scroll cards

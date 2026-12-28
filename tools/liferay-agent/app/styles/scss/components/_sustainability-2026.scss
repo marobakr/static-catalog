@@ -1,0 +1,910 @@
+@import "../imports/functions";
+
+$sustainability-surface: #f2f2f2;
+$sustainability-text: #25282b;
+
+@mixin sustainability-outline-title {
+    color: transparent;
+    font-weight: 800;
+    text-align: center;
+    text-transform: uppercase;
+    -webkit-text-stroke: 1px $color-primary-red;
+}
+
+#sustainability-2026 {
+    &.sustainability-hero {
+        --hero-deep-red: #{$color-digital-maroon};
+        overflow: hidden;
+        background: $color-white;
+    }
+
+    .sustainability-wave {
+        width: 100%;
+        height: clamp(18px, 2.8vw, 42px);
+        background-repeat: repeat-x;
+        background-size: auto 100%;
+
+        &-bottom {
+            transform: rotate(180deg);
+        }
+    }
+}
+
+#sustainability-hero-panel {
+    position: relative;
+    isolation: isolate;
+    min-height: clamp(260px, 31vw, 430px);
+    color: $color-white;
+    background-color: var(--hero-deep-red);
+
+    &::after {
+        position: absolute;
+        z-index: -1;
+        inset: 0;
+        content: '';
+        background: linear-gradient(90deg, rgba(105, 0, 0, .42), rgba(70, 0, 0, .08) 50%, rgba(90, 0, 0, .24));
+    }
+
+    .sustainability-hero-background {
+        position: absolute;
+        z-index: -2;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+    }
+
+    .sustainability-hero-content {
+        position: relative;
+        display: flex;
+        align-items: center;
+        min-height: inherit;
+    }
+
+    .sustainability-hero-copy {
+        position: relative;
+        z-index: 2;
+        width: min(53%, 590px);
+        padding: clamp(22px, 4vw, 54px) 0;
+    }
+
+    .stroked-Year-Text {
+        color: transparent;
+        text-transform: uppercase;
+        -webkit-text-stroke: 2px $color-white;
+    }
+
+    .sustainability-hero-lockup {
+        display: block;
+        width: clamp(150px, 19vw, 230px);
+        height: auto;
+        margin-bottom: clamp(18px, 2.2vw, 32px);
+    }
+
+    h1 {
+        margin: 0 0 12px;
+        font-size: clamp(21px, 2.3vw, 34px);
+        font-weight: 300;
+        line-height: 1.08;
+
+        strong {
+            font-weight: 700;
+        }
+    }
+
+    p {
+        font-weight: 300;
+        line-height: 1.35;
+    }
+
+    .sustainability-hero-art {
+        position: absolute;
+        right: 0;
+        bottom: 0;
+        z-index: 1;
+        display: flex;
+        align-items: flex-end;
+        justify-content: flex-end;
+        width: 30%;
+        height: 100%;
+
+        img {
+            display: block;
+            width: auto;
+            max-width: 100%;
+            height: 108%;
+            object-fit: contain;
+            object-position: right bottom;
+        }
+    }
+
+    @include media-breakpoint-down(md) {
+        min-height: 420px;
+
+        .sustainability-hero-content {
+            align-items: flex-start;
+        }
+
+        .sustainability-hero-copy {
+            width: 100%;
+            padding-top: 30px;
+        }
+
+        .sustainability-hero-lockup {
+            width: 180px;
+            margin-bottom: 22px;
+        }
+
+        h1 {
+            max-width: 290px;
+            font-size: 25px;
+        }
+
+        p {
+            max-width: 280px;
+            font-size: 10px;
+        }
+
+        .sustainability-hero-art {
+            right: -12%;
+            width: 62%;
+            height: 55%;
+        }
+    }
+}
+
+#sustainability-contact {
+    background: $sustainability-surface;
+
+    .sustainability-contact-wave {
+        height: clamp(52px, 6.95vw, 100px);
+        overflow: hidden;
+        transform: scaleY(-1);
+
+        img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+        }
+    }
+
+    .sustainability-contact-panel {
+        position: relative;
+        overflow: hidden;
+        color: $color-white;
+        background: linear-gradient(164.27deg, $color-digital-maroon 7.49%, $color-primary-red 92.51%);
+    }
+
+    .sustainability-contact-content {
+        position: relative;
+        display: flex;
+        min-height: 228px;
+        padding-top: 64px;
+        padding-bottom: 64px;
+    }
+
+    .sustainability-contact-copy {
+        position: relative;
+        z-index: 1;
+        width: 100%;
+        max-width: 1500px;
+        padding-right: clamp(180px, 19.5vw, 280px);
+    }
+
+    h2 {
+        margin: 0 0 21px;
+        font-size: clamp(22px, 1.95vw, 28px);
+        font-weight: 700;
+        line-height: 36px;
+    }
+
+    p {
+        max-width: 980px;
+        margin: 0;
+        font-size: clamp(15px, 1.25vw, 18px);
+        font-weight: 300;
+        line-height: 28px;
+
+        a {
+            color: inherit;
+            text-decoration: underline;
+        }
+    }
+
+    .sustainability-contact-art {
+        position: absolute;
+        z-index: 0;
+        top: -5px;
+        right: clamp(24px, 7.8vw, 113px);
+        width: clamp(180px, 18.3vw, 263px);
+        height: auto;
+    }
+
+    @include media-breakpoint-down(md) {
+        .sustainability-contact-content {
+            min-height: 330px;
+            padding-top: 38px;
+            padding-bottom: 42px;
+        }
+
+        .sustainability-contact-copy {
+            padding-right: 0;
+        }
+
+        h2 {
+            margin-bottom: 14px;
+            font-size: 24px;
+            line-height: 30px;
+        }
+
+        p {
+            max-width: 75%;
+            font-size: 15px;
+            line-height: 23px;
+        }
+
+        .sustainability-contact-art {
+            right: -36px;
+            width: 170px;
+            opacity: .9;
+        }
+    }
+}
+
+#sustainability-assurance {
+    padding: 64px 50px;
+    background: $sustainability-surface;
+
+    .sustainability-assurance-label {
+        @include sustainability-outline-title;
+        margin: 0 auto 40px;
+        font-size: clamp(40px, 4.45vw, 64px);
+        letter-spacing: -1px;
+        line-height: 1.125;
+    }
+
+    .stroked-Year-Text {
+        color: transparent;
+        text-transform: uppercase;
+        -webkit-text-stroke: 2px $color-primary-red;
+    }
+
+    .sustainability-assurance-container {
+        width: 100%;
+        max-width: 1536px;
+        margin: 0 auto;
+    }
+
+    .sustainability-assurance-card {
+        display: flex;
+        min-height: 480px;
+        overflow: hidden;
+        border-radius: 12px;
+        color: $color-white;
+        background: linear-gradient(25.42deg, $color-digital-maroon 12.06%, $color-primary-red 91.25%);
+    }
+
+    .sustainability-assurance-image {
+        flex: 0 0 42%;
+        min-height: 480px;
+
+        img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+    }
+
+    .sustainability-assurance-copy {
+        display: flex;
+        flex: 1 1 auto;
+        flex-direction: column;
+        justify-content: center;
+        min-width: 0;
+        padding: 48px 64px;
+
+        h3 {
+            margin: 0;
+            font-size: clamp(26px, 2.22vw, 32px);
+            font-weight: 700;
+            line-height: 40px;
+        }
+
+        p {
+            margin: 16px 0 0;
+            font-size: clamp(16px, 1.25vw, 18px);
+            font-weight: 400;
+            line-height: 28px;
+
+            a {
+                color: inherit;
+                text-decoration: underline;
+            }
+        }
+    }
+
+    .sustainability-assurance-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: fit-content;
+        min-width: 152px;
+        min-height: 44px;
+        margin-top: 24px;
+        padding: 12px 24px;
+        border-radius: 6px;
+        color: #0d0d0d;
+        background: $color-white;
+        font-size: 16px;
+        line-height: 20px;
+        text-align: center;
+        text-decoration: none;
+
+        &:hover,
+        &:focus-visible {
+            color: #0d0d0d;
+            background: $sustainability-surface;
+        }
+    }
+
+    @include media-breakpoint-down(md) {
+        padding: 40px 16px;
+
+        .sustainability-assurance-label {
+            margin-bottom: 24px;
+            font-size: 40px;
+        }
+
+        .sustainability-assurance-card {
+            display: block;
+            min-height: 0;
+        }
+
+        .sustainability-assurance-image {
+            height: 240px;
+            min-height: 0;
+        }
+
+        .sustainability-assurance-copy {
+            padding: 32px 24px 36px;
+
+            h3 {
+                font-size: 26px;
+                line-height: 32px;
+            }
+
+            p {
+                font-size: 16px;
+                line-height: 25px;
+            }
+        }
+    }
+}
+
+#sustainability-pillars {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    align-items: center;
+    overflow: hidden;
+    padding: 64px 50px;
+    background: $sustainability-surface;
+
+    &::after {
+        position: absolute;
+        z-index: -1;
+        inset: 0;
+        content: '';
+        background: rgba($color-white, .8);
+    }
+
+    .sustainability-pillars-background {
+        position: absolute;
+        z-index: -2;
+        inset: 0;
+        background-position: center;
+        background-size: cover;
+    }
+
+    .sustainability-pillars-label {
+        @include sustainability-outline-title;
+        margin: 0;
+        font-size: clamp(40px, 4.45vw, 64px);
+        letter-spacing: 2px;
+        line-height: 1.125;
+    }
+
+    .stroked-Year-Text {
+        color: transparent;
+        text-transform: uppercase;
+        -webkit-text-stroke: 2px $color-primary-red;
+    }
+
+    .sustainability-pillars-container {
+        width: 100%;
+        max-width: 1536px;
+    }
+
+    .sustainability-pillars-intro {
+        max-width: 864px;
+        margin: 0 auto;
+        text-align: center;
+
+        h3 {
+            margin: 0;
+            color: $sustainability-text;
+            font-size: clamp(24px, 2.22vw, 32px);
+            font-weight: 300;
+            line-height: 40px;
+        }
+
+        p {
+            margin: 16px 0 0;
+            color: $sustainability-text;
+            font-size: clamp(16px, 1.25vw, 18px);
+            font-weight: 400;
+            line-height: 28px;
+        }
+    }
+
+    .sustainability-pillar-list {
+        display: flex;
+        gap: 24px;
+        margin-top: 32px;
+    }
+
+    .sustainability-pillar-card {
+        display: flex;
+        flex: 1 1 0;
+        flex-direction: column;
+        min-width: 0;
+        min-height: 480px;
+        overflow: hidden;
+        border-radius: 6px;
+        background: rgba($color-white, .65);
+    }
+
+    .sustainability-pillar-image {
+        height: 252px;
+        overflow: hidden;
+        flex: 0 0 252px;
+
+        img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+        }
+    }
+
+    .sustainability-pillar-card-body {
+        position: relative;
+        display: flex;
+        flex: 1 1 auto;
+        flex-direction: column;
+        padding: 24px;
+        background: linear-gradient(180deg, $color-white, rgba($color-white, .65));
+    }
+
+    .sustainability-pillar-card {
+        h4 {
+            margin: 0;
+            color: $sustainability-text;
+            font-size: 24px;
+            font-weight: 700;
+            line-height: 30px;
+        }
+
+        p {
+            margin: 12px 0 0;
+            color: $sustainability-text;
+            font-size: clamp(16px, 1.25vw, 18px);
+            font-weight: 400;
+            line-height: 28px;
+        }
+    }
+
+    .sustainability-pillar-arrow {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 34px;
+        height: 34px;
+        margin-top: auto;
+        margin-left: auto;
+        border-radius: 50%;
+        background: $color-white;
+
+        img {
+            display: block;
+            width: 24px;
+            height: 24px;
+        }
+    }
+
+    @include media-breakpoint-down(md) {
+        gap: 24px;
+        padding: 40px 16px;
+
+        .sustainability-pillars-label {
+            font-size: 40px;
+        }
+
+        .sustainability-pillars-intro {
+            h3 {
+                font-size: 24px;
+                line-height: 32px;
+            }
+
+            p {
+                margin-top: 12px;
+                font-size: 16px;
+                line-height: 25px;
+            }
+        }
+
+        .sustainability-pillar-list {
+            flex-direction: column;
+            gap: 16px;
+            margin-top: 24px;
+        }
+
+        .sustainability-pillar-card {
+            min-height: 0;
+            min-height: fit-content;
+        }
+
+        .sustainability-pillar-image {
+            height: 220px;
+            flex-basis: 220px;
+        }
+
+        .sustainability-pillar-card-body {
+            min-height: 260px;
+        }
+    }
+}
+
+#sustainability-2026 {
+    .stats-video-section .statIcon {
+        width: 70px;
+    }
+
+    .stroked-Pillar-Text,
+    .stroked-Year-Text {
+        color: transparent;
+        text-transform: uppercase;
+    }
+
+    .stroked-Pillar-Text {
+        -webkit-text-stroke: 3.49px $color-primary-red;
+    }
+
+    .stroked-Year-Text {
+        -webkit-text-stroke: 2px $color-white;
+    }
+
+    .planet-section-header {
+        max-width: 100%;
+        overflow-wrap: break-word;
+        word-break: break-word;
+        white-space: normal;
+        box-sizing: border-box;
+    }
+
+    .vertical-line {
+        width: 1px;
+        height: 100%;
+        min-height: 20px;
+        border: 1px solid $color-white;
+        background-color: $color-white;
+    }
+
+    .arrow-container {
+        position: absolute;
+        right: 35px;
+        bottom: 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 1.8rem !important;
+        height: 1.8rem !important;
+        border-radius: 50%;
+        background-color: $color-white;
+    }
+
+    .arrow {
+        width: 15px;
+        height: 15px;
+    }
+
+    .pillars-section {
+        overflow: auto;
+        background: linear-gradient(22deg, rgba(204, 204, 204, .45) 14.59%, rgba(153, 153, 153, .56) 85.41%);
+    }
+
+    .img-BG {
+        background-repeat: no-repeat;
+        background-position: center;
+        background-size: cover;
+    }
+
+    .pillar-containerV {
+        width: 20%;
+        max-height: 80vh;
+        overflow: auto;
+        cursor: pointer;
+        background-image: var(--desktop-bg, none);
+        background-position: center;
+        background-size: cover;
+    }
+
+    .pillar-text-containerV {
+        width: 40%;
+        max-height: 80vh;
+        padding-right: 2%;
+        padding-left: 2%;
+        overflow: hidden;
+        transition: width 420ms ease, padding 320ms ease;
+
+        &.open {
+            width: 40%;
+        }
+
+        &.collapsed {
+            width: 0;
+            padding-right: 0;
+            padding-left: 0;
+        }
+
+        .pillar-inner {
+            transform: scaleX(1);
+            transform-origin: left center;
+            transition: transform 420ms ease;
+        }
+
+        &.collapsed .pillar-inner {
+            transform: scaleX(0);
+        }
+    }
+
+    .frameworks-section {
+        .w-35 {
+            width: 35% !important;
+        }
+
+        .arrow-circle {
+            width: 36px;
+            height: 36px;
+
+            &.bg-red {
+                background: $color-primary-red;
+
+                .up-down-arrow path {
+                    stroke: $color-white;
+                }
+            }
+
+            &.bg-white {
+                background: $color-white;
+
+                .up-down-arrow path {
+                    stroke: $color-monochrome-dark-grey;
+                }
+            }
+
+            svg {
+                width: 16px;
+                height: 16px;
+            }
+        }
+    }
+
+    .framework-list {
+        display: block;
+    }
+
+    .framework-item {
+        margin-bottom: 1rem;
+
+        & + & {
+            padding-top: 1rem;
+            border-top: 1px solid rgba($color-white, .5);
+        }
+
+        &.active .framework-body {
+            max-height: 400px;
+            opacity: 1;
+        }
+    }
+
+    .framework-header {
+        cursor: pointer;
+    }
+
+    .framework-body {
+        max-height: 0;
+        margin-top: .5rem;
+        overflow: hidden;
+        opacity: 0;
+        transition: max-height 300ms ease, opacity 250ms ease;
+    }
+
+    .stats-video-section {
+        position: relative;
+        overflow: hidden;
+
+        &::before {
+            position: absolute;
+            z-index: 0;
+            inset: 0;
+            content: '';
+            background: rgba($color-black, .35);
+        }
+
+        .stat-item {
+            min-height: 80px;
+            transition: opacity 220ms ease;
+        }
+
+        .stats-grid {
+            display: none;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem 2rem;
+
+            &.active {
+                display: grid;
+            }
+        }
+
+        video.bg-video {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            z-index: -1;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transform: translate(-50%, -50%);
+        }
+
+        > * {
+            position: relative;
+            z-index: 1;
+        }
+    }
+
+    .glossy-toggle-wrap {
+        display: flex;
+        justify-content: center;
+    }
+
+    .glossy-toggle {
+        position: relative;
+        display: inline-flex;
+        padding-top: 6px;
+        padding-bottom: 6px;
+        border-radius: 12px;
+        background: linear-gradient(180deg, rgba($color-white, .06), rgba($color-white, .02));
+        box-shadow: inset 0 1px 0 rgba($color-white, .05), 0 6px 18px rgba($color-black, .35);
+    }
+
+    .glossy-btn {
+        position: relative;
+        z-index: 2;
+        padding: 8px 16px;
+        border: 0;
+        border-radius: 8px;
+        color: rgba($color-white, .9);
+        background: transparent;
+        cursor: pointer;
+        transition: color 200ms ease;
+
+        &.active {
+            color: $color-black;
+        }
+    }
+
+    .glossy-indicator {
+        position: absolute;
+        z-index: 1;
+        top: 4px;
+        left: 4px;
+        width: calc(33.333% - 8px);
+        height: calc(100% - 8px);
+        border-radius: 8px;
+        background: $color-white;
+        transition: transform 300ms cubic-bezier(.2, .9, .2, 1);
+    }
+
+    @include media-breakpoint-down(lg) {
+        .pillar-containerV {
+            width: 100%;
+            max-height: none;
+            height: 200px;
+        }
+
+        .pillar-text-containerV {
+            width: 100%;
+            max-height: 0;
+            padding-right: 0;
+            padding-left: 0;
+            transition: max-height 420ms ease, padding 320ms ease;
+
+            &.open {
+                width: 100%;
+                max-height: 2000px;
+                padding-right: 2%;
+                padding-left: 2%;
+            }
+
+            &.collapsed {
+                width: 100%;
+                max-height: 0;
+            }
+
+            .pillar-inner {
+                transform: scaleY(0);
+                transform-origin: top center;
+                transition: transform 420ms ease;
+            }
+
+            &.open .pillar-inner {
+                transform: scaleY(1);
+            }
+        }
+
+        .stats-video-section {
+            flex-direction: column !important;
+            align-items: center;
+
+            > .d-flex.flex-column.w-50 {
+                width: 100% !important;
+            }
+
+            .stats-grid {
+                width: 100% !important;
+                max-width: none !important;
+                margin: 0 !important;
+                padding-right: 5px !important;
+                padding-left: 5px !important;
+                grid-template-columns: 1fr;
+                justify-items: start;
+            }
+        }
+
+        .frameworks-section .w-35 {
+            margin-bottom: 5px;
+        }
+
+        .maxheight-50 {
+            max-height: none !important;
+        }
+    }
+
+    @include media-breakpoint-down(md) {
+        .frameworks-section {
+            flex-direction: column !important;
+            align-items: center;
+
+            > * {
+                width: 90% !important;
+                max-width: none !important;
+                margin: 0 auto !important;
+            }
+        }
+    }
+}
+
+@media (max-width: 991.98px) {
+   .pillars-section .w-100.d-flex {
+        flex-direction: column;
+    }
+}

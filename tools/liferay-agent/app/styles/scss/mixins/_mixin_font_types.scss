@@ -1,0 +1,13 @@
+// Font Types
+
+%font-regular {
+  @include font-regular;
+}
+
+%font-bold {
+  @include font-bold;
+}
+
+%font-light {
+  @include font-light;
+}

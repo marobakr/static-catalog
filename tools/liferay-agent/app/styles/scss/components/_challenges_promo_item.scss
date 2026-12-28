@@ -1,0 +1,130 @@
+// Imports
+@import "../imports/functions";
+$color-fresh-green: #2eac6d;
+
+/******** START: Challenges Promo - Item ********/
+.cp {
+  &-round {
+    &-item {    
+      &-icon {
+        padding: 0.5rem;
+        border: 1px solid $color-monochrome-aluminium;
+        border-radius: 50%;
+        position: absolute;
+        top: 0;
+        
+        #{$ltr} & {
+          left: 0;
+        }
+        
+        #{$rtl} & {
+          right: 0;
+        }
+        
+        &.item-locked {
+          background-color: $color-monochrome-aluminium;
+          border-color: $color-monochrome-aluminium;
+        }
+
+      }
+    }
+  }
+  
+  &-card {
+    width: 80%;
+    padding: 1rem !important;
+    color: $color-monochrome-anthracite;
+    background-color: $color-white;
+    
+    &.cp-card-locked {
+      background-color: $color-monochrome-aluminium;
+    }
+    
+    &.cp-card-end {
+      background: url("/assets/images/promo-end.png") no-repeat center;
+      background-size: 100%;
+      background-color: $color-white;
+      
+      #{$rtl} & {
+        transform: scaleX(-1);
+        filter: FlipH;
+      }
+
+      .cp-card-flip {
+        #{$rtl} & {
+          transform: scaleX(-1);
+          filter: FlipH;
+        }
+      }
+    }
+
+    &.cp-card-is-end {
+      color: $color-white;
+      background-color: $color-primary-red;
+    }
+
+    &-offer {
+      position: relative;
+
+      &-wrapper {
+        display:inline-flex;
+        justify-content: center;
+        align-items: center;
+        color: $color-white;
+        background-color: $color-primary-red;
+        text-align: center;
+      }
+
+      .offer-icon {
+        position: absolute;
+        top: 0;
+        left: 50%;
+        transform: translate(-50%, -50%);
+      }
+    }
+    
+    .cp-card-start {
+      display: none;
+    }
+
+    &-not-started {
+      .cp-card-content {
+        display: none;
+      }
+
+      .cp-card-start {
+        display: block;
+      }
+    }
+  }
+}
+
+.icon-status {
+  width: 0.8rem;
+  height: 0.8rem;
+  position: inherit;
+  top: 0;
+  
+  #{$ltr} & {
+    right: 0;
+  }
+  
+  #{$rtl} & {
+    left: 0;
+  }
+}
+/******** END: Challenges Promo - Item ********/
+
+
+// Utils
+.color-fresh-green {
+  color: $color-fresh-green;
+}
+
+.bg-fresh-green {
+  background-color: $color-fresh-green;
+}
+
+.border-color-fresh-green {
+  border: 1px solid $color-fresh-green;
+}

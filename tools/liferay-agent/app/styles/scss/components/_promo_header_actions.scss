@@ -1,0 +1,43 @@
+// Imports
+@import "../imports/functions";
+
+/******** START: Promo ********/
+
+// #{$ng-deep} body {
+//   overflow: visible !important;
+// }
+
+.promo {
+  // .promo-header
+  &-header {
+    &-wrapper {
+      position: relative;
+    }
+
+    &-content {
+      margin-top: -100px;
+    }
+
+    &-img {
+      min-height: 200px;
+      max-height: 320px;
+      position: relative;
+      z-index: -1;
+    }
+  }
+  //.promo-full-height
+  &-full-height {
+    display: flex;
+    flex-flow: column;
+    height: 100vh;
+
+    .promo-header-wrapper {
+      flex: 0 1 auto;
+    }
+
+    .promo-header-content {
+      flex: 1 1 auto;
+    }
+  }
+}
+/******** END: Promo ********/

@@ -1,0 +1,25 @@
+// Imports
+@import "../imports/functions";
+@import "./dropdown";
+
+/******** START: Tab visual banner ********/
+.tab-visual-banner {
+  position: relative;
+  // margin-top: -1rem;
+  margin-bottom: 1.25rem;
+  
+  @include media-breakpoint-up(md) {
+    // START: Tablet size
+    margin-bottom: 2rem;
+    // margin-top: -1.4rem;
+    // END: Tablet size
+  }
+  
+  &-logo {
+    position: absolute;
+    top: 67%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+}
+/******** END: Tab visual banner ********/

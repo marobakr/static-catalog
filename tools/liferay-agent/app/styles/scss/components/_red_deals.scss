@@ -1,0 +1,141 @@
+// Imports
+@import "../imports/functions";
+
+.red-deals {
+  background: $color-primary-red;
+  color: $color-white;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  overflow-y: scroll;
+
+  //close
+  .close {
+    position: absolute;
+    top: 2rem;
+    z-index: 9;
+
+    #{$ltr} & {
+      right: 2rem;
+    }
+    #{$rtl} & {
+      left: 2rem;
+    }
+  }
+  //Background img
+  &-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    height: 270px;
+    overflow: hidden;
+    img {
+      width: 100%;
+      height: 100%;
+      @include media-breakpoint-up(md) {
+        height: auto;
+      }
+      #{$rtl} & {
+        -webkit-transform: scaleX(-1);
+        transform: scaleX(-1);
+      }
+    }
+
+    @include media-breakpoint-up(md) {
+      height: 100%;
+      overflow: hidden;
+      #{$ltr} & {
+        right: auto;
+        left: -50%;
+      }
+      #{$rtl} & {
+        left: auto;
+        right: -50%;
+      }
+    }
+  }
+  //List
+  .list-inline-item:not(:last-child) {
+    #{$ltr} & {
+      margin-right: 1.5rem;
+      @include media-breakpoint-down(md) {
+        margin: 0;
+      }
+    }
+    #{$rtl} & {
+      margin-left: 1.5rem;
+      @include media-breakpoint-down(md) {
+        margin: 0;
+      }
+    }
+  }
+}
+
+//Count Down
+.red-deals-number {
+  position: relative;
+  float: left;
+  background: rgba($color-primary-white, 0.125);
+  border-radius: 50%;
+  margin-bottom: 1rem;
+
+  &-text {
+    text-align: center;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    margin: 0;
+  }
+
+  &-circle{
+    width: 120px;
+    height: 120px;
+    g{
+      circle {
+        r: 52px;
+        cy: 60;
+        cx: 60;
+        @include media-breakpoint-down(md) {
+          r: 39px;
+          cy: 45;
+          cx: 45;
+        }
+      }
+    }
+
+    @include media-breakpoint-down(md) {
+      width: 90px;
+      height: 90px;
+    }
+  }
+
+  &-dummy-circle {
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 1;
+  }
+
+  &-timer-circle {
+    z-index: 2;
+    position: relative;
+    -webkit-transform: rotate(-90deg);
+    transform: rotate(-90deg);
+  }
+
+  &-circle-animation {
+    stroke-dasharray: 328; /* this value is the pixel circumference of the circle */
+    stroke-dashoffset: 328;
+    transition: all 1s linear;
+    stroke: $color-primary-white;
+    @include media-breakpoint-down(md) {
+      stroke-dasharray: 246; /* this value is the pixel circumference of the circle */
+      stroke-dashoffset: 246;
+    }
+  }
+}

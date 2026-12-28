@@ -1,0 +1,67 @@
+{
+  "feature": "sustainability-contact",
+  "source": "liferay/sustainability-contact/source.html",
+  "structureName": "Sustainability Contact",
+  "contentType": "journal",
+  "defaultLanguageId": "en_US",
+  "availableLanguageIds": [
+    "en_US",
+    "ar_SA"
+  ],
+  "fields": [
+    {
+      "name": "Contactwave",
+      "label": "Contact wave",
+      "type": "image",
+      "required": false,
+      "repeatable": false
+    },
+    {
+      "name": "Contacttitle",
+      "label": "Contact title",
+      "type": "text",
+      "required": false,
+      "repeatable": false,
+      "sample": "Contact Point"
+    },
+    {
+      "name": "Contactdescription",
+      "label": "Contact description",
+      "type": "text",
+      "required": false,
+      "repeatable": false,
+      "sample": "For further inquiries regarding the report and its content, please contact the sustainable business team at:"
+    },
+    {
+      "name": "Contactemail",
+      "label": "Contact email",
+      "type": "text",
+      "required": false,
+      "repeatable": false,
+      "sample": "sustainable.business@vodafone.com"
+    },
+    {
+      "name": "ContactemailUrl",
+      "label": "Contact email link",
+      "type": "text",
+      "required": false,
+      "repeatable": false,
+      "sample": "mailto:sustainable.business@vodafone.com"
+    },
+    {
+      "name": "Contactaddress",
+      "label": "Contact address",
+      "type": "text",
+      "required": false,
+      "repeatable": false,
+      "sample": ", Vodafone Egypt, C2 Building, Smart Village, Giza, Egypt."
+    },
+    {
+      "name": "Contactart",
+      "label": "Contact art",
+      "type": "image",
+      "required": false,
+      "repeatable": false
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "feature": "app",
+  "source": "liferay/app/about-source.html",
+  "structureName": "Sherkety About",
+  "contentType": "journal",
+  "defaultLanguageId": "en_US",
+  "availableLanguageIds": [
+    "en_US",
+    "ar_SA"
+  ],
+  "fields": [
+    {
+      "name": "AboutTitle",
+      "label": "About title",
+      "type": "text",
+      "required": true,
+      "repeatable": false,
+      "sample": "About Sherkety Program"
+    },
+    {
+      "name": "AboutDescription",
+      "label": "About description",
+      "type": "text",
+      "required": false,
+      "repeatable": false,
+      "sample": "Sherkety is a rewards program exclusive to our valued Vodafone Business authorized SPOC customers where customers get to"
+    },
+    {
+      "name": "BenefitsTitle",
+      "label": "Benefits title",
+      "type": "text",
+      "required": true,
+      "repeatable": false,
+      "sample": "How to benefit from Sherkety program?"
+    },
+    {
+      "name": "BenefitsDescription",
+      "label": "Benefits description",
+      "type": "text",
+      "required": false,
+      "repeatable": false,
+      "sample": "Visit your nearest Vodafone branch with the following:"
+    },
+    {
+      "name": "BenefitCard",
+      "label": "Benefit card",
+      "type": "fieldset",
+      "repeatable": true,
+      "required": false,
+      "occurrences": 5,
+      "fields": [
+        {
+          "name": "Icon",
+          "label": "Icon",
+          "type": "image",
+          "required": false,
+          "repeatable": false
+        },
+        {
+          "name": "Title",
+          "label": "Title",
+          "type": "text",
+          "required": false,
+          "repeatable": false,
+          "sample": "Mobile Number"
+        },
+        {
+          "name": "Description",
+          "label": "Description",
+          "type": "text",
+          "required": false,
+          "repeatable": false,
+          "sample": "The mobile number of the newly authorized user of Sherkety Points."
+        }
+      ]
+    }
+  ]
+}

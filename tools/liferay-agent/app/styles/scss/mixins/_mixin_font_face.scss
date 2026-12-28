@@ -1,0 +1,26 @@
+// Font Face
+
+@mixin font-face($font-name) {
+  // $font-path: "/" + $project-path + "/fonts/" + $font-name + ".woff";
+  // font-family: $font-name;
+  // font-display: swap;
+  // src: local($font-name), url($font-path) format("woff");
+
+
+  $font-path: $project-path + "/fonts/" + $font-name + ".woff";
+  font-family: $font-name;
+  src: url($font-path) format("woff");
+}
+
+// Changed English font to ttf only
+@mixin font-face-en($font-name) {
+  $font-path: $project-path + "/fonts/splitted-fonts/en/" + $font-name + ".woff";
+  font-family: $font-name;
+  src: url($font-path) format("woff");
+}
+
+@mixin font-face-ar($font-name) {
+  $font-path: $project-path + "/fonts/splitted-fonts/ar/" + $font-name + ".woff";
+  font-family: $font-name;
+  src: url($font-path) format("woff");
+}

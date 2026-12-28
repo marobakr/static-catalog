@@ -1,0 +1,131 @@
+{
+  "contentStructureId": 15335545,
+  "title": "Sustainability Assurance",
+  "title_i18n": {
+    "en_US": "Sustainability Assurance"
+  },
+  "contentFields": [
+    {
+      "name": "Assurancelabel",
+      "repeatable": false,
+      "contentFieldValue": {
+        "data": "Assurance"
+      },
+      "nestedContentFields": []
+    },
+    {
+      "name": "Assuranceimage",
+      "repeatable": false,
+      "contentFieldValue": {
+        "image": {
+          "id": 15335457,
+          "contentUrl": "/documents/31803/15334376/sustainability-assurance.png/a7213a5e-4bb5-623a-76eb-0cf46879aaf2?version=1.0&t=1791269548022&download=true",
+          "contentType": "Document",
+          "fileExtension": "png",
+          "sizeInBytes": 52297,
+          "title": "sustainability-assurance",
+          "description": ""
+        }
+      },
+      "nestedContentFields": []
+    },
+    {
+      "name": "Assurancetitle",
+      "repeatable": false,
+      "contentFieldValue": {
+        "data": "Independent Assurance"
+      },
+      "nestedContentFields": []
+    },
+    {
+      "name": "Assurancedescription",
+      "repeatable": false,
+      "contentFieldValue": {
+        "data": "Ernst & Young Inc conducted limited assurance on select ESG metrics on behalf of Vodacom Group, which encompassed Vodafone Egypt. The information relating to the scope and conclusions are in the independent limited assurance report published within Vodacom's ESG addendum that is available on the website"
+      },
+      "nestedContentFields": []
+    },
+    {
+      "name": "SustainabilityAssuranceLinks",
+      "repeatable": true,
+      "nestedContentFields": [
+        {
+          "name": "Assurancelink",
+          "repeatable": false,
+          "contentFieldValue": {
+            "data": "Reporting centre"
+          },
+          "nestedContentFields": []
+        },
+        {
+          "name": "AssurancelinkUrl",
+          "repeatable": false,
+          "contentFieldValue": {
+            "data": "https://vodacom.com/reporting-centre.php"
+          },
+          "nestedContentFields": []
+        }
+      ]
+    },
+    {
+      "name": "SustainabilityAssuranceLinks",
+      "repeatable": true,
+      "nestedContentFields": [
+        {
+          "name": "Assurancelink",
+          "repeatable": false,
+          "contentFieldValue": {
+            "data": "Our purpose"
+          },
+          "nestedContentFields": []
+        },
+        {
+          "name": "AssurancelinkUrl",
+          "repeatable": false,
+          "contentFieldValue": {
+            "data": "https://vodacom.com/reporting-centre.php"
+          },
+          "nestedContentFields": []
+        }
+      ]
+    },
+    {
+      "name": "SustainabilityAssuranceLinks",
+      "repeatable": true,
+      "nestedContentFields": [
+        {
+          "name": "Assurancelink",
+          "repeatable": false,
+          "contentFieldValue": {
+            "data": "Vodacom Group"
+          },
+          "nestedContentFields": []
+        },
+        {
+          "name": "AssurancelinkUrl",
+          "repeatable": false,
+          "contentFieldValue": {
+            "data": "https://vodacom.com/reporting-centre.php"
+          },
+          "nestedContentFields": []
+        }
+      ]
+    },
+    {
+      "name": "Assurancecta",
+      "repeatable": false,
+      "contentFieldValue": {
+        "data": "View Report"
+      },
+      "nestedContentFields": []
+    },
+    {
+      "name": "AssurancectaUrl",
+      "repeatable": false,
+      "contentFieldValue": {
+        "data": "https://vodacom.com/reporting-centre.php"
+      },
+      "nestedContentFields": []
+    }
+  ]
+}

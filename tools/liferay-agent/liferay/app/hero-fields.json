@@ -1,0 +1,20 @@
+{
+  "feature": "app",
+  "source": "liferay/app/hero-source.html",
+  "structureName": "SherketyHero",
+  "contentType": "journal",
+  "defaultLanguageId": "en_US",
+  "availableLanguageIds": [
+    "en_US",
+    "ar_SA"
+  ],
+  "fields": [
+    {
+      "name": "Heroimage",
+      "label": "Hero image",
+      "type": "image",
+      "required": false,
+      "repeatable": false
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+// Imports
+@import "../imports/functions";
+@import "../utils/utils_font";
+
+/******** START: Mini card dashboard ********/
+.card {
+  &-mini-spoc {
+    background: $color-white;
+    padding: 1rem;
+    display: flex;
+    align-items: flex-start;
+    flex-direction: column;
+    height: 100%;
+
+    &-header,
+    &-body,
+    &-footer {
+      width: 100%;
+    }
+
+    // Card Header
+    &-header {
+      display: flex;
+      align-items: center;
+      padding-bottom: 1rem;
+      margin-bottom: 1rem;
+      border-bottom: 1px dashed $color-monochrome-silver;
+    }
+
+    &-icon {
+      margin-top: -3px;
+
+      svg {
+        width: 20px;
+        height: 20px;
+      }
+
+      #{$rtl} & {
+        margin-left: 5px;
+      }
+
+      #{$ltr} & {
+        margin-right: 5px;
+      }
+    }
+
+    &-title {
+      font-size: 1.25rem;
+      margin: 0;
+      @extend %font-bold;
+    }
+
+    &-requests {
+      width: 20px;
+      height: 20px;
+      background: $color-primary-red;
+      border-radius: 50px;
+      color: $color-white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+
+      #{$rtl} & {
+        margin-left: 5px;
+      }
+
+      #{$ltr} & {
+        margin-right: 5px;
+      }
+    }
+
+    // Card Body
+    &-body {
+      margin-bottom: auto;
+    }
+
+    &-disc {
+      margin: 0;
+
+      &:last-of-type {
+        margin-bottom: 0.5rem;
+      }
+    }
+
+    &-amount {
+      font-size: 2rem;
+      @extend %font-bold;
+      margin: 0;
+    }
+
+    // Card Footer
+    &-action {
+      color: $color-primary-red;
+      padding: 0;
+      margin: 1.75rem 0 0;
+      @extend %font-bold;
+      font-size: 1rem;
+
+      #{$rtl} & {
+        padding-left: 1rem;
+      }
+
+      #{$ltr} & {
+        padding-right: 1rem;
+      }
+    }
+  }
+}
+/******** END: Mini card dashboard ********/

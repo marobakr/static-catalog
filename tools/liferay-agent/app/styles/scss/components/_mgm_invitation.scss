@@ -1,0 +1,35 @@
+// Imports
+@import "../imports/functions";
+
+/******** START: MGM Invitation ********/
+.mgm {
+  &-invitation {
+
+   &-input {
+    #{$ltr} & {
+      padding-right: 2.5rem;
+    }
+
+    #{$rtl} & {
+      padding-left: 2.5rem;
+    }
+   }
+
+  &-icon {
+    line-height: 1rem;
+    position: absolute;
+    top: 50%;
+    z-index: 2;
+    transform: translateY(-50%);
+
+    #{$ltr} & {
+      right: 0.75rem;
+    }
+
+    #{$rtl} & {
+      left: 0.75rem;
+      }
+    }
+  }
+}
+/******** END: MGM Invitation ********/

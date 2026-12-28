@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="description" content="" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Red Deals</title>
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <!-- Place favicon.ico in the root directory -->
+    <!-- build:css styles/style.css -->
+    <link href="styles/style.css" rel="stylesheet" />
+    <!-- endbuild -->
+  </head>
+
+  <body dir="ltr">
+    @@include('partials/header.html')
+    <!-- START: Top nudge -------->
+    <div class="red-deals">
+      <div class="close">
+        <a href="#">
+          <span>
+            <svg class="icon icon-4">
+              <use
+                xlink:href="#icon-close"
+                xmlns:xlink="http://www.w3.org/1999/xlink"
+              ></use>
+            </svg>
+          </span>
+        </a>
+      </div>
+      <div class="red-deals-bg">
+        <picture>
+          <!-- Small screen image -->
+          <source
+            media="(max-width: 575px)"
+            srcset="images/red-deails-desktop-mobile.png"
+          />
+
+          <!-- Medium screen image -->
+          <source
+            media="(max-width: 991px)"
+            srcset="images/red-deails-desktop.png"
+          />
+
+          <!-- Large screen image -->
+          <img
+            src="images/red-deails-desktop.png"
+            class="img-fluid"
+            alt="hello flex"
+          />
+        </picture>
+      </div>
+      <div class="container-fluid h-100">
+        <div class="row align-items-center h-100">
+          <div class="col-md-4 col-lg-6">
+            <div class="text-center">
+              <img
+                alt=""
+                class="img-fluid w-50 mb-3"
+                src="images/red-deails-text.png"
+              />
+              <p class="mb-0 text-3x">Stay tuned for exclusive offers</p>
+            </div>
+          </div>
+          <div class="col-md-8 col-lg-6">
+            <div class="text-center mb-5">
+              <ul class="list-unstyled list-inline">
+                <li class="list-inline-item">
+                  <div class="red-deals-number">
+                    <h2 class="red-deals-number-text" id="number-days">00</h2>
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      class="red-deals-number-circle red-deals-number-dummy-circle"
+                    >
+                      <g>
+                        <circle
+                          id="circle"
+                          stroke-width="1"
+                          stroke="#E6EBEF"
+                          fill="none"
+                        />
+                      </g>
+                    </svg>
+
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      class="red-deals-number-circle red-deals-number-timer-circle"
+                    >
+                      <g>
+                        <circle
+                          id="circle"
+                          class="red-deals-number-circle-animation days_circle_animation"
+                          stroke-width="4"
+                          stroke="#ffffff"
+                          fill="none"
+                        />
+                      </g>
+                    </svg>
+                  </div>
+                  <p class="mb-0 text-3x">days</p>
+                </li>
+                <li class="list-inline-item">
+                  <div class="red-deals-number">
+                    <h2 class="red-deals-number-text" id="number-hours">00</h2>
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      class="red-deals-number-circle red-deals-number-dummy-circle"
+                    >
+                      <g>
+                        <circle
+                          id="circle"
+                          stroke-width="1"
+                          stroke="#E6EBEF"
+                          fill="none"
+                        />
+                      </g>
+                    </svg>
+
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      class="red-deals-number-circle red-deals-number-timer-circle"
+                    >
+                      <g>
+                        <circle
+                          id="circle"
+                          class="red-deals-number-circle-animation hours_circle_animation"
+                          stroke-width="4"
+                          stroke="#ffffff"
+                          fill="none"
+                        />
+                      </g>
+                    </svg>
+                  </div>
+                  <p class="mb-0 text-3x">hours</p>
+                </li>
+                <li class="list-inline-item">
+                  <div class="red-deals-number">
+                    <h2 class="red-deals-number-text" id="number-minutes">
+                      00
+                    </h2>
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      class="red-deals-number-circle red-deals-number-dummy-circle"
+                    >
+                      <g>
+                        <circle
+                          id="circle"
+                          stroke-width="1"
+                          stroke="#E6EBEF"
+                          fill="none"
+                        />
+                      </g>
+                    </svg>
+
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      class="red-deals-number-circle red-deals-number-timer-circle"
+                    >
+                      <g>
+                        <circle
+                          id="circle"
+                          class="red-deals-number-circle-animation minutes_circle_animation"
+                          stroke-width="4"
+                          stroke="#ffffff"
+                          fill="none"
+                        />
+                      </g>
+                    </svg>
+                  </div>
+                  <p class="mb-0 text-3x">minutes</p>
+                </li>
+                <li class="list-inline-item d-none">
+                  <div class="red-deals-number">
+                    <h2 class="red-deals-number-text" id="number-seconds">
+                      00
+                    </h2>
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      class="red-deals-number-circle red-deals-number-dummy-circle"
+                    >
+                      <g>
+                        <circle
+                          id="circle"
+                          stroke-width="1"
+                          stroke="#E6EBEF"
+                          fill="none"
+                        />
+                      </g>
+                    </svg>
+
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      class="red-deals-number-circle red-deals-number-timer-circle"
+                    >
+                      <g>
+                        <circle
+                          id="circle"
+                          class="red-deals-number-circle-animation seconds_circle_animation"
+                          stroke-width="4"
+                          stroke="#ffffff"
+                          fill="none"
+                        />
+                      </g>
+                    </svg>
+                  </div>
+                  <p class="mb-0 text-3x">seconds</p>
+                </li>
+              </ul>
+            </div>
+            <div class="text-center">
+              <p class="mb-4 text-3x">
+                laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad
+                minim veniam
+              </p>
+              <button class="btn btn-outline-dark mb-0 w-100">
+                Download the app
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- END: Top nudge -------->
+ @@include('partials/footer.html')
+    
+  
+  </body>
+</html>
