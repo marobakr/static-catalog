@@ -104,6 +104,31 @@ function buildCss(files) {
     .join('\n');
 }
 
+/**
+ * Inline init script for interactive components: the component's JS (dependency-free) in an IIFE,
+ * initialized only on the .vf-root right before the script. Kept in the template via data-lfr-keep.
+ */
+function initScript(name) {
+  const file = resolve(COMPONENTS_ROOT, 'src', 'components', name, `${name}.js`);
+  if (!existsSync(file)) return '';
+  const src = readFileSync(file, 'utf8');
+  if (/^\s*import\s/m.test(src)) throw new Error(`${repoPath(file)} has imports; inline init scripts need dependency-free component JS.`);
+  const fn = src.match(/export\s+function\s+(init\w+)/)?.[1];
+  if (!fn) throw new Error(`${repoPath(file)} exports no init<Name>() function.`);
+  const body = src.replace(/^export\s+/gm, '').trim();
+  return `<script data-lfr-keep>
+(function () {
+${body}
+var script = document.currentScript;
+var root = (script && script.previousElementSibling) || document;
+${fn}(root);
+})();
+</script>`;
+}
+
+/** Drops state left by running init*() during render (e.g. data-vf-accordion-init) so the page JS re-initializes. */
+const stripRuntimeState = (html) => html.replace(/\sdata-vf-[a-z-]+-init="[^"]*"/g, '');
+
 await openStories();
 const results = [];
 let error;
@@ -113,10 +138,11 @@ try {
   const unknown = Object.keys(opts.set).filter((k) => !knownArgs.has(k));
   if (unknown.length) throw new Error(`Unknown arg(s) for ${component.name}: ${unknown.join(', ')}. Known: ${[...knownArgs].join(', ')}`);
   const css = buildCss([TOKENS, BASE, ...storyCss(component.storyFile)]);
+  const script = component.interactive ? initScript(component.name) : '';
 
   for (const v of wanted) {
     const story = stories.find((s) => s.exportName === v.export).story;
-    const { html } = renderStory(meta, story, opts.set);
+    const html = stripRuntimeState(renderStory(meta, story, opts.set).html);
     const feature = featureName(v);
     const dir = resolve(OUT_ROOT, feature);
     rmSync(resolve(dir, 'images'), { recursive: true, force: true });
@@ -147,13 +173,13 @@ try {
 <body>
 <div class="vf-root">
 ${markup.trim()}
-</div>
+</div>${script ? `\n${script}` : ''}
 </body>
 </html>
 `,
       'utf8'
     );
-    results.push({ v, feature, dir, markup });
+    results.push({ v, feature, dir, markup, script });
   }
 } catch (e) {
   error = e;
@@ -194,11 +220,11 @@ writeFileSync(
   </div>
 ${results
   .map(
-    ({ v, feature, dir, markup }) => `  <section class="pv-variant" id="${v.id}">
+    ({ v, feature, dir, markup, script }) => `  <section class="pv-variant" id="${v.id}">
     <h2>${v.id} · ${v.name} → <code>packages/liferay/${feature}/</code></h2>
     <div class="vf-root">
 ${markup.trim().replace(/(["'(])images\//g, `$1${rel(resolve(dir, 'images'))}/`)}
-    </div>
+    </div>${script ? `\n${script}` : ''}
   </section>`
   )
   .join('\n')}
@@ -214,7 +240,7 @@ component.liferay.variants ??= {};
 for (const { v, feature } of results) component.liferay.variants[v.id] = { ...component.liferay.variants[v.id], feature };
 writeFileSync(REGISTRY_FILE, JSON.stringify(registry, null, 2) + '\n', 'utf8');
 
-console.log(`${component.id} ${component.name}${component.interactive ? '  (needs the components JS bundle on the Liferay page)' : ''}`);
+console.log(`${component.id} ${component.name}${component.interactive ? '  (interactive: init script inlined)' : ''}`);
 for (const { v, feature } of results) {
   const changed = Object.entries(opts.set).map(([k, val]) => `${k}=${JSON.stringify(val)}`).join(' ');
   console.log(`  ${v.id}  ${v.name.padEnd(18)} -> packages/liferay/${feature}/source.html${changed ? `  [${changed}]` : ''}`);

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Accordion — Default</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div class="vf-root">
+<div><div class="vf-accordion vf-accordion--on-dark">
+  <div class="vf-accordion__item">
+    <h3 class="vf-accordion__heading">
+      <button type="button" class="vf-accordion__trigger" id="vf-acc-1-0-t" aria-expanded="true" aria-controls="vf-acc-1-0-p">
+        <span class="vf-accordion__label-group">
+          <span class="vf-accordion__text">
+            <span class="vf-accordion__title">Are mobile devices and masts safe?</span>
+          </span>
+        </span>
+        <span class="vf-accordion__chevron" aria-hidden="true"></span>
+      </button>
+    </h3>
+    <div class="vf-accordion__panel" id="vf-acc-1-0-p" role="region" aria-labelledby="vf-acc-1-0-t">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</div>
+  </div>
+  <div class="vf-accordion__item">
+    <h3 class="vf-accordion__heading">
+      <button type="button" class="vf-accordion__trigger" id="vf-acc-1-1-t" aria-expanded="false" aria-controls="vf-acc-1-1-p">
+        <span class="vf-accordion__label-group">
+          <span class="vf-accordion__text">
+            <span class="vf-accordion__title">Why do we need masts?</span>
+          </span>
+        </span>
+        <span class="vf-accordion__chevron" aria-hidden="true"></span>
+      </button>
+    </h3>
+    <div class="vf-accordion__panel" id="vf-acc-1-1-p" role="region" aria-labelledby="vf-acc-1-1-t" hidden="">Mobile masts connect your device to the network. The more people use data, the more masts are needed to keep the signal strong and fast.</div>
+  </div>
+  <div class="vf-accordion__item">
+    <h3 class="vf-accordion__heading">
+      <button type="button" class="vf-accordion__trigger" id="vf-acc-1-2-t" aria-expanded="false" aria-controls="vf-acc-1-2-p">
+        <span class="vf-accordion__label-group">
+          <span class="vf-accordion__text">
+            <span class="vf-accordion__title">If the scientific evidence says devices and masts are safe, why are there still high levels of public concern?</span>
+          </span>
+        </span>
+        <span class="vf-accordion__chevron" aria-hidden="true"></span>
+      </button>
+    </h3>
+    <div class="vf-accordion__panel" id="vf-acc-1-2-p" role="region" aria-labelledby="vf-acc-1-2-t" hidden="">Public concern often comes from a lack of clear information. Independent health bodies regularly review the research and publish their findings.</div>
+  </div>
+  <div class="vf-accordion__item">
+    <h3 class="vf-accordion__heading">
+      <button type="button" class="vf-accordion__trigger" id="vf-acc-1-3-t" aria-expanded="false" aria-controls="vf-acc-1-3-p">
+        <span class="vf-accordion__label-group">
+          <span class="vf-accordion__text">
+            <span class="vf-accordion__title">What if I am still concerned?</span>
+          </span>
+        </span>
+        <span class="vf-accordion__chevron" aria-hidden="true"></span>
+      </button>
+    </h3>
+    <div class="vf-accordion__panel" id="vf-acc-1-3-p" role="region" aria-labelledby="vf-acc-1-3-t" hidden="">You can read the independent guidance, or contact our support team and we will be happy to help.</div>
+  </div>
+  <div class="vf-accordion__item">
+    <h3 class="vf-accordion__heading">
+      <button type="button" class="vf-accordion__trigger" id="vf-acc-1-4-t" aria-expanded="false" aria-controls="vf-acc-1-4-p">
+        <span class="vf-accordion__label-group">
+          <span class="vf-accordion__text">
+            <span class="vf-accordion__title">What exactly are the emissions from mobile device masts?</span>
+          </span>
+        </span>
+        <span class="vf-accordion__chevron" aria-hidden="true"></span>
+      </button>
+    </h3>
+    <div class="vf-accordion__panel" id="vf-acc-1-4-p" role="region" aria-labelledby="vf-acc-1-4-t" hidden="">Masts emit low-level radio waves, well below the limits set by international safety guidelines.</div>
+  </div>
+</div></div>
+</div>
+<script data-lfr-keep>
+(function () {
+const INITIALIZED = 'vfAccordionInit';
+
+/**
+ * Enhances every `.vf-accordion__item` inside `root` (or `root` itself):
+ * clicking the trigger toggles `aria-expanded` and the panel's `hidden` attribute.
+ * Safe to call multiple times; already-initialized items are skipped.
+ * @param {ParentNode} [root=document]
+ * @returns {() => void} cleanup function that removes the listeners
+ */
+function initAccordion(root = document) {
+  const cleanups = [];
+  const items =
+    root instanceof Element && root.matches('.vf-accordion__item')
+      ? [root]
+      : root.querySelectorAll('.vf-accordion__item');
+
+  items.forEach((item) => {
+    if (item.dataset[INITIALIZED]) return;
+    item.dataset[INITIALIZED] = 'true';
+
+    const trigger = item.querySelector('.vf-accordion__trigger');
+    if (!trigger) return;
+
+    const onClick = () => {
+      const expanded = trigger.getAttribute('aria-expanded') === 'true';
+      trigger.setAttribute('aria-expanded', String(!expanded));
+      // Look up inside the item so it also works before the node is attached to the document.
+      const panelId = trigger.getAttribute('aria-controls');
+      const panel = panelId && item.querySelector(`#${CSS.escape(panelId)}`);
+      if (panel) panel.hidden = expanded;
+    };
+
+    trigger.addEventListener('click', onClick);
+    cleanups.push(() => {
+      trigger.removeEventListener('click', onClick);
+      delete item.dataset[INITIALIZED];
+    });
+  });
+
+  return () => cleanups.forEach((fn) => fn());
+}
+var script = document.currentScript;
+var root = (script && script.previousElementSibling) || document;
+initAccordion(root);
+})();
+</script>
+</body>
+</html>

@@ -112,6 +112,9 @@ function parse(html) {
 
     if (RAW_TEXT_ELEMENTS.has(tag)) {
       const close = html.toLowerCase().indexOf(`</${tag}`, gt);
+      const end = close === -1 ? html.length : close;
+      // Raw text is kept verbatim (no entity decoding) for inline <style> and kept <script>.
+      if (end > gt + 1) node.children.push({ tag: '#text', text: html.slice(gt + 1, end), children: [], attrs: {} });
       i = close === -1 ? html.length : html.indexOf('>', close) + 1;
       continue;
     }

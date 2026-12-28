@@ -83,6 +83,12 @@ function generate(root, fields) {
 
   function emit(node, scope, depth) {
     if (!node || node.tag === '#text') return;
+    // Opt-in: <script data-lfr-keep> is kept verbatim; <#noparse> stops FreeMarker reading JS `${…}`.
+    if (node.tag === 'script' && node.attrs && 'data-lfr-keep' in node.attrs) {
+      const js = (node.children || []).map((c) => c.text || '').join('').trim();
+      if (js) out.push(`${indentOf(depth)}<script>\n<#noparse>\n${js}\n</#noparse>\n</script>`);
+      return;
+    }
     if (SKIP_TAGS.has(node.tag)) return;
 
     const field = byNode.get(node);

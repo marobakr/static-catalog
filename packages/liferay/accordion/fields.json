@@ -1,0 +1,39 @@
+{
+  "feature": "accordion",
+  "source": "../../packages/liferay/accordion/source.html",
+  "structureName": "VF Accordion - Default",
+  "contentType": "journal",
+  "defaultLanguageId": "en_US",
+  "availableLanguageIds": [
+    "en_US",
+    "ar_SA"
+  ],
+  "fields": [
+    {
+      "name": "VfAccordionOnDark",
+      "label": "Vf Accordion On Dark",
+      "type": "fieldset",
+      "repeatable": true,
+      "required": false,
+      "occurrences": 5,
+      "fields": [
+        {
+          "name": "VfAccordionTitle",
+          "label": "Vf Accordion Title",
+          "type": "text",
+          "required": false,
+          "repeatable": false,
+          "sample": "Are mobile devices and masts safe?"
+        },
+        {
+          "name": "VfAccordionPanel",
+          "label": "Vf Accordion Panel",
+          "type": "text",
+          "required": false,
+          "repeatable": false,
+          "sample": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliq"
+        }
+      ]
+    }
+  ]
+}

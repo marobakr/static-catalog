@@ -103,7 +103,7 @@ environment: test | production
 ## Rules
 
 - **Never change design here.** If the preview is wrong, fix the component in `packages/components` (Storybook), re-run §3. Don't hand-edit `source.html`, `styles.css` or `template.ftl` for design.
-- **Interactive components** (`interactive: true` — accordion, carousel, segmented-tabs): Liferay drops `<script>`, so the markup is static. Tell the user the page needs the components JS bundle (`@vf/static-catalog-components` `dist/index.js` + `initAll()`) loaded on the site, e.g. via a client extension.
+- **Interactive components** (`interactive: true` — accordion, carousel, segmented-tabs): the export inlines the component's JS as `<script data-lfr-keep>` right after `.vf-root`; `generate-template.js` keeps it in the template inside `<#noparse>`, so no separate bundle is needed. Click-test the preview before pushing.
 - **Fonts** are not embedded; the Liferay site must provide the VF fonts. Tokens and base styles are inlined into each template (scoped by `.vf-root`, tokens on `:root`).
 - CSS icons (`url()` masks) are inlined as data URIs and are not editable; `<img>` and inline `background-image` become image fields.
 - Secrets: never ask for or echo passwords/cookies; the user runs `node tools/liferay/discover.js save-cookie` themselves when a session is needed.

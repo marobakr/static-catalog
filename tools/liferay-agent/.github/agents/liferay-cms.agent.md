@@ -134,7 +134,7 @@ Suggest this when the user corrects the same thing twice.
 - Linked local stylesheets and `<style>` blocks are inlined at the top, since web content has no page of its own.
 - `data-lfr-ignore` elements stay in the markup as static HTML — they are excluded from the fields, not from the page.
 - The `data-lfr-*` annotations are stripped from the output; they are build-time instructions only.
-- `<script>` tags are dropped.
+- `<script>` tags are dropped, except `<script data-lfr-keep>` (a direct child of `<body>`), which is emitted verbatim inside `<#noparse>`.
 
 ## Reporting
 

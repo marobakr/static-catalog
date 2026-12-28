@@ -62,7 +62,18 @@
           "args": {}
         }
       ],
-      "liferay": {}
+      "liferay": {
+        "variants": {
+          "C01-V1": {
+            "feature": "accordion",
+            "environment": "test",
+            "structureId": "16063106",
+            "templateId": "16063114",
+            "contentId": "16063120",
+            "pushedAt": "2026-12-28"
+          }
+        }
+      }
     },
     {
       "id": "C02",
