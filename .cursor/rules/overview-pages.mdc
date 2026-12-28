@@ -1,0 +1,13 @@
+---
+description: Keep the Storybook overview pages in sync with the components
+alwaysApply: true
+---
+
+After creating or reworking a component, add it to the matching overview page in `src/overview/`:
+
+- `cards.mdx` - every card component (story title `Components/Cards/...`)
+- `actions-and-inputs.mdx` - buttons, icon buttons, radio buttons, tabs and other inputs
+- `content.mdx` - accordion, carousel, list, badge, divider and other content blocks
+- `sections.mdx` - section intro, banners, drawers and other page sections
+
+Add an `import * as X from '../components/<name>/<name>.stories'` line and a `## Label` block that renders the component's main story with `<Story of={X.Default} meta={X} />` inside the dark panel `div`, like the existing entries. If a component fits none of the pages, create a new page. When a component is removed, remove its entry as well.

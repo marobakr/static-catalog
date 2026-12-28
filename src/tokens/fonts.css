@@ -1,0 +1,25 @@
+/*
+ * Figma font: "Vodafone VF" (token typography/font/family/primary).
+ * Only Light, Regular and Bold files are available; Medium (500) renders with Regular and Semibold (600) with Bold.
+ */
+@font-face {
+  font-family: "Vodafone VF";
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+  src: url("./fonts/vf-light.woff") format("woff");
+}
+@font-face {
+  font-family: "Vodafone VF";
+  font-weight: 400 500;
+  font-style: normal;
+  font-display: swap;
+  src: url("./fonts/vf-regular.woff") format("woff");
+}
+@font-face {
+  font-family: "Vodafone VF";
+  font-weight: 600 700;
+  font-style: normal;
+  font-display: swap;
+  src: url("./fonts/vf-bold.woff") format("woff");
+}

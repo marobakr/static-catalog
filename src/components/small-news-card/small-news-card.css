@@ -1,0 +1,115 @@
+/* Small news card — Figma "small news card" (type=default). */
+.vf-small-news-card {
+  --vf-news-card-tint: 78 25 22; /* gradient tint (rgb channels) */
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 394.67px;
+  aspect-ratio: 394.67 / 504;
+  overflow: clip;
+  border-radius: var(--vf-radius-2xl);
+  background: var(--vf-color-surface-dark);
+  color: var(--vf-color-on-primary);
+  font-family: var(--vf-font-family);
+}
+
+/* Image is cropped/oversized inside a 3:4 box, then tinted by a bottom gradient. */
+.vf-small-news-card__media {
+  position: absolute;
+  top: -3.37%;
+  bottom: -3.17%;
+  left: calc(50% + 0.17px);
+  aspect-ratio: 240 / 320;
+  transform: translateX(-50%);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.vf-small-news-card__image {
+  position: absolute;
+  top: -0.18%;
+  left: -29.65%;
+  width: 236.89%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+}
+
+.vf-small-news-card__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180.16deg,
+    rgb(var(--vf-news-card-tint) / 0) 39.481%,
+    rgb(var(--vf-news-card-tint)) 70.02%
+  );
+}
+
+.vf-small-news-card__tag,
+.vf-small-news-card__footer {
+  position: relative;
+  z-index: 1;
+  padding: var(--vf-space-5);
+}
+
+.vf-small-news-card__tag {
+  display: flex;
+  gap: var(--vf-space-2);
+  align-items: flex-start;
+}
+
+.vf-small-news-card__tag-label {
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  padding: 0 var(--vf-space-4);
+  overflow: clip;
+  border-radius: var(--vf-radius-button-sm);
+  background: var(--vf-color-black-alpha-48);
+  color: var(--vf-color-on-primary);
+  font-family: var(--vf-font-family);
+  font-size: var(--vf-font-size-sm);
+  font-weight: var(--vf-font-weight-medium);
+  line-height: var(--vf-line-height-tight);
+  white-space: nowrap;
+}
+
+.vf-small-news-card__footer {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--vf-space-4);
+}
+
+.vf-small-news-card__caption {
+  margin: 0;
+  font-size: var(--vf-font-size-sm);
+  font-weight: var(--vf-font-weight-regular);
+  line-height: var(--vf-line-height-body-sm);
+}
+
+.vf-small-news-card__title {
+  margin: 0;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  font-size: var(--vf-font-size-xl);
+  font-weight: var(--vf-font-weight-semibold);
+  line-height: var(--vf-line-height-tight);
+}
+
+.vf-small-news-card__title-group {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.vf-small-news-card__highlight {
+  color: var(--vf-color-highlight-on-dark);
+}

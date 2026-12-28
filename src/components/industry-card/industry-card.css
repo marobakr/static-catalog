@@ -1,0 +1,31 @@
+/*
+ * Industry card — Figma "card-01" inside the bottom drawer ("Choose your industry").
+ * A selectable card: radio button (see radio-button) on top, industry illustration below.
+ * The whole card is a <label>, so clicking anywhere selects the radio.
+ */
+.vf-industry-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--vf-space-2);
+  box-sizing: border-box;
+  padding: var(--vf-space-4);
+  overflow: clip;
+  border-radius: var(--vf-radius-xl);
+  background: var(--vf-color-surface-dark);
+  cursor: pointer;
+}
+
+.vf-industry-card .vf-radio {
+  width: 100%;
+}
+
+.vf-industry-card__image {
+  display: block;
+  flex-shrink: 0;
+  width: 114px;
+  height: 114px;
+  object-fit: cover;
+  pointer-events: none;
+}

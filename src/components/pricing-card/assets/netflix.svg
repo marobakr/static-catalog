@@ -1,0 +1,14 @@
+<svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="40" height="40" fill="#000"/>
+<g transform="translate(8 8)">
+<path transform="translate(5.4264 0)" d="M4.5935 0H0V24C1.5064 23.6432 3.08005 23.4646 4.5935 23.3974V0Z" fill="#C20000"/>
+<path transform="translate(5.4264 0)" d="M4.5935 0H0V18.3633C1.5064 18.0066 3.08005 17.828 4.5935 17.7608V0Z" fill="url(#n1)"/>
+<path transform="translate(13.98 0)" d="M4.5935 24V0H0V23.4452C2.6818 23.616 4.5935 24 4.5935 24Z" fill="#C20000"/>
+<path transform="translate(13.98 8.0736)" d="M4.5935 15.9277V0H0V15.3729C2.6818 15.5437 4.5935 15.9277 4.5935 15.9277Z" fill="url(#n2)"/>
+<path transform="translate(5.4264 0)" d="M13.1472 24L4.5935 0H0L8.3515 23.4328C11.139 23.5965 13.1472 24 13.1472 24Z" fill="#FA0000"/>
+</g>
+<defs>
+<linearGradient id="n1" x1="-0.8193" y1="11.2322" x2="2.5995" y2="8.6519" gradientUnits="userSpaceOnUse"><stop stop-color="#C20000" stop-opacity="0"/><stop offset="1" stop-color="#9D0000"/></linearGradient>
+<linearGradient id="n2" x1="5.2592" y1="6.7295" x2="2.16295" y2="8.0196" gradientUnits="userSpaceOnUse"><stop stop-color="#C20000" stop-opacity="0"/><stop offset="1" stop-color="#9D0000"/></linearGradient>
+</defs>
+</svg>

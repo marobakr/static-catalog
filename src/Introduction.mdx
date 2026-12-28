@@ -1,0 +1,41 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Introduction" />
+
+# VF Static Catalog Components
+
+Framework-agnostic HTML + CSS (+ optional JS) components for the product catalog.
+Every component is plain markup with `vf-` BEM classes, so it works in plain HTML, Angular, React, Vue, etc.
+
+## Install
+
+```bash
+npm install @vf/static-catalog-components
+```
+
+## Use everything
+
+```js
+import '@vf/static-catalog-components/styles.css';
+import { initAll } from '@vf/static-catalog-components';
+
+initAll(); // enhances interactive components (accordion, ...)
+```
+
+## Import only what you need
+
+```js
+import '@vf/static-catalog-components/tokens.css';            // always required
+import '@vf/static-catalog-components/components/button.css';
+import '@vf/static-catalog-components/components/accordion.css';
+import { initAccordion } from '@vf/static-catalog-components/components/accordion';
+
+initAccordion();
+```
+
+## Theming
+
+All components read CSS custom properties from `tokens.css` (`--vf-color-primary`, `--vf-space-4`, ...).
+Override them in your project to theme the library.
+
+Open **Docs** under each component to copy its HTML markup.

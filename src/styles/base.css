@@ -1,0 +1,22 @@
+/* Minimal base, scoped to .vf-root so it never leaks into the host project. */
+.vf-root {
+  font-family: var(--vf-font-family);
+  font-size: var(--vf-font-size-md);
+  line-height: var(--vf-line-height);
+  color: var(--vf-color-text);
+}
+
+.vf-root *,
+.vf-root *::before,
+.vf-root *::after {
+  box-sizing: border-box;
+}
+
+.vf-visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

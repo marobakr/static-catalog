@@ -1,0 +1,152 @@
+/*
+ * Icon button — Figma "Icon Button".
+ * variant: neutral (default) | accent | destructive | secondary
+ * style:   filled | outlined | ghost | transparent
+ * size:    sm (32) | md (40, default) | lg (48) | xl (64)
+ * state:   default | hover | pressed | disabled
+ * Figma combinations: neutral × all styles, accent filled, destructive filled / outlined / ghost, secondary filled.
+ */
+.vf-icon-button {
+  --_size: 40px;
+  --_radius: var(--vf-radius-lg);
+  --_bg: transparent;
+  --_color: var(--vf-color-neutral-900);
+  --_border: transparent;
+  --_hover-bg: var(--vf-color-neutral-50);
+  --_pressed-bg: var(--vf-color-neutral-50);
+  --_overlay: transparent;
+  --_hover-overlay: transparent;
+  --_pressed-overlay: transparent;
+
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: var(--_size);
+  height: var(--_size);
+  padding: 0;
+  box-sizing: border-box;
+  border: 1px solid var(--_border);
+  border-radius: var(--_radius);
+  background-color: var(--_bg);
+  background-image: linear-gradient(var(--_overlay), var(--_overlay));
+  color: var(--_color);
+  cursor: pointer;
+  transition: background-color var(--vf-transition), background-image var(--vf-transition),
+    border-color var(--vf-transition);
+}
+
+.vf-icon-button__icon {
+  width: 20px;
+  height: 20px;
+  background-color: currentColor;
+  -webkit-mask: url("./close.svg") center / contain no-repeat;
+  mask: url("./close.svg") center / contain no-repeat;
+}
+
+/* Sizes */
+.vf-icon-button--sm {
+  --_size: 32px;
+  --_radius: var(--vf-radius-button-sm);
+}
+.vf-icon-button--lg {
+  --_size: 48px;
+  --_radius: var(--vf-radius-xl);
+}
+.vf-icon-button--xl {
+  --_size: 64px;
+  --_radius: var(--vf-radius-xl);
+}
+
+/* Styles (neutral) */
+.vf-icon-button--filled {
+  --_bg: var(--vf-color-neutral-850);
+  --_color: var(--vf-color-text-on-dark);
+  --_hover-overlay: rgb(255 255 255 / 0.08);
+  --_pressed-overlay: rgb(255 255 255 / 0.12);
+}
+.vf-icon-button--outlined {
+  --_border: var(--vf-color-neutral-200);
+}
+.vf-icon-button--transparent {
+  --_bg: var(--vf-color-white-alpha-8);
+  --_border: var(--vf-button-transparent-border);
+  --_color: var(--vf-color-text-on-dark);
+  --_hover-bg: var(--vf-color-white-alpha-8);
+  --_pressed-bg: var(--vf-color-white-alpha-8);
+}
+
+/* Variants */
+.vf-icon-button--accent {
+  --_bg: var(--vf-color-primary);
+  --_color: var(--vf-color-on-primary);
+}
+.vf-icon-button--destructive.vf-icon-button--filled {
+  --_bg: var(--vf-color-danger);
+  --_color: var(--vf-color-on-primary);
+}
+.vf-icon-button--destructive.vf-icon-button--outlined {
+  --_border: var(--vf-color-danger-border);
+}
+.vf-icon-button--destructive.vf-icon-button--outlined,
+.vf-icon-button--destructive.vf-icon-button--ghost {
+  --_color: var(--vf-color-danger);
+  --_hover-bg: rgb(251 55 72 / 0.08);
+  --_pressed-bg: rgb(251 55 72 / 0.16);
+}
+.vf-icon-button--secondary {
+  --_bg: var(--vf-color-neutral-50);
+  --_border: var(--vf-color-neutral-200);
+  --_color: var(--vf-color-neutral-900);
+}
+
+/* Interaction (`.is-hover` / `.is-pressed` mirror the states for stories) */
+.vf-icon-button:hover,
+.vf-icon-button.is-hover {
+  --_overlay: var(--_hover-overlay);
+}
+.vf-icon-button:active,
+.vf-icon-button.is-pressed {
+  --_overlay: var(--_pressed-overlay);
+}
+/* Outlined / ghost: fill appears, outline disappears (destructive outlined keeps it) */
+.vf-icon-button--outlined:hover, .vf-icon-button--outlined.is-hover,
+.vf-icon-button--ghost:hover, .vf-icon-button--ghost.is-hover {
+  --_bg: var(--_hover-bg);
+  --_border: transparent;
+}
+.vf-icon-button--outlined:active, .vf-icon-button--outlined.is-pressed,
+.vf-icon-button--ghost:active, .vf-icon-button--ghost.is-pressed {
+  --_bg: var(--_pressed-bg);
+  --_border: transparent;
+}
+.vf-icon-button--destructive.vf-icon-button--outlined:hover,
+.vf-icon-button--destructive.vf-icon-button--outlined.is-hover,
+.vf-icon-button--destructive.vf-icon-button--outlined:active,
+.vf-icon-button--destructive.vf-icon-button--outlined.is-pressed {
+  --_border: var(--vf-color-danger-border);
+}
+.vf-icon-button--secondary:hover, .vf-icon-button--secondary.is-hover,
+.vf-icon-button--secondary:active, .vf-icon-button--secondary.is-pressed {
+  --_border: transparent;
+}
+
+.vf-icon-button:focus-visible {
+  outline: 3px solid var(--vf-color-focus);
+  outline-offset: 2px;
+}
+
+/* Disabled */
+.vf-icon-button:disabled,
+.vf-icon-button[aria-disabled="true"] {
+  --_bg: var(--vf-color-neutral-200);
+  --_color: var(--vf-color-neutral-500);
+  --_border: transparent;
+  --_overlay: transparent;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+.vf-icon-button--transparent:disabled,
+.vf-icon-button--transparent[aria-disabled="true"] {
+  --_bg: var(--vf-color-white-alpha-8);
+}

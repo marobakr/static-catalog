@@ -1,0 +1,154 @@
+/*
+ * Accordion — Figma "web / accordionItemWithSlot" (item) and "web / faqAccordion" (stack of items).
+ * type:     collapsed | expanded (aria-expanded on the trigger, panel `hidden`)
+ * variant:  with divider (`--divider`) | without divider (default)
+ * state:    default | hover | pressed (`.is-hover` / `.is-pressed`) | disabled (`.is-disabled`)
+ * show caption / description / badge: include or omit the matching elements.
+ * Not built yet: leading slot.
+ * `--on-dark` is the dark surface used on the landing page.
+ */
+.vf-accordion {
+  --_surface: var(--vf-color-neutral-25);
+  display: flex;
+  flex-direction: column;
+  gap: var(--vf-space-1);
+  overflow: clip;
+  font-family: var(--vf-font-family);
+}
+
+.vf-accordion--on-dark {
+  border-radius: var(--vf-radius-2xl);
+  background: var(--vf-color-surface-elevated-dark);
+}
+
+.vf-accordion__item {
+  --_bg: var(--vf-color-neutral-25);
+  --_title: var(--vf-color-neutral-900);
+  --_caption: var(--vf-color-primary);
+  --_description: var(--vf-color-neutral-600);
+  --_divider: var(--vf-color-neutral-200);
+
+  box-sizing: border-box;
+  overflow: clip;
+  padding: var(--vf-space-4) var(--vf-space-5);
+  border-radius: var(--vf-radius-2xl);
+  background: var(--_bg);
+  color: var(--_title);
+}
+
+/* Dark surface: the item is transparent over the dark container */
+.vf-accordion__item--on-dark,
+.vf-accordion--on-dark .vf-accordion__item {
+  --_bg: transparent;
+  --_title: var(--vf-color-text-on-dark);
+  --_description: var(--vf-color-neutral-400);
+  --_divider: var(--vf-color-border-subtle-dark);
+}
+
+.vf-accordion__item--divider {
+  border-bottom: 1px solid var(--_divider);
+}
+
+.vf-accordion__heading {
+  margin: 0;
+}
+
+.vf-accordion__trigger {
+  display: flex;
+  gap: var(--vf-space-4);
+  align-items: center;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.vf-accordion__trigger:focus-visible {
+  outline: 3px solid var(--vf-color-focus);
+  outline-offset: 4px;
+}
+
+.vf-accordion__label-group {
+  display: flex;
+  flex: 1 0 0;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.vf-accordion__caption {
+  color: var(--_caption);
+  font-size: var(--vf-font-size-sm);
+  font-weight: var(--vf-font-weight-medium);
+  line-height: var(--vf-line-height-body-sm);
+}
+
+.vf-accordion__text {
+  display: flex;
+  gap: var(--vf-space-2);
+  align-items: center;
+}
+
+.vf-accordion__title {
+  color: var(--_title);
+  font-size: var(--vf-font-size-md);
+  font-weight: var(--vf-font-weight-medium);
+  line-height: var(--vf-line-height-link);
+}
+
+.vf-accordion__description {
+  color: var(--_description);
+  font-size: var(--vf-font-size-sm);
+  font-weight: var(--vf-font-weight-regular);
+  line-height: var(--vf-line-height-body-sm);
+}
+
+/* Trailing chevron: 32px box, 16px icon; rotates when expanded */
+.vf-accordion__chevron {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--vf-radius-button-sm);
+}
+.vf-accordion__chevron::before {
+  content: "";
+  width: 16px;
+  height: 16px;
+  background-color: currentColor;
+  -webkit-mask: url("./chevron-down.svg") center / contain no-repeat;
+  mask: url("./chevron-down.svg") center / contain no-repeat;
+  transition: transform var(--vf-transition);
+}
+.vf-accordion__trigger[aria-expanded="true"] .vf-accordion__chevron::before {
+  transform: rotate(180deg);
+}
+
+.vf-accordion__panel {
+  padding-top: var(--vf-space-4);
+  color: var(--_description);
+  font-size: var(--vf-font-size-sm);
+  font-weight: var(--vf-font-weight-regular);
+  line-height: var(--vf-line-height-body-sm);
+}
+.vf-accordion__panel[hidden] {
+  display: none;
+}
+
+/* Disabled */
+.vf-accordion__item.is-disabled {
+  --_bg: var(--vf-color-neutral-200);
+  --_title: var(--vf-color-neutral-500);
+  --_caption: var(--vf-color-neutral-500);
+  --_description: var(--vf-color-neutral-500);
+}
+.vf-accordion__item.is-disabled .vf-accordion__trigger {
+  cursor: not-allowed;
+  pointer-events: none;
+}

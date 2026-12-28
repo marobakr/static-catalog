@@ -1,0 +1,220 @@
+/*
+ * Product card — Figma "webPattern / productCard" (variant: standalone product).
+ * Slots (each can be omitted): __media, __rating, __badges, __pricing, __actions.
+ * Not built yet: the "bundle" and "loading" variants.
+ */
+.vf-product-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--vf-space-3);
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 394.67px;
+  padding: var(--vf-space-4);
+  border-radius: var(--vf-radius-2xl);
+  background: var(--vf-color-black-alpha-70);
+  color: var(--vf-color-text-on-dark);
+  font-family: var(--vf-font-family);
+}
+
+/* Product image: two stacked layers (background + logo) */
+.vf-product-card__media {
+  position: relative;
+  overflow: clip;
+  aspect-ratio: 3 / 2;
+  border-radius: var(--vf-radius-xl);
+}
+.vf-product-card__media-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.vf-product-card__information {
+  display: flex;
+  flex-direction: column;
+  gap: var(--vf-space-4);
+}
+
+.vf-product-card__name-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--vf-space-1);
+}
+
+.vf-product-card__heading {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+}
+
+.vf-product-card__company {
+  color: var(--vf-color-neutral-400);
+  font-size: var(--vf-font-size-sm);
+  font-weight: var(--vf-font-weight-medium);
+  line-height: var(--vf-line-height-body-sm);
+}
+
+.vf-product-card__title {
+  margin: 0;
+  color: var(--vf-color-text-on-dark);
+  font-size: var(--vf-font-size-subheading);
+  font-weight: var(--vf-font-weight-semibold);
+  line-height: 1.15;
+}
+
+/* Rating */
+.vf-product-card__rating {
+  display: flex;
+  gap: var(--vf-space-1);
+  align-items: center;
+  font-size: var(--vf-font-size-md);
+  font-weight: var(--vf-font-weight-regular);
+  line-height: var(--vf-line-height-link);
+}
+.vf-product-card__star {
+  width: 16px;
+  height: 16px;
+  background-color: var(--vf-color-badge-warning-high);
+  -webkit-mask: url("./icons/star.svg") center / contain no-repeat;
+  mask: url("./icons/star.svg") center / contain no-repeat;
+}
+.vf-product-card__rating-count {
+  color: var(--vf-color-neutral-400);
+}
+
+/* Description + tags */
+.vf-product-card__description-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--vf-space-2);
+}
+.vf-product-card__description {
+  display: -webkit-box;
+  overflow: hidden;
+  margin: 0;
+  color: var(--vf-color-neutral-400);
+  font-size: var(--vf-font-size-md);
+  font-weight: var(--vf-font-weight-regular);
+  line-height: var(--vf-line-height-link);
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+.vf-product-card__badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--vf-space-1);
+}
+.vf-product-card__badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 var(--vf-space-4);
+  box-sizing: border-box;
+  border-radius: var(--vf-radius-button-sm);
+  background: var(--vf-color-neutral-700);
+  color: var(--vf-color-neutral-400);
+  font-size: var(--vf-font-size-xs);
+  font-weight: var(--vf-font-weight-medium);
+  line-height: var(--vf-line-height-tight);
+  white-space: nowrap;
+}
+.vf-product-card__badge--count {
+  padding: 0 var(--vf-space-1);
+}
+
+/* Pricing */
+.vf-product-card__pricing {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  color: var(--vf-color-neutral-400);
+  font-size: var(--vf-font-size-sm);
+  line-height: var(--vf-line-height-body-sm);
+}
+.vf-product-card__pricing-label {
+  font-weight: var(--vf-font-weight-medium);
+}
+.vf-product-card__price-row {
+  display: flex;
+  gap: var(--vf-space-1);
+  align-items: center;
+}
+.vf-product-card__price {
+  color: var(--vf-color-text-on-dark);
+  font-size: var(--vf-font-size-lg);
+  font-weight: var(--vf-font-weight-semibold);
+  line-height: 1.15;
+}
+.vf-product-card__price-old {
+  font-weight: var(--vf-font-weight-regular);
+  text-decoration: line-through;
+}
+.vf-product-card__pricing-note {
+  font-weight: var(--vf-font-weight-regular);
+}
+
+/* Actions */
+.vf-product-card__actions {
+  display: flex;
+  gap: var(--vf-space-2);
+  align-items: flex-start;
+}
+.vf-product-card__action {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  box-sizing: border-box;
+  border: 1px solid var(--vf-button-secondary-dark-border);
+  border-radius: var(--vf-radius-lg);
+  background: transparent;
+  color: var(--vf-color-text-on-dark);
+  cursor: pointer;
+}
+.vf-product-card__action::before {
+  content: "";
+  width: 20px;
+  height: 20px;
+  background-color: currentColor;
+  -webkit-mask: var(--_icon) center / contain no-repeat;
+  mask: var(--_icon) center / contain no-repeat;
+}
+.vf-product-card__action--favorite {
+  --_icon: url("./icons/heart.svg");
+}
+.vf-product-card__action--support {
+  --_icon: url("./icons/support.svg");
+}
+.vf-product-card__cta {
+  display: inline-flex;
+  flex: 1 0 0;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  height: 40px;
+  padding: 0 var(--vf-space-4);
+  box-sizing: border-box;
+  border: 1px solid var(--vf-button-secondary-dark-border);
+  border-radius: var(--vf-radius-lg);
+  background: var(--vf-button-secondary-dark-bg);
+  color: var(--vf-color-text-on-dark);
+  font-family: inherit;
+  font-size: var(--vf-font-size-md);
+  font-weight: var(--vf-font-weight-semibold);
+  line-height: var(--vf-line-height-tight);
+  cursor: pointer;
+}
+.vf-product-card__action:focus-visible,
+.vf-product-card__cta:focus-visible {
+  outline: 3px solid var(--vf-color-focus);
+  outline-offset: 2px;
+}

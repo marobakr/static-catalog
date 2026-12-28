@@ -1,0 +1,99 @@
+/*
+ * List — Figma "list" (slot of listItems and dividers) + "listItem".
+ * listItem: leading slot (optional) · content slot · trailing slot (optional)
+ * interactive: no (default) | yes (`--interactive`)   state: default | hover | pressed | disabled (`.is-disabled`)
+ * Text helpers for the content slot: __title (h2, 20 semibold), __subtitle (h3, 16 medium), __text (body, 16 regular).
+ * `vf-list--on-dark` is the dark surface (#121313) used on the landing page.
+ */
+.vf-list {
+  --_color: var(--vf-color-neutral-900);
+  --vf-divider-color: var(--vf-color-neutral-200);
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--vf-space-1);
+  align-items: stretch;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background: var(--vf-color-neutral-25);
+  color: var(--_color);
+  font-family: var(--vf-font-family);
+}
+
+.vf-list--on-dark {
+  --_color: var(--vf-color-text-on-dark);
+  --vf-divider-color: var(--vf-color-border-subtle-dark);
+  background: var(--vf-color-surface-dark);
+}
+
+.vf-list-item {
+  display: flex;
+  gap: var(--vf-space-6);
+  align-items: center;
+  box-sizing: border-box;
+  padding: var(--vf-space-2) var(--vf-space-4);
+  color: inherit;
+}
+
+.vf-list-item__leading,
+.vf-list-item__trailing {
+  display: flex;
+  flex-shrink: 0;
+  gap: var(--vf-space-2);
+  align-items: center;
+  justify-content: center;
+  overflow: clip;
+}
+.vf-list-item__leading {
+  width: 32px;
+  height: 32px;
+}
+
+.vf-list-item__content {
+  display: flex;
+  flex: 1 0 0;
+  align-items: center;
+  justify-content: space-between;
+  min-width: 0;
+}
+
+.vf-list-item__title,
+.vf-list-item__subtitle,
+.vf-list-item__text {
+  margin: 0;
+  white-space: nowrap;
+}
+.vf-list-item__title {
+  font-size: var(--vf-font-size-heading-md);
+  font-weight: var(--vf-font-weight-semibold);
+  line-height: var(--vf-line-height-heading-md);
+}
+.vf-list-item__subtitle,
+.vf-list-item__text {
+  font-size: var(--vf-font-size-md);
+  line-height: var(--vf-line-height-link);
+}
+.vf-list-item__subtitle {
+  font-weight: var(--vf-font-weight-medium);
+}
+.vf-list-item__text {
+  font-weight: var(--vf-font-weight-regular);
+}
+
+.vf-list-item--interactive {
+  cursor: pointer;
+}
+.vf-list-item--interactive:focus-visible {
+  outline: 3px solid var(--vf-color-focus);
+  outline-offset: -3px;
+}
+
+.vf-list-item.is-disabled,
+.vf-list-item[aria-disabled="true"] {
+  background: var(--vf-color-neutral-200);
+  color: var(--vf-color-neutral-500);
+  cursor: not-allowed;
+  pointer-events: none;
+}

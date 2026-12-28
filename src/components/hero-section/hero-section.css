@@ -1,0 +1,190 @@
+/*
+ * Hero section — Figma "web / heroSection". The content is a `vf-section-intro`.
+ * vertical align: left centred (default) | left bottom (`--left-bottom`) | centred (`--centred`) | top centred (`--top-centred`)
+ *   Left alignments use the narrow column and a split section intro; centred ones use the full column and `--full`.
+ * content: heading (default) | with partner (add `__partners` after the section intro)
+ * show left / right gradient: add `__scrim--left` / `__scrim--right`.
+ * Not built yet: the "product card" and "timeline" content variants.
+ */
+.vf-hero-section {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 832px;
+  overflow: clip;
+  background: var(--vf-color-surface-dark);
+  color: var(--vf-color-text-on-dark);
+  font-family: var(--vf-font-family);
+  isolation: isolate;
+}
+
+.vf-hero-section__background,
+.vf-hero-section__scrim {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.vf-hero-section__background {
+  object-fit: cover;
+}
+.vf-hero-section__scrim--left {
+  background: linear-gradient(to right, var(--vf-color-surface-dark), transparent);
+}
+.vf-hero-section__scrim--right {
+  background: linear-gradient(to top, var(--vf-color-surface-dark), transparent);
+}
+
+.vf-hero-section__column {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+  gap: var(--vf-space-6);
+  align-items: flex-start;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 600px;
+  padding: var(--vf-space-7) 0 var(--vf-space-7) var(--vf-space-6);
+}
+.vf-hero-section__column > .vf-section-intro {
+  flex: 1 0 auto;
+}
+.vf-hero-section .vf-section-intro__description {
+  white-space: pre-line;
+}
+.vf-hero-section .vf-section-intro__actions {
+  flex-wrap: wrap;
+}
+
+.vf-hero-section--left-bottom .vf-hero-section__column > .vf-section-intro {
+  justify-content: flex-end;
+}
+
+.vf-hero-section--centred .vf-hero-section__column,
+.vf-hero-section--top-centred .vf-hero-section__column {
+  align-items: center;
+  max-width: none;
+  padding-right: var(--vf-space-6);
+}
+.vf-hero-section--centred .vf-hero-section__column > .vf-section-intro,
+.vf-hero-section--top-centred .vf-hero-section__column > .vf-section-intro {
+  flex: 0 0 auto;
+}
+.vf-hero-section--top-centred .vf-hero-section__column {
+  justify-content: flex-start;
+}
+
+/* Partner section */
+.vf-hero-section__partners {
+  display: flex;
+  flex-direction: column;
+  gap: var(--vf-space-3);
+  width: 100%;
+}
+.vf-hero-section__partners-label {
+  margin: 0;
+  font-size: var(--vf-font-size-md);
+  font-weight: var(--vf-font-weight-regular);
+  line-height: var(--vf-line-height-link);
+}
+.vf-hero-section__logos {
+  position: relative;
+  width: 600px;
+  height: 29px;
+}
+.vf-hero-section__logo-row {
+  position: absolute;
+  top: 1.5px;
+  left: 0;
+  display: flex;
+  gap: var(--vf-space-7);
+  align-items: center;
+  width: 665px;
+  -webkit-mask: url("./assets/partner-mask.svg") -92px -117px / 838px 248px no-repeat;
+  mask: url("./assets/partner-mask.svg") -92px -117px / 838px 248px no-repeat;
+}
+.vf-hero-section__logo {
+  position: relative;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+.vf-hero-section__logo img {
+  position: absolute;
+  top: var(--_y, 0);
+  left: var(--_x, 0);
+  width: var(--_w, 100%);
+  height: var(--_h, 100%);
+  max-width: none;
+}
+.vf-hero-section__logo--valu {
+  --_x: -5.2%;
+  --_y: -30.47%;
+  --_w: 110.4%;
+  --_h: 160.94%;
+  width: 87.81px;
+  height: 20px;
+}
+.vf-hero-section__logo--buducloud {
+  display: flex;
+  gap: 3.33px;
+  align-items: center;
+}
+.vf-hero-section__logo--buducloud-icon {
+  --_x: -7.34%;
+  --_y: -22.98%;
+  --_w: 374.74%;
+  --_h: 168.32%;
+  width: 30px;
+  height: 20px;
+}
+.vf-hero-section__logo--buducloud-text {
+  width: 56.67px;
+  height: 20px;
+}
+.vf-hero-section__logo--microsoft {
+  width: 93.78px;
+  height: 20px;
+}
+.vf-hero-section__logo--cloudsoft {
+  width: 114.26px;
+  height: 22px;
+}
+.vf-hero-section__logo--opus {
+  --_x: -27.91%;
+  --_y: -27.69%;
+  --_w: 155.04%;
+  --_h: 153.85%;
+  width: 28px;
+  height: 28px;
+}
+.vf-hero-section__logo--smartly {
+  width: 49.71px;
+  height: 24px;
+}
+.vf-hero-section__logo--smartly img:first-child {
+  width: 46.17px;
+  height: 24px;
+}
+.vf-hero-section__logo--smartly img:last-child {
+  top: 12px;
+  left: 16.29px;
+  width: 33.43px;
+  height: 10.29px;
+}
+
+@media (max-width: 640px) {
+  .vf-hero-section__column {
+    padding: var(--vf-space-6) var(--vf-space-4);
+  }
+  .vf-hero-section .vf-section-intro__title {
+    font-size: var(--vf-font-size-heading-lg);
+  }
+  .vf-hero-section .vf-section-intro__description {
+    font-size: var(--vf-font-size-heading-sm);
+  }
+}

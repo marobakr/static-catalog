@@ -1,0 +1,223 @@
+.vf-information-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  gap: var(--vf-space-4);
+  width: 100%;
+  max-width: 394px;
+  padding: var(--vf-space-5);
+  overflow: clip;
+  border-radius: var(--vf-radius-2xl);
+  background: var(--vf-color-surface-transparent-dark);
+  color: var(--vf-color-text-on-dark);
+}
+
+.vf-information-card__media {
+  width: 100%;
+  aspect-ratio: 346 / 235;
+  overflow: hidden;
+  border-radius: var(--vf-radius-xl);
+}
+
+.vf-information-card__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.vf-information-card__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--vf-space-2);
+  width: 100%;
+}
+
+.vf-information-card__title {
+  margin: 0;
+  font-family: var(--vf-font-family);
+  font-size: var(--vf-font-size-heading-sm);
+  font-weight: var(--vf-font-weight-medium);
+  line-height: var(--vf-line-height-heading-sm);
+  color: var(--vf-color-text-on-dark);
+  overflow-wrap: anywhere;
+}
+
+.vf-information-card__description {
+  margin: 0;
+  font-family: var(--vf-font-family);
+  font-size: var(--vf-font-size-sm);
+  font-weight: var(--vf-font-weight-regular);
+  line-height: var(--vf-line-height-body-sm);
+  color: var(--vf-color-text-on-dark);
+  opacity: var(--vf-opacity-80);
+  overflow-wrap: anywhere;
+}
+
+/* Text link with trailing arrow */
+.vf-information-card__cta {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: var(--vf-space-1);
+  color: var(--vf-color-text-on-dark);
+  font-family: var(--vf-font-family);
+  font-size: var(--vf-font-size-md);
+  font-weight: var(--vf-font-weight-medium);
+  line-height: var(--vf-line-height-link);
+  text-decoration: none;
+  cursor: pointer;
+}
+.vf-information-card__cta-label {
+  text-decoration: underline;
+  text-decoration-skip-ink: auto;
+  text-underline-position: from-font;
+}
+.vf-information-card__cta:hover .vf-information-card__cta-label {
+  text-decoration-thickness: 2px;
+}
+.vf-information-card__cta:focus-visible {
+  outline: 3px solid var(--vf-color-focus);
+  outline-offset: 2px;
+  border-radius: var(--vf-radius-sm);
+}
+.vf-information-card__cta-icon {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  background-color: currentColor;
+  -webkit-mask: url("./arrow-right.svg") center / contain no-repeat;
+  mask: url("./arrow-right.svg") center / contain no-repeat;
+}
+
+/* Label over the image */
+.vf-information-card__tag {
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  padding: 0 var(--vf-space-4);
+  overflow: clip;
+  border-radius: var(--vf-radius-button-sm);
+  background: var(--vf-color-black-alpha-48);
+  color: var(--vf-color-on-primary);
+  font-family: var(--vf-font-family);
+  font-size: var(--vf-font-size-sm);
+  font-weight: var(--vf-font-weight-medium);
+  line-height: var(--vf-line-height-tight);
+  white-space: nowrap;
+}
+
+/* type = "full bleed image": image fills the card, text sits over it on a blurred scrim. */
+.vf-information-card--full-bleed {
+  position: relative;
+  gap: 0;
+  padding: 0;
+  aspect-ratio: 394.67 / 379;
+  background: transparent;
+}
+
+.vf-information-card--full-bleed .vf-information-card__media {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: auto;
+  height: 100%;
+  aspect-ratio: 3 / 2;
+  transform: translateX(-50%);
+  border-radius: 0;
+}
+
+.vf-information-card__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent 34.7%, var(--vf-color-black) 99.989%);
+  pointer-events: none;
+}
+.vf-information-card__scrim::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  -webkit-backdrop-filter: blur(var(--vf-blur-scrim));
+  backdrop-filter: blur(var(--vf-blur-scrim));
+  -webkit-mask-image: linear-gradient(to bottom, transparent 34.7%, #000 99.989%);
+  mask-image: linear-gradient(to bottom, transparent 34.7%, #000 99.989%);
+}
+
+.vf-information-card--full-bleed .vf-information-card__tag {
+  position: absolute;
+  top: var(--vf-space-6);
+  left: var(--vf-space-5);
+  z-index: 1;
+}
+
+.vf-information-card--full-bleed .vf-information-card__content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--vf-space-4);
+  width: 100%;
+  padding: var(--vf-space-6) var(--vf-space-5);
+}
+
+/* type = "with avatar": brand avatar on top, text at the bottom.
+ * Markup: __header > __avatar > __avatar-logo > img, then __bottom > (__text, __cta).
+ * The logo image box can be cropped with --_x, --_y, --_w, --_h. */
+.vf-information-card--avatar {
+  justify-content: space-between;
+  max-width: 496px;
+  min-height: 247px;
+  background: var(--vf-color-surface-elevated-dark);
+}
+.vf-information-card__header {
+  display: flex;
+  gap: var(--vf-space-4);
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+.vf-information-card__avatar {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  overflow: clip;
+  border-radius: var(--vf-radius-lg);
+  background: var(--vf-color-white);
+}
+.vf-information-card__avatar-logo {
+  position: relative;
+  flex-shrink: 0;
+  width: 48px;
+  height: 49.83px;
+  overflow: hidden;
+}
+.vf-information-card__avatar-logo img {
+  position: absolute;
+  top: var(--_y, 0);
+  left: var(--_x, 0);
+  width: var(--_w, 100%);
+  height: var(--_h, 100%);
+  max-width: none;
+  object-fit: cover;
+}
+.vf-information-card__bottom {
+  display: flex;
+  flex-direction: column;
+  gap: var(--vf-space-4);
+  align-items: flex-start;
+  width: 100%;
+}
+.vf-information-card--avatar .vf-information-card__text {
+  gap: var(--vf-space-1);
+}
+.vf-information-card--avatar .vf-information-card__title {
+  font-size: var(--vf-font-size-heading-md);
+  font-weight: var(--vf-font-weight-semibold);
+  line-height: var(--vf-line-height-heading-md);
+}

@@ -1,0 +1,172 @@
+/*
+ * Button — Figma "button" component set.
+ * variant: primary | secondary | transparent | tertiary | destructive
+ * size:    sm (32) | md (40, default) | lg (48) | xl (64)
+ * state:   default | hover | pressed | disabled
+ * Hover / pressed are a dark overlay painted over the variant background.
+ */
+.vf-button {
+  --_bg: transparent;
+  --_color: var(--vf-color-neutral-900);
+  --_border: transparent;
+  --_overlay: transparent;
+  --_overlay-hover: var(--vf-button-overlay-hover);
+  --_overlay-pressed: var(--vf-button-overlay-pressed);
+  --_height: 40px;
+  --_pad-x: var(--vf-space-4);
+  --_radius: var(--vf-radius-lg);
+  --_font-size: var(--vf-font-size-md);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--vf-space-1);
+  min-height: var(--_height);
+  padding: 0 var(--_pad-x);
+  border: 1px solid var(--_border);
+  border-radius: var(--_radius);
+  background-color: var(--_bg);
+  background-image: linear-gradient(var(--_overlay), var(--_overlay));
+  color: var(--_color);
+  font-family: var(--vf-font-family);
+  font-size: var(--_font-size);
+  font-weight: var(--vf-font-weight-semibold);
+  line-height: var(--vf-line-height-tight);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  overflow: clip;
+  transition: background-color var(--vf-transition), background-image var(--vf-transition),
+    color var(--vf-transition), border-color var(--vf-transition);
+}
+
+.vf-button:hover,
+.vf-button.is-hover {
+  --_overlay: var(--_overlay-hover);
+}
+.vf-button:active,
+.vf-button.is-pressed {
+  --_overlay: var(--_overlay-pressed);
+}
+
+.vf-button:focus-visible {
+  outline: 3px solid var(--vf-color-focus);
+  outline-offset: 2px;
+}
+
+/* Icons (optional, 18px, inherit the label color) */
+.vf-button__icon {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  background-color: currentColor;
+  -webkit-mask: url("./arrow-short-right.svg") center / contain no-repeat;
+  mask: url("./arrow-short-right.svg") center / contain no-repeat;
+}
+.vf-button__icon--left {
+  transform: scaleX(-1);
+}
+
+/* Variants */
+.vf-button--primary {
+  --_bg: var(--vf-color-primary);
+  --_color: var(--vf-color-on-primary);
+}
+
+.vf-button--secondary {
+  --_bg: var(--vf-color-neutral-100);
+  --_border: var(--vf-color-neutral-200);
+  --_color: var(--vf-color-neutral-900);
+}
+.vf-button--secondary:hover,
+.vf-button--secondary:active,
+.vf-button--secondary.is-hover,
+.vf-button--secondary.is-pressed {
+  --_border: transparent;
+}
+/* Secondary on a dark surface (as used in the landing-page sections). */
+.vf-button--secondary.vf-button--on-dark {
+  --_bg: var(--vf-button-secondary-dark-bg);
+  --_border: var(--vf-button-secondary-dark-border);
+  --_color: var(--vf-color-text-on-dark);
+  --_overlay-hover: rgb(255 255 255 / 0.08);
+  --_overlay-pressed: rgb(255 255 255 / 0.12);
+}
+
+.vf-button--transparent {
+  --_bg: var(--vf-button-transparent-bg);
+  --_border: var(--vf-button-transparent-border);
+  --_color: var(--vf-color-on-primary);
+  --_overlay-hover: transparent;
+  --_overlay-pressed: transparent;
+  -webkit-backdrop-filter: blur(var(--vf-button-blur));
+  backdrop-filter: blur(var(--vf-button-blur));
+}
+
+.vf-button--tertiary {
+  --_border: var(--vf-color-neutral-300);
+  --_color: var(--vf-color-neutral-900);
+}
+
+/* Tertiary on a dark surface (e.g. "Cancel" in the bottom drawer footer). */
+.vf-button--tertiary.vf-button--on-dark {
+  --_border: var(--vf-button-secondary-dark-border);
+  --_color: var(--vf-color-text-on-dark);
+  --_overlay-hover: rgb(255 255 255 / 0.08);
+  --_overlay-pressed: rgb(255 255 255 / 0.12);
+  font-weight: var(--vf-font-weight-medium);
+}
+
+.vf-button--destructive {
+  --_bg: var(--vf-button-destructive-bg);
+  --_color: var(--vf-color-danger);
+  --_overlay-hover: var(--vf-button-destructive-hover);
+  --_overlay-pressed: var(--vf-button-destructive-pressed);
+}
+
+/* Sizes */
+.vf-button--sm {
+  --_height: 32px;
+  --_pad-x: var(--vf-space-3);
+  --_radius: var(--vf-radius-button-sm);
+  --_font-size: var(--vf-font-size-sm);
+}
+.vf-button--lg {
+  --_height: 48px;
+  --_pad-x: var(--vf-space-5);
+  --_radius: var(--vf-radius-xl);
+}
+.vf-button--xl {
+  --_height: 64px;
+  --_pad-x: var(--vf-space-6);
+  --_radius: var(--vf-radius-xl);
+}
+
+.vf-button--block {
+  display: flex;
+  width: 100%;
+}
+
+/* Disabled */
+.vf-button:disabled,
+.vf-button[aria-disabled="true"] {
+  --_bg: var(--vf-color-neutral-200);
+  --_color: var(--vf-color-neutral-500);
+  --_border: transparent;
+  --_overlay: transparent;
+  cursor: not-allowed;
+  pointer-events: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.vf-button--transparent:disabled,
+.vf-button--transparent[aria-disabled="true"] {
+  --_bg: var(--vf-button-transparent-bg);
+}
+
+/* Microphone icon (swap for the arrow icon) */
+.vf-button__icon--microphone {
+  -webkit-mask-image: url("./microphone.svg");
+  mask-image: url("./microphone.svg");
+  transform: none;
+}

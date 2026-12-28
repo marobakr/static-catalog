@@ -1,0 +1,185 @@
+/*
+ * Pricing card — Figma "pricing card" (type: default).
+ * One component covers the standard card and the recommended card.
+ * `recommended` shows the "Most popular!" callout and switches the customise button to primary.
+ * The customise button label is editable (default "Select and customize").
+ * show ottList: add `__ott-list > __ott > img` after `__features`.
+ *   A logo can be inset or cropped with --_x, --_y, --_w, --_h, --_bg and --_fit on `__ott`.
+ */
+.vf-pricing-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 394.67px;
+  overflow: visible;
+  border: 1px solid var(--vf-color-border-subtle-dark);
+  border-radius: var(--vf-radius-card);
+  background: var(--vf-color-surface-dark);
+  color: var(--vf-color-text-on-dark);
+  font-family: var(--vf-font-family);
+}
+
+.vf-pricing-card__header {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  align-items: center;
+  justify-content: center;
+  padding: var(--vf-space-8) 0;
+  border-radius: var(--vf-radius-card) var(--vf-radius-card) 0 0;
+  text-align: center;
+}
+
+.vf-pricing-card__caption,
+.vf-pricing-card__note {
+  margin: 0;
+  color: var(--vf-color-neutral-400);
+  font-size: var(--vf-font-size-sm);
+  font-weight: var(--vf-font-weight-regular);
+  line-height: var(--vf-line-height-body-sm);
+}
+
+.vf-pricing-card__price {
+  margin: 0;
+  font-size: var(--vf-font-size-price);
+  font-weight: var(--vf-font-weight-bold);
+  line-height: var(--vf-line-height-price);
+}
+
+.vf-pricing-card__plan {
+  margin: var(--vf-space-3) 0 0;
+  padding-top: 0;
+  font-size: var(--vf-font-size-lg);
+  font-weight: var(--vf-font-weight-semibold);
+  line-height: var(--vf-line-height-heading-md);
+}
+
+.vf-pricing-card__body {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+  gap: var(--vf-space-5);
+  padding: var(--vf-space-5) var(--vf-space-6);
+}
+
+.vf-pricing-card__features {
+  display: flex;
+  flex-direction: column;
+  gap: var(--vf-space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.vf-pricing-card__feature {
+  display: flex;
+  gap: var(--vf-space-2);
+  align-items: center;
+  min-height: 33px;
+  padding: var(--vf-space-2) 0;
+  box-sizing: border-box;
+  font-size: var(--vf-font-size-sm);
+  font-weight: var(--vf-font-weight-regular);
+  line-height: var(--vf-line-height-body-sm);
+}
+
+.vf-pricing-card__tick {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  background-color: var(--vf-color-tick);
+  -webkit-mask: url("./tick-circle.svg") center / contain no-repeat;
+  mask: url("./tick-circle.svg") center / contain no-repeat;
+}
+
+/* Overlapping OTT logos under the feature list */
+.vf-pricing-card__ott-list {
+  display: flex;
+  flex-wrap: wrap;
+  row-gap: var(--vf-space-2);
+  align-items: center;
+  max-width: 300px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.vf-pricing-card__ott {
+  position: relative;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  width: 40px;
+  height: 40px;
+  overflow: clip;
+  border-radius: var(--vf-radius-lg);
+  background: var(--_bg, transparent);
+}
+.vf-pricing-card__ott:not(:last-child) {
+  margin-right: calc(-1 * var(--vf-space-2));
+}
+.vf-pricing-card__ott--sm-radius {
+  border-radius: var(--vf-radius-button-sm);
+}
+.vf-pricing-card__ott--bordered::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--vf-color-border-subtle-dark);
+  border-radius: inherit;
+}
+.vf-pricing-card__ott img {
+  position: absolute;
+  top: var(--_y, 0);
+  left: var(--_x, 0);
+  width: var(--_w, 100%);
+  height: var(--_h, 100%);
+  max-width: none;
+  object-fit: var(--_fit, cover);
+}
+
+.vf-pricing-card__footer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--vf-space-3);
+  padding: var(--vf-space-6);
+  border-radius: 0 0 var(--vf-radius-card) var(--vf-radius-card);
+}
+
+.vf-pricing-card__demo.vf-button--tertiary.vf-button--on-dark {
+  --_border: var(--vf-button-secondary-dark-bg);
+}
+
+/* Recommended: callout above the card */
+.vf-pricing-card--recommended {
+  margin-top: 48px;
+}
+
+.vf-pricing-card__callout {
+  position: absolute;
+  top: -38px;
+  left: calc(50% + 65px);
+  width: 152px;
+  height: 54px;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.vf-pricing-card__callout-label {
+  position: absolute;
+  top: -1px;
+  right: 0;
+  color: var(--vf-color-primary);
+  font-size: var(--vf-font-size-heading-sm);
+  font-weight: var(--vf-font-weight-medium);
+  line-height: var(--vf-line-height-heading-sm);
+  white-space: nowrap;
+}
+
+.vf-pricing-card__callout-arrow {
+  position: absolute;
+  top: 8px;
+  left: 0;
+  width: 59px;
+  height: 46px;
+}
