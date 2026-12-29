@@ -916,7 +916,21 @@
           }
         }
       ],
-      "liferay": {}
+      "liferay": {
+        "variants": {
+          "C13-V1": {
+            "feature": "information-card-contained-image",
+            "environment": "test",
+            "structureId": "16064071",
+            "templateId": "16064083",
+            "contentId": "16064099",
+            "pushedAt": "2026-12-29"
+          },
+          "C13-V2": {
+            "feature": "information-card-full-bleed-image"
+          }
+        }
+      }
     },
     {
       "id": "C14",
@@ -1581,6 +1595,150 @@
         }
       ],
       "liferay": {}
+    },
+    {
+      "id": "C25",
+      "name": "footer",
+      "title": "Footer",
+      "storybookTitle": "Components/Navigation/Footer",
+      "storyFile": "packages/components/src/components/footer/footer.stories.js",
+      "interactive": false,
+      "controls": [],
+      "contentArgs": [
+        "copyright"
+      ],
+      "defaultArgs": {
+        "copyright": "©  2026 Vodafone Egypt"
+      },
+      "variants": [
+        {
+          "id": "C25-V1",
+          "export": "Default",
+          "name": "Default",
+          "storyId": "components-navigation-footer--default",
+          "args": {}
+        }
+      ],
+      "liferay": {
+        "variants": {
+          "C25-V1": {
+            "feature": "footer",
+            "environment": "test",
+            "structureId": "16064015",
+            "templateId": "16064032",
+            "contentId": "16064038",
+            "pushedAt": "2026-12-29"
+          }
+        }
+      }
+    },
+    {
+      "id": "C26",
+      "name": "mega-menu",
+      "title": "Mega Menu",
+      "storybookTitle": "Components/Navigation/Mega Menu",
+      "storyFile": "packages/components/src/components/mega-menu/mega-menu.stories.js",
+      "interactive": true,
+      "controls": [
+        {
+          "arg": "menu",
+          "label": "menu",
+          "type": "inline-radio",
+          "options": [
+            "Mobile & Connectivity",
+            "Digital Solutions",
+            "Business Benefits"
+          ]
+        }
+      ],
+      "contentArgs": [
+        "promoTitle",
+        "promoDescription",
+        "promoButtonLabel"
+      ],
+      "defaultArgs": {
+        "menu": "Mobile & Connectivity",
+        "promoTitle": "Celebrate this Eid with Business Roaming plans",
+        "promoDescription": "This Eid, elevate your travel experience! Our Business Roaming plans are designed not just for your work needs but also to create unforgettable moments with your family. Celebrate together, no matter where your business takes you.",
+        "promoButtonLabel": "Upgrade your plan"
+      },
+      "variants": [
+        {
+          "id": "C26-V1",
+          "export": "Default",
+          "name": "Default",
+          "storyId": "components-navigation-mega-menu--default",
+          "args": {}
+        }
+      ],
+      "liferay": {}
+    },
+    {
+      "id": "C27",
+      "name": "top-navigation",
+      "title": "Top Navigation",
+      "storybookTitle": "Components/Navigation/Top Navigation",
+      "storyFile": "packages/components/src/components/top-navigation/top-navigation.stories.js",
+      "interactive": true,
+      "controls": [
+        {
+          "arg": "navigation",
+          "label": "navigation",
+          "type": "inline-radio",
+          "options": [
+            "home",
+            "about us"
+          ]
+        },
+        {
+          "arg": "variant",
+          "label": "variant",
+          "type": "inline-radio",
+          "options": [
+            "default",
+            "logged in",
+            "no navlinks"
+          ]
+        },
+        {
+          "arg": "showBreadcrumbs",
+          "label": "show breadcrumbs",
+          "type": "boolean"
+        },
+        {
+          "arg": "showCartNotification",
+          "label": "show cart notification",
+          "type": "boolean"
+        }
+      ],
+      "contentArgs": [],
+      "defaultArgs": {
+        "navigation": "home",
+        "variant": "default",
+        "showBreadcrumbs": false,
+        "showCartNotification": false
+      },
+      "variants": [
+        {
+          "id": "C27-V1",
+          "export": "Default",
+          "name": "Default",
+          "storyId": "components-navigation-top-navigation--default",
+          "args": {}
+        }
+      ],
+      "liferay": {
+        "variants": {
+          "C27-V1": {
+            "feature": "top-navigation",
+            "environment": "test",
+            "structureId": "16063939",
+            "templateId": "16063949",
+            "contentId": "16063955",
+            "pushedAt": "2026-12-29"
+          }
+        }
+      }
     }
   ]
 }

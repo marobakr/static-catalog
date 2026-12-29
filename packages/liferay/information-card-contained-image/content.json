@@ -1,0 +1,57 @@
+{
+  "contentStructureId": 16064071,
+  "title": "VF Information Card - Contained Image",
+  "title_i18n": {
+    "en_US": "VF Information Card - Contained Image"
+  },
+  "contentFields": [
+    {
+      "name": "VfInformationCardImage",
+      "repeatable": false,
+      "contentFieldValue": {
+        "image": {
+          "id": 16064087,
+          "contentUrl": "/documents/31803/15334376/information-card.png/9a028865-81cf-eb7f-8559-35fbee275e3c?version=1.0&t=1798535044486&download=true",
+          "contentType": "Document",
+          "fileExtension": "png",
+          "sizeInBytes": 159390,
+          "title": "information-card.png",
+          "description": ""
+        }
+      },
+      "nestedContentFields": []
+    },
+    {
+      "name": "VfInformationCardTitle",
+      "repeatable": false,
+      "contentFieldValue": {
+        "data": "Simple mobile and internet plans tailored for small teams"
+      },
+      "nestedContentFields": []
+    },
+    {
+      "name": "VfInformationCardDescription",
+      "repeatable": false,
+      "contentFieldValue": {
+        "data": "Give your employees the minutes, data, and extras they need while keeping everything on one simplified business account, with clear billing and built-in benefits."
+      },
+      "nestedContentFields": []
+    },
+    {
+      "name": "VfInformationCardCtaLabel",
+      "repeatable": false,
+      "contentFieldValue": {
+        "data": "Manage business plans"
+      },
+      "nestedContentFields": []
+    },
+    {
+      "name": "VfInformationCardCtaUrl",
+      "repeatable": false,
+      "contentFieldValue": {
+        "data": "#"
+      },
+      "nestedContentFields": []
+    }
+  ]
+}

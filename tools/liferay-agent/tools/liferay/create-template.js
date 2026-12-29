@@ -133,7 +133,10 @@ async function main() {
     throw new Error(`A template named "${name}" already exists (id ${existing.id}). Choose another --name.`);
   }
 
-  const { action, hidden } = scrapeForm(page.text);
+  const scraped = scrapeForm(page.text);
+  const hidden = scraped.hidden;
+  // The edit render can still carry the add action; posting it with an id silently creates a duplicate.
+  const action = updateId ? scraped.action.replace('%2Fjournal%2Fadd_ddm_template', '%2Fjournal%2Fupdate_ddm_template') : scraped.action;
 
   const form = {
     [`${NS}formDate`]: hidden.formDate || Date.now(),

@@ -1,0 +1,97 @@
+{
+  "contentStructureId": 16064015,
+  "title": "VF Footer - Default",
+  "title_i18n": {
+    "en_US": "VF Footer - Default"
+  },
+  "contentFields": [
+    {
+      "name": "Img",
+      "repeatable": false,
+      "contentFieldValue": {
+        "image": {
+          "id": 16063553,
+          "contentUrl": "/documents/31803/15334376/logo.svg/5e22b609-e6bf-763b-a749-5fa913839616?version=1.0&t=1798531011293&download=true",
+          "contentType": "Document",
+          "fileExtension": "svg",
+          "sizeInBytes": 926,
+          "title": "logo.svg",
+          "description": ""
+        }
+      },
+      "nestedContentFields": []
+    },
+    {
+      "name": "VfFooterCopyright",
+      "repeatable": false,
+      "contentFieldValue": {
+        "data": "© 2026 Vodafone Egypt"
+      },
+      "nestedContentFields": []
+    },
+    {
+      "name": "VfFooterLegalLink",
+      "repeatable": false,
+      "contentFieldValue": {
+        "data": "Contact Us"
+      },
+      "nestedContentFields": []
+    },
+    {
+      "name": "VfFooterLegalLinkUrl",
+      "repeatable": false,
+      "contentFieldValue": {
+        "data": "#"
+      },
+      "nestedContentFields": []
+    },
+    {
+      "name": "VfRootFooterLegalLink",
+      "repeatable": false,
+      "contentFieldValue": {
+        "data": "Switch to Business"
+      },
+      "nestedContentFields": []
+    },
+    {
+      "name": "VfRootFooterLegalLinkUrl",
+      "repeatable": false,
+      "contentFieldValue": {
+        "data": "#"
+      },
+      "nestedContentFields": []
+    },
+    {
+      "name": "VfRootFooterLegalLink2",
+      "repeatable": false,
+      "contentFieldValue": {
+        "data": "Terms & Conditions"
+      },
+      "nestedContentFields": []
+    },
+    {
+      "name": "VfRootFooterLegalLink2Url",
+      "repeatable": false,
+      "contentFieldValue": {
+        "data": "#"
+      },
+      "nestedContentFields": []
+    },
+    {
+      "name": "VfRootFooterLegalLink3",
+      "repeatable": false,
+      "contentFieldValue": {
+        "data": "Privacy Policy"
+      },
+      "nestedContentFields": []
+    },
+    {
+      "name": "VfRootFooterLegalLink3Url",
+      "repeatable": false,
+      "contentFieldValue": {
+        "data": "#"
+      },
+      "nestedContentFields": []
+    }
+  ]
+}

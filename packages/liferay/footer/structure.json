@@ -1,0 +1,600 @@
+{
+  "name": {
+    "en_US": "VF Footer - Default",
+    "ar_SA": ""
+  },
+  "description": {
+    "en_US": "",
+    "ar_SA": ""
+  },
+  "contentType": "journal",
+  "storageType": "default",
+  "defaultLanguageId": "en_US",
+  "availableLanguageIds": [
+    "en_US",
+    "ar_SA"
+  ],
+  "dataDefinitionFields": [
+    {
+      "name": "Img",
+      "fieldType": "image",
+      "label": {
+        "en_US": "Img",
+        "ar_SA": ""
+      },
+      "tip": {
+        "en_US": "",
+        "ar_SA": ""
+      },
+      "localizable": true,
+      "indexable": true,
+      "indexType": "keyword",
+      "readOnly": false,
+      "repeatable": false,
+      "required": false,
+      "showLabel": true,
+      "defaultValue": {
+        "en_US": "",
+        "ar_SA": ""
+      },
+      "nestedDataDefinitionFields": [],
+      "customProperties": {
+        "fieldReference": "Img",
+        "dataType": "image",
+        "labelAtStructureLevel": true,
+        "hideField": false,
+        "nativeField": false,
+        "visibilityExpression": "",
+        "tooltip": {
+          "en_US": "",
+          "ar_SA": ""
+        }
+      }
+    },
+    {
+      "name": "VfFooterCopyright",
+      "fieldType": "text",
+      "label": {
+        "en_US": "Vf Footer Copyright",
+        "ar_SA": ""
+      },
+      "tip": {
+        "en_US": "",
+        "ar_SA": ""
+      },
+      "localizable": true,
+      "indexable": true,
+      "indexType": "keyword",
+      "readOnly": false,
+      "repeatable": false,
+      "required": false,
+      "showLabel": true,
+      "defaultValue": {
+        "en_US": "",
+        "ar_SA": ""
+      },
+      "nestedDataDefinitionFields": [],
+      "customProperties": {
+        "fieldReference": "VfFooterCopyright",
+        "dataType": "string",
+        "labelAtStructureLevel": true,
+        "hideField": false,
+        "nativeField": false,
+        "visibilityExpression": "",
+        "tooltip": {
+          "en_US": "",
+          "ar_SA": ""
+        },
+        "displayStyle": "singleline",
+        "placeholder": {
+          "en_US": "",
+          "ar_SA": ""
+        },
+        "autocomplete": false,
+        "requireConfirmation": false,
+        "direction": [
+          "vertical"
+        ],
+        "options": {}
+      }
+    },
+    {
+      "name": "VfFooterLegalLink",
+      "fieldType": "text",
+      "label": {
+        "en_US": "Vf Footer Legal Link",
+        "ar_SA": ""
+      },
+      "tip": {
+        "en_US": "",
+        "ar_SA": ""
+      },
+      "localizable": true,
+      "indexable": true,
+      "indexType": "keyword",
+      "readOnly": false,
+      "repeatable": false,
+      "required": false,
+      "showLabel": true,
+      "defaultValue": {
+        "en_US": "",
+        "ar_SA": ""
+      },
+      "nestedDataDefinitionFields": [],
+      "customProperties": {
+        "fieldReference": "VfFooterLegalLink",
+        "dataType": "string",
+        "labelAtStructureLevel": true,
+        "hideField": false,
+        "nativeField": false,
+        "visibilityExpression": "",
+        "tooltip": {
+          "en_US": "",
+          "ar_SA": ""
+        },
+        "displayStyle": "singleline",
+        "placeholder": {
+          "en_US": "",
+          "ar_SA": ""
+        },
+        "autocomplete": false,
+        "requireConfirmation": false,
+        "direction": [
+          "vertical"
+        ],
+        "options": {}
+      }
+    },
+    {
+      "name": "VfFooterLegalLinkUrl",
+      "fieldType": "text",
+      "label": {
+        "en_US": "Vf Footer Legal Link link",
+        "ar_SA": ""
+      },
+      "tip": {
+        "en_US": "",
+        "ar_SA": ""
+      },
+      "localizable": true,
+      "indexable": true,
+      "indexType": "keyword",
+      "readOnly": false,
+      "repeatable": false,
+      "required": false,
+      "showLabel": true,
+      "defaultValue": {
+        "en_US": "",
+        "ar_SA": ""
+      },
+      "nestedDataDefinitionFields": [],
+      "customProperties": {
+        "fieldReference": "VfFooterLegalLinkUrl",
+        "dataType": "string",
+        "labelAtStructureLevel": true,
+        "hideField": false,
+        "nativeField": false,
+        "visibilityExpression": "",
+        "tooltip": {
+          "en_US": "",
+          "ar_SA": ""
+        },
+        "displayStyle": "singleline",
+        "placeholder": {
+          "en_US": "",
+          "ar_SA": ""
+        },
+        "autocomplete": false,
+        "requireConfirmation": false,
+        "direction": [
+          "vertical"
+        ],
+        "options": {}
+      }
+    },
+    {
+      "name": "VfRootFooterLegalLink",
+      "fieldType": "text",
+      "label": {
+        "en_US": "Vf Root Footer Legal Link",
+        "ar_SA": ""
+      },
+      "tip": {
+        "en_US": "",
+        "ar_SA": ""
+      },
+      "localizable": true,
+      "indexable": true,
+      "indexType": "keyword",
+      "readOnly": false,
+      "repeatable": false,
+      "required": false,
+      "showLabel": true,
+      "defaultValue": {
+        "en_US": "",
+        "ar_SA": ""
+      },
+      "nestedDataDefinitionFields": [],
+      "customProperties": {
+        "fieldReference": "VfRootFooterLegalLink",
+        "dataType": "string",
+        "labelAtStructureLevel": true,
+        "hideField": false,
+        "nativeField": false,
+        "visibilityExpression": "",
+        "tooltip": {
+          "en_US": "",
+          "ar_SA": ""
+        },
+        "displayStyle": "singleline",
+        "placeholder": {
+          "en_US": "",
+          "ar_SA": ""
+        },
+        "autocomplete": false,
+        "requireConfirmation": false,
+        "direction": [
+          "vertical"
+        ],
+        "options": {}
+      }
+    },
+    {
+      "name": "VfRootFooterLegalLinkUrl",
+      "fieldType": "text",
+      "label": {
+        "en_US": "Vf Root Footer Legal Link link",
+        "ar_SA": ""
+      },
+      "tip": {
+        "en_US": "",
+        "ar_SA": ""
+      },
+      "localizable": true,
+      "indexable": true,
+      "indexType": "keyword",
+      "readOnly": false,
+      "repeatable": false,
+      "required": false,
+      "showLabel": true,
+      "defaultValue": {
+        "en_US": "",
+        "ar_SA": ""
+      },
+      "nestedDataDefinitionFields": [],
+      "customProperties": {
+        "fieldReference": "VfRootFooterLegalLinkUrl",
+        "dataType": "string",
+        "labelAtStructureLevel": true,
+        "hideField": false,
+        "nativeField": false,
+        "visibilityExpression": "",
+        "tooltip": {
+          "en_US": "",
+          "ar_SA": ""
+        },
+        "displayStyle": "singleline",
+        "placeholder": {
+          "en_US": "",
+          "ar_SA": ""
+        },
+        "autocomplete": false,
+        "requireConfirmation": false,
+        "direction": [
+          "vertical"
+        ],
+        "options": {}
+      }
+    },
+    {
+      "name": "VfRootFooterLegalLink2",
+      "fieldType": "text",
+      "label": {
+        "en_US": "Vf Root Footer Legal Link",
+        "ar_SA": ""
+      },
+      "tip": {
+        "en_US": "",
+        "ar_SA": ""
+      },
+      "localizable": true,
+      "indexable": true,
+      "indexType": "keyword",
+      "readOnly": false,
+      "repeatable": false,
+      "required": false,
+      "showLabel": true,
+      "defaultValue": {
+        "en_US": "",
+        "ar_SA": ""
+      },
+      "nestedDataDefinitionFields": [],
+      "customProperties": {
+        "fieldReference": "VfRootFooterLegalLink2",
+        "dataType": "string",
+        "labelAtStructureLevel": true,
+        "hideField": false,
+        "nativeField": false,
+        "visibilityExpression": "",
+        "tooltip": {
+          "en_US": "",
+          "ar_SA": ""
+        },
+        "displayStyle": "singleline",
+        "placeholder": {
+          "en_US": "",
+          "ar_SA": ""
+        },
+        "autocomplete": false,
+        "requireConfirmation": false,
+        "direction": [
+          "vertical"
+        ],
+        "options": {}
+      }
+    },
+    {
+      "name": "VfRootFooterLegalLink2Url",
+      "fieldType": "text",
+      "label": {
+        "en_US": "Vf Root Footer Legal Link link",
+        "ar_SA": ""
+      },
+      "tip": {
+        "en_US": "",
+        "ar_SA": ""
+      },
+      "localizable": true,
+      "indexable": true,
+      "indexType": "keyword",
+      "readOnly": false,
+      "repeatable": false,
+      "required": false,
+      "showLabel": true,
+      "defaultValue": {
+        "en_US": "",
+        "ar_SA": ""
+      },
+      "nestedDataDefinitionFields": [],
+      "customProperties": {
+        "fieldReference": "VfRootFooterLegalLink2Url",
+        "dataType": "string",
+        "labelAtStructureLevel": true,
+        "hideField": false,
+        "nativeField": false,
+        "visibilityExpression": "",
+        "tooltip": {
+          "en_US": "",
+          "ar_SA": ""
+        },
+        "displayStyle": "singleline",
+        "placeholder": {
+          "en_US": "",
+          "ar_SA": ""
+        },
+        "autocomplete": false,
+        "requireConfirmation": false,
+        "direction": [
+          "vertical"
+        ],
+        "options": {}
+      }
+    },
+    {
+      "name": "VfRootFooterLegalLink3",
+      "fieldType": "text",
+      "label": {
+        "en_US": "Vf Root Footer Legal Link",
+        "ar_SA": ""
+      },
+      "tip": {
+        "en_US": "",
+        "ar_SA": ""
+      },
+      "localizable": true,
+      "indexable": true,
+      "indexType": "keyword",
+      "readOnly": false,
+      "repeatable": false,
+      "required": false,
+      "showLabel": true,
+      "defaultValue": {
+        "en_US": "",
+        "ar_SA": ""
+      },
+      "nestedDataDefinitionFields": [],
+      "customProperties": {
+        "fieldReference": "VfRootFooterLegalLink3",
+        "dataType": "string",
+        "labelAtStructureLevel": true,
+        "hideField": false,
+        "nativeField": false,
+        "visibilityExpression": "",
+        "tooltip": {
+          "en_US": "",
+          "ar_SA": ""
+        },
+        "displayStyle": "singleline",
+        "placeholder": {
+          "en_US": "",
+          "ar_SA": ""
+        },
+        "autocomplete": false,
+        "requireConfirmation": false,
+        "direction": [
+          "vertical"
+        ],
+        "options": {}
+      }
+    },
+    {
+      "name": "VfRootFooterLegalLink3Url",
+      "fieldType": "text",
+      "label": {
+        "en_US": "Vf Root Footer Legal Link link",
+        "ar_SA": ""
+      },
+      "tip": {
+        "en_US": "",
+        "ar_SA": ""
+      },
+      "localizable": true,
+      "indexable": true,
+      "indexType": "keyword",
+      "readOnly": false,
+      "repeatable": false,
+      "required": false,
+      "showLabel": true,
+      "defaultValue": {
+        "en_US": "",
+        "ar_SA": ""
+      },
+      "nestedDataDefinitionFields": [],
+      "customProperties": {
+        "fieldReference": "VfRootFooterLegalLink3Url",
+        "dataType": "string",
+        "labelAtStructureLevel": true,
+        "hideField": false,
+        "nativeField": false,
+        "visibilityExpression": "",
+        "tooltip": {
+          "en_US": "",
+          "ar_SA": ""
+        },
+        "displayStyle": "singleline",
+        "placeholder": {
+          "en_US": "",
+          "ar_SA": ""
+        },
+        "autocomplete": false,
+        "requireConfirmation": false,
+        "direction": [
+          "vertical"
+        ],
+        "options": {}
+      }
+    }
+  ],
+  "defaultDataLayout": {
+    "name": {
+      "en_US": "VF Footer - Default",
+      "ar_SA": ""
+    },
+    "paginationMode": "single-page",
+    "dataRules": [],
+    "dataLayoutPages": [
+      {
+        "title": {
+          "en_US": "",
+          "ar_SA": ""
+        },
+        "description": {
+          "en_US": "",
+          "ar_SA": ""
+        },
+        "dataLayoutRows": [
+          {
+            "dataLayoutColumns": [
+              {
+                "columnSize": 12,
+                "fieldNames": [
+                  "Img"
+                ]
+              }
+            ]
+          },
+          {
+            "dataLayoutColumns": [
+              {
+                "columnSize": 12,
+                "fieldNames": [
+                  "VfFooterCopyright"
+                ]
+              }
+            ]
+          },
+          {
+            "dataLayoutColumns": [
+              {
+                "columnSize": 12,
+                "fieldNames": [
+                  "VfFooterLegalLink"
+                ]
+              }
+            ]
+          },
+          {
+            "dataLayoutColumns": [
+              {
+                "columnSize": 12,
+                "fieldNames": [
+                  "VfFooterLegalLinkUrl"
+                ]
+              }
+            ]
+          },
+          {
+            "dataLayoutColumns": [
+              {
+                "columnSize": 12,
+                "fieldNames": [
+                  "VfRootFooterLegalLink"
+                ]
+              }
+            ]
+          },
+          {
+            "dataLayoutColumns": [
+              {
+                "columnSize": 12,
+                "fieldNames": [
+                  "VfRootFooterLegalLinkUrl"
+                ]
+              }
+            ]
+          },
+          {
+            "dataLayoutColumns": [
+              {
+                "columnSize": 12,
+                "fieldNames": [
+                  "VfRootFooterLegalLink2"
+                ]
+              }
+            ]
+          },
+          {
+            "dataLayoutColumns": [
+              {
+                "columnSize": 12,
+                "fieldNames": [
+                  "VfRootFooterLegalLink2Url"
+                ]
+              }
+            ]
+          },
+          {
+            "dataLayoutColumns": [
+              {
+                "columnSize": 12,
+                "fieldNames": [
+                  "VfRootFooterLegalLink3"
+                ]
+              }
+            ]
+          },
+          {
+            "dataLayoutColumns": [
+              {
+                "columnSize": 12,
+                "fieldNames": [
+                  "VfRootFooterLegalLink3Url"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

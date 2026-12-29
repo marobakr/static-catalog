@@ -219,6 +219,7 @@ function extract(root, opts) {
       const { name, label } = uniqueName(baseWords, ancestorWords);
       const nested = [];
       walkChildren(group ? group[0] : node, nested, mergeWords(ancestorWords, baseWords));
+      if (group && nested.length) pushHref(group[0], nested, mergeWords(ancestorWords, baseWords));
 
       if (nested.length) {
         push(
@@ -289,6 +290,7 @@ function extract(root, opts) {
     }
 
     walkChildren(node, sink, kids.length > 1 ? ancestorWords : mergeWords(ancestorWords, ownWords));
+    pushHref(node, sink, ancestorWords);
   }
 
   /** A background image is a field of its own, so the element can still carry children. */
@@ -343,6 +345,23 @@ function extract(root, opts) {
     push(sink, url, node);
   }
 
+  /** A link whose content is other elements (label + icon) still needs an editable destination. */
+  function pushHref(node, sink, ancestorWords) {
+    if (node.tag !== 'a' || !('href' in node.attrs)) return;
+    const { name, label } = uniqueName([...nameWords(node), 'url'], ancestorWords);
+    const url = {
+      name,
+      label,
+      type: 'text',
+      required: false,
+      repeatable: false,
+      sample: node.attrs.href || undefined,
+    };
+    Object.defineProperty(url, 'linkUrl', { value: true, enumerable: false });
+    Object.defineProperty(url, 'anchorHref', { value: true, enumerable: false });
+    push(sink, url, node);
+  }
+
   function walkChildren(node, sink, ancestorWords) {
     siblingRuns(node).forEach((run) => {
       if ('data-lfr-ignore' in run[0].attrs) return;
@@ -370,6 +389,7 @@ function extract(root, opts) {
     const nested = [];
     pushBackground(first, nested, mergeWords(ancestorWords, baseWords));
     walkChildren(first, nested, mergeWords(ancestorWords, baseWords));
+    if (nested.length) pushHref(first, nested, mergeWords(ancestorWords, baseWords));
 
     if (nested.length) {
       push(

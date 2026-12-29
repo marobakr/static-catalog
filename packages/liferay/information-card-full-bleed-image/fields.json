@@ -1,0 +1,53 @@
+{
+  "feature": "information-card-full-bleed-image",
+  "source": "../../packages/liferay/information-card-full-bleed-image/source.html",
+  "structureName": "VF Information Card - Full Bleed Image",
+  "contentType": "journal",
+  "defaultLanguageId": "en_US",
+  "availableLanguageIds": [
+    "en_US",
+    "ar_SA"
+  ],
+  "fields": [
+    {
+      "name": "VfInformationCardImage",
+      "label": "Vf Information Card Image",
+      "type": "image",
+      "required": false,
+      "repeatable": false,
+      "sample": "images/full-bleed-image.jpg"
+    },
+    {
+      "name": "VfInformationCardTitle",
+      "label": "Vf Information Card Title",
+      "type": "text",
+      "required": false,
+      "repeatable": false,
+      "sample": "Plans for every team"
+    },
+    {
+      "name": "VfInformationCardDescription",
+      "label": "Vf Information Card Description",
+      "type": "text",
+      "required": false,
+      "repeatable": false,
+      "sample": "Choose from flexible business plans like Business Flex and RED Business to match how your teams work."
+    },
+    {
+      "name": "VfInformationCardCtaLabel",
+      "label": "Vf Information Card Cta Label",
+      "type": "text",
+      "required": false,
+      "repeatable": false,
+      "sample": "View Mobile Plans"
+    },
+    {
+      "name": "VfInformationCardCtaUrl",
+      "label": "Vf Information Card Cta Url",
+      "type": "text",
+      "required": false,
+      "repeatable": false,
+      "sample": "#"
+    }
+  ]
+}

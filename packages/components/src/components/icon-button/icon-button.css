@@ -5,6 +5,7 @@
  * size:    sm (32) | md (40, default) | lg (48) | xl (64)
  * state:   default | hover | pressed | disabled
  * Figma combinations: neutral × all styles, accent filled, destructive filled / outlined / ghost, secondary filled.
+ * `--on-dark` is the ghost button on dark surfaces. Set `--vf-icon-button-icon` on `__icon` to swap the glyph.
  */
 .vf-icon-button {
   --_size: 40px;
@@ -40,8 +41,14 @@
   width: 20px;
   height: 20px;
   background-color: currentColor;
-  -webkit-mask: url("./close.svg") center / contain no-repeat;
-  mask: url("./close.svg") center / contain no-repeat;
+  -webkit-mask: var(--vf-icon-button-icon, url("./close.svg")) center / contain no-repeat;
+  mask: var(--vf-icon-button-icon, url("./close.svg")) center / contain no-repeat;
+}
+
+.vf-icon-button--on-dark {
+  --_color: var(--vf-color-text-on-dark);
+  --_hover-bg: var(--vf-color-white-alpha-8);
+  --_pressed-bg: var(--vf-button-transparent-border);
 }
 
 /* Sizes */

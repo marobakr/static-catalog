@@ -39,15 +39,30 @@ function indentOf(depth) {
   return '\t'.repeat(depth);
 }
 
+/** Static markup for a data-lfr-ignore subtree, text and elements in their original order. */
+function serialize(node) {
+  if (node.tag === '#text') return node.text || '';
+  if (VOID_ELEMENTS.has(node.tag)) return openTag(node);
+  return `${openTag(node)}${(node.children || []).map(serialize).join('')}</${node.tag}>`;
+}
+
 function generate(root, fields) {
   const byNode = new Map();
+  const hrefByNode = new Map();
   (function index(list) {
     list.forEach((f) => {
       // A link's url field shares the <a>; the text field is the one that renders it.
       if (f.node && !f.linkUrl) byNode.set(f.node, f);
+      // A link wrapping other elements renders its url on the <a> itself.
+      if (f.node && f.anchorHref) hrefByNode.set(f.node, f);
       if (f.fields) index(f.fields);
     });
   })(fields);
+
+  const hrefOf = (node, scope) => {
+    const f = hrefByNode.get(node);
+    return f ? { href: `\${${pathFor(scope, f.name)}.getData()}` } : {};
+  };
 
   const out = [];
 
@@ -91,6 +106,12 @@ function generate(root, fields) {
     }
     if (SKIP_TAGS.has(node.tag)) return;
 
+    // Ignored subtrees are not fields, so they are emitted verbatim (mixed text + elements kept).
+    if (node.attrs && 'data-lfr-ignore' in node.attrs) {
+      out.push(`${indentOf(depth)}<#noparse>${serialize(node)}</#noparse>`);
+      return;
+    }
+
     const field = byNode.get(node);
     const pad = indentOf(depth);
 
@@ -102,7 +123,7 @@ function generate(root, fields) {
         `$1$2${expr}$2$4`
       );
       const kids = childrenToEmit(node);
-      out.push(`${pad}${openTag(node, { style })}`);
+      out.push(`${pad}${openTag(node, { style, ...hrefOf(node, scope) })}`);
       kids.forEach((k) => emit(k, scope, depth + 1));
       out.push(`${pad}</${node.tag}>`);
       return;
@@ -135,7 +156,7 @@ function generate(root, fields) {
 
       // The fieldset came from a run of identical siblings, so the node is the repetition itself.
       out.push(`${pad}<#list ${pathFor(scope, field.name)}.getSiblings() as ${loopVar}>`);
-      out.push(`${pad}\t${openTag(node)}`);
+      out.push(`${pad}\t${openTag(node, hrefOf(node, loopVar))}`);
       childrenToEmit(node).forEach((k) => emit(k, loopVar, depth + 2));
       out.push(`${pad}\t</${node.tag}>`);
       out.push(`${pad}</#list>`);
@@ -148,12 +169,12 @@ function generate(root, fields) {
       return;
     }
     if (!kids.length) {
-      out.push(`${pad}${openTag(node)}${ownText(node)}</${node.tag}>`);
+      out.push(`${pad}${openTag(node, hrefOf(node, scope))}${ownText(node)}</${node.tag}>`);
       return;
     }
 
     // When the children are repetitions of one repeatable field, the loop replaces them all.
-    out.push(`${pad}${openTag(node)}`);
+    out.push(`${pad}${openTag(node, hrefOf(node, scope))}`);
     childrenToEmit(node).forEach((k) => emit(k, scope, depth + 1));
     out.push(`${pad}</${node.tag}>`);
   }

@@ -1,0 +1,38 @@
+{
+  "feature": "top-navigation",
+  "source": "../../packages/liferay/top-navigation/source.html",
+  "structureName": "VF Top Navigation v2",
+  "contentType": "journal",
+  "defaultLanguageId": "en_US",
+  "availableLanguageIds": [
+    "en_US",
+    "ar_SA"
+  ],
+  "fields": [
+    {
+      "name": "VfTopNavigationSecondaryLink",
+      "label": "Vf Top Navigation Secondary Link",
+      "type": "text",
+      "required": false,
+      "repeatable": true,
+      "occurrences": 5,
+      "sample": "Personal"
+    },
+    {
+      "name": "Img",
+      "label": "Img",
+      "type": "image",
+      "required": false,
+      "repeatable": false,
+      "sample": "images/logo.svg"
+    },
+    {
+      "name": "VfButtonPrimary",
+      "label": "Vf Button Primary",
+      "type": "text",
+      "required": false,
+      "repeatable": false,
+      "sample": "Login"
+    }
+  ]
+}

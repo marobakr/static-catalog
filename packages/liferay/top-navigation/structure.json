@@ -1,0 +1,201 @@
+{
+  "name": {
+    "en_US": "VF Top Navigation v2",
+    "ar_SA": ""
+  },
+  "description": {
+    "en_US": "",
+    "ar_SA": ""
+  },
+  "contentType": "journal",
+  "storageType": "default",
+  "defaultLanguageId": "en_US",
+  "availableLanguageIds": [
+    "en_US",
+    "ar_SA"
+  ],
+  "dataDefinitionFields": [
+    {
+      "name": "VfTopNavigationSecondaryLink",
+      "fieldType": "text",
+      "label": {
+        "en_US": "Vf Top Navigation Secondary Link",
+        "ar_SA": ""
+      },
+      "tip": {
+        "en_US": "",
+        "ar_SA": ""
+      },
+      "localizable": true,
+      "indexable": true,
+      "indexType": "keyword",
+      "readOnly": false,
+      "repeatable": true,
+      "required": false,
+      "showLabel": true,
+      "defaultValue": {
+        "en_US": "",
+        "ar_SA": ""
+      },
+      "nestedDataDefinitionFields": [],
+      "customProperties": {
+        "fieldReference": "VfTopNavigationSecondaryLink",
+        "dataType": "string",
+        "labelAtStructureLevel": true,
+        "hideField": false,
+        "nativeField": false,
+        "visibilityExpression": "",
+        "tooltip": {
+          "en_US": "",
+          "ar_SA": ""
+        },
+        "displayStyle": "singleline",
+        "placeholder": {
+          "en_US": "",
+          "ar_SA": ""
+        },
+        "autocomplete": false,
+        "requireConfirmation": false,
+        "direction": [
+          "vertical"
+        ],
+        "options": {}
+      }
+    },
+    {
+      "name": "Img",
+      "fieldType": "image",
+      "label": {
+        "en_US": "Img",
+        "ar_SA": ""
+      },
+      "tip": {
+        "en_US": "",
+        "ar_SA": ""
+      },
+      "localizable": true,
+      "indexable": true,
+      "indexType": "keyword",
+      "readOnly": false,
+      "repeatable": false,
+      "required": false,
+      "showLabel": true,
+      "defaultValue": {
+        "en_US": "",
+        "ar_SA": ""
+      },
+      "nestedDataDefinitionFields": [],
+      "customProperties": {
+        "fieldReference": "Img",
+        "dataType": "image",
+        "labelAtStructureLevel": true,
+        "hideField": false,
+        "nativeField": false,
+        "visibilityExpression": "",
+        "tooltip": {
+          "en_US": "",
+          "ar_SA": ""
+        }
+      }
+    },
+    {
+      "name": "VfButtonPrimary",
+      "fieldType": "text",
+      "label": {
+        "en_US": "Vf Button Primary",
+        "ar_SA": ""
+      },
+      "tip": {
+        "en_US": "",
+        "ar_SA": ""
+      },
+      "localizable": true,
+      "indexable": true,
+      "indexType": "keyword",
+      "readOnly": false,
+      "repeatable": false,
+      "required": false,
+      "showLabel": true,
+      "defaultValue": {
+        "en_US": "",
+        "ar_SA": ""
+      },
+      "nestedDataDefinitionFields": [],
+      "customProperties": {
+        "fieldReference": "VfButtonPrimary",
+        "dataType": "string",
+        "labelAtStructureLevel": true,
+        "hideField": false,
+        "nativeField": false,
+        "visibilityExpression": "",
+        "tooltip": {
+          "en_US": "",
+          "ar_SA": ""
+        },
+        "displayStyle": "singleline",
+        "placeholder": {
+          "en_US": "",
+          "ar_SA": ""
+        },
+        "autocomplete": false,
+        "requireConfirmation": false,
+        "direction": [
+          "vertical"
+        ],
+        "options": {}
+      }
+    }
+  ],
+  "defaultDataLayout": {
+    "name": {
+      "en_US": "VF Top Navigation v2",
+      "ar_SA": ""
+    },
+    "paginationMode": "single-page",
+    "dataRules": [],
+    "dataLayoutPages": [
+      {
+        "title": {
+          "en_US": "",
+          "ar_SA": ""
+        },
+        "description": {
+          "en_US": "",
+          "ar_SA": ""
+        },
+        "dataLayoutRows": [
+          {
+            "dataLayoutColumns": [
+              {
+                "columnSize": 12,
+                "fieldNames": [
+                  "VfTopNavigationSecondaryLink"
+                ]
+              }
+            ]
+          },
+          {
+            "dataLayoutColumns": [
+              {
+                "columnSize": 12,
+                "fieldNames": [
+                  "Img"
+                ]
+              }
+            ]
+          },
+          {
+            "dataLayoutColumns": [
+              {
+                "columnSize": 12,
+                "fieldNames": [
+                  "VfButtonPrimary"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

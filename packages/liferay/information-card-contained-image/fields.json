@@ -1,0 +1,53 @@
+{
+  "feature": "information-card-contained-image",
+  "source": "../../packages/liferay/information-card-contained-image/source.html",
+  "structureName": "VF Information Card - Contained Image",
+  "contentType": "journal",
+  "defaultLanguageId": "en_US",
+  "availableLanguageIds": [
+    "en_US",
+    "ar_SA"
+  ],
+  "fields": [
+    {
+      "name": "VfInformationCardImage",
+      "label": "Vf Information Card Image",
+      "type": "image",
+      "required": false,
+      "repeatable": false,
+      "sample": "images/information-card.png"
+    },
+    {
+      "name": "VfInformationCardTitle",
+      "label": "Vf Information Card Title",
+      "type": "text",
+      "required": false,
+      "repeatable": false,
+      "sample": "Simple mobile and internet plans tailored for small teams"
+    },
+    {
+      "name": "VfInformationCardDescription",
+      "label": "Vf Information Card Description",
+      "type": "text",
+      "required": false,
+      "repeatable": false,
+      "sample": "Give your employees the minutes, data, and extras they need while keeping everything on one simplified business account,"
+    },
+    {
+      "name": "VfInformationCardCtaLabel",
+      "label": "Vf Information Card Cta Label",
+      "type": "text",
+      "required": false,
+      "repeatable": false,
+      "sample": "Manage business plans"
+    },
+    {
+      "name": "VfInformationCardCtaUrl",
+      "label": "Vf Information Card Cta Url",
+      "type": "text",
+      "required": false,
+      "repeatable": false,
+      "sample": "#"
+    }
+  ]
+}

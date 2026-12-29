@@ -104,30 +104,66 @@ function buildCss(files) {
     .join('\n');
 }
 
+/** Component JS files whose init*() the story imports (e.g. top-navigation also needs mega-menu + segmented-tabs). */
+function storyInitFiles(component) {
+  const src = readFileSync(resolve(REPO_ROOT, component.storyFile), 'utf8');
+  const files = [...src.matchAll(/^import\s*\{[^}]*\binit\w+[^}]*\}\s*from\s*['"](.+?\.js)['"]/gm)].map((m) =>
+    resolve(REPO_ROOT, dirname(component.storyFile), m[1])
+  );
+  const own = resolve(COMPONENTS_ROOT, 'src', 'components', component.name, `${component.name}.js`);
+  return files.length ? [...new Set(files)] : existsSync(own) ? [own] : [];
+}
+
 /**
- * Inline init script for interactive components: the component's JS (dependency-free) in an IIFE,
- * initialized only on the .vf-root right before the script. Kept in the template via data-lfr-keep.
+ * Inline init script for interactive components: every component JS the story initializes (dependency-free),
+ * each in its own scope, initialized only on the .vf-root right before the script. Kept in the template via data-lfr-keep.
  */
-function initScript(name) {
-  const file = resolve(COMPONENTS_ROOT, 'src', 'components', name, `${name}.js`);
-  if (!existsSync(file)) return '';
-  const src = readFileSync(file, 'utf8');
-  if (/^\s*import\s/m.test(src)) throw new Error(`${repoPath(file)} has imports; inline init scripts need dependency-free component JS.`);
-  const fn = src.match(/export\s+function\s+(init\w+)/)?.[1];
-  if (!fn) throw new Error(`${repoPath(file)} exports no init<Name>() function.`);
-  const body = src.replace(/^export\s+/gm, '').trim();
-  return `<script data-lfr-keep>
-(function () {
-${body}
+function initScript(component) {
+  const parts = storyInitFiles(component).map((file) => {
+    const src = readFileSync(file, 'utf8');
+    if (/^\s*import\s/m.test(src)) throw new Error(`${repoPath(file)} has imports; inline init scripts need dependency-free component JS.`);
+    const fn = src.match(/export\s+function\s+(init\w+)/)?.[1];
+    if (!fn) throw new Error(`${repoPath(file)} exports no init<Name>() function.`);
+    const body = src
+      .replace(/^export\s+/gm, '')
+      .replace(/^\s*\/\/.*$/gm, '')
+      .trim();
+    return `/* ${repoPath(file)} */\n(function () {\n${body}\n${fn}(root);\n})();`;
+  });
+  if (!parts.length) return '';
+  const code = `(function () {
 var script = document.currentScript;
 var root = (script && script.previousElementSibling) || document;
-${fn}(root);
-})();
-</script>`;
+${parts.join('\n')}
+})();`;
+  // Liferay collapses newlines in rendered web content, so the script must still parse as one line.
+  try {
+    new Function(code.replace(/\s*\n\s*/g, ' '));
+  } catch (e) {
+    throw new Error(`Inline script for ${component.name} breaks when newlines are collapsed (as Liferay renders it): ${e.message}`);
+  }
+  return `<script data-lfr-keep>\n${code}\n</script>`;
 }
 
 /** Drops state left by running init*() during render (e.g. data-vf-accordion-init) so the page JS re-initializes. */
 const stripRuntimeState = (html) => html.replace(/\sdata-vf-[a-z-]+-init="[^"]*"/g, '');
+
+/** Marks elements matching the story's `parameters.liferay.ignore` selectors with data-lfr-ignore (kept as static markup, not fields). */
+function markIgnored(html, selectors = []) {
+  if (!selectors.length) return html;
+  const tpl = document.createElement('template');
+  tpl.innerHTML = html;
+  selectors.forEach((sel) => tpl.content.querySelectorAll(sel).forEach((el) => el.setAttribute('data-lfr-ignore', '')));
+  return tpl.innerHTML;
+}
+
+const ASSET_URL_ONLY = new RegExp(`^${ASSET_URL.source}$`);
+
+/** CSS custom property icons in inline styles (e.g. --vf-mega-menu-icon: url(...)) are inlined like CSS icons: not editable fields. */
+const inlineStyleIcons = (html) =>
+  html.replace(/(--[\w-]+:\s*url\(\s*['"]?)([^'")\s]+)(['"]?\s*\))/g, (m, open, url, close) =>
+    ASSET_URL_ONLY.test(url) ? `${open}${dataUri(assetPath(url))}${close}` : m
+  );
 
 await openStories();
 const results = [];
@@ -138,11 +174,12 @@ try {
   const unknown = Object.keys(opts.set).filter((k) => !knownArgs.has(k));
   if (unknown.length) throw new Error(`Unknown arg(s) for ${component.name}: ${unknown.join(', ')}. Known: ${[...knownArgs].join(', ')}`);
   const css = buildCss([TOKENS, BASE, ...storyCss(component.storyFile)]);
-  const script = component.interactive ? initScript(component.name) : '';
+  const script = component.interactive ? initScript(component) : '';
 
   for (const v of wanted) {
     const story = stories.find((s) => s.exportName === v.export).story;
-    const html = stripRuntimeState(renderStory(meta, story, opts.set).html);
+    const ignore = { ...meta.parameters?.liferay, ...story.parameters?.liferay }.ignore;
+    const html = inlineStyleIcons(stripRuntimeState(markIgnored(renderStory(meta, story, opts.set).html, ignore)));
     const feature = featureName(v);
     const dir = resolve(OUT_ROOT, feature);
     rmSync(resolve(dir, 'images'), { recursive: true, force: true });

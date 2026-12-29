@@ -1,0 +1,73 @@
+{
+  "contentStructureId": 16063939,
+  "title": "VF Top Navigation v2",
+  "title_i18n": {
+    "en_US": "VF Top Navigation v2"
+  },
+  "contentFields": [
+    {
+      "name": "VfTopNavigationSecondaryLink",
+      "repeatable": true,
+      "contentFieldValue": {
+        "data": "Personal"
+      },
+      "nestedContentFields": []
+    },
+    {
+      "name": "VfTopNavigationSecondaryLink",
+      "repeatable": true,
+      "contentFieldValue": {
+        "data": "Business"
+      },
+      "nestedContentFields": []
+    },
+    {
+      "name": "VfTopNavigationSecondaryLink",
+      "repeatable": true,
+      "contentFieldValue": {
+        "data": "Network Coverage Map"
+      },
+      "nestedContentFields": []
+    },
+    {
+      "name": "VfTopNavigationSecondaryLink",
+      "repeatable": true,
+      "contentFieldValue": {
+        "data": "Vodafone Egypt Foundation"
+      },
+      "nestedContentFields": []
+    },
+    {
+      "name": "VfTopNavigationSecondaryLink",
+      "repeatable": true,
+      "contentFieldValue": {
+        "data": "About Us"
+      },
+      "nestedContentFields": []
+    },
+    {
+      "name": "Img",
+      "repeatable": false,
+      "contentFieldValue": {
+        "image": {
+          "id": 16063553,
+          "contentUrl": "/documents/31803/15334376/logo.svg/5e22b609-e6bf-763b-a749-5fa913839616?version=1.0&t=1798531011293&download=true",
+          "contentType": "Document",
+          "fileExtension": "svg",
+          "sizeInBytes": 926,
+          "title": "logo.svg",
+          "description": ""
+        }
+      },
+      "nestedContentFields": []
+    },
+    {
+      "name": "VfButtonPrimary",
+      "repeatable": false,
+      "contentFieldValue": {
+        "data": "Login"
+      },
+      "nestedContentFields": []
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "feature": "footer",
+  "source": "../../packages/liferay/footer/source.html",
+  "structureName": "VF Footer - Default",
+  "contentType": "journal",
+  "defaultLanguageId": "en_US",
+  "availableLanguageIds": [
+    "en_US",
+    "ar_SA"
+  ],
+  "fields": [
+    {
+      "name": "Img",
+      "label": "Img",
+      "type": "image",
+      "required": false,
+      "repeatable": false,
+      "sample": "images/logo.svg"
+    },
+    {
+      "name": "VfFooterCopyright",
+      "label": "Vf Footer Copyright",
+      "type": "text",
+      "required": false,
+      "repeatable": false,
+      "sample": "© 2026 Vodafone Egypt"
+    },
+    {
+      "name": "VfFooterLegalLink",
+      "label": "Vf Footer Legal Link",
+      "type": "text",
+      "required": false,
+      "repeatable": false,
+      "sample": "Contact Us"
+    },
+    {
+      "name": "VfFooterLegalLinkUrl",
+      "label": "Vf Footer Legal Link link",
+      "type": "text",
+      "required": false,
+      "repeatable": false,
+      "sample": "#"
+    },
+    {
+      "name": "VfRootFooterLegalLink",
+      "label": "Vf Root Footer Legal Link",
+      "type": "text",
+      "required": false,
+      "repeatable": false,
+      "sample": "Switch to Business"
+    },
+    {
+      "name": "VfRootFooterLegalLinkUrl",
+      "label": "Vf Root Footer Legal Link link",
+      "type": "text",
+      "required": false,
+      "repeatable": false,
+      "sample": "#"
+    },
+    {
+      "name": "VfRootFooterLegalLink2",
+      "label": "Vf Root Footer Legal Link",
+      "type": "text",
+      "required": false,
+      "repeatable": false,
+      "sample": "Terms & Conditions"
+    },
+    {
+      "name": "VfRootFooterLegalLink2Url",
+      "label": "Vf Root Footer Legal Link link",
+      "type": "text",
+      "required": false,
+      "repeatable": false,
+      "sample": "#"
+    },
+    {
+      "name": "VfRootFooterLegalLink3",
+      "label": "Vf Root Footer Legal Link",
+      "type": "text",
+      "required": false,
+      "repeatable": false,
+      "sample": "Privacy Policy"
+    },
+    {
+      "name": "VfRootFooterLegalLink3Url",
+      "label": "Vf Root Footer Legal Link link",
+      "type": "text",
+      "required": false,
+      "repeatable": false,
+      "sample": "#"
+    }
+  ]
+}
