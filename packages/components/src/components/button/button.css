@@ -170,3 +170,38 @@
   mask-image: url("./microphone.svg");
   transform: none;
 }
+
+/*
+ * Leftover for Tailwind button markup: overlay hover/pressed and story-forced states.
+ * Layout, color, size, and disabled visuals live on the utility classes.
+ */
+[data-vf-button] {
+  --_overlay: transparent;
+  --_overlay-hover: var(--vf-button-overlay-hover);
+  --_overlay-pressed: var(--vf-button-overlay-pressed);
+  background-image: linear-gradient(var(--_overlay), var(--_overlay));
+}
+[data-vf-button]:hover,
+[data-vf-button].is-hover {
+  --_overlay: var(--_overlay-hover);
+}
+[data-vf-button]:active,
+[data-vf-button].is-pressed {
+  --_overlay: var(--_overlay-pressed);
+}
+[data-vf-button][data-variant="transparent"] {
+  --_overlay-hover: transparent;
+  --_overlay-pressed: transparent;
+}
+[data-vf-button][data-variant="destructive"] {
+  --_overlay-hover: var(--vf-button-destructive-hover);
+  --_overlay-pressed: var(--vf-button-destructive-pressed);
+}
+[data-vf-button][data-on-dark] {
+  --_overlay-hover: rgb(255 255 255 / 0.08);
+  --_overlay-pressed: rgb(255 255 255 / 0.12);
+}
+[data-vf-button]:disabled,
+[data-vf-button][aria-disabled="true"] {
+  --_overlay: transparent;
+}

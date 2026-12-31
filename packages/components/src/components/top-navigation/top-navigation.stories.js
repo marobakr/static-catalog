@@ -23,7 +23,7 @@ const secondaryLinkClass = `shrink-0 py-1 text-inherit no-underline whitespace-n
 const mainLinkClass = `inline-flex shrink-0 cursor-pointer items-center gap-1 border-0 bg-transparent px-2 py-1 text-inherit no-underline whitespace-nowrap [font:inherit] ${focusClass}`;
 
 const toolHtml = (label, icon, extra = '') =>
-  `<button type="button" class="vf-icon-button vf-icon-button--ghost vf-icon-button--on-dark relative" aria-label="${label}"><span class="vf-icon-button__icon" aria-hidden="true" style="--vf-icon-button-icon: url('${icon.replace(/'/g, '%27')}')"></span>${extra}</button>`;
+  `<button type="button" class="relative inline-flex size-10 shrink-0 items-center justify-center rounded-[12px] border border-transparent bg-transparent p-0 text-[color:var(--vf-color-text-on-dark)] cursor-pointer hover:bg-[var(--vf-color-white-alpha-8)] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[color:var(--vf-color-focus)]" data-vf-icon-button data-style="ghost" aria-label="${label}"><span class="vf-icon-button__icon" aria-hidden="true" style="--vf-icon-button-icon: url('${icon.replace(/'/g, '%27')}')"></span>${extra}</button>`;
 
 const menuId = (i) => `top-navigation-menu-${i}`;
 
@@ -42,14 +42,14 @@ const linksHtml = (navigation) =>
 const actionsHtml = (variant, showCartNotification) => {
   if (variant === 'no navlinks')
     return `
-      <div class="vf-segmented-tabs vf-segmented-tabs--on-dark vf-top-navigation__language" role="tablist" aria-label="Language">
-        <button type="button" class="vf-segmented-tabs__tab" role="tab" aria-selected="true">En</button>
-        <button type="button" class="vf-segmented-tabs__tab" role="tab" aria-selected="false">Ar</button>
+      <div class="vf-top-navigation__language inline-flex items-center gap-1 rounded-full bg-[var(--vf-color-neutral-700)] p-1" data-vf-segmented-tabs role="tablist" aria-label="Language">
+        <button type="button" class="inline-flex h-8 shrink-0 items-center justify-center rounded-full border-0 bg-transparent px-3 font-[family-name:var(--vf-font-family)] text-sm font-medium leading-[1.15] text-[color:var(--vf-color-text-on-dark)] cursor-pointer aria-selected:bg-[var(--vf-color-neutral-600)]" data-vf-segmented-tab role="tab" aria-selected="true">En</button>
+        <button type="button" class="inline-flex h-8 shrink-0 items-center justify-center rounded-full border-0 bg-transparent px-3 font-[family-name:var(--vf-font-family)] text-sm font-medium leading-[1.15] text-[color:var(--vf-color-text-on-dark)] cursor-pointer aria-selected:bg-[var(--vf-color-neutral-600)]" data-vf-segmented-tab role="tab" aria-selected="false">Ar</button>
       </div>`;
   const account =
     variant === 'logged in'
       ? `<button type="button" class="block size-10 cursor-pointer overflow-clip rounded-[12px] border-0 bg-[var(--vf-color-neutral-700)] p-0 ${focusClass}" aria-label="Account"><img class="block size-full object-cover" src="${avatar}" alt="" width="40" height="40" /></button>`
-      : '<button type="button" class="vf-button vf-button--primary">Login</button>';
+      : '<button type="button" class="inline-flex min-h-10 items-center justify-center gap-1 rounded-[12px] border border-transparent bg-[var(--vf-color-primary)] px-4 font-[family-name:var(--vf-font-family)] text-base font-semibold leading-[1.15] text-[color:var(--vf-color-on-primary)] whitespace-nowrap cursor-pointer overflow-clip focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[color:var(--vf-color-focus)]" data-vf-button data-variant="primary" data-lfr-field="Vf Button Primary">Login</button>';
   const notification = showCartNotification ? '<span class="vf-top-navigation__notification"></span>' : '';
   return `
       <div class="flex items-center gap-1">

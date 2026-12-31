@@ -62,6 +62,22 @@
   max-width: none;
 }
 
+/* Image crops. Layout lives on the Tailwind markup. */
+[data-vf-bento="image-end"] .vf-bento-card__image,
+.vf-bento-card--image-end .vf-bento-card__image {
+  top: -0.05%;
+  left: -37.26%;
+  width: 174.5%;
+  height: 116.34%;
+}
+[data-vf-bento="image-start"] .vf-bento-card__image,
+.vf-bento-card--image-start .vf-bento-card__image {
+  top: -0.02%;
+  left: -33.73%;
+  width: 159.56%;
+  height: 106.37%;
+}
+
 /* Image on the right */
 .vf-bento-card--image-end {
   height: 450px;
@@ -82,12 +98,6 @@
   width: 100%;
   flex-shrink: 0;
 }
-.vf-bento-card--image-end .vf-bento-card__image {
-  top: -0.05%;
-  left: -37.26%;
-  width: 174.5%;
-  height: 116.34%;
-}
 
 /* Image on the left */
 .vf-bento-card--image-start {
@@ -104,12 +114,6 @@
   flex: 1 1 0;
   min-height: 0;
   overflow: visible;
-}
-.vf-bento-card--image-start .vf-bento-card__image {
-  top: -0.02%;
-  left: -33.73%;
-  width: 159.56%;
-  height: 106.37%;
 }
 .vf-bento-card--image-start .vf-bento-card__content {
   flex: 1 1 0;

@@ -43,9 +43,14 @@
 
 .vf-badge__dot {
   flex-shrink: 0;
-  width: var(--_dot);
-  height: var(--_dot);
+  width: var(--_dot, 8px);
+  height: var(--_dot, 8px);
   background: radial-gradient(circle, currentColor 2.5px, transparent 3px);
+}
+[data-vf-badge] .vf-badge__dot.size-3 {
+  --_dot: 12px;
+  width: 12px;
+  height: 12px;
 }
 .vf-badge--lg:has(.vf-badge__dot) {
   padding-left: var(--vf-space-1);

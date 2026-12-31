@@ -1,6 +1,8 @@
 import './support-section.css';
-import '../section-intro/section-intro.css';
 import '../button/button.css';
+
+const transparentLg =
+  'inline-flex min-h-12 items-center justify-center gap-1 rounded-[16px] border border-[color:var(--vf-button-transparent-border)] bg-[var(--vf-button-transparent-bg)] px-6 font-[family-name:var(--vf-font-family)] text-base font-medium leading-[1.15] text-[color:var(--vf-color-on-primary)] whitespace-nowrap cursor-pointer overflow-clip backdrop-blur-[10px] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[color:var(--vf-color-focus)]';
 
 export default {
   title: 'Components/Support Section',
@@ -16,15 +18,15 @@ export default {
     buttonLabel: 'Request a call',
   },
   render: ({ heading, subheading, buttonLabel }) => `
-<section class="vf-support-section">
-  <div class="vf-support-section__container">
-    <div class="vf-section-intro vf-section-intro--full vf-section-intro--on-brand">
-      <div class="vf-section-intro__text">
-        <h2 class="vf-section-intro__title">${heading.replace(/\n/g, '<br />')}</h2>
-        <p class="vf-section-intro__description">${subheading.replace(/\n/g, '<br />')}</p>
+<section class="box-border w-full px-8 py-6">
+  <div class="box-border flex min-h-[400px] items-center justify-center overflow-clip rounded-[24px] bg-[linear-gradient(90deg,var(--vf-color-red-775)_-18.9%,var(--vf-color-primary)_128.7%)] px-4 py-10">
+    <div class="flex w-full max-w-[1010px] flex-col items-center gap-8 text-center font-[family-name:var(--vf-font-family)] text-white [word-break:break-word]">
+      <div class="flex w-full max-w-[1010px] flex-col gap-3">
+        <h2 class="m-0 text-5xl font-normal leading-none">${heading.replace(/\n/g, '<br />')}</h2>
+        <p class="m-0 text-2xl font-semibold leading-[1.15]">${subheading.replace(/\n/g, '<br />')}</p>
       </div>
-      <div class="vf-section-intro__actions">
-        <button type="button" class="vf-button vf-button--transparent vf-button--lg"><span class="vf-button__icon vf-button__icon--microphone" aria-hidden="true"></span>${buttonLabel}</button>
+      <div class="flex w-full max-w-[600px] items-center justify-center gap-4">
+        <button type="button" class="${transparentLg}" data-vf-button data-variant="transparent"><span class="vf-button__icon vf-button__icon--microphone" aria-hidden="true"></span>${buttonLabel}</button>
       </div>
     </div>
   </div>

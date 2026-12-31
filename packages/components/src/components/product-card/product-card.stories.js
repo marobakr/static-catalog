@@ -45,62 +45,62 @@ export default {
     buttonLabel: 'Know more',
   },
   render: (a) => `
-<article class="vf-product-card">${
+<article class="box-border flex w-full max-w-[394.67px] flex-col gap-3 rounded-[24px] bg-[var(--vf-color-black-alpha-70)] p-4 font-[family-name:var(--vf-font-family)] text-[color:var(--vf-color-text-on-dark)]">${
     a.showImage
       ? `
-  <div class="vf-product-card__media" aria-hidden="true">
-    <img class="vf-product-card__media-layer" src="${mediaBackground}" alt="" />
-    <img class="vf-product-card__media-layer" src="${mediaLogo}" alt="" />
+  <div class="relative aspect-[3/2] overflow-clip rounded-[16px]" aria-hidden="true">
+    <img class="absolute inset-0 size-full object-cover" src="${mediaBackground}" alt="" />
+    <img class="absolute inset-0 size-full object-cover" src="${mediaLogo}" alt="" />
   </div>`
       : ''
   }
-  <div class="vf-product-card__information">
-    <div class="vf-product-card__name-group">
-      <h3 class="vf-product-card__heading">
-        <span class="vf-product-card__company">${a.companyName}</span>
-        <span class="vf-product-card__title">${a.productName}</span>
+  <div class="flex flex-col gap-4">
+    <div class="flex flex-col gap-1">
+      <h3 class="m-0 flex flex-col gap-0.5">
+        <span class="text-sm font-medium leading-[1.15] text-[color:var(--vf-color-neutral-400)]">${a.companyName}</span>
+        <span class="text-2xl font-semibold leading-[1.15] text-[color:var(--vf-color-text-on-dark)]">${a.productName}</span>
       </h3>${
         a.showRating
           ? `
-      <div class="vf-product-card__rating">
+      <div class="flex items-center gap-1 text-base font-normal leading-[1.15]">
         <span class="vf-product-card__star" aria-hidden="true"></span>
         <span>${a.rating}</span>
-        <span class="vf-product-card__rating-count">${a.ratingCount}</span>
+        <span class="text-[color:var(--vf-color-neutral-400)]">${a.ratingCount}</span>
       </div>`
           : ''
       }
     </div>
-    <div class="vf-product-card__description-group">
-      <p class="vf-product-card__description">${a.description}</p>${
+    <div class="flex flex-col gap-2">
+      <p class="m-0 line-clamp-2 overflow-hidden text-base font-normal leading-[1.15] text-[color:var(--vf-color-neutral-400)]">${a.description}</p>${
         a.showBadges
           ? `
-      <div class="vf-product-card__badges">
-        <span class="vf-product-card__badge">Copilot</span>
-        <span class="vf-product-card__badge">Data</span>
-        <span class="vf-product-card__badge vf-product-card__badge--count">+2</span>
+      <div class="flex flex-wrap gap-1">
+        <span class="box-border inline-flex h-6 min-w-6 items-center justify-center rounded-[8px] bg-[var(--vf-color-neutral-700)] px-4 text-xs font-medium leading-[1.15] text-[color:var(--vf-color-neutral-400)] whitespace-nowrap">Copilot</span>
+        <span class="box-border inline-flex h-6 min-w-6 items-center justify-center rounded-[8px] bg-[var(--vf-color-neutral-700)] px-4 text-xs font-medium leading-[1.15] text-[color:var(--vf-color-neutral-400)] whitespace-nowrap">Data</span>
+        <span class="box-border inline-flex h-6 min-w-6 items-center justify-center rounded-[8px] bg-[var(--vf-color-neutral-700)] px-1 text-xs font-medium leading-[1.15] text-[color:var(--vf-color-neutral-400)] whitespace-nowrap">+2</span>
       </div>`
           : ''
       }
     </div>${
       a.showPricing
         ? `
-    <div class="vf-product-card__pricing">
-      <span class="vf-product-card__pricing-label">${a.priceLabel}</span>
-      <div class="vf-product-card__price-row">
-        <span class="vf-product-card__price">${a.price}</span>
-        <span class="vf-product-card__price-old">${a.discountedValue}</span>
+    <div class="flex flex-col gap-0.5 text-sm leading-[1.15] text-[color:var(--vf-color-neutral-400)]">
+      <span class="font-medium">${a.priceLabel}</span>
+      <div class="flex items-center gap-1">
+        <span class="text-xl font-semibold leading-[1.15] text-[color:var(--vf-color-text-on-dark)]">${a.price}</span>
+        <span class="font-normal line-through">${a.discountedValue}</span>
       </div>
-      <span class="vf-product-card__pricing-note">${a.pricingNote}</span>
+      <span class="font-normal">${a.pricingNote}</span>
     </div>`
         : ''
     }
   </div>${
     a.showActions
       ? `
-  <div class="vf-product-card__actions">
-    <button type="button" class="vf-product-card__action vf-product-card__action--favorite" aria-label="Add to favourites"></button>
-    <button type="button" class="vf-product-card__action vf-product-card__action--support" aria-label="Contact support"></button>
-    <button type="button" class="vf-product-card__cta">${a.buttonLabel}</button>
+  <div class="flex items-start gap-2">
+    <button type="button" class="vf-product-card__action vf-product-card__action--favorite inline-flex size-10 shrink-0 items-center justify-center rounded-[12px] border border-[color:var(--vf-button-secondary-dark-border)] bg-transparent p-0 text-[color:var(--vf-color-text-on-dark)] cursor-pointer focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[color:var(--vf-color-focus)]" aria-label="Add to favourites"></button>
+    <button type="button" class="vf-product-card__action vf-product-card__action--support inline-flex size-10 shrink-0 items-center justify-center rounded-[12px] border border-[color:var(--vf-button-secondary-dark-border)] bg-transparent p-0 text-[color:var(--vf-color-text-on-dark)] cursor-pointer focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[color:var(--vf-color-focus)]" aria-label="Contact support"></button>
+    <button type="button" class="box-border inline-flex h-10 min-w-0 flex-1 items-center justify-center rounded-[12px] border border-[color:var(--vf-button-secondary-dark-border)] bg-[var(--vf-button-secondary-dark-bg)] px-4 font-[family-name:var(--vf-font-family)] text-base font-semibold leading-[1.15] text-[color:var(--vf-color-text-on-dark)] cursor-pointer focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[color:var(--vf-color-focus)]">${a.buttonLabel}</button>
   </div>`
       : ''
   }

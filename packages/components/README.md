@@ -28,9 +28,9 @@ src/
 
   index.js                       JS entry: initAll() + every component's init function
   components/<name>/
-    <name>.css                   component styles (BEM, `vf-` prefix)
+    <name>.css                   leftover CSS for masks, crops, overlays, and JS hooks
     <name>.js                    optional behavior: export function init<Name>(root)
-    <name>.stories.js            Storybook stories
+    <name>.stories.js            Storybook markup (Tailwind utilities + hook classes/data attributes)
 ```
 
 The build auto-discovers `src/components/*`, emitting `dist/components/<name>.css` and
@@ -38,11 +38,11 @@ The build auto-discovers `src/components/*`, emitting `dist/components/<name>.cs
 
 ## Adding a component
 
-1. Create `src/components/<name>/` with `<name>.css` and `<name>.stories.js`.
+1. Create `src/components/<name>/` with `<name>.stories.js`. Add `<name>.css` only for leftovers utilities cannot cover.
 2. If it needs behavior, add `<name>.js` exporting `init<Name>(root = document)`, then
    export it from `src/index.js` and call it inside `initAll()`.
-3. Add `@import "./components/<name>/<name>.css";` to `src/styles.css`.
-4. Use only tokens from `tokens.css` — no hard-coded colors/spacing.
+3. Add `@import "./components/<name>/<name>.css";` to `src/styles.css` when leftover CSS exists.
+4. Style markup with Tailwind utilities and catalog tokens (`var(--vf-…)`). Keep a JS hook class or data attribute.
 
 ## Consuming the library
 

@@ -2,6 +2,9 @@ import './curated-offers-card.css';
 import '../button/button.css';
 import rings from './assets/rings.png';
 
+const secondaryDarkLg =
+  'inline-flex min-h-12 items-center justify-center gap-1 rounded-[16px] border border-[color:var(--vf-button-secondary-dark-border)] bg-[var(--vf-button-secondary-dark-bg)] px-6 font-[family-name:var(--vf-font-family)] text-base font-semibold leading-[1.15] text-[color:var(--vf-color-text-on-dark)] whitespace-nowrap cursor-pointer overflow-clip hover:border-transparent focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[color:var(--vf-color-focus)]';
+
 /* Mirrors the Figma "web / curatedOffersCard". The tagsSlot holds up to two tags and can be left out. */
 export default {
   title: 'Components/Cards/Curated Offers Card',
@@ -27,23 +30,28 @@ export default {
   render: ({ showBadges, firstBadge, secondBadge, caption, title, description, buttonLabel }) => {
     const badges = showBadges ? [firstBadge, secondBadge].filter(Boolean) : [];
     return `
-<article class="vf-curated-offers-card">
-  <div class="vf-curated-offers-card__header">
+<article class="vf-curated-offers-card relative box-border flex w-full max-w-[394.67px] flex-col overflow-clip rounded-[24px] bg-[var(--vf-color-surface-dark)] font-[family-name:var(--vf-font-family)] text-white">
+  <div class="vf-curated-offers-card__header relative flex min-h-[200px] flex-col justify-end overflow-clip">
     <img class="vf-curated-offers-card__image" src="${rings}" alt="" width="200" height="200" />${
       badges.length
         ? `
-    <ul class="vf-curated-offers-card__tags">${badges.map((badge) => `\n      <li class="vf-curated-offers-card__tag">${badge}</li>`).join('')}
+    <ul class="m-0 mb-auto flex list-none flex-wrap items-start gap-2 p-6">${badges
+      .map(
+        (badge) =>
+          `\n      <li class="inline-flex h-8 items-center overflow-clip rounded-[8px] bg-[var(--vf-color-surface-transparent-dark)] px-4 text-sm font-medium leading-[1.15] text-white whitespace-nowrap">${badge}</li>`
+      )
+      .join('')}
     </ul>`
         : ''
     }
-    <div class="vf-curated-offers-card__heading">
-      <p class="vf-curated-offers-card__caption">${caption}</p>
-      <h3 class="vf-curated-offers-card__title">${title}</h3>
+    <div class="flex flex-col p-6">
+      <p class="m-0 text-sm font-normal leading-[1.15] opacity-80">${caption}</p>
+      <h3 class="m-0 text-[1.75rem] font-semibold leading-[1.146]">${title}</h3>
     </div>
   </div>
-  <div class="vf-curated-offers-card__footer">
-    <p class="vf-curated-offers-card__description">${description}</p>
-    <button type="button" class="vf-button vf-button--secondary vf-button--on-dark vf-button--lg">${buttonLabel}</button>
+  <div class="flex flex-col items-start gap-3 p-6">
+    <p class="m-0 line-clamp-3 min-h-14 overflow-hidden text-base font-normal leading-[1.15] text-[color:var(--vf-color-neutral-400)]">${description}</p>
+    <button type="button" class="${secondaryDarkLg}" data-vf-button data-variant="secondary" data-on-dark>${buttonLabel}</button>
   </div>
 </article>`;
   },

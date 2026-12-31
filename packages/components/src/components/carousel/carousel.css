@@ -1,46 +1,30 @@
 /*
- * Carousel — Figma "webPattern / carouselContainer" (content slot + "web / carouselBottomActionBar").
- * Markup: __content > __slide* (one visible at a time), __actions > (__arrow--prev, __indicators > __indicator*, __arrow--next).
- * "show indicator & actions" = include / omit `__actions`. Slide content is free (see __media and __showcase helpers).
- * Action bar variant: indicator (`__indicators`) | count (`__count`, arrows stop at both ends).
- * Arrows only: omit both `__indicators` and `__count`; the arrows stop at both ends.
- * Card track: `__content--track > __track > *` slides a row of cards one card at a time.
- * `__track--wide` uses the 798px wide cards.
- * Centered track: `__content--centered > __track--centered > *` keeps the active card in the middle and loops.
- * Not built yet: the "with action" container variant.
+ * Carousel leftovers — Figma "webPattern / carouselContainer".
+ * Layout and type live on Tailwind utilities in carousel.stories.js.
+ * JS hooks: `.vf-carousel`, `__track`, `__slide`, `__indicator`, `__count`, `__arrow--prev|next`.
+ * Track sizes, centered positioning, slide animation, and arrow masks stay here.
  */
-.vf-carousel {
-  display: flex;
-  flex-direction: column;
-  gap: var(--vf-space-2);
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  color: var(--vf-color-text-on-dark);
-  font-family: var(--vf-font-family);
-}
-
-.vf-carousel__content {
-  width: 100%;
-}
-
-/* Card track */
-.vf-carousel__content--track {
+.vf-carousel__content--track,
+.vf-carousel__content--centered {
   overflow: clip;
 }
+
 .vf-carousel__track {
   display: flex;
   gap: var(--vf-space-4);
   align-items: flex-start;
   transition: transform 0.4s ease-out;
 }
+
 .vf-carousel__track > * {
   flex: 0 0 292px;
   height: 420px;
 }
+
 .vf-carousel__track--wide > * {
   flex-basis: min(798px, 85%);
 }
+
 @media (max-width: 640px) {
   .vf-carousel__track--wide {
     align-items: stretch;
@@ -49,14 +33,12 @@
     height: auto;
   }
 }
-/* Centered track: the active card sits in the middle, neighbours peek in from both sides */
-.vf-carousel__content--centered {
-  overflow: clip;
-}
+
 .vf-carousel__track--centered {
   position: relative;
   height: 279px;
 }
+
 .vf-carousel__track.vf-carousel__track--centered > * {
   position: absolute;
   top: 50%;
@@ -67,63 +49,62 @@
   transform: translate(calc(-50% + var(--_offset, 0) * (100% + var(--vf-space-4))), -50%);
   transition: transform 0.4s ease-out, height 0.4s ease-out;
 }
+
 .vf-carousel__track.vf-carousel__track--centered > [data-active] {
   height: 279px;
 }
+
 .vf-carousel__track.vf-carousel__track--centered > [data-wrapping] {
   transition: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .vf-carousel__track,
-  .vf-carousel__track.vf-carousel__track--centered > * { transition: none; }
+  .vf-carousel__track.vf-carousel__track--centered > * {
+    transition: none;
+  }
 }
 
 .vf-carousel__slide[hidden] {
   display: none;
 }
 
-/* Slide change animation: the new slide fades in from the direction of travel */
 .vf-carousel__slide {
   animation: vf-carousel-in-next 0.4s ease-out;
 }
+
 .vf-carousel[data-direction="prev"] .vf-carousel__slide {
   animation-name: vf-carousel-in-prev;
 }
+
 @keyframes vf-carousel-in-next {
-  from { opacity: 0; transform: translateX(48px); }
-  to { opacity: 1; transform: none; }
+  from {
+    opacity: 0;
+    transform: translateX(48px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
+
 @keyframes vf-carousel-in-prev {
-  from { opacity: 0; transform: translateX(-48px); }
-  to { opacity: 1; transform: none; }
+  from {
+    opacity: 0;
+    transform: translateX(-48px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
+
 @media (prefers-reduced-motion: reduce) {
-  .vf-carousel__slide { animation: none; }
+  .vf-carousel__slide {
+    animation: none;
+  }
 }
 
-/* Bottom action bar */
-.vf-carousel__actions {
-  display: flex;
-  gap: var(--vf-space-3);
-  align-items: center;
-  justify-content: center;
-}
-
-.vf-carousel__arrow {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 32px;
-  height: 32px;
-  padding: 0;
-  box-sizing: border-box;
-  border: 1px solid var(--vf-button-secondary-dark-border);
-  border-radius: var(--vf-radius-button-sm);
-  background: transparent;
-  color: var(--vf-color-text-on-dark);
-  cursor: pointer;
-}
 .vf-carousel__arrow::before {
   content: "";
   width: 16px;
@@ -132,12 +113,13 @@
   -webkit-mask: var(--_arrow) center / contain no-repeat;
   mask: var(--_arrow) center / contain no-repeat;
 }
-.vf-carousel__arrow--prev { --_arrow: url("./arrow-left.svg"); }
-.vf-carousel__arrow--next { --_arrow: url("./arrow-right.svg"); }
-.vf-carousel__arrow:focus-visible,
-.vf-carousel__indicator:focus-visible {
-  outline: 3px solid var(--vf-color-focus);
-  outline-offset: 2px;
+
+.vf-carousel__arrow--prev {
+  --_arrow: url("./arrow-left.svg");
+}
+
+.vf-carousel__arrow--next {
+  --_arrow: url("./arrow-right.svg");
 }
 
 .vf-carousel__arrow:disabled {
@@ -146,84 +128,23 @@
   cursor: not-allowed;
 }
 
-.vf-carousel__count {
-  font-size: var(--vf-font-size-sm);
-  font-weight: var(--vf-font-weight-medium);
-  line-height: var(--vf-line-height-body-sm);
-  white-space: nowrap;
-}
-
-.vf-carousel__indicators {
-  display: flex;
-  gap: var(--vf-space-2);
-  align-items: center;
-}
-
 .vf-carousel__indicator {
-  width: 12px;
-  height: 12px;
-  padding: 0;
-  border: 0;
-  border-radius: 999px;
-  background: var(--vf-color-neutral-200);
-  opacity: 0.2;
-  cursor: pointer;
   transition: width var(--vf-transition), opacity var(--vf-transition);
 }
+
 .vf-carousel__indicator[hidden] {
   display: none;
 }
+
 .vf-carousel__indicator[aria-current="true"] {
   width: 24px;
   opacity: 1;
 }
 
-/* Slide content helpers */
-.vf-carousel__media {
-  display: block;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  border-radius: var(--vf-radius-2xl);
-  object-fit: cover;
-}
-
-/* "tv-commercials" layout: centered feature with faded previews on both sides */
-.vf-carousel__showcase {
-  display: flex;
-  gap: var(--vf-space-4);
-  align-items: center;
-  justify-content: center;
-  padding: var(--vf-space-5) 0;
-}
 .vf-carousel__showcase-side {
   display: none;
-  flex-direction: column;
-  gap: var(--vf-space-4);
-  width: 276px;
-  opacity: 0.45;
 }
-.vf-carousel__showcase-feature {
-  display: flex;
-  flex: 0 1 598px;
-  flex-direction: column;
-  gap: var(--vf-space-4);
-  align-items: center;
-  min-width: 0;
-}
-.vf-carousel__showcase-title {
-  margin: 0;
-  font-size: var(--vf-font-size-subheading);
-  font-weight: var(--vf-font-weight-semibold);
-  line-height: var(--vf-line-height-heading-sm);
-}
-.vf-carousel__showcase-description {
-  margin: 0;
-  opacity: 0.7;
-  font-size: var(--vf-font-size-heading-sm);
-  font-weight: var(--vf-font-weight-medium);
-  line-height: var(--vf-line-height-heading-sm);
-  text-align: center;
-}
+
 @media (min-width: 1100px) {
   .vf-carousel__showcase-side {
     display: flex;

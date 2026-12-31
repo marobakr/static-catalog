@@ -10,6 +10,7 @@ import simcard from './icons/simcard.svg';
 /*
  * Mirrors the Figma "web / segmentedTabs" set: `no of tabs` 2–10, `show icon`, first tab selected by default.
  * The six icons from Figma are reused for tabs 7–10.
+ * JS keys off `data-vf-segmented-tabs` and `data-vf-segmented-tab`.
  */
 const sampleLabels = [
   'Connectivity',
@@ -47,13 +48,18 @@ export default {
   },
   args: { tabs: 6, selected: 1, showIcon: true, onDark: true },
   render: ({ tabs, selected, showIcon, onDark }) => {
+    const tabClass = onDark
+      ? 'inline-flex h-9 shrink-0 items-center justify-center gap-2 rounded-[8px] border-0 bg-transparent px-3 font-[family-name:var(--vf-font-family)] text-sm font-medium leading-[1.15] whitespace-nowrap cursor-pointer text-[color:var(--vf-color-neutral-400)] transition-[background-color,color] duration-150 ease-in-out aria-selected:bg-[var(--vf-color-surface-dark)] aria-selected:text-[color:var(--vf-color-text-on-dark)] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[color:var(--vf-color-focus)]'
+      : 'inline-flex h-9 shrink-0 items-center justify-center gap-2 rounded-[8px] border-0 bg-transparent px-3 font-[family-name:var(--vf-font-family)] text-sm font-medium leading-[1.15] whitespace-nowrap cursor-pointer text-[color:var(--vf-color-neutral-600)] transition-[background-color,color] duration-150 ease-in-out aria-selected:bg-[var(--vf-color-neutral-25)] aria-selected:text-[color:var(--vf-color-neutral-900)] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[color:var(--vf-color-focus)]';
     const wrapper = document.createElement('div');
     wrapper.innerHTML = `
-<div class="vf-segmented-tabs${onDark ? ' vf-segmented-tabs--on-dark' : ''}" role="tablist" aria-label="Segmented tabs">${sampleLabels
+<div class="inline-flex max-w-full items-center gap-1 overflow-x-auto rounded-[12px] p-1 font-[family-name:var(--vf-font-family)] ${
+      onDark ? 'bg-[var(--vf-color-neutral-700)]' : 'bg-[var(--vf-color-neutral-200)]'
+    }" data-vf-segmented-tabs role="tablist" aria-label="Segmented tabs">${sampleLabels
       .slice(0, tabs)
       .map(
         (label, i) =>
-          `<button type="button" role="tab" class="vf-segmented-tabs__tab" aria-selected="${i === selected - 1}">${showIcon ? iconHtml(icons[i % icons.length]) : ''}${label}</button>`
+          `<button type="button" role="tab" class="${tabClass}" data-vf-segmented-tab aria-selected="${i === selected - 1}">${showIcon ? iconHtml(icons[i % icons.length]) : ''}${label}</button>`
       )
       .join('')}</div>`;
     initSegmentedTabs(wrapper);

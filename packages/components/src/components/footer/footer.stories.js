@@ -64,18 +64,18 @@ export default {
     <a class="block size-[60px] focus-visible:rounded-[4px] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[color:var(--vf-color-focus)] vf-footer__logo" href="#"><img class="block size-full" src="${logo}" alt="Vodafone" width="60" height="60" data-lfr-field="Img" /></a>
     <div class="flex items-center gap-1 vf-footer__social">${SOCIAL.map(
       ([label, icon]) => `
-      <a class="vf-icon-button vf-icon-button--ghost vf-icon-button--on-dark" href="#" aria-label="${label}"><span class="vf-icon-button__icon" aria-hidden="true" style="--vf-icon-button-icon: url('${icon.replace(/'/g, '%27')}')"></span></a>`
+      <a class="inline-flex size-10 shrink-0 items-center justify-center rounded-[12px] border border-transparent bg-transparent text-[color:var(--vf-color-text-on-dark)] no-underline hover:bg-[var(--vf-color-white-alpha-8)] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[color:var(--vf-color-focus)]" data-vf-icon-button data-style="ghost" href="#" aria-label="${label}"><span class="vf-icon-button__icon" aria-hidden="true" style="--vf-icon-button-icon: url('${icon.replace(/'/g, '%27')}')"></span></a>`
     ).join('')}
     </div>
   </div>
   <nav class="grid grid-cols-2 items-start gap-x-4 gap-y-8 @min-[720px]/vf-footer:grid-cols-5 @min-[720px]/vf-footer:gap-4 vf-footer__columns" aria-label="Footer">${COLUMNS.map(columnHtml).join('')}
   </nav>
-  <div class="vf-divider vf-divider--flush" role="separator"></div>
+  <div class="flex w-full min-w-6 flex-col justify-center overflow-clip" role="separator"><span class="block h-0 w-full border-t border-[color:var(--vf-color-border-subtle-dark)]" aria-hidden="true"></span></div>
   <div class="flex flex-wrap items-center justify-between gap-4">
     <p class="m-0 whitespace-pre" data-lfr-field="Vf Footer Copyright">${copyright}</p>
     <nav class="flex flex-wrap items-center gap-2 [--vf-divider-color:var(--vf-color-border-strong-dark)]" aria-label="Legal">${LEGAL.map(
       ([link, field], i) =>
-        `${i ? `\n      <span class="vf-divider vf-divider--vertical h-[18px] min-h-0 self-center" aria-hidden="true"></span>` : ''}\n      <a class="${legalClass}" href="#" data-lfr-field="${field}">${link}</a>`
+        `${i ? `\n      <span class="inline-flex h-[18px] min-h-0 flex-row items-stretch self-center overflow-clip px-1" aria-hidden="true"><span class="block h-full w-0 border-l border-[color:var(--vf-color-border-strong-dark)]"></span></span>` : ''}\n      <a class="${legalClass}" href="#" data-lfr-field="${field}">${link}</a>`
     ).join('')}
     </nav>
   </div>

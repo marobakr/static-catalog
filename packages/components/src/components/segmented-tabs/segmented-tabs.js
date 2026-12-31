@@ -1,7 +1,7 @@
 const INITIALIZED = 'vfSegmentedTabsInit';
 
 /**
- * Enhances every `.vf-segmented-tabs` inside `root` (or `root` itself):
+ * Enhances every `.vf-segmented-tabs` or `[data-vf-segmented-tabs]` inside `root` (or `root` itself):
  * click / Arrow / Home / End select a tab (roving tabindex) and dispatch a
  * bubbling `vf-tabs-change` event with `detail: { index, tab }`.
  * Safe to call multiple times; already-initialized controls are skipped.
@@ -11,15 +11,15 @@ const INITIALIZED = 'vfSegmentedTabsInit';
 export function initSegmentedTabs(root = document) {
   const cleanups = [];
   const controls =
-    root instanceof Element && root.matches('.vf-segmented-tabs')
+    root instanceof Element && root.matches('.vf-segmented-tabs, [data-vf-segmented-tabs]')
       ? [root]
-      : root.querySelectorAll('.vf-segmented-tabs');
+      : root.querySelectorAll('.vf-segmented-tabs, [data-vf-segmented-tabs]');
 
   controls.forEach((control) => {
     if (control.dataset[INITIALIZED]) return;
     control.dataset[INITIALIZED] = 'true';
 
-    const tabs = () => [...control.querySelectorAll('.vf-segmented-tabs__tab')];
+    const tabs = () => [...control.querySelectorAll('.vf-segmented-tabs__tab, [data-vf-segmented-tab]')];
 
     const select = (tab, focus = false) => {
       const all = tabs();
@@ -35,12 +35,12 @@ export function initSegmentedTabs(root = document) {
     };
 
     const onClick = (event) => {
-      const tab = event.target.closest('.vf-segmented-tabs__tab');
+      const tab = event.target.closest('.vf-segmented-tabs__tab, [data-vf-segmented-tab]');
       if (tab && tab.getAttribute('aria-selected') !== 'true') select(tab);
     };
 
     const onKeydown = (event) => {
-      const tab = event.target.closest('.vf-segmented-tabs__tab');
+      const tab = event.target.closest('.vf-segmented-tabs__tab, [data-vf-segmented-tab]');
       if (!tab) return;
       const all = tabs();
       const i = all.indexOf(tab);

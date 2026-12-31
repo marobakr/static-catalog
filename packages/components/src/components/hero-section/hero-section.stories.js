@@ -1,5 +1,4 @@
 import './hero-section.css';
-import '../section-intro/section-intro.css';
 import '../button/button.css';
 import background from './assets/background.png';
 import valu from './assets/valu.png';
@@ -27,12 +26,10 @@ const LOGOS = [
   buducloud.replace('alt="BuduCloud"', 'alt=""'),
 ].join('');
 
-const ALIGNMENTS = {
-  'left centred': '',
-  'left bottom': 'vf-hero-section--left-bottom',
-  'top centred': 'vf-hero-section--top-centred',
-  centred: 'vf-hero-section--centred',
-};
+const btnBase =
+  'inline-flex min-h-12 items-center justify-center gap-1 rounded-[16px] border px-6 font-[family-name:var(--vf-font-family)] text-base font-medium leading-[1.15] whitespace-nowrap cursor-pointer overflow-clip focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[color:var(--vf-color-focus)]';
+const primaryBtn = `${btnBase} border-transparent bg-[var(--vf-color-primary)] text-[color:var(--vf-color-on-primary)]`;
+const secondaryDarkBtn = `${btnBase} border-[color:var(--vf-button-secondary-dark-border)] bg-[var(--vf-button-secondary-dark-bg)] text-[color:var(--vf-color-text-on-dark)] hover:border-transparent`;
 
 /*
  * Mirrors the Figma "web / heroSection". The content is the Section Intro component.
@@ -42,7 +39,7 @@ export default {
   title: 'Components/Hero Section',
   tags: ['autodocs'],
   argTypes: {
-    align: { name: 'vertical align', control: 'inline-radio', options: Object.keys(ALIGNMENTS) },
+    align: { name: 'vertical align', control: 'inline-radio', options: ['left centred', 'left bottom', 'top centred', 'centred'] },
     content: { control: 'inline-radio', options: ['with partner', 'heading'], description: '"with partner" applies to left centred' },
     showLeftGradient: { name: 'show left gradient', control: 'boolean' },
     showRightGradient: { name: 'show right gradient', control: 'boolean' },
@@ -72,22 +69,32 @@ export default {
   render: (a) => {
     const isCentred = a.align === 'centred' || a.align === 'top centred';
     const hasPartners = a.content === 'with partner' && a.align === 'left centred';
+    const columnAlign = a.align === 'top centred' ? 'justify-start' : 'justify-center';
+    const introJustify = a.align === 'left bottom' ? 'justify-end' : 'justify-center';
     return `
-<section class="vf-hero-section ${ALIGNMENTS[a.align]}">
-  <img class="vf-hero-section__background" src="${background}" alt="" />${a.showLeftGradient ? '\n  <div class="vf-hero-section__scrim vf-hero-section__scrim--left"></div>' : ''}${a.showRightGradient ? '\n  <div class="vf-hero-section__scrim vf-hero-section__scrim--right"></div>' : ''}
-  <div class="vf-hero-section__column">
-    <div class="vf-section-intro vf-section-intro--on-dark${isCentred ? ' vf-section-intro--full' : ''}">
-      <div class="vf-section-intro__text">${a.showCaption ? `\n        <p class="vf-section-intro__caption">${a.caption}</p>` : ''}
-        <h2 class="vf-section-intro__title">${a.heading}</h2>${a.showSubheading ? `\n        <p class="vf-section-intro__description">${a.subheading}</p>` : ''}
+<section class="relative isolate box-border flex min-h-[832px] w-full flex-col items-start overflow-clip bg-[var(--vf-color-surface-dark)] font-[family-name:var(--vf-font-family)] text-[color:var(--vf-color-text-on-dark)]">
+  <img class="absolute inset-0 -z-10 size-full object-cover" src="${background}" alt="" />${
+    a.showLeftGradient ? '\n  <div class="absolute inset-0 -z-10 bg-[linear-gradient(to_right,var(--vf-color-surface-dark),transparent)]"></div>' : ''
+  }${a.showRightGradient ? '\n  <div class="absolute inset-0 -z-10 bg-[linear-gradient(to_top,var(--vf-color-surface-dark),transparent)]"></div>' : ''}
+  <div class="box-border flex w-full flex-1 flex-col gap-8 py-10 pl-8 max-[640px]:px-4 max-[640px]:py-8 ${
+    isCentred ? 'max-w-none items-center pr-8' : 'max-w-[600px] items-start'
+  } ${columnAlign}">
+    <div class="flex w-full flex-1 flex-col gap-8 ${isCentred ? 'flex-none items-center text-center' : `items-start ${introJustify}`} [word-break:break-word]">
+      <div class="flex w-full flex-col gap-3 ${isCentred ? 'max-w-[1010px]' : 'max-w-[600px]'}">${a.showCaption ? `\n        <p class="m-0 text-base font-normal leading-[1.15]">${a.caption}</p>` : ''}
+        <h2 class="m-0 text-5xl font-normal leading-none max-[640px]:text-[2rem]">${a.heading}</h2>${
+          a.showSubheading ? `\n        <p class="m-0 whitespace-pre-line text-2xl font-semibold leading-[1.15] max-[640px]:text-[18px]">${a.subheading}</p>` : ''
+        }
       </div>
-      <div class="vf-section-intro__actions">
-        <button type="button" class="vf-button vf-button--primary vf-button--lg">${a.primaryLabel}</button>${a.showSecondaryAction ? `\n        <button type="button" class="vf-button vf-button--secondary vf-button--on-dark vf-button--lg">${a.secondaryLabel}</button>` : ''}
+      <div class="flex w-full flex-wrap items-center gap-4 ${isCentred ? 'max-w-[600px] justify-center' : 'max-w-[600px]'}">
+        <button type="button" class="${primaryBtn}" data-vf-button data-variant="primary">${a.primaryLabel}</button>${
+          a.showSecondaryAction ? `\n        <button type="button" class="${secondaryDarkBtn}" data-vf-button data-variant="secondary" data-on-dark">${a.secondaryLabel}</button>` : ''
+        }
       </div>
     </div>${
       hasPartners
         ? `
-    <div class="vf-hero-section__partners">
-      <p class="vf-hero-section__partners-label">Our trusted partners</p>
+    <div class="vf-hero-section__partners flex w-full flex-col gap-3">
+      <p class="m-0 text-base font-normal leading-[1.15]">Our trusted partners</p>
       <div class="vf-hero-section__logos"><div class="vf-hero-section__logo-row">${LOGOS}</div></div>
     </div>`
         : ''

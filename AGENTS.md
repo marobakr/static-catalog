@@ -16,7 +16,8 @@ npm-workspaces monorepo for the VF product catalog. Read the `AGENTS.md` of the 
 Flow: Figma → `packages/components` → `npm run liferay:export` → `packages/liferay` → `tools/liferay-agent` → Liferay.
 
 - Run commands from the repo root: `npm run dev`, `npm run build`, `npm run theme:css`, `npm run theme:js`, `npm run components:registry`, `npm run liferay:export`, `npm run agent:*`.
-- Liferay global styles live in `packages/liferay/theme/theme.css`. Source: `packages/components/src/theme/liferay-theme.css`. Extra component CSS that utilities cannot cover goes in `packages/components/src/theme/custom.css`. Current `vf-*` catalog styles are compiled into the same file until templates switch to Tailwind and red-styles classes.
+- Liferay global styles live in `packages/liferay/theme/theme.css`. Source: `packages/components/src/theme/liferay-theme.css`. Extra component CSS that utilities cannot cover goes in `packages/components/src/theme/custom.css`. Catalog leftover `vf-*` styles stay compiled into the same file for masks, crops, overlays, and JS hooks.
+- Catalog and theme typography use only the `@vodafone/red-styles` font faces (`Vodafone VF EN` / `Vodafone VF AR`). `--vf-font-family` reads `--typography-font-family-primary`.
 - Liferay global JS lives in `packages/liferay/theme/theme.js`. Source: `packages/components/src/theme/liferay-theme.js`.
 - Liferay templates are FreeMarker markup only. CSS and JS belong in the theme globals, not in `source.html` or `template.ftl`.
 - Never edit generated output to change design; fix it in `packages/components` (or the source HTML) and regenerate.

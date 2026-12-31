@@ -77,25 +77,28 @@ export const PROMO = {
   buttonLabel: 'Upgrade your plan',
 };
 
+const itemClass =
+  'flex w-full shrink-0 items-start gap-3 rounded-[16px] border-0 bg-transparent p-3 text-left text-inherit no-underline cursor-pointer transition-colors duration-150 hover:bg-[var(--vf-color-neutral-850)] aria-expanded:bg-[var(--vf-color-neutral-850)] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-[-3px] focus-visible:outline-[color:var(--vf-color-focus)]';
+
 const itemBody = ({ icon, title, description }) => {
   const active = ICONS[`${icon}-bold`];
   const style = `--vf-mega-menu-icon: ${ICONS[icon]};${active ? ` --vf-mega-menu-icon-active: ${active};` : ''}`;
-  return `<span class="vf-mega-menu__icon" aria-hidden="true" style="${style}"></span><span class="vf-mega-menu__text"><span class="vf-mega-menu__title">${title}</span>${
-    description ? `<span class="vf-mega-menu__description">${description}</span>` : ''
+  return `<span class="vf-mega-menu__icon" aria-hidden="true" style="${style}"></span><span class="flex min-w-0 flex-1 flex-col gap-1"><span class="min-h-[19px] text-base font-medium leading-[1.15]">${title}</span>${
+    description ? `<span class="vf-mega-menu__description text-sm font-normal leading-[1.15] text-[color:var(--vf-color-neutral-400)]">${description}</span>` : ''
   }</span>`;
 };
 
-const linkHtml = (item) => `<a class="vf-mega-menu__item" href="#">${itemBody(item)}</a>`;
+const linkHtml = (item) => `<a class="${itemClass}" href="#">${itemBody(item)}</a>`;
 
 export function megaMenuHtml(name, { id = 'vf-mega-menu', hidden = false, promoContent = PROMO } = {}) {
   const menu = MENUS[name];
   const current = menu.selected ?? 0;
   const primary = menu.primary
     ? `
-  <div class="vf-mega-menu__primary">${menu.primary
+  <div class="vf-mega-menu__primary flex w-[292px] shrink-0 flex-col gap-2 bg-[var(--vf-color-surface-raised-dark)] p-4">${menu.primary
     .map((item, i) =>
       item.items
-        ? `\n    <button type="button" class="vf-mega-menu__item" aria-controls="${id}-${i}" aria-expanded="${i === current}">${itemBody(item)}</button>`
+        ? `\n    <button type="button" class="${itemClass}" aria-controls="${id}-${i}" aria-expanded="${i === current}">${itemBody(item)}</button>`
         : `\n    ${linkHtml(item)}`
     )
     .join('')}
@@ -105,21 +108,21 @@ export function megaMenuHtml(name, { id = 'vf-mega-menu', hidden = false, promoC
     ? menu.primary
         .map((item, i) =>
           item.items
-            ? `\n    <div class="vf-mega-menu__secondary" id="${id}-${i}"${i === current ? '' : ' hidden'}>${item.items.map((link) => `\n      ${linkHtml(link)}`).join('')}\n    </div>`
+            ? `\n    <div class="vf-mega-menu__secondary flex min-w-0 flex-1 flex-col gap-0.5" id="${id}-${i}"${i === current ? '' : ' hidden'}>${item.items.map((link) => `\n      ${linkHtml(link)}`).join('')}\n    </div>`
             : ''
         )
         .join('')
-    : `\n    <div class="vf-mega-menu__secondary">${menu.items.map((link) => `\n      ${linkHtml(link)}`).join('')}\n    </div>`;
+    : `\n    <div class="vf-mega-menu__secondary flex min-w-0 flex-1 flex-col gap-0.5">${menu.items.map((link) => `\n      ${linkHtml(link)}`).join('')}\n    </div>`;
 
   return `
-<nav class="vf-mega-menu" id="${id}" aria-label="${name.replace('&', '&amp;')}"${hidden ? ' hidden' : ''}>${primary}
-  <div class="vf-mega-menu__content">${panels}
-    <div class="vf-mega-menu__promo">
+<nav class="vf-mega-menu box-border flex w-full flex-wrap items-stretch overflow-clip rounded-[24px] bg-[var(--vf-color-surface-elevated-dark)] font-[family-name:var(--vf-font-family)] text-[color:var(--vf-color-text-on-dark)] shadow-[var(--vf-shadow-menu)]" id="${id}" aria-label="${name.replace('&', '&amp;')}"${hidden ? ' hidden' : ''}>${primary}
+  <div class="vf-mega-menu__content box-border flex min-w-0 flex-1 items-start gap-4 p-4">${panels}
+    <div class="vf-mega-menu__promo relative h-[367px] w-[349px] shrink-0 overflow-clip rounded-[16px] text-[color:var(--vf-color-white)]">
       <img class="vf-mega-menu__promo-image" src="${promo}" alt="" />
-      <div class="vf-mega-menu__promo-content">
-        <p class="vf-mega-menu__promo-title">${promoContent.title}</p>
-        <p class="vf-mega-menu__promo-description">${promoContent.description}</p>
-        <button type="button" class="vf-button vf-button--primary vf-button--block">${promoContent.buttonLabel}</button>
+      <div class="absolute right-0 bottom-0 left-0 flex flex-col gap-3 rounded-[16px] bg-[var(--vf-color-black-alpha-70)] p-4 backdrop-blur-[var(--vf-blur-overlay)]">
+        <p class="m-0 min-h-[19px] text-base font-medium leading-[1.15]">${promoContent.title}</p>
+        <p class="m-0 min-h-[81px] text-sm font-normal leading-[1.15] opacity-80">${promoContent.description}</p>
+        <button type="button" class="flex min-h-10 w-full items-center justify-center gap-1 rounded-[12px] border border-transparent bg-[var(--vf-color-primary)] px-4 font-[family-name:var(--vf-font-family)] text-base font-semibold leading-[1.15] text-[color:var(--vf-color-on-primary)] whitespace-nowrap cursor-pointer overflow-clip focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[color:var(--vf-color-focus)]" data-vf-button data-variant="primary">${promoContent.buttonLabel}</button>
       </div>
     </div>
   </div>

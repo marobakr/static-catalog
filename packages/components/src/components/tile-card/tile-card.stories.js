@@ -13,11 +13,11 @@ const tiles = {
 };
 
 const cardHtml = ({ icon, caption, value }) => `
-  <div class="vf-tile-card" style="--vf-tile-card-icon: url('${icon.replace(/'/g, '%27')}')">
+  <div class="box-border flex min-h-[240px] min-w-0 flex-1 flex-col items-center justify-between border-r border-[color:var(--vf-color-border-subtle-dark)] p-8 text-center font-[family-name:var(--vf-font-family)] text-[color:var(--vf-color-text-on-dark)]" style="--vf-tile-card-icon: url('${icon.replace(/'/g, '%27')}')">
     <span class="vf-tile-card__icon" aria-hidden="true"></span>
-    <div class="vf-tile-card__text">
-      <p class="vf-tile-card__caption">${caption}</p>
-      <p class="vf-tile-card__value">${value}</p>
+    <div class="flex w-full flex-col items-center gap-2">
+      <p class="m-0 text-xl font-semibold leading-[1.15] opacity-80">${caption}</p>
+      <p class="m-0 w-full text-[2.5rem] font-bold leading-[1.15] text-[color:var(--vf-color-text-accent)]">${value}</p>
     </div>
   </div>`;
 
@@ -35,4 +35,3 @@ export default {
 };
 
 export const Default = {};
-

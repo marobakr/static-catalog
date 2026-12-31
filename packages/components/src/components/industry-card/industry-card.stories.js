@@ -20,6 +20,13 @@ const industries = {
   Retail: retail,
 };
 
+const radioHtml = (industry, selected) => `
+    <span class="relative inline-flex w-full items-center gap-2 font-[family-name:var(--vf-font-family)] text-[color:var(--vf-color-text-on-dark)] cursor-pointer" data-vf-radio data-on-dark>
+      <input class="vf-radio__input" type="radio" name="industry-story"${selected ? ' checked' : ''} />
+      <span class="vf-radio__control flex size-6 shrink-0 items-center justify-center box-border rounded-full border border-[color:var(--vf-color-border-strong-dark)] bg-[var(--vf-color-surface-elevated-dark)]"></span>
+      <span class="whitespace-nowrap text-sm font-medium leading-[1.15]">${industry}</span>
+    </span>`;
+
 export default {
   title: 'Components/Cards/Industry Card',
   tags: ['autodocs'],
@@ -29,13 +36,9 @@ export default {
   },
   args: { industry: 'Healthcare', selected: false },
   render: ({ industry, selected }) => `
-<label class="vf-industry-card" style="width: 195px">
-  <span class="vf-radio vf-radio--on-dark">
-    <input class="vf-radio__input" type="radio" name="industry-story"${selected ? ' checked' : ''} />
-    <span class="vf-radio__control"></span>
-    <span class="vf-radio__label">${industry}</span>
-  </span>
-  <img class="vf-industry-card__image" src="${industries[industry]}" alt="" width="114" height="114" />
+<label class="box-border flex cursor-pointer flex-col items-center justify-center gap-2 overflow-clip rounded-[16px] bg-[var(--vf-color-surface-dark)] p-4" style="width: 195px">
+  ${radioHtml(industry, selected)}
+  <img class="pointer-events-none block size-[114px] shrink-0 object-cover" src="${industries[industry]}" alt="" width="114" height="114" />
 </label>`,
 };
 

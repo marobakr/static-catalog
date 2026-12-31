@@ -49,6 +49,9 @@ const FEATURES = [
   'e-Discovery',
 ];
 
+const btnBase =
+  'flex min-h-10 w-full items-center justify-center gap-1 rounded-[12px] border px-4 font-[family-name:var(--vf-font-family)] text-base font-semibold leading-[1.15] whitespace-nowrap cursor-pointer overflow-clip focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[color:var(--vf-color-focus)]';
+
 /*
  * One "pricing card" for both Figma instances:
  * 11036:132349 (default) and 11036:132350 (recommended: primary button + "Most popular!").
@@ -91,14 +94,18 @@ export default {
       .filter(Boolean)
       .map(
         (line) => `
-      <li class="vf-pricing-card__feature"><span class="vf-pricing-card__tick" aria-hidden="true"></span>${line}</li>`
+      <li class="box-border flex min-h-[33px] items-center gap-2 py-2 text-sm font-normal leading-[1.15]"><span class="vf-pricing-card__tick" aria-hidden="true"></span>${line}</li>`
       )
       .join('');
 
-    const buttonClass = a.recommended ? 'vf-button--primary' : 'vf-button--secondary vf-button--on-dark';
+    const primary = `${btnBase} border-transparent bg-[var(--vf-color-primary)] text-[color:var(--vf-color-on-primary)]`;
+    const secondary = `${btnBase} border-[color:var(--vf-button-secondary-dark-border)] bg-[var(--vf-button-secondary-dark-bg)] text-[color:var(--vf-color-text-on-dark)] hover:border-transparent`;
+    const tertiary = `${btnBase} border-[color:var(--vf-button-secondary-dark-bg)] bg-transparent text-[color:var(--vf-color-text-on-dark)] font-medium`;
 
     return `
-<article class="vf-pricing-card${a.recommended ? ' vf-pricing-card--recommended' : ''}">${
+<article class="relative box-border flex w-full max-w-[394.67px] flex-col overflow-visible rounded-[20px] border border-[color:var(--vf-color-border-subtle-dark)] bg-[var(--vf-color-surface-dark)] font-[family-name:var(--vf-font-family)] text-[color:var(--vf-color-text-on-dark)] ${
+      a.recommended ? 'mt-12' : ''
+    }">${
       a.recommended
         ? `
   <div class="vf-pricing-card__callout" aria-hidden="true">
@@ -107,14 +114,14 @@ export default {
   </div>`
         : ''
     }
-  <header class="vf-pricing-card__header">
-    <p class="vf-pricing-card__caption">${a.caption}</p>
-    <p class="vf-pricing-card__price">${a.price}</p>
-    <p class="vf-pricing-card__note">${a.note}</p>
-    <p class="vf-pricing-card__plan">${a.plan}</p>
+  <header class="flex flex-col items-center justify-center rounded-t-[20px] py-12 text-center">
+    <p class="m-0 text-sm font-normal leading-[1.15] text-[color:var(--vf-color-neutral-400)]">${a.caption}</p>
+    <p class="m-0 text-[2.25rem] font-bold leading-[1.147]">${a.price}</p>
+    <p class="m-0 text-sm font-normal leading-[1.15] text-[color:var(--vf-color-neutral-400)]">${a.note}</p>
+    <p class="mt-3 mb-0 text-xl font-semibold leading-[1.15]">${a.plan}</p>
   </header>
-  <div class="vf-pricing-card__body">
-    <ul class="vf-pricing-card__features">${features}
+  <div class="flex flex-1 flex-col gap-6 px-8 py-6">
+    <ul class="m-0 flex list-none flex-col gap-1 p-0">${features}
     </ul>${
       a.showOttList
         ? `
@@ -123,9 +130,11 @@ export default {
         : ''
     }
   </div>
-  <footer class="vf-pricing-card__footer">
-    <button type="button" class="vf-button ${buttonClass} vf-button--block">${a.buttonLabel}</button>
-    <button type="button" class="vf-button vf-button--tertiary vf-button--on-dark vf-button--block vf-pricing-card__demo">${a.secondaryButtonLabel}</button>
+  <footer class="flex flex-col gap-3 rounded-b-[20px] p-8">
+    <button type="button" class="${a.recommended ? primary : secondary}" data-vf-button data-variant="${a.recommended ? 'primary' : 'secondary'}"${
+      a.recommended ? '' : ' data-on-dark'
+    }>${a.buttonLabel}</button>
+    <button type="button" class="${tertiary}" data-vf-button data-variant="tertiary" data-on-dark>${a.secondaryButtonLabel}</button>
   </footer>
 </article>`;
   },

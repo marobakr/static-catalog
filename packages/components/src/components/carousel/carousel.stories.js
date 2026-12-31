@@ -49,20 +49,20 @@ const TRACKS = {
 };
 
 const cardHtml = ({ title, description, image, crop: [x, y, w, h] }, isWide) => `
-      <article class="vf-selection-card${isWide ? ' vf-selection-card--wide' : ''}" style="--vf-selection-card-bg: var(--vf-color-surface-dark)">
-        <div class="vf-selection-card__content">
-          <div class="vf-selection-card__title">
-            <div class="vf-selection-card__header">
-              <h3 class="vf-selection-card__heading">${title}</h3>${
+      <article class="box-border flex h-full w-full flex-col justify-end overflow-clip rounded-[20px] bg-[var(--vf-color-surface-dark)] p-6 font-[family-name:var(--vf-font-family)] text-[color:var(--vf-color-text-on-dark)]">
+        <div class="flex min-h-0 w-full flex-1 flex-col gap-4">
+          <div class="flex min-h-0 flex-col gap-2 ${isWide ? 'flex-none' : 'flex-1'}">
+            <div class="flex items-center justify-between">
+              <h3 class="m-0 min-w-0 flex-1 text-xl font-semibold leading-[1.15] whitespace-pre-line">${title}</h3>${
                 isWide
                   ? ''
                   : `
-              <button type="button" class="vf-icon-button vf-icon-button--outlined vf-icon-button--sm vf-selection-card__action" aria-label="Open ${title.replace('\n', ' ')}"><span class="vf-icon-button__icon" aria-hidden="true"></span></button>`
+              <button type="button" class="vf-selection-card__action inline-flex size-8 shrink-0 items-center justify-center rounded-[8px] border border-[color:var(--vf-button-secondary-dark-border)] bg-transparent p-0 text-[color:var(--vf-color-text-on-dark)] cursor-pointer hover:border-transparent hover:bg-[var(--vf-color-white-alpha-8)] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[color:var(--vf-color-focus)]" data-vf-icon-button data-style="outlined" aria-label="Open ${title.replace('\n', ' ')}"><span class="vf-icon-button__icon size-4" aria-hidden="true"></span></button>`
               }
             </div>
-            <p class="vf-selection-card__description">${description}</p>
+            <p class="m-0 text-base font-normal leading-[1.15] text-[color:var(--vf-color-neutral-400)]">${description}</p>
           </div>
-          <div class="vf-selection-card__media" style="--_x: ${x}%; --_y: ${y}%; --_w: ${w}%; --_h: ${h}%"><img src="${image}" alt="" /></div>
+          <div class="vf-selection-card__media relative w-full shrink-0 overflow-hidden ${isWide ? 'aspect-video' : 'aspect-square'}" style="--_x: ${x}%; --_y: ${y}%; --_w: ${w}%; --_h: ${h}%"><img src="${image}" alt="" /></div>
         </div>
       </article>`;
 
@@ -88,22 +88,23 @@ const infoCardHtml = ({ title, description, logo, crop }) => `
         </div>
       </article>`;
 
-const bannerSlide = () => `<img class="vf-carousel__media" src="${banner}" alt="" width="1216" height="684" />`;
+const mediaClass = 'block w-full aspect-video rounded-[24px] object-cover';
+const bannerSlide = () => `<img class="${mediaClass}" src="${banner}" alt="" width="1216" height="684" />`;
 
 const showcaseSlide = () => `
-<div class="vf-carousel__showcase">
-  <div class="vf-carousel__showcase-side">
-    <img class="vf-carousel__media" src="${tv1}" alt="" />
-    <img class="vf-carousel__media" src="${tv2}" alt="" />
+<div class="vf-carousel__showcase flex items-center justify-center gap-4 py-6">
+  <div class="vf-carousel__showcase-side w-[276px] flex-col gap-4 opacity-45">
+    <img class="${mediaClass}" src="${tv1}" alt="" />
+    <img class="${mediaClass}" src="${tv2}" alt="" />
   </div>
-  <div class="vf-carousel__showcase-feature">
-    <img class="vf-carousel__media" src="${tv3}" alt="" />
-    <h3 class="vf-carousel__showcase-title">Vodafone powering the Egypt team</h3>
-    <p class="vf-carousel__showcase-description">An enterprise mobility solution that unifies corporate voice, data, and device management under a globally available plan.</p>
+  <div class="vf-carousel__showcase-feature flex min-w-0 max-w-[598px] flex-1 flex-col items-center gap-4">
+    <img class="${mediaClass}" src="${tv3}" alt="" />
+    <h3 class="m-0 text-[1.5rem] font-semibold leading-[1.15]">Vodafone powering the Egypt team</h3>
+    <p class="m-0 text-center text-[1.125rem] font-medium leading-[1.15] opacity-70">An enterprise mobility solution that unifies corporate voice, data, and device management under a globally available plan.</p>
   </div>
-  <div class="vf-carousel__showcase-side">
-    <img class="vf-carousel__media" src="${tv4}" alt="" />
-    <img class="vf-carousel__media" src="${tv5}" alt="" />
+  <div class="vf-carousel__showcase-side w-[276px] flex-col gap-4 opacity-45">
+    <img class="${mediaClass}" src="${tv4}" alt="" />
+    <img class="${mediaClass}" src="${tv5}" alt="" />
   </div>
 </div>`;
 
@@ -135,39 +136,41 @@ export default {
     const slide = content === 'image banner' ? bannerSlide : showcaseSlide;
     const pages = isCentered ? INFO_CARDS.length : track ? track.cards.length : SLIDES;
     const body = isCentered
-      ? `<div class="vf-carousel__content vf-carousel__content--centered">
+      ? `<div class="vf-carousel__content vf-carousel__content--centered w-full">
     <div class="vf-carousel__track vf-carousel__track--centered">${INFO_CARDS.map(infoCardHtml).join('')}
     </div>
   </div>`
       : track
-      ? `<div class="vf-carousel__content vf-carousel__content--track">
+      ? `<div class="vf-carousel__content vf-carousel__content--track w-full">
     <div class="vf-carousel__track${track.isWide ? ' vf-carousel__track--wide' : ''}">${track.cards.map((card) => cardHtml(card, track.isWide)).join('')}
     </div>
   </div>`
-      : `<div class="vf-carousel__content">${Array.from(
+      : `<div class="vf-carousel__content w-full">${Array.from(
           { length: SLIDES },
           (_, i) => `
     <div class="vf-carousel__slide" role="group" aria-roledescription="slide" aria-label="${i + 1} of ${SLIDES}"${i ? ' hidden' : ''}>${slide()}</div>`
         ).join('')}
   </div>`;
+    const arrowClass =
+      'vf-carousel__arrow inline-flex size-8 shrink-0 items-center justify-center rounded-[8px] border border-[color:var(--vf-button-secondary-dark-border)] bg-transparent p-0 text-[color:var(--vf-color-text-on-dark)] cursor-pointer focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[color:var(--vf-color-focus)]';
     const status = {
-      count: '\n    <span class="vf-carousel__count" aria-live="polite"></span>',
-      indicator: `\n    <div class="vf-carousel__indicators">${Array.from(
+      count: '\n    <span class="vf-carousel__count text-sm font-medium leading-[1.15] whitespace-nowrap" aria-live="polite"></span>',
+      indicator: `\n    <div class="vf-carousel__indicators flex items-center gap-2">${Array.from(
         { length: pages },
-        (_, i) => `<button type="button" class="vf-carousel__indicator" aria-label="Go to slide ${i + 1}" aria-current="${i === 0}"></button>`
+        (_, i) => `<button type="button" class="vf-carousel__indicator size-3 rounded-full border-0 bg-[var(--vf-color-neutral-200)] p-0 opacity-20 cursor-pointer focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[color:var(--vf-color-focus)]" aria-label="Go to slide ${i + 1}" aria-current="${i === 0}"></button>`
       ).join('')}</div>`,
       'arrows only': '',
     }[actionBar];
 
     const wrapper = document.createElement('div');
     wrapper.innerHTML = `
-<div class="vf-carousel" role="group" aria-roledescription="carousel" aria-label="Carousel">
+<div class="vf-carousel flex w-full flex-col items-center justify-center gap-2 font-[family-name:var(--vf-font-family)] text-[color:var(--vf-color-text-on-dark)]" role="group" aria-roledescription="carousel" aria-label="Carousel">
   ${body}${
     showActions
       ? `
-  <div class="vf-carousel__actions">
-    <button type="button" class="vf-carousel__arrow vf-carousel__arrow--prev" aria-label="Previous slide"></button>${status}
-    <button type="button" class="vf-carousel__arrow vf-carousel__arrow--next" aria-label="Next slide"></button>
+  <div class="vf-carousel__actions flex items-center justify-center gap-3">
+    <button type="button" class="${arrowClass} vf-carousel__arrow--prev" aria-label="Previous slide"></button>${status}
+    <button type="button" class="${arrowClass} vf-carousel__arrow--next" aria-label="Next slide"></button>
   </div>`
       : ''
   }

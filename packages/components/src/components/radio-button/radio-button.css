@@ -38,7 +38,7 @@
 }
 
 /* Native input stays focusable but visually hidden */
-.vf-radio__input {
+.vf-radio .vf-radio__input {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -48,7 +48,7 @@
   cursor: inherit;
 }
 
-.vf-radio__control {
+.vf-radio .vf-radio__control {
   display: flex;
   flex-shrink: 0;
   align-items: center;
@@ -62,7 +62,7 @@
   transition: border-color var(--vf-transition), background-color var(--vf-transition);
 }
 
-.vf-radio__control::after {
+.vf-radio .vf-radio__control::after {
   content: "";
   width: var(--_dot);
   height: var(--_dot);
@@ -72,11 +72,11 @@
   transition: transform var(--vf-transition);
 }
 
-.vf-radio__input:checked + .vf-radio__control::after {
+.vf-radio .vf-radio__input:checked + .vf-radio__control::after {
   transform: scale(1);
 }
 
-.vf-radio__label {
+.vf-radio .vf-radio__label {
   color: var(--_label-color);
   font-size: var(--vf-font-size-sm);
   font-weight: var(--vf-font-weight-medium);
@@ -104,7 +104,7 @@
   --_bg: var(--vf-color-surface-dark);
 }
 
-.vf-radio__input:focus-visible + .vf-radio__control {
+.vf-radio .vf-radio__input:focus-visible + .vf-radio__control {
   outline: 3px solid var(--vf-color-focus);
   outline-offset: 2px;
 }
@@ -120,4 +120,59 @@
   --_border: var(--vf-color-border-subtle-dark);
   --_dot-color: var(--vf-color-neutral-500);
   --_label-color: var(--vf-color-neutral-500);
+}
+
+/* Leftover control internals for Tailwind radio markup. */
+[data-vf-radio] .vf-radio__input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+[data-vf-radio] .vf-radio__control::after {
+  content: "";
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: var(--vf-color-neutral-850);
+  transform: scale(0);
+  transition: transform var(--vf-transition);
+}
+[data-vf-radio][data-size="small"] .vf-radio__control::after {
+  width: 10px;
+  height: 10px;
+}
+[data-vf-radio][data-on-dark] .vf-radio__control::after {
+  background: var(--vf-color-indicator-dark);
+}
+[data-vf-radio]:has(.vf-radio__input:disabled)[data-on-dark] .vf-radio__control::after {
+  background: var(--vf-color-neutral-500);
+}
+[data-vf-radio] .vf-radio__input:checked + .vf-radio__control::after {
+  transform: scale(1);
+}
+[data-vf-radio] .vf-radio__input:focus-visible + .vf-radio__control {
+  outline: 3px solid var(--vf-color-focus);
+  outline-offset: 2px;
+}
+[data-vf-radio]:hover .vf-radio__control,
+[data-vf-radio].is-hover .vf-radio__control {
+  border-color: #dbdedf;
+}
+[data-vf-radio][data-on-dark]:hover .vf-radio__control,
+[data-vf-radio][data-on-dark].is-hover .vf-radio__control {
+  border-color: #8f9394;
+}
+[data-vf-radio]:active .vf-radio__control,
+[data-vf-radio].is-pressed .vf-radio__control {
+  border-color: #dbdedf;
+  background: #fdfefe;
+}
+[data-vf-radio][data-on-dark]:active .vf-radio__control,
+[data-vf-radio][data-on-dark].is-pressed .vf-radio__control {
+  border-color: #8f9394;
+  background: var(--vf-color-surface-dark);
 }

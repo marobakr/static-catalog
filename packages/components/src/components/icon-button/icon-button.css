@@ -157,3 +157,27 @@
 .vf-icon-button--transparent[aria-disabled="true"] {
   --_bg: var(--vf-color-white-alpha-8);
 }
+
+/* Leftover overlay and story-forced states for Tailwind icon-button markup. */
+[data-vf-icon-button] {
+  --_overlay: transparent;
+  --_hover-overlay: transparent;
+  --_pressed-overlay: transparent;
+  background-image: linear-gradient(var(--_overlay), var(--_overlay));
+}
+[data-vf-icon-button][data-style="filled"] {
+  --_hover-overlay: rgb(255 255 255 / 0.08);
+  --_pressed-overlay: rgb(255 255 255 / 0.12);
+}
+[data-vf-icon-button]:hover,
+[data-vf-icon-button].is-hover {
+  --_overlay: var(--_hover-overlay);
+}
+[data-vf-icon-button]:active,
+[data-vf-icon-button].is-pressed {
+  --_overlay: var(--_pressed-overlay);
+}
+[data-vf-icon-button]:disabled,
+[data-vf-icon-button][aria-disabled="true"] {
+  --_overlay: transparent;
+}

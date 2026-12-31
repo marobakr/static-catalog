@@ -113,8 +113,10 @@ const hasRedStyles = css.includes('.btn') && css.includes('.badge') && css.inclu
 const hasCatalog = css.includes('.vf-root') && css.includes('.vf-accordion') && css.includes('.vf-footer') && css.includes('.vf-top-navigation');
 const hasFonts =
   css.includes('data:font/woff;base64,') &&
+  css.includes('Vodafone VF EN') &&
   !/vodafone-regular-(en|ar)\.woff/.test(css) &&
-  !/vf-regular\.woff/.test(css);
+  !/vf-regular\.woff/.test(css) &&
+  !/font-family:\s*"Vodafone VF"/.test(css);
 const hasIcons = css.includes('data:image/svg+xml;base64,') && !/chevron-down\.svg/.test(css);
 const leftoverUrls = [...css.matchAll(/url\(\s*(['"]?)([^'")]+)\1\s*\)/g)].map((m) => m[2].trim()).filter(isLocalAssetUrl);
 if (!hasTailwind) fail('Compiled theme CSS is missing Tailwind utilities.');

@@ -17,31 +17,43 @@ const layouts = {
   centered: 'centered',
 };
 
+const transparentLg =
+  'inline-flex min-h-12 items-center justify-center gap-1 rounded-[16px] border border-[color:var(--vf-button-transparent-border)] bg-[var(--vf-button-transparent-bg)] px-6 font-[family-name:var(--vf-font-family)] text-base font-semibold leading-[1.15] text-[color:var(--vf-color-on-primary)] whitespace-nowrap cursor-pointer overflow-clip backdrop-blur-[10px] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[color:var(--vf-color-focus)]';
+
 function cardHtml({ layout, title, description, buttonLabel, image, showIllustration }) {
   const mod = layouts[layout];
   const text = `
-    <div class="vf-bento-card__text">
-      <h3 class="vf-bento-card__title">${title}</h3>
-      <p class="vf-bento-card__description">${description}</p>
+    <div class="flex max-w-[600px] flex-col gap-2">
+      <h3 class="m-0 text-[2rem] font-bold leading-[1.15]">${title}</h3>
+      <p class="m-0 text-base font-normal leading-[1.15]">${description}</p>
     </div>
-    <div class="vf-bento-card__actions">
-      <button type="button" class="vf-button vf-button--transparent vf-button--lg">${buttonLabel}</button>
+    <div class="flex items-center gap-4 ${mod === 'centered' ? 'justify-center' : ''}">
+      <button type="button" class="${transparentLg}" data-vf-button data-variant="transparent">${buttonLabel}</button>
     </div>`;
-  const figure = `
-    <div class="vf-bento-card__figure">
-      <div class="vf-bento-card__media" aria-hidden="true"><img class="vf-bento-card__image" src="${image}" alt="" /></div>
-    </div>`;
-  const content = `<div class="vf-bento-card__content">${text}</div>`;
+  const figure =
+    mod === 'image-end'
+      ? `<div class="flex h-full shrink-0 basis-[48.56%] items-center justify-center max-md:h-[320px] max-md:basis-auto"><div class="vf-bento-card__media relative aspect-square w-full shrink-0 overflow-hidden" aria-hidden="true"><img class="vf-bento-card__image absolute max-w-none" src="${image}" alt="" /></div></div>`
+      : `<div class="flex shrink-0 basis-[49.67%] flex-col justify-center max-md:h-[320px] max-md:basis-auto"><div class="vf-bento-card__media relative min-h-0 flex-1 overflow-visible" aria-hidden="true"><img class="vf-bento-card__image absolute max-w-none" src="${image}" alt="" /></div></div>`;
+  const contentClass =
+    mod === 'image-end'
+      ? 'flex min-w-0 flex-1 flex-col justify-center gap-6 px-8 max-md:px-6 max-md:py-8'
+      : mod === 'image-start'
+        ? 'flex min-w-0 flex-1 flex-col gap-6 pt-10 pr-6 max-md:px-6 max-md:py-8'
+        : 'flex w-full flex-col items-center gap-6 px-6 pt-10 pb-8 text-center';
+  const content = `<div class="${contentClass}">${text}</div>`;
   const body =
     mod === 'image-end'
       ? content + figure
       : mod === 'image-start'
         ? figure + content
-        : content +
-          (showIllustration
-            ? `<img class="vf-bento-card__illustration" src="${illustration}" alt="" />`
-            : '');
-  return `<article class="vf-bento-card vf-bento-card--${mod}">${body}</article>`;
+        : content + (showIllustration ? `<img class="vf-bento-card__illustration pointer-events-none absolute right-[-0.5px] bottom-0 size-[200px] object-cover" src="${illustration}" alt="" />` : '');
+  const root =
+    mod === 'centered'
+      ? 'relative flex min-h-[400px] w-full overflow-clip rounded-[24px] bg-[var(--vf-color-surface-transparent-dark)] font-[family-name:var(--vf-font-family)] text-[color:var(--vf-color-on-primary)] backdrop-blur-[5px]'
+      : `relative flex w-full overflow-clip rounded-[24px] bg-[var(--vf-color-surface-transparent-dark)] font-[family-name:var(--vf-font-family)] text-[color:var(--vf-color-on-primary)] backdrop-blur-[5px] max-md:flex-col ${
+          mod === 'image-end' ? 'h-[450px] max-md:h-auto' : 'h-[400px] gap-4 max-md:h-auto'
+        }`;
+  return `<article class="${root}" data-vf-bento="${mod}">${body}</article>`;
 }
 
 const imageFor = { 'image end': imageEnd, 'image start': imageStart, centered: '' };
@@ -89,7 +101,7 @@ export const Centered = {
 /** The three cards as laid out on the page: one wide row, then two cards. */
 export const BentoGrid = {
   parameters: { controls: { disable: true }, layout: 'fullscreen' },
-  render: () => `<div class="vf-bento-grid">
+  render: () => `<div class="mx-auto grid w-full max-w-[1009px] grid-cols-[598fr_395fr] gap-4 max-md:grid-cols-1 [&>*:first-child]:col-span-full">
 ${cardHtml({
   layout: 'image end',
   title: 'Discover Red Business',
