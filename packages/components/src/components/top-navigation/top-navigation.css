@@ -237,3 +237,71 @@
     animation: none;
   }
 }
+
+/* Leftover rules for Tailwind markup: masks, overlays, and mega-menu placement. */
+[data-vf-top-navigation] {
+  --_gutter: var(--vf-space-6);
+  container: vf-top-navigation / inline-size;
+}
+.vf-top-navigation__arrow {
+  flex-shrink: 0;
+  width: 14px;
+  height: 14px;
+  background-color: currentColor;
+  -webkit-mask: url("./icons/arrow-down.svg") center / contain no-repeat;
+  mask: url("./icons/arrow-down.svg") center / contain no-repeat;
+  transition: transform var(--vf-transition);
+}
+[data-vf-top-navigation-link][aria-expanded="true"] .vf-top-navigation__arrow {
+  transform: rotate(180deg);
+}
+.vf-top-navigation__notification {
+  position: absolute;
+  top: 8px;
+  right: 7px;
+  box-sizing: border-box;
+  width: 8px;
+  height: 8px;
+  border: 1px solid var(--vf-color-surface-elevated-dark);
+  border-radius: var(--vf-radius-full);
+  background: var(--vf-color-primary);
+}
+.vf-top-navigation__language.vf-segmented-tabs {
+  --_tab-selected-bg: var(--vf-color-neutral-600);
+  --_tab-color: var(--vf-color-text-on-dark);
+  border-radius: var(--vf-radius-full);
+}
+.vf-top-navigation__language .vf-segmented-tabs__tab {
+  height: 32px;
+  border-radius: var(--vf-radius-full);
+}
+.vf-top-navigation__breadcrumb::after {
+  content: "";
+  width: 12px;
+  height: 12px;
+  background-color: currentColor;
+  -webkit-mask: url("./icons/arrow-right.svg") center / contain no-repeat;
+  mask: url("./icons/arrow-right.svg") center / contain no-repeat;
+}
+.vf-top-navigation__breadcrumb[aria-current="page"]::after {
+  content: none;
+}
+[data-vf-top-navigation] > .vf-mega-menu {
+  position: absolute;
+  top: calc(100% + 1px + var(--vf-space-2));
+  right: var(--_gutter);
+  left: var(--_gutter);
+  z-index: 10;
+  width: auto;
+  animation: vf-top-navigation-open var(--vf-transition);
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-vf-top-navigation] > .vf-mega-menu {
+    animation: none;
+  }
+}
+@container vf-top-navigation (max-width: 820px) {
+  [data-vf-top-navigation] {
+    --_gutter: var(--vf-space-4);
+  }
+}

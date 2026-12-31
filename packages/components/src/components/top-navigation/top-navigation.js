@@ -1,24 +1,25 @@
 const INITIALIZED = 'vfTopNavigationInit';
 
 /**
- * Enhances every `.vf-top-navigation` inside `root` (or `root` itself).
- * Each `.vf-top-navigation__link[aria-controls]` toggles its `.vf-mega-menu`; Escape or a click outside closes it.
+ * Enhances every `.vf-top-navigation` or `[data-vf-top-navigation]` inside `root` (or `root` itself).
+ * Each menu trigger toggles its `.vf-mega-menu`; Escape or a click outside closes it.
  * Safe to call multiple times; already-initialized navigations are skipped.
  * @param {ParentNode} [root=document]
  * @returns {() => void} cleanup function that removes the listeners
  */
 export function initTopNavigation(root = document) {
   const cleanups = [];
+  const navSelector = '.vf-top-navigation, [data-vf-top-navigation]';
   const navigations =
-    root instanceof Element && root.matches('.vf-top-navigation')
+    root instanceof Element && root.matches(navSelector)
       ? [root]
-      : root.querySelectorAll('.vf-top-navigation');
+      : root.querySelectorAll(navSelector);
 
   navigations.forEach((navigation) => {
     if (navigation.dataset[INITIALIZED]) return;
     navigation.dataset[INITIALIZED] = 'true';
 
-    const triggers = [...navigation.querySelectorAll('.vf-top-navigation__link[aria-controls]')];
+    const triggers = [...navigation.querySelectorAll('.vf-top-navigation__link[aria-controls], [data-vf-top-navigation-link][aria-controls]')];
     const menus = [...navigation.querySelectorAll(':scope > .vf-mega-menu')];
     const doc = navigation.ownerDocument;
 
@@ -30,7 +31,7 @@ export function initTopNavigation(root = document) {
     const current = () => triggers.find((item) => item.getAttribute('aria-expanded') === 'true');
 
     const onClick = (event) => {
-      const trigger = event.target.closest('.vf-top-navigation__link[aria-controls]');
+      const trigger = event.target.closest('.vf-top-navigation__link[aria-controls], [data-vf-top-navigation-link][aria-controls]');
       if (trigger) open(trigger === current() ? null : trigger);
     };
     const onKeydown = (event) => {

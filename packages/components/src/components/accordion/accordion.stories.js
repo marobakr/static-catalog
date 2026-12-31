@@ -7,6 +7,7 @@ let uid = 0;
 /*
  * Mirrors the Figma "web / faqAccordion": a stack of "web / accordionItemWithSlot" items (the first one expanded).
  * The item properties (variant, show caption / description / badge) apply to every item. The leading slot is not built yet.
+ * JS hooks are data attributes; class names that Liferay field extraction depends on stay last.
  */
 const ITEMS = [
   {
@@ -66,32 +67,43 @@ export default {
   },
   render: (args) => {
     const group = ++uid;
-    const itemClass = ['vf-accordion__item', args.variant === 'with divider' && 'vf-accordion__item--divider']
+    const onDark = !!args.onDark;
+    const titleColor = onDark ? 'text-[color:var(--vf-color-text-on-dark)]' : 'text-[color:var(--vf-color-neutral-900)]';
+    const descColor = onDark ? 'text-[color:var(--vf-color-neutral-400)]' : 'text-[color:var(--vf-color-neutral-600)]';
+    const itemClass = [
+      'box-border overflow-clip px-6 py-4 rounded-[24px]',
+      onDark ? 'bg-transparent' : 'bg-[var(--vf-color-neutral-25)]',
+      titleColor,
+      args.variant === 'with divider' &&
+        (onDark ? 'border-b border-[color:var(--vf-color-border-subtle-dark)]' : 'border-b border-[color:var(--vf-color-neutral-200)]'),
+    ]
       .filter(Boolean)
       .join(' ');
 
     const items = ITEMS.map((item, i) => {
       const id = `vf-acc-${group}-${i}`;
       return `
-  <div class="${itemClass}">
-    <h3 class="vf-accordion__heading">
-      <button type="button" class="vf-accordion__trigger" id="${id}-t" aria-expanded="${!!item.expanded}" aria-controls="${id}-p">
-        <span class="vf-accordion__label-group">${args.showCaption ? `
-          <span class="vf-accordion__caption">${args.caption}</span>` : ''}
-          <span class="vf-accordion__text">
-            <span class="vf-accordion__title">${item.title}</span>${args.showBadge ? '<span class="vf-badge vf-badge--neutral">Badge</span>' : ''}
+  <div class="${itemClass}" data-vf-accordion-item>
+    <h3 class="m-0">
+      <button type="button" class="m-0 flex w-full cursor-pointer items-center gap-4 border-0 bg-transparent p-0 text-start [font:inherit] text-inherit focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-4 focus-visible:outline-[color:var(--vf-color-focus)] vf-accordion__trigger" data-vf-accordion-trigger id="${id}-t" aria-expanded="${!!item.expanded}" aria-controls="${id}-p">
+        <span class="flex min-w-0 flex-1 flex-col gap-0.5">${args.showCaption ? `
+          <span class="text-sm font-medium leading-[1.15] text-[color:var(--vf-color-primary)]">${args.caption}</span>` : ''}
+          <span class="flex items-center gap-2">
+            <span class="text-base font-medium leading-[1.15] ${titleColor}" data-lfr-field="Vf Accordion Title">${item.title}</span>${args.showBadge ? '<span class="vf-badge vf-badge--neutral">Badge</span>' : ''}
           </span>${args.showDescription ? `
-          <span class="vf-accordion__description">${args.description}</span>` : ''}
+          <span class="text-sm font-normal leading-[1.15] ${descColor}">${args.description}</span>` : ''}
         </span>
         <span class="vf-accordion__chevron" aria-hidden="true"></span>
       </button>
     </h3>
-    <div class="vf-accordion__panel" id="${id}-p" role="region" aria-labelledby="${id}-t"${item.expanded ? '' : ' hidden'}>${item.content}</div>
+    <div class="pt-4 text-sm font-normal leading-[1.15] ${descColor} [&[hidden]]:hidden" id="${id}-p" role="region" aria-labelledby="${id}-t" data-lfr-field="Vf Accordion Panel" data-lfr-type="text"${item.expanded ? '' : ' hidden'}>${item.content}</div>
   </div>`;
     }).join('');
 
     const wrapper = document.createElement('div');
-    wrapper.innerHTML = `<div class="vf-accordion${args.onDark ? ' vf-accordion--on-dark' : ''}">${items}
+    wrapper.innerHTML = `<div class="flex flex-col gap-1 overflow-clip font-[family-name:var(--vf-font-family)]${
+      onDark ? ' rounded-[24px] bg-[var(--vf-color-surface-elevated-dark)] vf-accordion--on-dark' : ''
+    }">${items}
 </div>`;
     initAccordion(wrapper);
     return wrapper;

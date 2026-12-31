@@ -20,19 +20,31 @@ const COLUMNS = [
   ['Innovation center', []],
 ];
 
-const LEGAL = ['Contact Us', 'Switch to Business', 'Terms &amp; Conditions', 'Privacy Policy'];
+const LEGAL = [
+  ['Contact Us', 'Vf Footer Legal Link'],
+  ['Switch to Business', 'Vf Root Footer Legal Link'],
+  ['Terms &amp; Conditions', 'Vf Root Footer Legal Link 2'],
+  ['Privacy Policy', 'Vf Root Footer Legal Link 3'],
+];
+
+const headingClass =
+  'm-0 font-[family-name:var(--vf-font-family)] text-[20px] font-semibold leading-[1.15] text-inherit no-underline hover:underline focus-visible:rounded-[4px] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[color:var(--vf-color-focus)]';
+const linkClass =
+  'block text-inherit no-underline hover:underline focus-visible:rounded-[4px] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[color:var(--vf-color-focus)]';
+const legalClass =
+  'whitespace-nowrap font-medium text-inherit underline [text-underline-position:from-font] hover:decoration-2 focus-visible:rounded-[4px] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[color:var(--vf-color-focus)]';
 
 const columnHtml = ([heading, links]) =>
   links.length
     ? `
-    <div class="vf-footer__column">
-      <h3 class="vf-footer__heading">${heading}</h3>
-      <ul class="vf-footer__links">${links.map((link) => `\n        <li><a class="vf-footer__link" href="#">${link}</a></li>`).join('')}
+    <div class="flex flex-col gap-6">
+      <h3 class="${headingClass}">${heading}</h3>
+      <ul class="m-0 flex list-none flex-col gap-3 p-0">${links.map((link) => `\n        <li><a class="${linkClass}" href="#">${link}</a></li>`).join('')}
       </ul>
     </div>`
     : `
-    <div class="vf-footer__column">
-      <a class="vf-footer__heading" href="#">${heading}</a>
+    <div class="flex flex-col gap-6">
+      <a class="${headingClass}" href="#">${heading}</a>
     </div>`;
 
 /* Mirrors the Figma "web / footer". */
@@ -47,23 +59,24 @@ export default {
     liferay: { ignore: ['.vf-footer__social', '.vf-footer__columns'] },
   },
   render: ({ copyright }) => `
-<footer class="vf-footer">
-  <div class="vf-footer__top">
-    <a class="vf-footer__logo" href="#"><img src="${logo}" alt="Vodafone" width="60" height="60" /></a>
-    <div class="vf-footer__social">${SOCIAL.map(
+<footer class="box-border flex w-full flex-col gap-8 bg-[var(--vf-color-surface-elevated-dark)] px-8 py-10 font-[family-name:var(--vf-font-family)] text-base leading-[1.15] text-[color:var(--vf-color-text-on-dark)] max-[640px]:px-4 max-[640px]:py-8 [--vf-divider-color:var(--vf-color-border-subtle-dark)] @container/vf-footer vf-footer">
+  <div class="flex items-center justify-between gap-4">
+    <a class="block size-[60px] focus-visible:rounded-[4px] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[color:var(--vf-color-focus)] vf-footer__logo" href="#"><img class="block size-full" src="${logo}" alt="Vodafone" width="60" height="60" data-lfr-field="Img" /></a>
+    <div class="flex items-center gap-1 vf-footer__social">${SOCIAL.map(
       ([label, icon]) => `
       <a class="vf-icon-button vf-icon-button--ghost vf-icon-button--on-dark" href="#" aria-label="${label}"><span class="vf-icon-button__icon" aria-hidden="true" style="--vf-icon-button-icon: url('${icon.replace(/'/g, '%27')}')"></span></a>`
     ).join('')}
     </div>
   </div>
-  <nav class="vf-footer__columns" aria-label="Footer">${COLUMNS.map(columnHtml).join('')}
+  <nav class="grid grid-cols-2 items-start gap-x-4 gap-y-8 @min-[720px]/vf-footer:grid-cols-5 @min-[720px]/vf-footer:gap-4 vf-footer__columns" aria-label="Footer">${COLUMNS.map(columnHtml).join('')}
   </nav>
   <div class="vf-divider vf-divider--flush" role="separator"></div>
-  <div class="vf-footer__bottom">
-    <p class="vf-footer__copyright">${copyright}</p>
-    <nav class="vf-footer__legal" aria-label="Legal">${LEGAL.map((link) => `\n      <a class="vf-footer__legal-link" href="#">${link}</a>`).join(
-      '\n      <span class="vf-divider vf-divider--vertical" aria-hidden="true"></span>'
-    )}
+  <div class="flex flex-wrap items-center justify-between gap-4">
+    <p class="m-0 whitespace-pre" data-lfr-field="Vf Footer Copyright">${copyright}</p>
+    <nav class="flex flex-wrap items-center gap-2 [--vf-divider-color:var(--vf-color-border-strong-dark)]" aria-label="Legal">${LEGAL.map(
+      ([link, field], i) =>
+        `${i ? `\n      <span class="vf-divider vf-divider--vertical h-[18px] min-h-0 self-center" aria-hidden="true"></span>` : ''}\n      <a class="${legalClass}" href="#" data-lfr-field="${field}">${link}</a>`
+    ).join('')}
     </nav>
   </div>
 </footer>`,

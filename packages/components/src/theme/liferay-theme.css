@@ -13,5 +13,7 @@
 /* Scan catalog markup and generated Liferay templates for utility classes. */
 @source "../components/**/*.js";
 @source "../**/*.html";
+@source "../**/*.mdx";
 @source "../../../liferay/**/*.html";
 @source "../../../liferay/**/*.ftl";
+

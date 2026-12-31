@@ -2,7 +2,7 @@
 	// packages/components/src/components/accordion/accordion.js
 	var INITIALIZED$4 = "vfAccordionInit";
 	/**
-	* Enhances every `.vf-accordion__item` inside `root` (or `root` itself):
+	* Enhances every `.vf-accordion__item` or `[data-vf-accordion-item]` inside `root` (or `root` itself):
 	* clicking the trigger toggles `aria-expanded` and the panel's `hidden` attribute.
 	* Safe to call multiple times; already-initialized items are skipped.
 	* @param {ParentNode} [root=document]
@@ -10,10 +10,11 @@
 	*/
 	function initAccordion(root = document) {
 		const cleanups = [];
-		(root instanceof Element && root.matches(".vf-accordion__item") ? [root] : root.querySelectorAll(".vf-accordion__item")).forEach((item) => {
+		const itemSelector = ".vf-accordion__item, [data-vf-accordion-item]";
+		(root instanceof Element && root.matches(itemSelector) ? [root] : root.querySelectorAll(itemSelector)).forEach((item) => {
 			if (item.dataset[INITIALIZED$4]) return;
 			item.dataset[INITIALIZED$4] = "true";
-			const trigger = item.querySelector(".vf-accordion__trigger");
+			const trigger = item.querySelector(".vf-accordion__trigger, [data-vf-accordion-trigger]");
 			if (!trigger) return;
 			const onClick = () => {
 				const expanded = trigger.getAttribute("aria-expanded") === "true";
@@ -244,18 +245,19 @@
 	// packages/components/src/components/top-navigation/top-navigation.js
 	var INITIALIZED = "vfTopNavigationInit";
 	/**
-	* Enhances every `.vf-top-navigation` inside `root` (or `root` itself).
-	* Each `.vf-top-navigation__link[aria-controls]` toggles its `.vf-mega-menu`; Escape or a click outside closes it.
+	* Enhances every `.vf-top-navigation` or `[data-vf-top-navigation]` inside `root` (or `root` itself).
+	* Each menu trigger toggles its `.vf-mega-menu`; Escape or a click outside closes it.
 	* Safe to call multiple times; already-initialized navigations are skipped.
 	* @param {ParentNode} [root=document]
 	* @returns {() => void} cleanup function that removes the listeners
 	*/
 	function initTopNavigation(root = document) {
 		const cleanups = [];
-		(root instanceof Element && root.matches(".vf-top-navigation") ? [root] : root.querySelectorAll(".vf-top-navigation")).forEach((navigation) => {
+		const navSelector = ".vf-top-navigation, [data-vf-top-navigation]";
+		(root instanceof Element && root.matches(navSelector) ? [root] : root.querySelectorAll(navSelector)).forEach((navigation) => {
 			if (navigation.dataset[INITIALIZED]) return;
 			navigation.dataset[INITIALIZED] = "true";
-			const triggers = [...navigation.querySelectorAll(".vf-top-navigation__link[aria-controls]")];
+			const triggers = [...navigation.querySelectorAll(".vf-top-navigation__link[aria-controls], [data-vf-top-navigation-link][aria-controls]")];
 			const menus = [...navigation.querySelectorAll(":scope > .vf-mega-menu")];
 			const doc = navigation.ownerDocument;
 			const open = (trigger) => {
@@ -265,7 +267,7 @@
 			};
 			const current = () => triggers.find((item) => item.getAttribute("aria-expanded") === "true");
 			const onClick = (event) => {
-				const trigger = event.target.closest(".vf-top-navigation__link[aria-controls]");
+				const trigger = event.target.closest(".vf-top-navigation__link[aria-controls], [data-vf-top-navigation-link][aria-controls]");
 				if (trigger) open(trigger === current() ? null : trigger);
 			};
 			const onKeydown = (event) => {

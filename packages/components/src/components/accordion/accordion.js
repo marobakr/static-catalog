@@ -1,7 +1,7 @@
 const INITIALIZED = 'vfAccordionInit';
 
 /**
- * Enhances every `.vf-accordion__item` inside `root` (or `root` itself):
+ * Enhances every `.vf-accordion__item` or `[data-vf-accordion-item]` inside `root` (or `root` itself):
  * clicking the trigger toggles `aria-expanded` and the panel's `hidden` attribute.
  * Safe to call multiple times; already-initialized items are skipped.
  * @param {ParentNode} [root=document]
@@ -9,16 +9,17 @@ const INITIALIZED = 'vfAccordionInit';
  */
 export function initAccordion(root = document) {
   const cleanups = [];
+  const itemSelector = '.vf-accordion__item, [data-vf-accordion-item]';
   const items =
-    root instanceof Element && root.matches('.vf-accordion__item')
+    root instanceof Element && root.matches(itemSelector)
       ? [root]
-      : root.querySelectorAll('.vf-accordion__item');
+      : root.querySelectorAll(itemSelector);
 
   items.forEach((item) => {
     if (item.dataset[INITIALIZED]) return;
     item.dataset[INITIALIZED] = 'true';
 
-    const trigger = item.querySelector('.vf-accordion__trigger');
+    const trigger = item.querySelector('.vf-accordion__trigger, [data-vf-accordion-trigger]');
     if (!trigger) return;
 
     const onClick = () => {

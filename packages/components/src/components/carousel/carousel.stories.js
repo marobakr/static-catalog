@@ -76,14 +76,14 @@ const MAQR = { title: 'Maqr', description: 'Up to 20% off daily and long-term re
 const INFO_CARDS = [BANQUE_MISR, MAQR, BANQUE_MISR, MAQR, MAQR];
 
 const infoCardHtml = ({ title, description, logo, crop }) => `
-      <article class="vf-information-card vf-information-card--avatar">
-        <div class="vf-information-card__header">
-          <span class="vf-information-card__avatar"><span class="vf-information-card__avatar-logo"${crop}><img src="${logo}" alt="" /></span></span>
+      <article class="flex w-full max-w-[496px] min-h-[247px] flex-col items-start justify-between gap-4 overflow-clip rounded-[24px] bg-[var(--vf-color-surface-elevated-dark)] p-6 text-[color:var(--vf-color-text-on-dark)]">
+        <div class="flex w-full items-center justify-between gap-4">
+          <span class="flex size-12 shrink-0 items-center justify-center overflow-clip rounded-[12px] bg-white"><span class="vf-information-card__avatar-logo relative h-[49.83px] w-12 shrink-0 overflow-hidden"${crop}><img src="${logo}" alt="" /></span></span>
         </div>
-        <div class="vf-information-card__bottom">
-          <div class="vf-information-card__text">
-            <h3 class="vf-information-card__title">${title}</h3>
-            <p class="vf-information-card__description">${description}</p>
+        <div class="flex w-full flex-col items-start gap-4">
+          <div class="flex w-full flex-col gap-1">
+            <h3 class="m-0 font-[family-name:var(--vf-font-family)] text-xl font-semibold leading-[1.15] text-[color:var(--vf-color-text-on-dark)] [overflow-wrap:anywhere]">${title}</h3>
+            <p class="m-0 font-[family-name:var(--vf-font-family)] text-sm font-normal leading-[1.15] text-[color:var(--vf-color-text-on-dark)] opacity-80 [overflow-wrap:anywhere]">${description}</p>
           </div>
         </div>
       </article>`;

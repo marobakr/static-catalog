@@ -6,11 +6,12 @@ This package is a framework-agnostic component library (plain HTML/CSS/vanilla J
 
 When implementing components from Figma:
 
-- Put design values in `src/tokens/tokens.css` first; components must only use `var(--vf-*)` tokens.
-- One folder per component in `src/components/<name>/` with `<name>.css`, `<name>.stories.js`,
-  and `<name>.js` only if behavior is needed.
-- Class names: BEM with `vf-` prefix (`vf-card`, `vf-card__title`, `vf-card--featured`).
-- No global element selectors; never style outside `vf-` classes.
+- Prefer Tailwind utilities and `@vodafone/red-styles` classes (`btn`, `badge`, `flex`, `p-4`, `bg-vf-red-500`).
+- Put leftover rules that those cannot match in `src/theme/custom.css`. Keep `src/tokens/tokens.css` for catalog values still used by unmigrated components.
+- One folder per component in `src/components/<name>/` with `<name>.stories.js`,
+  optional leftover `<name>.css`, and `<name>.js` only if behavior is needed.
+- Keep a stable hook class or data attribute when JS must find the component (`vf-accordion__item`, `data-vf-carousel`).
+- No global element selectors outside the theme CSS.
 - JS: export `init<Name>(root = document)` that is idempotent and returns a cleanup function;
   register it in `src/index.js` / `initAll()`. No dependencies.
 - Accessible markup (semantic elements, ARIA states, visible `:focus-visible`).

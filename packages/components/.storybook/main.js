@@ -6,6 +6,11 @@ const config = {
     name: '@storybook/html-vite',
     options: {},
   },
+  async viteFinal(viteConfig) {
+    const { default: tailwindcss } = await import('@tailwindcss/vite');
+    viteConfig.plugins = [...(viteConfig.plugins ?? []), tailwindcss()];
+    return viteConfig;
+  },
 };
 
 export default config;

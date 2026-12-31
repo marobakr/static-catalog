@@ -1,0 +1,11 @@
+/*
+ * Storybook CSS: same system as the Liferay theme, plus catalog vf-* styles
+ * until every component has moved to Tailwind and @vodafone/red-styles.
+ */
+@import "tailwindcss";
+@import "@vodafone/red-styles";
+@import "./custom.css";
+@import "../styles.css";
+
+@source "../components/**/*.js";
+@source "../**/*.mdx";

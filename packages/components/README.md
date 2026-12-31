@@ -22,8 +22,10 @@ src/
   styles/base.css                scoped base styles (.vf-root)
   styles.css                     full bundle (imports everything)
   theme/liferay-theme.css        Liferay theme source: Tailwind + @vodafone/red-styles + custom.css (+ catalog vf-* via theme:css)
+  theme/storybook.css            Storybook CSS: same theme system, plus catalog vf-* during migration
   theme/custom.css               extra CSS when utilities cannot match the design
   theme/liferay-theme.js         Liferay theme JS source: initAll() on page load
+
   index.js                       JS entry: initAll() + every component's init function
   components/<name>/
     <name>.css                   component styles (BEM, `vf-` prefix)

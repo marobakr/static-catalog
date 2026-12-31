@@ -1,6 +1,4 @@
-import '../src/tokens/fonts.css';
-import '../src/tokens/tokens.css';
-import '../src/styles/base.css';
+import '../src/theme/storybook.css';
 
 /** @type { import('@storybook/html-vite').Preview } */
 const preview = {
