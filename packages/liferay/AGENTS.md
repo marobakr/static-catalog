@@ -6,16 +6,21 @@ Committed Liferay output for catalog components. Source folders are exported fro
 `tools/liferay-agent/tools/liferay/lib/paths.js`; override with `LIFERAY_OUTPUT_DIR`).
 
 ```
+theme/theme.css                Liferay theme global: Tailwind + @vodafone/red-styles + custom CSS + catalog vf-* styles
+theme/theme.js                 Liferay theme JS: all interactive component init functions
 <feature>/                     <component> or <component>-<variant> (from component-registry.json)
-  source.html                  rendered story markup wrapped in .vf-root (input of the pipeline)
-  styles.css                   tokens + base + component CSS (icons inlined); inlined into the template
+  source.html                  rendered story markup wrapped in .vf-root (input of the pipeline; no CSS or JS)
   images/                      images used by the markup; uploaded to Documents & Media
   fields.json                  extracted fields — edit here to rename/retype fields
   structure.json               structure request body
-  template.ftl                 FreeMarker template
+  template.ftl                 FreeMarker markup only
   content.json                 web content payload
 .preview/                      git-ignored preview pages, one per component
 ```
+
+Build the theme CSS with `npm run theme:css`. Upload `theme/theme.css` as the Liferay theme global.
+Build the theme JS with `npm run theme:js`. Upload `theme/theme.js` as the Liferay theme JS.
+Custom rules that utilities cannot cover belong in `packages/components/src/theme/custom.css`, then rebuild.
 
 Rules:
 

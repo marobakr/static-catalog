@@ -1,0 +1,17 @@
+/*
+ * Liferay global theme CSS source.
+ * Compile with: npm run theme:css
+ * Output: packages/liferay/theme/theme.css  (upload this file as the Liferay theme global)
+ */
+
+@import "tailwindcss";
+@import "@vodafone/red-styles";
+@import "./custom.css";
+
+/* Catalog vf-* styles are appended by scripts/build-theme-css.mjs so CSS urls stay tied to each source file. */
+
+/* Scan catalog markup and generated Liferay templates for utility classes. */
+@source "../components/**/*.js";
+@source "../**/*.html";
+@source "../../../liferay/**/*.html";
+@source "../../../liferay/**/*.ftl";

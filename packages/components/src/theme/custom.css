@@ -1,0 +1,5 @@
+/*
+ * Custom CSS slot for catalog components.
+ * Use this file only when Tailwind utilities and @vodafone/red-styles cannot match the design.
+ * Rules added here are compiled into packages/liferay/theme/theme.css for the Liferay theme global.
+ */

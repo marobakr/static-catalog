@@ -47,7 +47,7 @@ Report the id from the **read-back**, not from the POST.
 
 **After step 3 — the template file**
 
-Show `liferay/<feature>/template.ftl`, or just its body if the inlined CSS makes it long.
+Show `liferay/<feature>/template.ftl`.
 
 > This is the template. Create it in Liferay against structure `<id>`?
 
@@ -131,10 +131,9 @@ Suggest this when the user corrects the same thing twice.
 - An inline `background-image: url(...)` becomes an image field too; the expression replaces the url inside the `style` attribute and the element keeps its children.
 - Inline `<svg>` icons become `<img>` with the original classes, because an SVG cannot carry a CMS-managed URL.
 - Repeating sibling blocks become `<#list Field.getSiblings() as Field>` around the first repetition only.
-- Linked local stylesheets and `<style>` blocks are inlined at the top, since web content has no page of its own.
+- Stylesheets, `<style>` blocks, and `<script>` tags are dropped. CSS and JS live in the Liferay theme globals.
 - `data-lfr-ignore` elements stay in the markup as static HTML — they are excluded from the fields, not from the page.
 - The `data-lfr-*` annotations are stripped from the output; they are build-time instructions only.
-- `<script>` tags are dropped, except `<script data-lfr-keep>` (a direct child of `<body>`), which is emitted verbatim inside `<#noparse>`.
 
 ## Reporting
 

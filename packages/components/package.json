@@ -27,6 +27,8 @@
     "dev": "storybook dev -p 6006",
     "build-storybook": "storybook build -o storybook-static",
     "build": "vite build",
+    "theme:css": "node ../../scripts/build-theme-css.mjs",
+    "theme:js": "node ../../scripts/build-theme-js.mjs",
     "prepublishOnly": "npm run build"
   },
   "publishConfig": {
@@ -35,7 +37,9 @@
   "devDependencies": {
     "@storybook/addon-docs": "^11.1.0",
     "@storybook/html-vite": "^11.1.0",
+    "@tailwindcss/cli": "^4.3.5",
     "storybook": "^11.1.0",
+    "tailwindcss": "^4.3.5",
     "vite": "^8.4.6"
   },
   "dependencies": {

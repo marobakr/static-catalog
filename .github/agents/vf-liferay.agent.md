@@ -52,7 +52,7 @@ Each selected variant becomes its own feature folder `packages/liferay/<feature>
 npm run liferay:export -- <component-id> --variants <variant-ids> [--set arg=value ...] [--name <feature>]
 ```
 
-This renders the stories exactly like Storybook and writes, per variant, `packages/liferay/<feature>/source.html` + `styles.css` + `images/`, plus one preview page `packages/liferay/.preview/<component>.html`.
+This renders the stories exactly like Storybook and writes, per variant, `packages/liferay/<feature>/source.html` (markup only) + `images/`, plus one preview page `packages/liferay/.preview/<component>.html` that loads the global theme CSS/JS.
 
 Then **visualize it**:
 
@@ -102,8 +102,8 @@ environment: test | production
 
 ## Rules
 
-- **Never change design here.** If the preview is wrong, fix the component in `packages/components` (Storybook), re-run §3. Don't hand-edit `source.html`, `styles.css` or `template.ftl` for design.
-- **Interactive components** (`interactive: true` — accordion, carousel, segmented-tabs): the export inlines the component's JS as `<script data-lfr-keep>` right after `.vf-root`; `generate-template.js` keeps it in the template inside `<#noparse>`, so no separate bundle is needed. Click-test the preview before pushing.
-- **Fonts** are not embedded; the Liferay site must provide the VF fonts. Tokens and base styles are inlined into each template (scoped by `.vf-root`, tokens on `:root`).
+- **Never change design here.** If the preview is wrong, fix the component in `packages/components` (Storybook), re-run §3. Don't hand-edit `source.html` or `template.ftl` for design.
+- **Templates are markup only.** CSS and JS come from `packages/liferay/theme/theme.css` and `theme.js`. Click-test interactive components on the preview (it loads `theme.js`) before pushing.
+- **Fonts and catalog styles** are in the global theme CSS. Rebuild with `npm run theme:css` / `npm run theme:js` after component CSS or JS changes.
 - CSS icons (`url()` masks) are inlined as data URIs and are not editable; `<img>` and inline `background-image` become image fields.
 - Secrets: never ask for or echo passwords/cookies; the user runs `node tools/liferay/discover.js save-cookie` themselves when a session is needed.

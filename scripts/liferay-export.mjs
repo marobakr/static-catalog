@@ -7,9 +7,10 @@
 //   --set       override an arg for every selected variant (repeatable), e.g. --set recommended=true
 //   --name      feature folder name (only with a single variant); default <component>[-<variant>]
 //
-// For each variant writes packages/liferay/<feature>/{source.html, styles.css, images/} — the input of
+// For each variant writes packages/liferay/<feature>/{source.html, images/} — the input of
 // tools/liferay-agent (extract-fields / generate-template / create-content) — and one preview page
 // packages/liferay/.preview/<component>.html showing every selected variant.
+// Styles and JS come from packages/liferay/theme/{theme.css,theme.js}, not from the template.
 import { readFileSync, writeFileSync, mkdirSync, copyFileSync, existsSync, rmSync } from 'node:fs';
 import { resolve, dirname, basename, extname, relative } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -27,9 +28,8 @@ import {
 
 const OUT_ROOT = resolve(REPO_ROOT, 'packages', 'liferay');
 const PREVIEW_DIR = resolve(OUT_ROOT, '.preview');
-const TOKENS = resolve(COMPONENTS_ROOT, 'src', 'tokens', 'tokens.css');
-const BASE = resolve(COMPONENTS_ROOT, 'src', 'styles', 'base.css');
-const FONTS = resolve(COMPONENTS_ROOT, 'src', 'tokens', 'fonts.css');
+const THEME_CSS = resolve(OUT_ROOT, 'theme', 'theme.css');
+const THEME_JS = resolve(OUT_ROOT, 'theme', 'theme.js');
 const MIME = { '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.gif': 'image/gif', '.webp': 'image/webp' };
 const ASSET_URL = /(?:\/@fs\/[^"')\s]+?|\/src\/[^"')\s]+?)\.(?:png|jpe?g|svg|gif|webp|avif)/g;
 
@@ -86,65 +86,6 @@ const assetPath = (url) => (url.startsWith('/@fs/') ? url.slice(5) : resolve(COM
 
 const dataUri = (file) => `data:${MIME[extname(file).toLowerCase()] ?? 'application/octet-stream'};base64,${readFileSync(file).toString('base64')}`;
 
-/** CSS files a story imports (in order), resolved to absolute paths. */
-function storyCss(storyFile) {
-  const src = readFileSync(resolve(REPO_ROOT, storyFile), 'utf8');
-  return [...src.matchAll(/^import\s+['"](.+?\.css)['"]/gm)].map((m) => resolve(REPO_ROOT, dirname(storyFile), m[1]));
-}
-
-/** tokens + base + component CSS, fonts dropped (the site provides them), url() assets inlined. */
-function buildCss(files) {
-  return files
-    .map((file) => {
-      const css = readFileSync(file, 'utf8')
-        .replace(/^@import\s+["']\.\/fonts\.css["'];?\s*$/m, '')
-        .replace(/url\(\s*["']?(\.{1,2}\/[^"')]+)["']?\s*\)/g, (_, rel) => `url("${dataUri(resolve(dirname(file), rel))}")`);
-      return `/* ${repoPath(file)} */\n${css.trim()}\n`;
-    })
-    .join('\n');
-}
-
-/** Component JS files whose init*() the story imports (e.g. top-navigation also needs mega-menu + segmented-tabs). */
-function storyInitFiles(component) {
-  const src = readFileSync(resolve(REPO_ROOT, component.storyFile), 'utf8');
-  const files = [...src.matchAll(/^import\s*\{[^}]*\binit\w+[^}]*\}\s*from\s*['"](.+?\.js)['"]/gm)].map((m) =>
-    resolve(REPO_ROOT, dirname(component.storyFile), m[1])
-  );
-  const own = resolve(COMPONENTS_ROOT, 'src', 'components', component.name, `${component.name}.js`);
-  return files.length ? [...new Set(files)] : existsSync(own) ? [own] : [];
-}
-
-/**
- * Inline init script for interactive components: every component JS the story initializes (dependency-free),
- * each in its own scope, initialized only on the .vf-root right before the script. Kept in the template via data-lfr-keep.
- */
-function initScript(component) {
-  const parts = storyInitFiles(component).map((file) => {
-    const src = readFileSync(file, 'utf8');
-    if (/^\s*import\s/m.test(src)) throw new Error(`${repoPath(file)} has imports; inline init scripts need dependency-free component JS.`);
-    const fn = src.match(/export\s+function\s+(init\w+)/)?.[1];
-    if (!fn) throw new Error(`${repoPath(file)} exports no init<Name>() function.`);
-    const body = src
-      .replace(/^export\s+/gm, '')
-      .replace(/^\s*\/\/.*$/gm, '')
-      .trim();
-    return `/* ${repoPath(file)} */\n(function () {\n${body}\n${fn}(root);\n})();`;
-  });
-  if (!parts.length) return '';
-  const code = `(function () {
-var script = document.currentScript;
-var root = (script && script.previousElementSibling) || document;
-${parts.join('\n')}
-})();`;
-  // Liferay collapses newlines in rendered web content, so the script must still parse as one line.
-  try {
-    new Function(code.replace(/\s*\n\s*/g, ' '));
-  } catch (e) {
-    throw new Error(`Inline script for ${component.name} breaks when newlines are collapsed (as Liferay renders it): ${e.message}`);
-  }
-  return `<script data-lfr-keep>\n${code}\n</script>`;
-}
-
 /** Drops state left by running init*() during render (e.g. data-vf-accordion-init) so the page JS re-initializes. */
 const stripRuntimeState = (html) => html.replace(/\sdata-vf-[a-z-]+-init="[^"]*"/g, '');
 
@@ -173,9 +114,6 @@ try {
   const knownArgs = new Set([...Object.keys(meta.argTypes ?? {}), ...Object.keys(meta.args ?? {})]);
   const unknown = Object.keys(opts.set).filter((k) => !knownArgs.has(k));
   if (unknown.length) throw new Error(`Unknown arg(s) for ${component.name}: ${unknown.join(', ')}. Known: ${[...knownArgs].join(', ')}`);
-  const css = buildCss([TOKENS, BASE, ...storyCss(component.storyFile)]);
-  const script = component.interactive ? initScript(component) : '';
-
   for (const v of wanted) {
     const story = stories.find((s) => s.exportName === v.export).story;
     const ignore = { ...meta.parameters?.liferay, ...story.parameters?.liferay }.ignore;
@@ -197,7 +135,7 @@ try {
       return `images/${used.get(file)}`;
     });
 
-    writeFileSync(resolve(dir, 'styles.css'), css, 'utf8');
+    rmSync(resolve(dir, 'styles.css'), { force: true });
     writeFileSync(
       resolve(dir, 'source.html'),
       `<!DOCTYPE html>
@@ -205,18 +143,17 @@ try {
 <head>
   <meta charset="utf-8" />
   <title>${component.title} — ${v.name}</title>
-  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
 <div class="vf-root">
 ${markup.trim()}
-</div>${script ? `\n${script}` : ''}
+</div>
 </body>
 </html>
 `,
       'utf8'
     );
-    results.push({ v, feature, dir, markup, script });
+    results.push({ v, feature, dir, markup });
   }
 } catch (e) {
   error = e;
@@ -225,10 +162,11 @@ ${markup.trim()}
 }
 if (error) fail(error.message);
 
-// Preview: every selected variant on one page, using each feature's own styles and images.
+// Preview: every selected variant on one page, using the global theme CSS/JS and each feature's images.
 mkdirSync(PREVIEW_DIR, { recursive: true });
 const previewFile = resolve(PREVIEW_DIR, `${component.name}.html`);
 const rel = (p) => relative(PREVIEW_DIR, p).replace(/\\/g, '/');
+if (!existsSync(THEME_CSS)) fail('Theme CSS missing. Run: npm run theme:css');
 writeFileSync(
   previewFile,
   `<!DOCTYPE html>
@@ -236,8 +174,7 @@ writeFileSync(
 <head>
   <meta charset="utf-8" />
   <title>Preview — ${component.id} ${component.title}</title>
-  <link rel="stylesheet" href="${rel(FONTS)}" />
-  <link rel="stylesheet" href="${rel(resolve(results[0].dir, 'styles.css'))}" />
+  <link rel="stylesheet" href="${rel(THEME_CSS)}" />
   <style>
     body { margin: 0; padding: 24px; background: #161616; color: #fff; font-family: system-ui, sans-serif; }
     body[data-bg="light"] { background: #fff; color: #161616; }
@@ -257,14 +194,15 @@ writeFileSync(
   </div>
 ${results
   .map(
-    ({ v, feature, dir, markup, script }) => `  <section class="pv-variant" id="${v.id}">
+    ({ v, feature, dir, markup }) => `  <section class="pv-variant" id="${v.id}">
     <h2>${v.id} · ${v.name} → <code>packages/liferay/${feature}/</code></h2>
     <div class="vf-root">
 ${markup.trim().replace(/(["'(])images\//g, `$1${rel(resolve(dir, 'images'))}/`)}
-    </div>${script ? `\n${script}` : ''}
+    </div>
   </section>`
   )
   .join('\n')}
+${existsSync(THEME_JS) ? `  <script src="${rel(THEME_JS)}"></script>` : ''}
 </body>
 </html>
 `,
@@ -277,7 +215,7 @@ component.liferay.variants ??= {};
 for (const { v, feature } of results) component.liferay.variants[v.id] = { ...component.liferay.variants[v.id], feature };
 writeFileSync(REGISTRY_FILE, JSON.stringify(registry, null, 2) + '\n', 'utf8');
 
-console.log(`${component.id} ${component.name}${component.interactive ? '  (interactive: init script inlined)' : ''}`);
+console.log(`${component.id} ${component.name}${component.interactive ? '  (interactive: theme.js)' : ''}`);
 for (const { v, feature } of results) {
   const changed = Object.entries(opts.set).map(([k, val]) => `${k}=${JSON.stringify(val)}`).join(' ');
   console.log(`  ${v.id}  ${v.name.padEnd(18)} -> packages/liferay/${feature}/source.html${changed ? `  [${changed}]` : ''}`);

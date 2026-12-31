@@ -7,8 +7,10 @@
   ],
   "scripts": {
     "dev": "npm run dev -w @vf/static-catalog-components",
-    "build": "npm run build --workspaces --if-present",
+    "build": "npm run build --workspaces --if-present && npm run theme:css && npm run theme:js",
     "build:components": "npm run build -w @vf/static-catalog-components",
+    "theme:css": "node scripts/build-theme-css.mjs",
+    "theme:js": "node scripts/build-theme-js.mjs",
     "build-storybook": "npm run build-storybook -w @vf/static-catalog-components",
     "components:registry": "node scripts/component-registry.mjs",
     "liferay:export": "node scripts/liferay-export.mjs",

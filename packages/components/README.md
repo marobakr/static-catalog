@@ -21,6 +21,9 @@ src/
   tokens/tokens.css              design tokens (CSS custom properties) — from Figma
   styles/base.css                scoped base styles (.vf-root)
   styles.css                     full bundle (imports everything)
+  theme/liferay-theme.css        Liferay theme source: Tailwind + @vodafone/red-styles + custom.css (+ catalog vf-* via theme:css)
+  theme/custom.css               extra CSS when utilities cannot match the design
+  theme/liferay-theme.js         Liferay theme JS source: initAll() on page load
   index.js                       JS entry: initAll() + every component's init function
   components/<name>/
     <name>.css                   component styles (BEM, `vf-` prefix)

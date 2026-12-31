@@ -327,7 +327,7 @@ Report the structure id from the **read-back**, then ask:
 node tools/liferay/generate-template.js .figma-design-output/<feature>/index.html
 ```
 
-Show `liferay/<feature>/template.ftl` (or its body if the inlined CSS makes it long), then ask:
+Show `liferay/<feature>/template.ftl`, then ask:
 
 > This is the template. Create it in Liferay against structure `<id>`?
 
@@ -405,8 +405,8 @@ Keep these in mind while writing it:
 - `<img>` keeps its tag; `src` becomes the field expression
 - Inline `<svg>` becomes `<img>` with the original classes — an SVG cannot carry a CMS-managed URL
 - Repeating siblings become `<#list Field.getSiblings() as Field>` wrapping the **first** repetition only
-- Linked local stylesheets and `<style>` blocks are inlined at the top, so keep CSS in a local file the HTML links to
-- `<script>` tags are dropped — never rely on JS for anything the design needs to look right
+- Stylesheets, `<style>` blocks, and `<script>` tags are dropped — CSS and JS belong in the Liferay theme globals
+- Interactive behavior must be provided by the theme JS; never rely on scripts inside the template
 
 ### Reporting
 

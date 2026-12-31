@@ -3,6 +3,8 @@
 
 // Rewrites the source HTML into a Liferay FreeMarker template, replacing the elements that
 // became structure fields with the matching ${Field.getData()} expressions.
+// Styles and scripts stay in the Liferay theme globals; the template is markup only.
+// When fields.json already exists, only those field names are written into the template.
 //
 // It reuses the extractor's traversal, so the template and the structure always agree on
 // which element is which field.
@@ -44,6 +46,28 @@ function serialize(node) {
   if (node.tag === '#text') return node.text || '';
   if (VOID_ELEMENTS.has(node.tag)) return openTag(node);
   return `${openTag(node)}${(node.children || []).map(serialize).join('')}</${node.tag}>`;
+}
+
+/** Keep extracted fields whose names are already in fields.json, so edited structures stay aligned. */
+function alignFields(extracted, allowed) {
+  const kept = [];
+  for (const field of extracted) {
+    if (!allowed.has(field.name)) continue;
+    if (field.fields) field.fields = alignFields(field.fields, allowed);
+    if (field.urlField && !allowed.has(field.urlField.name)) {
+      Object.defineProperty(field, 'urlField', { value: undefined, enumerable: false });
+    }
+    kept.push(field);
+  }
+  return kept;
+}
+
+function fieldNames(fields, names = new Set()) {
+  for (const field of fields) {
+    names.add(field.name);
+    if (field.fields) fieldNames(field.fields, names);
+  }
+  return names;
 }
 
 function generate(root, fields) {
@@ -98,12 +122,7 @@ function generate(root, fields) {
 
   function emit(node, scope, depth) {
     if (!node || node.tag === '#text') return;
-    // Opt-in: <script data-lfr-keep> is kept verbatim; <#noparse> stops FreeMarker reading JS `${…}`.
-    if (node.tag === 'script' && node.attrs && 'data-lfr-keep' in node.attrs) {
-      const js = (node.children || []).map((c) => c.text || '').join('').trim();
-      if (js) out.push(`${indentOf(depth)}<script>\n<#noparse>\n${js}\n</#noparse>\n</script>`);
-      return;
-    }
+    // CSS and JS live in the Liferay theme globals, so templates stay FreeMarker markup only.
     if (SKIP_TAGS.has(node.tag)) return;
 
     // Ignored subtrees are not fields, so they are emitted verbatim (mixed text + elements kept).
@@ -206,27 +225,6 @@ function generate(root, fields) {
   return out.join('\n') + '\n';
 }
 
-/** Web content has no page of its own, so linked stylesheets must travel with the template. */
-function inlineStyles(root, htmlFile) {
-  const css = [];
-  (function walk(n) {
-    if (n.tag === 'link' && /stylesheet/i.test(n.attrs.rel || '')) {
-      const href = n.attrs.href || '';
-      if (href && !/^(https?:)?\/\//.test(href)) {
-        const file = path.resolve(path.dirname(htmlFile), href);
-        if (fs.existsSync(file)) css.push(fs.readFileSync(file, 'utf8'));
-      }
-    }
-    if (n.tag === 'style') {
-      const text = (n.children || []).map((c) => c.text || '').join('');
-      if (text.trim()) css.push(text);
-    }
-    (n.children || []).forEach(walk);
-  })(root);
-
-  return css.length ? `<style>\n${css.join('\n').trim()}\n</style>\n\n` : '';
-}
-
 function main() {
   const argv = process.argv.slice(2);
   const file = argv.find((a) => !a.startsWith('--'));
@@ -244,8 +242,13 @@ function main() {
   const outFile = outIdx !== -1 ? argv[outIdx + 1] : path.join(require('./lib/paths').outputDir(), feature, 'template.ftl');
 
   const root = parse(fs.readFileSync(file, 'utf8'));
-  const fields = extract(root, {});
-  const ftl = inlineStyles(root, path.resolve(file)) + generate(root, fields);
+  let fields = extract(root, {});
+  const fieldsFile = path.join(path.dirname(outFile), 'fields.json');
+  if (fs.existsSync(fieldsFile)) {
+    const saved = JSON.parse(fs.readFileSync(fieldsFile, 'utf8'));
+    fields = alignFields(fields, fieldNames(saved.fields || []));
+  }
+  const ftl = generate(root, fields);
 
   fs.mkdirSync(path.dirname(outFile), { recursive: true });
   fs.writeFileSync(outFile, ftl, 'utf8');
